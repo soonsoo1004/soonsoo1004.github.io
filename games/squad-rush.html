@@ -3,653 +3,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SQUAD RUSH - 부대 증식 & 보스 브레이커</title>
+<title>스쿼드 러시 · 보스 브레이커</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;overflow:hidden;background:#050716;color:#fff;font-family:system-ui,-apple-system,sans-serif;touch-action:none;user-select:none}
-canvas{display:block;width:100vw;height:100vh}
-#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
-.top-bar{display:flex;justify-content:space-between;align-items:flex-start}
-.badge{background:rgba(10,25,47,0.75);border:1px solid rgba(0,240,255,0.4);border-radius:12px;padding:8px 14px;backdrop-filter:blur(8px);box-shadow:0 0 15px rgba(0,240,255,0.2)}
-.label{font-size:11px;font-weight:700;letter-spacing:2px;color:#7ee7ff}
-.val{font-size:26px;font-weight:900;color:#fff;text-shadow:0 0 10px rgba(0,240,255,0.6)}
-#boss-bar-wrap{position:fixed;top:75px;left:50%;transform:translateX(-50%);width:min(90%,360px);display:none;flex-direction:column;align-items:center;gap:4px}
-.boss-name{font-size:12px;font-weight:800;letter-spacing:1px;color:#ff3366;text-shadow:0 0 8px rgba(255,51,102,0.8)}
-.hp-track{width:100%;height:14px;background:rgba(255,255,255,0.15);border:1px solid #ff3366;border-radius:8px;overflow:hidden;box-shadow:0 0 12px rgba(255,51,102,0.4)}
-#boss-hp{width:100%;height:100%;background:linear-gradient(90deg,#ff0055,#ff5500);transition:width .1s}
-#overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,7,22,0.7) 0%,rgba(5,7,22,0.95) 100%);display:grid;place-items:center;pointer-events:auto;z-index:100}
-.card{text-align:center;padding:32px 24px;max-width:440px;width:90%;background:rgba(12,20,40,0.85);border:1px solid rgba(0,240,255,0.3);border-radius:24px;box-shadow:0 0 40px rgba(0,240,255,0.25);backdrop-filter:blur(12px)}
-h1{font-size:clamp(32px,8vw,48px);margin:0 0 8px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,#00f0ff,#7000ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 30px rgba(0,240,255,0.5)}
-.sub{color:#9cb3c9;font-size:14px;margin-bottom:24px;line-height:1.6}
-.btn{background:linear-gradient(135deg,#00f0ff,#0072ff);border:none;border-radius:16px;color:#040714;font-size:18px;font-weight:900;padding:16px 36px;cursor:pointer;box-shadow:0 0 25px rgba(0,240,255,0.5);transition:transform .1s,box-shadow .1s}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{overflow:hidden;background:#2b65ec;font-family:system-ui,-apple-system,sans-serif;touch-action:none;user-select:none}
+#game-canvas{display:block;width:100vw;height:100vh}
+/* Top UI matching screenshot */
+#header{position:fixed;top:12px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 16px;pointer-events:none;z-index:10}
+.pill-badge{background:#162447;color:#fff;border-radius:20px;padding:6px 18px;font-size:16px;font-weight:900;letter-spacing:1px;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+.title-tag{color:#fff;font-size:16px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+/* Boss Bar */
+#boss-bar-wrap{position:fixed;top:60px;left:50%;transform:translateX(-50%);width:min(90%,360px);display:none;flex-direction:column;align-items:center;gap:4px;z-index:10}
+.boss-label{color:#ff1744;font-size:13px;font-weight:900;text-shadow:0 0 8px rgba(255,23,68,0.8);letter-spacing:1px}
+.hp-track{width:100%;height:14px;background:rgba(0,0,0,0.5);border:2px solid #ff1744;border-radius:10px;overflow:hidden;box-shadow:0 0 15px rgba(255,23,68,0.4)}
+#boss-hp{width:100%;height:100%;background:linear-gradient(90deg,#ff1744,#ff9100);transition:width .1s}
+/* Overlay & Modals */
+#overlay{position:fixed;inset:0;background:rgba(5,15,35,0.75);display:grid;place-items:center;pointer-events:auto;z-index:100;backdrop-filter:blur(6px)}
+.card{text-align:center;padding:32px 28px;max-width:400px;width:90%;background:rgba(22,36,71,0.95);border:2px solid #00f0ff;border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,0.6)}
+h1{font-size:32px;font-weight:900;margin-bottom:12px;color:#fff;text-shadow:0 0 20px #00f0ff}
+.sub{color:#a4c2f4;font-size:14px;margin-bottom:24px;line-height:1.6}
+.btn{background:linear-gradient(135deg,#00f0ff,#0072ff);border:none;border-radius:18px;color:#040714;font-size:18px;font-weight:900;padding:16px 36px;cursor:pointer;box-shadow:0 4px 20px rgba(0,240,255,0.5);transition:transform .1s}
 .btn:active{transform:scale(0.96)}
-.hint{margin-top:16px;font-size:12px;color:#6d88a2}
+.hint{margin-top:16px;font-size:12px;color:#7e9bc7}
 .hidden{display:none!important}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-<canvas id="canvas"></canvas>
-<div id="ui">
-  <div class="top-bar">
-    <div class="badge"><div class="label">STAGE</div><div id="stage-val" class="val">1</div></div>
-    <div class="badge"><div class="label">SQUAD</div><div id="squad-val" class="val">1</div></div>
-    <div class="badge" style="text-align:right"><div class="label">SCORE</div><div id="score-val" class="val">0</div></div>
-  </div>
-  <div id="boss-bar-wrap">
-    <div class="boss-name">⚠️ BOSS TITAN MECH ⚠️</div>
-    <div class="hp-track"><div id="boss-hp"></div></div>
-  </div>
-  <div style="height:10px"></div>
+<div id="header">
+  <div id="stage-badge" class="pill-badge">STAGE 1</div>
+  <div class="title-tag">스쿼드 러시 · 보스 브레이커</div>
+  <div id="score-badge" class="pill-badge">0점</div>
 </div>
-
+<div id="boss-bar-wrap">
+  <div class="boss-label">⚠️ MEGA TITAN MECH BOSS ⚠️</div>
+  <div class="hp-track"><div id="boss-hp"></div></div>
+</div>
 <div id="overlay">
   <div class="card">
-    <h1 id="title-text">SQUAD RUSH</h1>
-    <p id="desc-text" class="sub">게이트를 통과해 부대를 증식시키고,<br>거대 보스를 집중 사격으로 격파하세요!</p>
-    <button id="start-btn" class="btn">전투 시작 →</button>
-    <p class="hint">좌우 드래그 또는 방향키로 이동</p>
+    <h1 id="modal-title">스쿼드 러시</h1>
+    <p id="modal-desc" class="sub">바다 위 대교를 질주하며 게이트를 통과해<br>부대를 불리고 거대 타이탄 보스를 격파하세요!</p>
+    <button id="start-btn" class="btn">게임 시작 →</button>
+    <p class="hint">화면 좌우 터치 드래그 또는 방향키로 이동</p>
   </div>
 </div>
-
+<div id="game-canvas"></div>
 <script>
 "use strict";
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-let W, H, DPR;
-
-function resize() {
-  W = innerWidth; H = innerHeight;
-  DPR = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = W * DPR; canvas.height = H * DPR;
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-}
-addEventListener("resize", resize);
-resize();
-
-// Web Audio API Sound Generator
 let audioCtx;
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === "suspended") audioCtx.resume();
 }
-
 function playSound(type) {
   if (!audioCtx) return;
   const now = audioCtx.currentTime;
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  if (type === "laser") {
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(800, now);
-    osc.frequency.exponentialRampToValueAtTime(120, now + 0.08);
-    gain.gain.setValueAtTime(0.04, now);
-    gain.gain.linearRampToValueAtTime(0.001, now + 0.08);
-    osc.start(now); osc.stop(now + 0.08);
-  } else if (type === "gate_plus") {
-    osc.type = "sine";
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  if (type === "gate_plus") {
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.connect(g); g.connect(audioCtx.destination);
-      o.frequency.setValueAtTime(f, now + i * 0.04);
-      g.gain.setValueAtTime(0.08, now + i * 0.04);
-      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.12);
-      o.start(now + i * 0.04); o.stop(now + i * 0.04 + 0.12);
+      o.frequency.setValueAtTime(f, now + i * 0.05);
+      g.gain.setValueAtTime(0.08, now + i * 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.15);
+      o.start(now + i * 0.05); o.stop(now + i * 0.05 + 0.15);
     });
   } else if (type === "gate_minus") {
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(180, now);
+    osc.type = "sawtooth"; osc.frequency.setValueAtTime(180, now);
     osc.frequency.linearRampToValueAtTime(80, now + 0.2);
-    gain.gain.setValueAtTime(0.1, now);
-    gain.gain.linearRampToValueAtTime(0.001, now + 0.2);
+    gain.gain.setValueAtTime(0.12, now); gain.gain.linearRampToValueAtTime(0.001, now + 0.2);
     osc.start(now); osc.stop(now + 0.2);
   } else if (type === "hit") {
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(220, now);
+    osc.type = "triangle"; osc.frequency.setValueAtTime(220, now);
     osc.frequency.linearRampToValueAtTime(40, now + 0.1);
-    gain.gain.setValueAtTime(0.12, now);
-    gain.gain.linearRampToValueAtTime(0.001, now + 0.1);
+    gain.gain.setValueAtTime(0.15, now); gain.gain.linearRampToValueAtTime(0.001, now + 0.1);
     osc.start(now); osc.stop(now + 0.1);
-  } else if (type === "boss_explode") {
-    osc.type = "square";
-    osc.frequency.setValueAtTime(100, now);
-    osc.frequency.exponentialRampToValueAtTime(30, now + 0.6);
-    gain.gain.setValueAtTime(0.25, now);
-    gain.gain.linearRampToValueAtTime(0.001, now + 0.6);
-    osc.start(now); osc.stop(now + 0.6);
-  }
-}
-
-// Game State
-let state = "READY"; // READY, PLAYING, GAMEOVER, CLEAR
-let stage = 1;
-let squadCount = 1;
-let score = 0;
-let squadX = 0; // Normalized -1 to 1
-let runwayY = 0;
-let shake = 0;
-let bullets = [];
-let particles = [];
-let floatingTexts = [];
-let gates = [];
-let enemies = [];
-let boss = null;
-let lastShot = 0;
-let lastTime = performance.now();
-
-const ROAD_WIDTH = () => Math.min(W * 0.88, 440);
-
-function spawnStage(stg) {
-  gates = [];
-  enemies = [];
-  boss = null;
-  runwayY = 0;
-  
-  const runwayLen = 3500 + stg * 800;
-  
-  // Gate pairs along the runway
-  const numGates = 4 + stg;
-  for (let i = 1; i <= numGates; i++) {
-    const y = -i * (runwayLen / (numGates + 1));
-    const isMultiLeft = Math.random() < 0.5;
-    const leftVal = isMultiLeft ? (Math.random() < 0.6 ? 2 : 3) : Math.floor(Math.random() * 15 + 5);
-    const rightVal = Math.random() < 0.4 ? -Math.floor(Math.random() * 8 + 3) : Math.floor(Math.random() * 10 + 5);
-    
-    gates.push({
-      y: y,
-      left: { op: isMultiLeft ? "x" : "+", val: leftVal, passed: false },
-      right: { op: rightVal < 0 ? "-" : "+", val: Math.abs(rightVal), passed: false }
-    });
-  }
-
-  // Enemy hordes between gates
-  for (let i = 1; i <= numGates; i++) {
-    const y = -i * (runwayLen / (numGates + 1)) + 260;
-    const count = 3 + stg * 2;
-    for (let c = 0; c < count; c++) {
-      enemies.push({
-        x: (Math.random() - 0.5) * 0.7,
-        y: y + (Math.random() - 0.5) * 80,
-        hp: 1,
-        maxHp: 1
-      });
-    }
-  }
-
-  // Boss at the end
-  const bossHp = 150 + stg * 180;
-  boss = {
-    y: -runwayLen,
-    hp: bossHp,
-    maxHp: bossHp,
-    active: false,
-    attackTimer: 0,
-    w: 120, h: 90
-  };
-}
-
-function startGame() {
-  initAudio();
-  state = "PLAYING";
-  squadCount = 5;
-  score = 0;
-  squadX = 0;
-  stage = 1;
-  spawnStage(stage);
-  document.getElementById("overlay").classList.add("hidden");
-  document.getElementById("boss-bar-wrap").style.display = "none";
-}
-
-function nextStage() {
-  stage++;
-  spawnStage(stage);
-  state = "PLAYING";
-  document.getElementById("overlay").classList.add("hidden");
-  document.getElementById("boss-bar-wrap").style.display = "none";
-}
-
-// Input Handling
-let dragging = false;
-let touchStartX = 0;
-let squadStartX = 0;
-
-window.addEventListener("pointerdown", e => {
-  if (state !== "PLAYING") return;
-  dragging = true;
-  touchStartX = e.clientX;
-  squadStartX = squadX;
-});
-
-window.addEventListener("pointermove", e => {
-  if (!dragging || state !== "PLAYING") return;
-  const dx = (e.clientX - touchStartX) / (ROAD_WIDTH() * 0.5);
-  squadX = Math.max(-0.85, Math.min(0.85, squadStartX + dx));
-});
-
-window.addEventListener("pointerup", () => dragging = false);
-window.addEventListener("pointercancel", () => dragging = false);
-
-window.addEventListener("keydown", e => {
-  if (state !== "PLAYING") return;
-  if (e.key === "ArrowLeft" || e.key === "a") squadX = Math.max(-0.85, squadX - 0.12);
-  if (e.key === "ArrowRight" || e.key === "d") squadX = Math.min(0.85, squadX + 0.12);
-});
-
-document.getElementById("start-btn").addEventListener("click", () => {
-  if (state === "GAMEOVER") startGame();
-  else if (state === "CLEAR") nextStage();
-  else startGame();
-});
-
-// Update & Render Loop
-function update(dt) {
-  if (state !== "PLAYING") return;
-
-  const speed = (boss && boss.active) ? 0 : (240 + stage * 20);
-  runwayY += speed * dt;
-
-  // Auto shooting
-  lastShot += dt;
-  const fireRate = Math.max(0.08, 0.22 - Math.min(squadCount * 0.002, 0.14));
-  if (lastShot >= fireRate) {
-    lastShot = 0;
-    playSound("laser");
-    const numBullets = Math.min(squadCount, 12);
-    for (let i = 0; i < numBullets; i++) {
-      const spread = (i - (numBullets - 1) / 2) * 5;
-      bullets.push({
-        x: squadX * (ROAD_WIDTH() * 0.45) + spread,
-        y: H - 140,
-        vy: -900
-      });
-    }
-  }
-
-  // Bullets update
-  for (let i = bullets.length - 1; i >= 0; i--) {
-    const b = bullets[i];
-    b.y += b.vy * dt;
-    if (b.y < -50) { bullets.splice(i, 1); continue; }
-
-    // Hit enemies
-    let hit = false;
-    for (let j = enemies.length - 1; j >= 0; j--) {
-      const en = enemies[j];
-      const enScreenY = en.y + runwayY + H - 140;
-      const enScreenX = W / 2 + en.x * (ROAD_WIDTH() * 0.45);
-      const bScreenX = W / 2 + b.x;
-
-      if (Math.hypot(bScreenX - enScreenX, b.y - enScreenY) < 22) {
-        en.hp--;
-        hit = true;
-        createParticles(enScreenX, enScreenY, "#ff3366", 6);
-        if (en.hp <= 0) {
-          enemies.splice(j, 1);
-          score += 10;
-          playSound("hit");
-        }
-        break;
-      }
-    }
-
-    // Hit boss
-    if (!hit && boss && boss.active && boss.hp > 0) {
-      const bossScreenY = boss.y + runwayY + H - 140;
-      const bossScreenX = W / 2;
-      const bScreenX = W / 2 + b.x;
-
-      if (Math.abs(bScreenX - bossScreenX) < boss.w / 2 && Math.abs(b.y - bossScreenY) < boss.h / 2) {
-        boss.hp--;
-        hit = true;
-        shake = 4;
-        createParticles(bScreenX, b.y, "#ffaa00", 3);
-        score += 5;
-        if (boss.hp <= 0) {
-          bossDeath();
-        }
-      }
-    }
-
-    if (hit) bullets.splice(i, 1);
-  }
-
-  // Gates check
-  const playerScreenY = H - 140;
-  gates.forEach(g => {
-    const gateScreenY = g.y + runwayY + playerScreenY;
-    if (Math.abs(gateScreenY - playerScreenY) < 24) {
-      const isLeft = squadX < 0;
-      const side = isLeft ? g.left : g.right;
-      if (!side.passed) {
-        side.passed = true;
-        applyGate(side);
-      }
-    }
-  });
-
-  // Enemy collision with squad
-  for (let i = enemies.length - 1; i >= 0; i--) {
-    const en = enemies[i];
-    const enScreenY = en.y + runwayY + playerScreenY;
-    const enScreenX = W / 2 + en.x * (ROAD_WIDTH() * 0.45);
-    const sqScreenX = W / 2 + squadX * (ROAD_WIDTH() * 0.45);
-
-    if (Math.hypot(enScreenX - sqScreenX, enScreenY - playerScreenY) < 32) {
-      enemies.splice(i, 1);
-      squadCount--;
-      shake = 8;
-      playSound("hit");
-      createParticles(sqScreenX, playerScreenY, "#ff0055", 10);
-      if (squadCount <= 0) gameOver();
-    }
-  }
-
-  // Boss activation & logic
-  if (boss) {
-    const bossScreenY = boss.y + runwayY + playerScreenY;
-    if (bossScreenY >= 140 && !boss.active) {
-      boss.active = true;
-      document.getElementById("boss-bar-wrap").style.display = "flex";
-    }
-
-    if (boss.active && boss.hp > 0) {
-      document.getElementById("boss-hp").style.width = (boss.hp / boss.maxHp * 100) + "%";
-      boss.attackTimer += dt;
-      if (boss.attackTimer >= 1.6) {
-        boss.attackTimer = 0;
-        shake = 12;
-        playSound("hit");
-        const decr = Math.max(1, Math.floor(squadCount * 0.15));
-        squadCount -= decr;
-        createFloatingText(W / 2 + squadX * (ROAD_WIDTH() * 0.45), playerScreenY, `-${decr} STOMP!`, "#ff0055");
-        if (squadCount <= 0) gameOver();
-      }
-    }
-  }
-
-  // Floating text update
-  for (let i = floatingTexts.length - 1; i >= 0; i--) {
-    const ft = floatingTexts[i];
-    ft.y -= 40 * dt;
-    ft.alpha -= dt * 1.2;
-    if (ft.alpha <= 0) floatingTexts.splice(i, 1);
-  }
-
-  // Particles update
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-    p.alpha -= dt * 1.5;
-    if (p.alpha <= 0) particles.splice(i, 1);
-  }
-
-  // UI labels
-  document.getElementById("stage-val").textContent = stage;
-  document.getElementById("squad-val").textContent = squadCount;
-  document.getElementById("score-val").textContent = score;
-
-  if (shake > 0) shake = Math.max(0, shake - dt * 25);
-}
-
-function applyGate(gate) {
-  let prev = squadCount;
-  if (gate.op === "+") squadCount += gate.val;
-  else if (gate.op === "x") squadCount *= gate.val;
-  else if (gate.op === "-") squadCount = Math.max(0, squadCount - gate.val);
-  else if (gate.op === "÷") squadCount = Math.max(0, Math.floor(squadCount / gate.val));
-
-  const diff = squadCount - prev;
-  const sqScreenX = W / 2 + squadX * (ROAD_WIDTH() * 0.45);
-  if (diff >= 0) {
-    playSound("gate_plus");
-    createFloatingText(sqScreenX, H - 160, `+${diff}!`, "#00f0ff");
-    createParticles(sqScreenX, H - 140, "#00f0ff", 15);
-  } else {
-    playSound("gate_minus");
-    createFloatingText(sqScreenX, H - 160, `${diff}`, "#ff3366");
-    createParticles(sqScreenX, H - 140, "#ff3366", 15);
-  }
-
-  if (squadCount <= 0) gameOver();
-}
-
-function bossDeath() {
-  playSound("boss_explode");
-  shake = 20;
-  const bossScreenY = boss.y + runwayY + H - 140;
-  createParticles(W / 2, bossScreenY, "#ffcc00", 60);
-  createParticles(W / 2, bossScreenY, "#ff0055", 60);
-  score += stage * 500;
-  boss = null;
-  state = "CLEAR";
-  
-  setTimeout(() => {
-    document.getElementById("title-text").textContent = "STAGE CLEAR! 🏆";
-    document.getElementById("desc-text").innerHTML = `보스 격파 완료!<br>현재 점수: <b>${score}</b><br>다음 스테이지로 진격하세요!`;
-    document.getElementById("start-btn").textContent = "다음 스테이지 →";
-    document.getElementById("overlay").classList.remove("hidden");
-  }, 900);
-}
-
-function gameOver() {
-  state = "GAMEOVER";
-  shake = 15;
-  playSound("boss_explode");
-  setTimeout(() => {
-    document.getElementById("title-text").textContent = "GAME OVER";
-    document.getElementById("desc-text").innerHTML = `부대가 전멸했습니다.<br>도달 스테이지: <b>${stage}</b> | 최종 점수: <b>${score}</b>`;
-    document.getElementById("start-btn").textContent = "다시 도전 ↺";
-    document.getElementById("overlay").classList.remove("hidden");
-  }, 600);
-}
-
-function createParticles(x, y, color, count) {
-  for (let i = 0; i < count; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const spd = Math.random() * 220 + 60;
-    particles.push({
-      x, y,
-      vx: Math.cos(angle) * spd,
-      vy: Math.sin(angle) * spd,
-      color,
-      alpha: 1,
-      r: Math.random() * 3 + 2
+  } else if (type === "shoot") {
+    osc.type = "sawtooth"; osc.frequency.setValueAtTime(900, now);
+    osc.frequency.exponentialRampToValueAtTime(150, now + 0.06);
+    gain.gain.setValueAtTime(0.025, now); gain.gain.linearRampToValueAtTime(0.001, now + 0.06);
+    osc.start(now); osc.stop(now + 0.06);
+  } else if (type === "boss_stomp") {
+    osc.type = "square"; osc.frequency.setValueAtTime(90, now);
+    osc.frequency.exponentialRampToValueAtTime(30, now + 0.35);
+    gain.gain.setValueAtTime(0.25, now); gain.gain.linearRampToValueAtTime(0.001, now + 0.35);
+    osc.start(now); osc.stop(now + 0.35);
+  } else if (type === "victory") {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(f, now + i * 0.08);
+      g.gain.setValueAtTime(0.12, now + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+      o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.25);
     });
   }
 }
-
-function createFloatingText(x, y, text, color) {
-  floatingTexts.push({ x, y, text, color, alpha: 1 });
+const container = document.getElementById("game-canvas");
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x5ca0f2); scene.fog = new THREE.FogExp2(0x89bbf5, 0.006);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true;
+container.appendChild(renderer.domElement);
+const hemiLight = new THREE.HemisphereLight(0xffffff, 0x4466aa, 0.95); scene.add(hemiLight);
+const dirLight = new THREE.DirectionalLight(0xffffff, 0.9); dirLight.position.set(40, 80, 50); dirLight.castShadow = true; scene.add(dirLight);
+// Environment
+const waterGeo = new THREE.PlaneGeometry(1400, 2400);
+const waterMat = new THREE.MeshPhongMaterial({ color: 0x1b74e4, specular: 0x88ccff, shininess: 60, flatShading: true });
+const water = new THREE.Mesh(waterGeo, waterMat); water.rotation.x = -Math.PI / 2; water.position.y = -1.2; scene.add(water);
+const cityGroup = new THREE.Group();
+for (let i = 0; i < 40; i++) {
+  const bw = 18 + Math.random() * 28, bh = 55 + Math.random() * 95, bd = 18 + Math.random() * 28;
+  const building = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), new THREE.MeshLambertMaterial({ color: (i % 2 === 0) ? 0x7b9abf : 0x93b4d8 }));
+  const side = (Math.random() < 0.5 ? -1 : 1);
+  building.position.set(side * (140 + Math.random() * 220), bh / 2 - 2, -400 - Math.random() * 500); cityGroup.add(building);
+}
+scene.add(cityGroup);
+const ROAD_WIDTH = 15, BRIDGE_LEN = 1400;
+const road = new THREE.Mesh(new THREE.BoxGeometry(ROAD_WIDTH, 1.8, BRIDGE_LEN), new THREE.MeshLambertMaterial({ color: 0x3a404a }));
+road.position.set(0, -0.9, -BRIDGE_LEN / 2 + 50); road.receiveShadow = true; scene.add(road);
+for (let z = 40; z > -BRIDGE_LEN + 60; z -= 14) {
+  const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  dash.rotation.x = -Math.PI / 2; dash.position.set(0, 0.02, z); scene.add(dash);
+}
+for (let z = 45; z > -BRIDGE_LEN + 60; z -= 5) {
+  const isOrange = Math.floor(Math.abs(z) / 5) % 2 === 0;
+  const postMat = new THREE.MeshLambertMaterial({ color: isOrange ? 0xff6600 : 0xffffff });
+  const pL = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.8, 2.5), postMat); pL.position.set(-ROAD_WIDTH / 2 - 0.4, 0.9, z); scene.add(pL);
+  const pR = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.8, 2.5), postMat); pR.position.set(ROAD_WIDTH / 2 + 0.4, 0.9, z); scene.add(pR);
+}
+function createCapsuleMesh(hairColor = 0x1b2845, bodyColor = 0xffffff) {
+  const charGroup = new THREE.Group();
+  const bodyMat = new THREE.MeshLambertMaterial({ color: bodyColor });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 1.0, 16), bodyMat); body.position.y = 0.5; body.castShadow = true; charGroup.add(body);
+  const bot = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 8), bodyMat); charGroup.add(bot);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshLambertMaterial({ color: 0xffe0bd })); head.position.y = 1.05; charGroup.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.44, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: hairColor })); hair.position.y = 1.08; charGroup.add(hair);
+  return charGroup;
+}
+// Mecha Titan Boss Generator with Articulated Head
+function createRealisticMechaBoss() {
+  const bossGroup = new THREE.Group();
+  const darkSteel = new THREE.MeshStandardMaterial({ color: 0x1e2430, metalness: 0.85, roughness: 0.25 });
+  const redArmor = new THREE.MeshStandardMaterial({ color: 0xd91438, metalness: 0.6, roughness: 0.3 });
+  const goldAcc = new THREE.MeshStandardMaterial({ color: 0xffaa00, metalness: 0.9, roughness: 0.2 });
+  const glowCoreMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
+  const visorMat = new THREE.MeshBasicMaterial({ color: 0xff0044 });
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(6.5, 6.0, 4.2), darkSteel); torso.position.y = 6.5; torso.castShadow = true; bossGroup.add(torso);
+  const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(5.8, 3.2, 1.2), redArmor); chestPlate.position.set(0, 7.2, 2.0); bossGroup.add(chestPlate);
+  const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(1.1, 16, 16), glowCoreMat); coreMesh.position.set(0, 7.0, 2.4); bossGroup.add(coreMesh);
+  const headGroup = new THREE.Group(); headGroup.position.set(0, 10.4, 0.4);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 2.6), darkSteel); headGroup.add(head);
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.6, 0.8), visorMat); visor.position.set(0, 0, 1.2); headGroup.add(visor);
+  const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.3, 2.0, 8), goldAcc); hornL.rotation.z = Math.PI / 4; hornL.position.set(-1.8, 1.1, -0.2); headGroup.add(hornL);
+  const hornR = new THREE.Mesh(new THREE.ConeGeometry(0.3, 2.0, 8), goldAcc); hornR.rotation.z = -Math.PI / 4; hornR.position.set(1.8, 1.1, -0.2); headGroup.add(hornR); bossGroup.add(headGroup);
+  const shL = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.2, 3.2), redArmor); shL.position.set(-4.8, 8.2, 0); bossGroup.add(shL);
+  const cannonL = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.75, 4.5, 16), darkSteel); cannonL.rotation.x = Math.PI / 2; cannonL.position.set(-4.8, 9.2, 1.8); bossGroup.add(cannonL);
+  const shR = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.2, 3.2), redArmor); shR.position.set(4.8, 8.2, 0); bossGroup.add(shR);
+  const cannonR = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.75, 4.5, 16), darkSteel); cannonR.rotation.x = Math.PI / 2; cannonR.position.set(4.8, 9.2, 1.8); bossGroup.add(cannonR);
+  const legGeo = new THREE.BoxGeometry(2.2, 4.8, 2.8);
+  const legL = new THREE.Mesh(legGeo, darkSteel); legL.position.set(-2.0, 2.4, 0); bossGroup.add(legL);
+  const legR = new THREE.Mesh(legGeo, darkSteel); legR.position.set(2.0, 2.4, 0); bossGroup.add(legR);
+  return { group: bossGroup, core: coreMesh, head: headGroup };
 }
 
-// Render
-function render() {
-  ctx.save();
-  if (shake > 0) {
-    ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-  }
-
-  // Clear & background
-  ctx.fillStyle = "#050716";
-  ctx.fillRect(0, 0, W, H);
-
-  const roadW = ROAD_WIDTH();
-  const roadX = (W - roadW) / 2;
-
-  // Runway Grid
-  ctx.fillStyle = "#0c1329";
-  ctx.fillRect(roadX, 0, roadW, H);
-
-  // Runway border lines
-  ctx.strokeStyle = "#00f0ff44";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(roadX, 0); ctx.lineTo(roadX, H);
-  ctx.moveTo(roadX + roadW, 0); ctx.lineTo(roadX + roadW, H);
-  ctx.stroke();
-
-  // Moving dash lines
-  ctx.strokeStyle = "#ffffff15";
-  ctx.lineWidth = 2;
-  const gridOffset = runwayY % 60;
-  for (let y = gridOffset; y < H; y += 60) {
-    ctx.beginPath();
-    ctx.moveTo(roadX, y); ctx.lineTo(roadX + roadW, y);
-    ctx.stroke();
-  }
-
-  // Render Gates
-  const playerScreenY = H - 140;
-  gates.forEach(g => {
-    const gy = g.y + runwayY + playerScreenY;
-    if (gy > -60 && gy < H + 60) {
-      const halfW = roadW / 2;
-      // Left Gate
-      renderGateBox(roadX, gy, halfW, g.left);
-      // Right Gate
-      renderGateBox(roadX + halfW, gy, halfW, g.right);
-    }
-  });
-
-  // Render Enemies
-  enemies.forEach(en => {
-    const ey = en.y + runwayY + playerScreenY;
-    const ex = W / 2 + en.x * (roadW * 0.45);
-    if (ey > -30 && ey < H + 30) {
-      ctx.fillStyle = "#ff1744";
-      ctx.shadowColor = "#ff1744";
-      ctx.shadowBlur = 10;
-      ctx.beginPath();
-      ctx.arc(ex, ey, 9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-  });
-
-  // Render Boss
-  if (boss) {
-    const by = boss.y + runwayY + playerScreenY;
-    if (by > -120 && by < H + 120) {
-      ctx.save();
-      ctx.translate(W / 2, by);
-      ctx.fillStyle = "#ff0055";
-      ctx.shadowColor = "#ff0055";
-      ctx.shadowBlur = 25;
-      ctx.fillRect(-boss.w / 2, -boss.h / 2, boss.w, boss.h);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 16px system-ui";
-      ctx.textAlign = "center";
-      ctx.fillText(`TITAN [${boss.hp}/${boss.maxHp}]`, 0, 6);
-      ctx.restore();
-    }
-  }
-
-  // Render Bullets
-  ctx.fillStyle = "#00f0ff";
-  ctx.shadowColor = "#00f0ff";
-  ctx.shadowBlur = 8;
-  bullets.forEach(b => {
-    ctx.fillRect(W / 2 + b.x - 2, b.y, 4, 14);
-  });
-  ctx.shadowBlur = 0;
-
-  // Render Squad Members
-  const sqX = W / 2 + squadX * (roadW * 0.45);
-  renderSquad(sqX, playerScreenY, squadCount);
-
-  // Render Particles
-  particles.forEach(p => {
-    ctx.globalAlpha = p.alpha;
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  ctx.globalAlpha = 1;
-
-  // Render Floating Texts
-  floatingTexts.forEach(ft => {
-    ctx.globalAlpha = ft.alpha;
-    ctx.fillStyle = ft.color;
-    ctx.font = "900 20px system-ui";
-    ctx.textAlign = "center";
-    ctx.shadowColor = ft.color;
-    ctx.shadowBlur = 10;
-    ctx.fillText(ft.text, ft.x, ft.y);
-  });
-  ctx.globalAlpha = 1;
-  ctx.shadowBlur = 0;
-
-  ctx.restore();
+function createTextTexture(text, bgColor, textColor = "#ffffff") {
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 256;
+  const c = cv.getContext("2d"); c.fillStyle = bgColor; c.fillRect(0, 0, cv.width, cv.height);
+  c.strokeStyle = textColor; c.lineWidth = 14; c.strokeRect(7, 7, cv.width - 14, cv.height - 14);
+  c.fillStyle = textColor; c.font = "900 110px system-ui"; c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillText(text, cv.width / 2, cv.height / 2);
+  const tex = new THREE.CanvasTexture(cv); tex.needsUpdate = true; return tex;
 }
-
-function renderGateBox(x, y, w, gate) {
-  const isPositive = gate.op === "+" || gate.op === "x";
-  const bg = isPositive ? "rgba(0,240,255,0.22)" : "rgba(255,23,68,0.22)";
-  const border = isPositive ? "#00f0ff" : "#ff1744";
-
-  ctx.fillStyle = bg;
-  ctx.strokeStyle = border;
-  ctx.lineWidth = 3;
-  ctx.fillRect(x + 4, y - 24, w - 8, 48);
-  ctx.strokeRect(x + 4, y - 24, w - 8, 48);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "900 20px system-ui";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.shadowColor = border;
-  ctx.shadowBlur = 10;
-  ctx.fillText(`${gate.op}${gate.val}`, x + w / 2, y);
-  ctx.shadowBlur = 0;
+function createPillTexture(count) {
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 128;
+  const c = cv.getContext("2d"); c.fillStyle = "#162447"; c.beginPath(); c.roundRect(10, 10, cv.width - 20, cv.height - 20, 50); c.fill();
+  c.strokeStyle = "#00f0ff"; c.lineWidth = 8; c.stroke(); c.fillStyle = "#ffffff"; c.font = "900 64px system-ui";
+  c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(count.toString(), cv.width / 2, cv.height / 2);
+  const tex = new THREE.CanvasTexture(cv); tex.needsUpdate = true; return tex;
 }
-
-function renderSquad(centerX, centerY, count) {
-  const displayCount = Math.min(count, 35);
-  ctx.fillStyle = "#00f0ff";
-  ctx.shadowColor = "#00f0ff";
-  ctx.shadowBlur = 12;
-
+let state = "READY", stage = 1, score = 0, squadCount = 18, squadX = 0, squadZ = 15, speed = 40;
+let bullets = [], shockwaves = [], sparks = [], gates = [], enemyHordes = [], bossEntity = null;
+let squadMeshes = []; let squadGroup = new THREE.Group(); scene.add(squadGroup);
+const pillMat = new THREE.SpriteMaterial({ map: createPillTexture(squadCount), transparent: true });
+const countPill = new THREE.Sprite(pillMat); countPill.scale.set(4, 2, 1); scene.add(countPill);
+function updateSquadVisuals() {
+  while (squadGroup.children.length > 0) squadGroup.remove(squadGroup.children[0]); squadMeshes = [];
+  const displayCount = Math.min(squadCount, 60); const cols = Math.ceil(Math.sqrt(displayCount * 1.5));
   for (let i = 0; i < displayCount; i++) {
-    const angle = i * 0.85;
-    const r = Math.sqrt(i) * 11;
-    const px = centerX + Math.cos(angle) * r;
-    const py = centerY + Math.sin(angle) * r;
-
-    ctx.beginPath();
-    ctx.arc(px, py, 6, 0, Math.PI * 2);
-    ctx.fill();
+    const mesh = createCapsuleMesh(); const row = Math.floor(i / cols); const col = i % cols;
+    mesh.position.set((col - (cols - 1) / 2) * 0.95, 0, row * 0.95); squadGroup.add(mesh); squadMeshes.push(mesh);
   }
-  ctx.shadowBlur = 0;
-
-  // Squad count badge
-  ctx.fillStyle = "#0a192f";
-  ctx.strokeStyle = "#00f0ff";
-  ctx.lineWidth = 2;
-  const badgeY = centerY - Math.sqrt(displayCount) * 11 - 18;
-  ctx.beginPath();
-  ctx.roundRect(centerX - 24, badgeY - 12, 48, 24, 12);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "900 14px system-ui";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(count, centerX, badgeY);
+  countPill.material.map = createPillTexture(squadCount); countPill.material.map.needsUpdate = true;
 }
-
-function loop(t) {
-  const dt = Math.min((t - lastTime) / 1000, 0.1);
-  lastTime = t;
-  update(dt);
-  render();
-  requestAnimationFrame(loop);
+function spawnLevel(stg) {
+  gates.forEach(g => scene.remove(g.group)); gates = [];
+  enemyHordes.forEach(e => scene.remove(e.group)); enemyHordes = [];
+  if (bossEntity) { scene.remove(bossEntity.group); bossEntity = null; }
+  const levelLen = 400 + stg * 80, numGates = 4 + stg;
+  for (let i = 1; i <= numGates; i++) {
+    const gz = -i * (levelLen / (numGates + 1)); const isMulti = Math.random() < 0.45;
+    const leftVal = isMulti ? 2 : Math.floor(Math.random() * 12 + 8); const rightVal = -Math.floor(Math.random() * 6 + 3);
+    const gateGroup = new THREE.Group(); gateGroup.position.set(0, 0, gz);
+    const gGeo = new THREE.BoxGeometry(ROAD_WIDTH / 2 - 0.4, 5.5, 0.4);
+    const leftTex = createTextTexture((isMulti ? "x" : "+") + leftVal, "rgba(0,114,255,0.78)", "#ffffff");
+    const leftMesh = new THREE.Mesh(gGeo, new THREE.MeshLambertMaterial({ map: leftTex, transparent: true, opacity: 0.85 })); leftMesh.position.set(-ROAD_WIDTH / 4, 2.8, 0); gateGroup.add(leftMesh);
+    const rightTex = createTextTexture(rightVal.toString(), "rgba(255,30,70,0.78)", "#ffffff");
+    const rightMesh = new THREE.Mesh(gGeo, new THREE.MeshLambertMaterial({ map: rightTex, transparent: true, opacity: 0.85 })); rightMesh.position.set(ROAD_WIDTH / 4, 2.8, 0); gateGroup.add(rightMesh);
+    scene.add(gateGroup); gates.push({ z: gz, group: gateGroup, left: { op: isMulti ? "x" : "+", val: leftVal, passed: false }, right: { op: "-", val: Math.abs(rightVal), passed: false } });
+  }
+  for (let i = 1; i <= numGates; i++) {
+    const ez = -i * (levelLen / (numGates + 1)) + 35; const count = 4 + stg * 2;
+    const hordeGroup = new THREE.Group(); hordeGroup.position.set((Math.random() - 0.5) * 6, 0, ez);
+    for (let c = 0; c < count; c++) {
+      const en = createCapsuleMesh(0x116622, 0x33aa44); en.position.set((c % 3 - 1) * 0.9, 0, Math.floor(c / 3) * 0.9); hordeGroup.add(en);
+    }
+    scene.add(hordeGroup); enemyHordes.push({ z: ez, group: hordeGroup, count: count });
+  }
+  const bossHp = 80 + (stg - 1) * 50;
+  const mecha = createRealisticMechaBoss(); mecha.group.position.set(0, 0, -levelLen); scene.add(mecha.group);
+  bossEntity = { z: -levelLen, group: mecha.group, core: mecha.core, head: mecha.head, hp: bossHp, maxHp: bossHp, active: false, stompTimer: 0 };
 }
-requestAnimationFrame(loop);
+function spawnHitSpark(x, y, z) {
+  for (let i = 0; i < 4; i++) {
+    const sGeo = new THREE.SphereGeometry(0.12, 6, 6);
+    const sMat = new THREE.MeshBasicMaterial({ color: Math.random() < 0.5 ? 0xffaa00 : 0xff1744 });
+    const spark = new THREE.Mesh(sGeo, sMat); spark.position.set(x, y, z); scene.add(spark);
+    sparks.push({ mesh: spark, vx: (Math.random() - 0.5) * 14, vy: Math.random() * 12 + 2, vz: (Math.random() - 0.5) * 14, life: 0.35 });
+  }
+}
+function startGame() {
+  initAudio(); state = "PLAYING"; stage = 1; score = 0; squadCount = 18; squadX = 0; squadZ = 15;
+  spawnLevel(stage); updateSquadVisuals(); document.getElementById("overlay").classList.add("hidden");
+  document.getElementById("boss-bar-wrap").style.display = "none";
+}
+function nextStage() {
+  stage++; squadZ = 15; squadX = 0; spawnLevel(stage); updateSquadVisuals(); state = "PLAYING";
+  document.getElementById("overlay").classList.add("hidden"); document.getElementById("boss-bar-wrap").style.display = "none";
+}
+let isDragging = false, startX = 0, initialSquadX = 0;
+window.addEventListener("pointerdown", e => { if (state === "PLAYING") { isDragging = true; startX = e.clientX; initialSquadX = squadX; } });
+window.addEventListener("pointermove", e => { if (!isDragging || state !== "PLAYING") return; squadX = Math.max(-0.85, Math.min(0.85, initialSquadX + (e.clientX - startX) / (innerWidth * 0.45))); });
+window.addEventListener("pointerup", () => isDragging = false); window.addEventListener("pointercancel", () => isDragging = false);
+window.addEventListener("keydown", e => { if (state !== "PLAYING") return; if (e.key === "ArrowLeft" || e.key === "a") squadX = Math.max(-0.85, squadX - 0.14); if (e.key === "ArrowRight" || e.key === "d") squadX = Math.min(0.85, squadX + 0.14); });
+document.getElementById("start-btn").addEventListener("click", () => { if (state === "GAMEOVER") startGame(); else if (state === "CLEAR") nextStage(); else startGame(); });
+let clock = new THREE.Clock(); let shootCooldown = 0, wobbleTime = 0;
+function animate() {
+  requestAnimationFrame(animate); const dt = Math.min(clock.getDelta(), 0.1);
+  if (state === "PLAYING") {
+    const currentSpeed = (bossEntity && bossEntity.active) ? 0 : speed; squadZ -= currentSpeed * dt;
+    wobbleTime += dt * 14; squadMeshes.forEach((m, idx) => { m.position.y = Math.abs(Math.sin(wobbleTime + idx * 0.35)) * 0.28; });
+    shootCooldown += dt;
+    if (shootCooldown >= 0.12) {
+      shootCooldown = 0; playSound("shoot"); const numShots = Math.min(Math.max(2, Math.floor(squadCount / 4)), 8);
+      for (let s = 0; s < numShots; s++) {
+        const bullet = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.4, 6), new THREE.MeshBasicMaterial({ color: 0x00f0ff }));
+        bullet.rotation.x = Math.PI / 2; bullet.position.set(squadGroup.position.x + (s - (numShots - 1) / 2) * 0.7, 1.1, squadGroup.position.z - 2); scene.add(bullet); bullets.push(bullet);
+      }
+    }
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i]; b.position.z -= 140 * dt; let hit = false;
+      for (let j = enemyHordes.length - 1; j >= 0; j--) {
+        const horde = enemyHordes[j];
+        if (Math.abs(b.position.z - horde.z) < 2.5 && Math.abs(b.position.x - horde.group.position.x) < 3.5) {
+          horde.count--; score += 10; playSound("hit"); hit = true; spawnHitSpark(b.position.x, b.position.y, b.position.z);
+          if (horde.count <= 0) { scene.remove(horde.group); enemyHordes.splice(j, 1); } break;
+        }
+      }
+      if (!hit && bossEntity && bossEntity.active && bossEntity.hp > 0) {
+        if (Math.abs(b.position.z - bossEntity.z) < 5 && Math.abs(b.position.x) < 5.5) {
+          bossEntity.hp -= 2.0; score += 5; hit = true; spawnHitSpark(b.position.x, b.position.y, b.position.z);
+          if (bossEntity.hp <= 0) bossDefeated();
+        }
+      }
+      if (hit || b.position.z < squadZ - 150) { scene.remove(b); bullets.splice(i, 1); }
+    }
+    gates.forEach(g => {
+      if (Math.abs(squadZ - g.z) < 2.2) {
+        const isLeft = squadX < 0; const targetGate = isLeft ? g.left : g.right;
+        if (!targetGate.passed) {
+          targetGate.passed = true;
+          if (targetGate.op === "+") { squadCount += targetGate.val; playSound("gate_plus"); }
+          else if (targetGate.op === "x") { squadCount *= targetGate.val; playSound("gate_plus"); }
+          else if (targetGate.op === "-") { squadCount = Math.max(0, squadCount - targetGate.val); playSound("gate_minus"); }
+          updateSquadVisuals(); if (squadCount <= 0) gameOver();
+        }
+      }
+    });
+    for (let i = enemyHordes.length - 1; i >= 0; i--) {
+      const horde = enemyHordes[i];
+      if (Math.abs(squadZ - horde.z) < 3.5 && Math.abs(squadGroup.position.x - horde.group.position.x) < 4.0) {
+        squadCount -= Math.min(squadCount, horde.count); playSound("hit"); scene.remove(horde.group); enemyHordes.splice(i, 1); updateSquadVisuals(); if (squadCount <= 0) gameOver();
+      }
+    }
+    if (bossEntity) {
+      if (squadZ - bossEntity.z <= 65 && !bossEntity.active) { bossEntity.active = true; document.getElementById("boss-bar-wrap").style.display = "flex"; }
+      if (bossEntity.active && bossEntity.hp > 0) {
+        document.getElementById("boss-hp").style.width = Math.max(0, (bossEntity.hp / bossEntity.maxHp * 100)) + "%";
+        bossEntity.head.rotation.y = Math.sin(wobbleTime * 0.2) * 0.2;
+        bossEntity.head.rotation.x = Math.sin(wobbleTime * 0.3) * 0.1;
+        const s = 1 + Math.sin(wobbleTime * 2) * 0.18; bossEntity.core.scale.set(s, s, s);
+        bossEntity.stompTimer += dt;
+        if (bossEntity.stompTimer >= 2.0) {
+          bossEntity.stompTimer = 0; playSound("boss_stomp");
+          const ring = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.4, 24), new THREE.MeshBasicMaterial({ color: 0xff0044, side: THREE.DoubleSide }));
+          ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.05, bossEntity.z); scene.add(ring); shockwaves.push({ mesh: ring, radius: 1.4, life: 1.0 });
+          const loss = Math.max(1, Math.floor(squadCount * 0.1)); squadCount = Math.max(0, squadCount - loss); updateSquadVisuals(); if (squadCount <= 0) gameOver();
+        }
+      }
+    }
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const sw = shockwaves[i]; sw.radius += 25 * dt; sw.life -= dt * 1.5; sw.mesh.scale.set(sw.radius, sw.radius, 1);
+      if (sw.life <= 0) { scene.remove(sw.mesh); shockwaves.splice(i, 1); }
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i]; sp.mesh.position.x += sp.vx * dt; sp.mesh.position.y += sp.vy * dt; sp.mesh.position.z += sp.vz * dt; sp.life -= dt;
+      if (sp.life <= 0) { scene.remove(sp.mesh); sparks.splice(i, 1); }
+    }
+    document.getElementById("stage-badge").textContent = `STAGE ${stage}`; document.getElementById("score-badge").textContent = `${score}점`;
+  }
+  const targetX = squadX * (ROAD_WIDTH * 0.42); squadGroup.position.x += (targetX - squadGroup.position.x) * 0.2; squadGroup.position.z = squadZ;
+  countPill.position.set(squadGroup.position.x, 3.8, squadGroup.position.z);
+  camera.position.x = squadGroup.position.x * 0.35; camera.position.y = 11; camera.position.z = squadGroup.position.z + 18;
+  camera.lookAt(squadGroup.position.x * 0.4, 2.5, squadGroup.position.z - 25); renderer.render(scene, camera);
+}
+animate();
+function bossDefeated() {
+  playSound("victory"); score += stage * 500; state = "CLEAR"; scene.remove(bossEntity.group); bossEntity = null;
+  setTimeout(() => { document.getElementById("modal-title").textContent = "STAGE CLEAR! 🏆";
+    document.getElementById("modal-desc").innerHTML = `거대 타이탄 보스 격파 완료!<br>현재 점수: <b>${score}점</b><br>다음 대교로 진격하세요!`;
+    document.getElementById("start-btn").textContent = "다음 스테이지 →"; document.getElementById("overlay").classList.remove("hidden"); }, 700);
+}
+function gameOver() {
+  state = "GAMEOVER"; playSound("hit");
+  setTimeout(() => { document.getElementById("modal-title").textContent = "GAME OVER";
+    document.getElementById("modal-desc").innerHTML = `부대가 전멸했습니다.<br>도달 스테이지: <b>STAGE ${stage}</b> | 점수: <b>${score}점</b>`;
+    document.getElementById("start-btn").textContent = "다시 도전 ↺"; document.getElementById("overlay").classList.remove("hidden"); }, 600);
+}
+window.addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 </script>
 </body>
 </html>
