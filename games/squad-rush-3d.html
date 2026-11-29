@@ -40,7 +40,7 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #b8650a}
 "use strict";
 const $=i=>document.getElementById(i);
 const R=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
-R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 document.body.prepend(R.domElement);
 const S=new THREE.Scene();
@@ -195,7 +195,7 @@ function sync(){const pz=W(dist+PZ);
  zomC.b.material.emissive.setHex(objs.some(o=>o.hit>0&&o.c>0)?0x333333:0);objs.forEach(o=>o.hit-=1/60);
  // bullets
  k=0;for(const b of bullets){if(k>=400)break;O.position.set(b.x,.75,W(b.s));O.rotation.set(0,0,0);O.scale.setScalar(1);O.updateMatrix();bulM.setMatrixAt(k++,O.matrix)}bulM.count=k;bulM.instanceMatrix.needsUpdate=true;
- k=0;for(const p of parts){if(k>=500)break;O.position.set(p.x,p.y,W(p.z));O.rotation.set(p.life*9,p.life*7,0);O.scale.setScalar(Math.min(1,p.life*2));O.updateMatrix();parM.setMatrixAt(k);parM.setColorAt(k++,p.c)}
+ k=0;for(const p of parts){if(k>=500)break;O.position.set(p.x,p.y,W(p.z));O.rotation.set(p.life*9,p.life*7,0);O.scale.setScalar(Math.min(1,p.life*2));O.updateMatrix();parM.setMatrixAt(k,O.matrix);parM.setColorAt(k++,p.c)}
  parM.count=k;parM.instanceMatrix.needsUpdate=true;if(parM.instanceColor)parM.instanceColor.needsUpdate=true;
  // boss
  if(boss&&boss3.visible){const u=boss3.userData;drawBadge(u.hp,String(Math.ceil(boss.hp)),null);u.wall.material.emissive.setHex(boss.hitT>0?0x444444:0);
