@@ -143,7 +143,7 @@ function show(id,link,msgOpts){
  r.innerHTML='배정된 '+esc(sv.n)+' 초대'+(isUrl(link)?' 링크':' 코드')+'<span class="lk">'+esc(link)+'</span>'+(isUrl(link)?'주소창 도메인이 공식 사이트인지 확인하세요.':'가입 화면에서 이 코드를 입력하세요.')+
  '<div class="row">'+(isUrl(link)?'<a class="main" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">바로 열기</a>':'<button class="main" id="cp">코드 복사</button>')+'<button id="rp">만료됨 · 신고</button></div>';
  var cp=$("cp");if(cp)cp.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(link);cp.textContent="복사됨"};
- $("rp").onclick=function(){api({action:"report",service:id,link:link}).then(function(d){var ok=d&&d.ok;localStorage.removeItem("ih_"+id);$("rp").textContent=ok?"신고됨 · 다시 받기를 누르세요":"신고를 못 했어요";$("rp").disabled=ok;if(ok)refresh()})};
+ $("rp").onclick=function(){api({action:"report",service:id,link:link}).then(function(d){var ok=d&&d.ok;localStorage.removeItem("ih_"+id);$("rp").textContent=ok?"신고됨 · 다시 받기를 누르세요":"신고를 못 했어요";$("rp").disabled=ok;if(ok){refresh();setTimeout(refresh,1500)}})};
 }
 function refresh(){return api({action:"stock"}).then(function(d){if(d&&d.ok&&d.stock){stock=d.stock;chips();markSel()}return stock})}
 function btnText(){var sv=SV.find(function(s){return s.id===sel});return sv?sv.n+" 초대장 받기":"서비스를 고르세요"}
@@ -152,7 +152,7 @@ $("getb").onclick=function(){
  api({action:"claim",service:sel,have:mine(sel)||""}).then(function(d){
   if(!d||!d.ok){$("gres").hidden=false;$("gres").textContent="불러오지 못했어요. 잠시 뒤 다시 눌러주세요.";return}
   if(!d.link){$("gres").hidden=false;$("gres").innerHTML='지금 남은 초대장이 없어요. <a href="https://ai-invite-web.vercel.app/ko/" target="_blank" rel="noopener noreferrer">재고 있는 교환소에서 바로 받기 →</a>';return}
-  try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}show(sel,d.link);refresh();
+  try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}show(sel,d.link);refresh();setTimeout(refresh,1500);
  }).catch(function(){$("gres").hidden=false;$("gres").textContent="불러오지 못했어요. 잠시 뒤 다시 눌러주세요."})
  .then(function(){b.disabled=!sel;b.textContent=btnText()})
 };
@@ -169,7 +169,7 @@ $("giveb").onclick=function(){
    return;
   }
   if(d.duplicate){r.textContent="이미 등록된 초대장이에요.";return}
-  r.textContent="등록됐어요! 바로 교환함에 올라가요. 고마워요 🙌";$("gl").value="";refresh();
+  r.textContent="등록됐어요! 바로 교환함에 올라가요. 고마워요 🙌";$("gl").value="";refresh();setTimeout(refresh,1500);
  }).catch(function(){r.textContent="등록하지 못했어요. 다시 눌러주세요."})
  .then(function(){$("giveb").disabled=false});
 };
