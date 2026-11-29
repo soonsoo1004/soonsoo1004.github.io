@@ -137,7 +137,7 @@ function chips(){
 function markSel(){
  $("chips").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.id===sel?"true":"false")});
 }
-function mine(id){try{return JSON.parse(localStorage.getItem("ih_"+id)||"null")}catch(e){return null}}
+function mine(id){var v=null;try{v=localStorage.getItem("ih_"+id)}catch(e){}if(!v)return null;try{var o=JSON.parse(v);return typeof o==="string"?o:null}catch(e){return v.length<=300?v:null}}
 function show(id,link,msgOpts){
  var sv=SV.find(function(s){return s.id===id});var r=$("gres");r.hidden=false;
  r.innerHTML='배정된 '+esc(sv.n)+' 초대'+(isUrl(link)?' 링크':' 코드')+'<span class="lk">'+esc(link)+'</span>'+(isUrl(link)?'주소창 도메인이 공식 사이트인지 확인하세요.':'가입 화면에서 이 코드를 입력하세요.')+
@@ -152,7 +152,7 @@ $("getb").onclick=function(){
  api({action:"claim",service:sel,have:mine(sel)||""}).then(function(d){
   if(!d||!d.ok){$("gres").hidden=false;$("gres").textContent="불러오지 못했어요. 잠시 뒤 다시 눌러주세요.";return}
   if(!d.link){$("gres").hidden=false;$("gres").innerHTML='지금 남은 초대장이 없어요. <a href="https://ai-invite-web.vercel.app/ko/" target="_blank" rel="noopener noreferrer">재고 있는 교환소에서 바로 받기 →</a>';return}
-  localStorage.setItem("ih_"+sel,d.link);show(sel,d.link);refresh();
+  try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}show(sel,d.link);refresh();
  }).catch(function(){$("gres").hidden=false;$("gres").textContent="불러오지 못했어요. 잠시 뒤 다시 눌러주세요."})
  .then(function(){b.disabled=!sel;b.textContent=btnText()})
 };
