@@ -230,8 +230,16 @@ function spawnHitSpark(x, y, z) {
   for (let i = 0; i < 4; i++) {
     const sGeo = new THREE.SphereGeometry(0.12, 6, 6);
     const sMat = new THREE.MeshBasicMaterial({ color: Math.random() < 0.5 ? 0xffaa00 : 0xff1744 });
-    const spark = new THREE.Mesh(sGeo, sMat); spark.position.set(x, y, z); scene.add(spark);
-    sparks.push({ mesh: spark, vx: (Math.random() - 0.5) * 14, vy: Math.random() * 12 + 2, vz: (Math.random() - 0.5) * 14, life: 0.35 });
+    const spark = new THREE.Mesh(sGeo, sMat);
+    spark.position.set(x, y, z); scene.add(spark);
+    sparks.push({ mesh: spark, vx: (Math.random() - 0.5) * 14, vy: Math.random() * 12 + 2, vz: (Math.random() - 0.5) * 14, life: 0.35, isMetal: false });
+  }
+  for (let i = 0; i < 3; i++) {
+    const mGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
+    const mMat = new THREE.MeshStandardMaterial({ color: 0x444d5a, metalness: 0.9, roughness: 0.2 });
+    const metalPiece = new THREE.Mesh(mGeo, mMat);
+    metalPiece.position.set(x, y, z); scene.add(metalPiece);
+    sparks.push({ mesh: metalPiece, vx: (Math.random() - 0.5) * 10, vy: Math.random() * 8 + 4, vz: (Math.random() - 0.5) * 10, rotX: Math.random() * 10, rotY: Math.random() * 10, life: 0.5, isMetal: true });
   }
 }
 function startGame() {
@@ -319,7 +327,9 @@ function animate() {
       if (sw.life <= 0) { scene.remove(sw.mesh); shockwaves.splice(i, 1); }
     }
     for (let i = sparks.length - 1; i >= 0; i--) {
-      const sp = sparks[i]; sp.mesh.position.x += sp.vx * dt; sp.mesh.position.y += sp.vy * dt; sp.mesh.position.z += sp.vz * dt; sp.life -= dt;
+      const sp = sparks[i];
+      if (sp.isMetal) { sp.vy -= 30 * dt; sp.mesh.rotation.x += sp.rotX * dt; sp.mesh.rotation.y += sp.rotY * dt; }
+      sp.mesh.position.x += sp.vx * dt; sp.mesh.position.y += sp.vy * dt; sp.mesh.position.z += sp.vz * dt; sp.life -= dt;
       if (sp.life <= 0) { scene.remove(sp.mesh); sparks.splice(i, 1); }
     }
     document.getElementById("stage-badge").textContent = `STAGE ${stage}`; document.getElementById("score-badge").textContent = `${score}점`;
