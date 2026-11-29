@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SQUAD RUSH - 부대 증식 & 보스 브레이커</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:#050716;color:#fff;font-family:system-ui,-apple-system,sans-serif;touch-action:none;user-select:none}
+canvas{display:block;width:100vw;height:100vh}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.top-bar{display:flex;justify-content:space-between;align-items:flex-start}
+.badge{background:rgba(10,25,47,0.75);border:1px solid rgba(0,240,255,0.4);border-radius:12px;padding:8px 14px;backdrop-filter:blur(8px);box-shadow:0 0 15px rgba(0,240,255,0.2)}
+.label{font-size:11px;font-weight:700;letter-spacing:2px;color:#7ee7ff}
+.val{font-size:26px;font-weight:900;color:#fff;text-shadow:0 0 10px rgba(0,240,255,0.6)}
+#boss-bar-wrap{position:fixed;top:75px;left:50%;transform:translateX(-50%);width:min(90%,360px);display:none;flex-direction:column;align-items:center;gap:4px}
+.boss-name{font-size:12px;font-weight:800;letter-spacing:1px;color:#ff3366;text-shadow:0 0 8px rgba(255,51,102,0.8)}
+.hp-track{width:100%;height:14px;background:rgba(255,255,255,0.15);border:1px solid #ff3366;border-radius:8px;overflow:hidden;box-shadow:0 0 12px rgba(255,51,102,0.4)}
+#boss-hp{width:100%;height:100%;background:linear-gradient(90deg,#ff0055,#ff5500);transition:width .1s}
+#overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,7,22,0.7) 0%,rgba(5,7,22,0.95) 100%);display:grid;place-items:center;pointer-events:auto;z-index:100}
+.card{text-align:center;padding:32px 24px;max-width:440px;width:90%;background:rgba(12,20,40,0.85);border:1px solid rgba(0,240,255,0.3);border-radius:24px;box-shadow:0 0 40px rgba(0,240,255,0.25);backdrop-filter:blur(12px)}
+h1{font-size:clamp(32px,8vw,48px);margin:0 0 8px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,#00f0ff,#7000ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 30px rgba(0,240,255,0.5)}
+.sub{color:#9cb3c9;font-size:14px;margin-bottom:24px;line-height:1.6}
+.btn{background:linear-gradient(135deg,#00f0ff,#0072ff);border:none;border-radius:16px;color:#040714;font-size:18px;font-weight:900;padding:16px 36px;cursor:pointer;box-shadow:0 0 25px rgba(0,240,255,0.5);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:scale(0.96)}
+.hint{margin-top:16px;font-size:12px;color:#6d88a2}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="ui">
+  <div class="top-bar">
+    <div class="badge"><div class="label">STAGE</div><div id="stage-val" class="val">1</div></div>
+    <div class="badge"><div class="label">SQUAD</div><div id="squad-val" class="val">1</div></div>
+    <div class="badge" style="text-align:right"><div class="label">SCORE</div><div id="score-val" class="val">0</div></div>
+  </div>
+  <div id="boss-bar-wrap">
+    <div class="boss-name">⚠️ BOSS TITAN MECH ⚠️</div>
+    <div class="hp-track"><div id="boss-hp"></div></div>
+  </div>
+  <div style="height:10px"></div>
+</div>
+
+<div id="overlay">
+  <div class="card">
+    <h1 id="title-text">SQUAD RUSH</h1>
+    <p id="desc-text" class="sub">게이트를 통과해 부대를 증식시키고,<br>거대 보스를 집중 사격으로 격파하세요!</p>
+    <button id="start-btn" class="btn">전투 시작 →</button>
+    <p class="hint">좌우 드래그 또는 방향키로 이동</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+let W, H, DPR;
+
+function resize() {
+  W = innerWidth; H = innerHeight;
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+addEventListener("resize", resize);
+resize();
+
+// Web Audio API Sound Generator
+let audioCtx;
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function playSound(type) {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  if (type === "laser") {
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(800, now);
+    osc.frequency.exponentialRampToValueAtTime(120, now + 0.08);
+    gain.gain.setValueAtTime(0.04, now);
+    gain.gain.linearRampToValueAtTime(0.001, now + 0.08);
+    osc.start(now); osc.stop(now + 0.08);
+  } else if (type === "gate_plus") {
+    osc.type = "sine";
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(f, now + i * 0.04);
+      g.gain.setValueAtTime(0.08, now + i * 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.12);
+      o.start(now + i * 0.04); o.stop(now + i * 0.04 + 0.12);
+    });
+  } else if (type === "gate_minus") {
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(180, now);
+    osc.frequency.linearRampToValueAtTime(80, now + 0.2);
+    gain.gain.setValueAtTime(0.1, now);
+    gain.gain.linearRampToValueAtTime(0.001, now + 0.2);
+    osc.start(now); osc.stop(now + 0.2);
+  } else if (type === "hit") {
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.linearRampToValueAtTime(40, now + 0.1);
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.linearRampToValueAtTime(0.001, now + 0.1);
+    osc.start(now); osc.stop(now + 0.1);
+  } else if (type === "boss_explode") {
+    osc.type = "square";
+    osc.frequency.setValueAtTime(100, now);
+    osc.frequency.exponentialRampToValueAtTime(30, now + 0.6);
+    gain.gain.setValueAtTime(0.25, now);
+    gain.gain.linearRampToValueAtTime(0.001, now + 0.6);
+    osc.start(now); osc.stop(now + 0.6);
+  }
+}
+
+// Game State
+let state = "READY"; // READY, PLAYING, GAMEOVER, CLEAR
+let stage = 1;
+let squadCount = 1;
+let score = 0;
+let squadX = 0; // Normalized -1 to 1
+let runwayY = 0;
+let shake = 0;
+let bullets = [];
+let particles = [];
+let floatingTexts = [];
+let gates = [];
+let enemies = [];
+let boss = null;
+let lastShot = 0;
+let lastTime = performance.now();
+
+const ROAD_WIDTH = () => Math.min(W * 0.88, 440);
+
+function spawnStage(stg) {
+  gates = [];
+  enemies = [];
+  boss = null;
+  runwayY = 0;
+  
+  const runwayLen = 3500 + stg * 800;
+  
+  // Gate pairs along the runway
+  const numGates = 4 + stg;
+  for (let i = 1; i <= numGates; i++) {
+    const y = -i * (runwayLen / (numGates + 1));
+    const isMultiLeft = Math.random() < 0.5;
+    const leftVal = isMultiLeft ? (Math.random() < 0.6 ? 2 : 3) : Math.floor(Math.random() * 15 + 5);
+    const rightVal = Math.random() < 0.4 ? -Math.floor(Math.random() * 8 + 3) : Math.floor(Math.random() * 10 + 5);
+    
+    gates.push({
+      y: y,
+      left: { op: isMultiLeft ? "x" : "+", val: leftVal, passed: false },
+      right: { op: rightVal < 0 ? "-" : "+", val: Math.abs(rightVal), passed: false }
+    });
+  }
+
+  // Enemy hordes between gates
+  for (let i = 1; i <= numGates; i++) {
+    const y = -i * (runwayLen / (numGates + 1)) + 260;
+    const count = 3 + stg * 2;
+    for (let c = 0; c < count; c++) {
+      enemies.push({
+        x: (Math.random() - 0.5) * 0.7,
+        y: y + (Math.random() - 0.5) * 80,
+        hp: 1,
+        maxHp: 1
+      });
+    }
+  }
+
+  // Boss at the end
+  const bossHp = 150 + stg * 180;
+  boss = {
+    y: -runwayLen,
+    hp: bossHp,
+    maxHp: bossHp,
+    active: false,
+    attackTimer: 0,
+    w: 120, h: 90
+  };
+}
+
+function startGame() {
+  initAudio();
+  state = "PLAYING";
+  squadCount = 5;
+  score = 0;
+  squadX = 0;
+  stage = 1;
+  spawnStage(stage);
+  document.getElementById("overlay").classList.add("hidden");
+  document.getElementById("boss-bar-wrap").style.display = "none";
+}
+
+function nextStage() {
+  stage++;
+  spawnStage(stage);
+  state = "PLAYING";
+  document.getElementById("overlay").classList.add("hidden");
+  document.getElementById("boss-bar-wrap").style.display = "none";
+}
+
+// Input Handling
+let dragging = false;
+let touchStartX = 0;
+let squadStartX = 0;
+
+window.addEventListener("pointerdown", e => {
+  if (state !== "PLAYING") return;
+  dragging = true;
+  touchStartX = e.clientX;
+  squadStartX = squadX;
+});
+
+window.addEventListener("pointermove", e => {
+  if (!dragging || state !== "PLAYING") return;
+  const dx = (e.clientX - touchStartX) / (ROAD_WIDTH() * 0.5);
+  squadX = Math.max(-0.85, Math.min(0.85, squadStartX + dx));
+});
+
+window.addEventListener("pointerup", () => dragging = false);
+window.addEventListener("pointercancel", () => dragging = false);
+
+window.addEventListener("keydown", e => {
+  if (state !== "PLAYING") return;
+  if (e.key === "ArrowLeft" || e.key === "a") squadX = Math.max(-0.85, squadX - 0.12);
+  if (e.key === "ArrowRight" || e.key === "d") squadX = Math.min(0.85, squadX + 0.12);
+});
+
+document.getElementById("start-btn").addEventListener("click", () => {
+  if (state === "GAMEOVER") startGame();
+  else if (state === "CLEAR") nextStage();
+  else startGame();
+});
+
+// Update & Render Loop
+function update(dt) {
+  if (state !== "PLAYING") return;
+
+  const speed = (boss && boss.active) ? 0 : (240 + stage * 20);
+  runwayY += speed * dt;
+
+  // Auto shooting
+  lastShot += dt;
+  const fireRate = Math.max(0.08, 0.22 - Math.min(squadCount * 0.002, 0.14));
+  if (lastShot >= fireRate) {
+    lastShot = 0;
+    playSound("laser");
+    const numBullets = Math.min(squadCount, 12);
+    for (let i = 0; i < numBullets; i++) {
+      const spread = (i - (numBullets - 1) / 2) * 5;
+      bullets.push({
+        x: squadX * (ROAD_WIDTH() * 0.45) + spread,
+        y: H - 140,
+        vy: -900
+      });
+    }
+  }
+
+  // Bullets update
+  for (let i = bullets.length - 1; i >= 0; i--) {
+    const b = bullets[i];
+    b.y += b.vy * dt;
+    if (b.y < -50) { bullets.splice(i, 1); continue; }
+
+    // Hit enemies
+    let hit = false;
+    for (let j = enemies.length - 1; j >= 0; j--) {
+      const en = enemies[j];
+      const enScreenY = en.y + runwayY + H - 140;
+      const enScreenX = W / 2 + en.x * (ROAD_WIDTH() * 0.45);
+      const bScreenX = W / 2 + b.x;
+
+      if (Math.hypot(bScreenX - enScreenX, b.y - enScreenY) < 22) {
+        en.hp--;
+        hit = true;
+        createParticles(enScreenX, enScreenY, "#ff3366", 6);
+        if (en.hp <= 0) {
+          enemies.splice(j, 1);
+          score += 10;
+          playSound("hit");
+        }
+        break;
+      }
+    }
+
+    // Hit boss
+    if (!hit && boss && boss.active && boss.hp > 0) {
+      const bossScreenY = boss.y + runwayY + H - 140;
+      const bossScreenX = W / 2;
+      const bScreenX = W / 2 + b.x;
+
+      if (Math.abs(bScreenX - bossScreenX) < boss.w / 2 && Math.abs(b.y - bossScreenY) < boss.h / 2) {
+        boss.hp--;
+        hit = true;
+        shake = 4;
+        createParticles(bScreenX, b.y, "#ffaa00", 3);
+        score += 5;
+        if (boss.hp <= 0) {
+          bossDeath();
+        }
+      }
+    }
+
+    if (hit) bullets.splice(i, 1);
+  }
+
+  // Gates check
+  const playerScreenY = H - 140;
+  gates.forEach(g => {
+    const gateScreenY = g.y + runwayY + playerScreenY;
+    if (Math.abs(gateScreenY - playerScreenY) < 24) {
+      const isLeft = squadX < 0;
+      const side = isLeft ? g.left : g.right;
+      if (!side.passed) {
+        side.passed = true;
+        applyGate(side);
+      }
+    }
+  });
+
+  // Enemy collision with squad
+  for (let i = enemies.length - 1; i >= 0; i--) {
+    const en = enemies[i];
+    const enScreenY = en.y + runwayY + playerScreenY;
+    const enScreenX = W / 2 + en.x * (ROAD_WIDTH() * 0.45);
+    const sqScreenX = W / 2 + squadX * (ROAD_WIDTH() * 0.45);
+
+    if (Math.hypot(enScreenX - sqScreenX, enScreenY - playerScreenY) < 32) {
+      enemies.splice(i, 1);
+      squadCount--;
+      shake = 8;
+      playSound("hit");
+      createParticles(sqScreenX, playerScreenY, "#ff0055", 10);
+      if (squadCount <= 0) gameOver();
+    }
+  }
+
+  // Boss activation & logic
+  if (boss) {
+    const bossScreenY = boss.y + runwayY + playerScreenY;
+    if (bossScreenY >= 140 && !boss.active) {
+      boss.active = true;
+      document.getElementById("boss-bar-wrap").style.display = "flex";
+    }
+
+    if (boss.active && boss.hp > 0) {
+      document.getElementById("boss-hp").style.width = (boss.hp / boss.maxHp * 100) + "%";
+      boss.attackTimer += dt;
+      if (boss.attackTimer >= 1.6) {
+        boss.attackTimer = 0;
+        shake = 12;
+        playSound("hit");
+        const decr = Math.max(1, Math.floor(squadCount * 0.15));
+        squadCount -= decr;
+        createFloatingText(W / 2 + squadX * (ROAD_WIDTH() * 0.45), playerScreenY, `-${decr} STOMP!`, "#ff0055");
+        if (squadCount <= 0) gameOver();
+      }
+    }
+  }
+
+  // Floating text update
+  for (let i = floatingTexts.length - 1; i >= 0; i--) {
+    const ft = floatingTexts[i];
+    ft.y -= 40 * dt;
+    ft.alpha -= dt * 1.2;
+    if (ft.alpha <= 0) floatingTexts.splice(i, 1);
+  }
+
+  // Particles update
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.alpha -= dt * 1.5;
+    if (p.alpha <= 0) particles.splice(i, 1);
+  }
+
+  // UI labels
+  document.getElementById("stage-val").textContent = stage;
+  document.getElementById("squad-val").textContent = squadCount;
+  document.getElementById("score-val").textContent = score;
+
+  if (shake > 0) shake = Math.max(0, shake - dt * 25);
+}
+
+function applyGate(gate) {
+  let prev = squadCount;
+  if (gate.op === "+") squadCount += gate.val;
+  else if (gate.op === "x") squadCount *= gate.val;
+  else if (gate.op === "-") squadCount = Math.max(0, squadCount - gate.val);
+  else if (gate.op === "÷") squadCount = Math.max(0, Math.floor(squadCount / gate.val));
+
+  const diff = squadCount - prev;
+  const sqScreenX = W / 2 + squadX * (ROAD_WIDTH() * 0.45);
+  if (diff >= 0) {
+    playSound("gate_plus");
+    createFloatingText(sqScreenX, H - 160, `+${diff}!`, "#00f0ff");
+    createParticles(sqScreenX, H - 140, "#00f0ff", 15);
+  } else {
+    playSound("gate_minus");
+    createFloatingText(sqScreenX, H - 160, `${diff}`, "#ff3366");
+    createParticles(sqScreenX, H - 140, "#ff3366", 15);
+  }
+
+  if (squadCount <= 0) gameOver();
+}
+
+function bossDeath() {
+  playSound("boss_explode");
+  shake = 20;
+  const bossScreenY = boss.y + runwayY + H - 140;
+  createParticles(W / 2, bossScreenY, "#ffcc00", 60);
+  createParticles(W / 2, bossScreenY, "#ff0055", 60);
+  score += stage * 500;
+  boss = null;
+  state = "CLEAR";
+  
+  setTimeout(() => {
+    document.getElementById("title-text").textContent = "STAGE CLEAR! 🏆";
+    document.getElementById("desc-text").innerHTML = `보스 격파 완료!<br>현재 점수: <b>${score}</b><br>다음 스테이지로 진격하세요!`;
+    document.getElementById("start-btn").textContent = "다음 스테이지 →";
+    document.getElementById("overlay").classList.remove("hidden");
+  }, 900);
+}
+
+function gameOver() {
+  state = "GAMEOVER";
+  shake = 15;
+  playSound("boss_explode");
+  setTimeout(() => {
+    document.getElementById("title-text").textContent = "GAME OVER";
+    document.getElementById("desc-text").innerHTML = `부대가 전멸했습니다.<br>도달 스테이지: <b>${stage}</b> | 최종 점수: <b>${score}</b>`;
+    document.getElementById("start-btn").textContent = "다시 도전 ↺";
+    document.getElementById("overlay").classList.remove("hidden");
+  }, 600);
+}
+
+function createParticles(x, y, color, count) {
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const spd = Math.random() * 220 + 60;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * spd,
+      vy: Math.sin(angle) * spd,
+      color,
+      alpha: 1,
+      r: Math.random() * 3 + 2
+    });
+  }
+}
+
+function createFloatingText(x, y, text, color) {
+  floatingTexts.push({ x, y, text, color, alpha: 1 });
+}
+
+// Render
+function render() {
+  ctx.save();
+  if (shake > 0) {
+    ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+  }
+
+  // Clear & background
+  ctx.fillStyle = "#050716";
+  ctx.fillRect(0, 0, W, H);
+
+  const roadW = ROAD_WIDTH();
+  const roadX = (W - roadW) / 2;
+
+  // Runway Grid
+  ctx.fillStyle = "#0c1329";
+  ctx.fillRect(roadX, 0, roadW, H);
+
+  // Runway border lines
+  ctx.strokeStyle = "#00f0ff44";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(roadX, 0); ctx.lineTo(roadX, H);
+  ctx.moveTo(roadX + roadW, 0); ctx.lineTo(roadX + roadW, H);
+  ctx.stroke();
+
+  // Moving dash lines
+  ctx.strokeStyle = "#ffffff15";
+  ctx.lineWidth = 2;
+  const gridOffset = runwayY % 60;
+  for (let y = gridOffset; y < H; y += 60) {
+    ctx.beginPath();
+    ctx.moveTo(roadX, y); ctx.lineTo(roadX + roadW, y);
+    ctx.stroke();
+  }
+
+  // Render Gates
+  const playerScreenY = H - 140;
+  gates.forEach(g => {
+    const gy = g.y + runwayY + playerScreenY;
+    if (gy > -60 && gy < H + 60) {
+      const halfW = roadW / 2;
+      // Left Gate
+      renderGateBox(roadX, gy, halfW, g.left);
+      // Right Gate
+      renderGateBox(roadX + halfW, gy, halfW, g.right);
+    }
+  });
+
+  // Render Enemies
+  enemies.forEach(en => {
+    const ey = en.y + runwayY + playerScreenY;
+    const ex = W / 2 + en.x * (roadW * 0.45);
+    if (ey > -30 && ey < H + 30) {
+      ctx.fillStyle = "#ff1744";
+      ctx.shadowColor = "#ff1744";
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  });
+
+  // Render Boss
+  if (boss) {
+    const by = boss.y + runwayY + playerScreenY;
+    if (by > -120 && by < H + 120) {
+      ctx.save();
+      ctx.translate(W / 2, by);
+      ctx.fillStyle = "#ff0055";
+      ctx.shadowColor = "#ff0055";
+      ctx.shadowBlur = 25;
+      ctx.fillRect(-boss.w / 2, -boss.h / 2, boss.w, boss.h);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 16px system-ui";
+      ctx.textAlign = "center";
+      ctx.fillText(`TITAN [${boss.hp}/${boss.maxHp}]`, 0, 6);
+      ctx.restore();
+    }
+  }
+
+  // Render Bullets
+  ctx.fillStyle = "#00f0ff";
+  ctx.shadowColor = "#00f0ff";
+  ctx.shadowBlur = 8;
+  bullets.forEach(b => {
+    ctx.fillRect(W / 2 + b.x - 2, b.y, 4, 14);
+  });
+  ctx.shadowBlur = 0;
+
+  // Render Squad Members
+  const sqX = W / 2 + squadX * (roadW * 0.45);
+  renderSquad(sqX, playerScreenY, squadCount);
+
+  // Render Particles
+  particles.forEach(p => {
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
+  // Render Floating Texts
+  floatingTexts.forEach(ft => {
+    ctx.globalAlpha = ft.alpha;
+    ctx.fillStyle = ft.color;
+    ctx.font = "900 20px system-ui";
+    ctx.textAlign = "center";
+    ctx.shadowColor = ft.color;
+    ctx.shadowBlur = 10;
+    ctx.fillText(ft.text, ft.x, ft.y);
+  });
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur = 0;
+
+  ctx.restore();
+}
+
+function renderGateBox(x, y, w, gate) {
+  const isPositive = gate.op === "+" || gate.op === "x";
+  const bg = isPositive ? "rgba(0,240,255,0.22)" : "rgba(255,23,68,0.22)";
+  const border = isPositive ? "#00f0ff" : "#ff1744";
+
+  ctx.fillStyle = bg;
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 3;
+  ctx.fillRect(x + 4, y - 24, w - 8, 48);
+  ctx.strokeRect(x + 4, y - 24, w - 8, 48);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 20px system-ui";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.shadowColor = border;
+  ctx.shadowBlur = 10;
+  ctx.fillText(`${gate.op}${gate.val}`, x + w / 2, y);
+  ctx.shadowBlur = 0;
+}
+
+function renderSquad(centerX, centerY, count) {
+  const displayCount = Math.min(count, 35);
+  ctx.fillStyle = "#00f0ff";
+  ctx.shadowColor = "#00f0ff";
+  ctx.shadowBlur = 12;
+
+  for (let i = 0; i < displayCount; i++) {
+    const angle = i * 0.85;
+    const r = Math.sqrt(i) * 11;
+    const px = centerX + Math.cos(angle) * r;
+    const py = centerY + Math.sin(angle) * r;
+
+    ctx.beginPath();
+    ctx.arc(px, py, 6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+
+  // Squad count badge
+  ctx.fillStyle = "#0a192f";
+  ctx.strokeStyle = "#00f0ff";
+  ctx.lineWidth = 2;
+  const badgeY = centerY - Math.sqrt(displayCount) * 11 - 18;
+  ctx.beginPath();
+  ctx.roundRect(centerX - 24, badgeY - 12, 48, 24, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 14px system-ui";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(count, centerX, badgeY);
+}
+
+function loop(t) {
+  const dt = Math.min((t - lastTime) / 1000, 0.1);
+  lastTime = t;
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
