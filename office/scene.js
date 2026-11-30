@@ -398,10 +398,10 @@
   }
 
   function drawNameplate(ctx, x, y, text, color) {
-    box(ctx, x - 26, y - 9, 52, 13, 2.5, '#f7f2e3', '#b99a6b', 1.4);
+    box(ctx, x - 32, y - 10, 64, 17, 3.5, '#f7f2e3', '#b99a6b', 1.6);
     ctx.fillStyle = color || '#6b4c2c';
-    ctx.font = '700 9px ' + KFONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(text, x, y - 2.2);
+    ctx.font = '800 11.5px ' + KFONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y - 1.5);
   }
 
   function drawWorkDesk(ctx, d, t) {
@@ -767,13 +767,13 @@
   /* 이름표 (가구에 가리지 않게 맨 위 패스에서) */
   function drawNameChip(ctx, c) {
     const x = c.x, y = c.y;
-    const nw = Math.max(30, c.name.length * 9 + 12);
+    const nw = Math.max(46, c.name.length * 14 + 18);
     ctx.save();
-    ctx.globalAlpha = c.selected ? .99 : .9;
-    box(ctx, x - nw / 2, y + 6, nw, 13, 4, c.selected ? '#fff3c4' : 'rgba(255,250,240,.94)', STATE_COLOR[c.state] || '#b99a6b', 1.6);
-    ctx.fillStyle = '#5c4327'; ctx.font = '800 9px ' + KFONT;
+    ctx.globalAlpha = c.selected ? .99 : .95;
+    box(ctx, x - nw / 2, y + 6, nw, 20, 6, c.selected ? '#fff3c4' : 'rgba(255,250,240,.96)', STATE_COLOR[c.state] || '#b99a6b', 2);
+    ctx.fillStyle = '#4a3524'; ctx.font = '800 13.5px ' + KFONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(c.name, x, y + 12.8);
+    ctx.fillText(c.name, x, y + 16);
     ctx.restore();
   }
 
@@ -1000,7 +1000,7 @@
   function drawBubble(ctx, c, t, placed) {
     if (!c.bubble || c.bubbleA <= .01) return null;
     const text = c.bubble;
-    const maxW = 138, padX = 7, padY = 5, fs = 10;
+    const maxW = 186, padX = 10, padY = 7, fs = 13.5;
     ctx.save();
     ctx.globalAlpha = c.bubbleA;
     ctx.font = '700 ' + fs + 'px ' + KFONT;
@@ -1071,43 +1071,43 @@
 
   /* ---------- 동적 벽면 요소 ---------- */
   function drawBoardLive(ctx, d, t) {
-    const x = 344, y = 55, w = 240;
+    const x = 342, y = 52, w = 244;
     ctx.save();
     // 제목
-    ctx.fillStyle = '#f6e7bd'; ctx.font = '800 12px ' + KFONT;
+    ctx.fillStyle = '#f6e7bd'; ctx.font = '800 14px ' + KFONT;
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText('OFFICE STATUS', x, y + 6);
-    ctx.font = '700 9px ' + KFONT; ctx.fillStyle = 'rgba(246,231,189,.55)';
-    ctx.fillText('천장지구 팀', x + 106, y + 6);
+    ctx.font = '700 11px ' + KFONT; ctx.fillStyle = 'rgba(246,231,189,.65)';
+    ctx.fillText('천장지구 팀', x + 122, y + 6);
     // 가동 인원
-    ctx.fillStyle = '#8fe0b8'; ctx.font = '800 26px ' + KFONT;
+    ctx.fillStyle = '#8fe0b8'; ctx.font = '800 32px ' + KFONT;
     const act = (d && d.counts && d.counts.active) || 0;
     ctx.fillText(String(act), x, y + 38);
-    ctx.font = '700 10px ' + KFONT; ctx.fillStyle = 'rgba(246,231,189,.8)';
-    ctx.fillText('/ 6 가동', x + (act > 9 ? 34 : 18), y + 44);
+    ctx.font = '700 13px ' + KFONT; ctx.fillStyle = 'rgba(246,231,189,.85)';
+    ctx.fillText('/ 6 가동', x + (act > 9 ? 40 : 22), y + 44);
     // 오늘 보고
-    ctx.fillStyle = '#f6e7bd'; ctx.font = '800 12px ' + KFONT;
-    ctx.fillText('오늘 보고', x + 108, y + 32);
-    ctx.fillStyle = '#ffd98a'; ctx.font = '800 22px ' + KFONT;
-    ctx.fillText(String((d && d.counts && d.counts.reports24h) || 0), x + 108, y + 54);
-    ctx.fillStyle = 'rgba(246,231,189,.7)'; ctx.font = '700 10px ' + KFONT;
-    ctx.fillText('건 (24시간)', x + 108 + 34, y + 56);
+    ctx.fillStyle = '#f6e7bd'; ctx.font = '800 13.5px ' + KFONT;
+    ctx.fillText('오늘 보고', x + 114, y + 29);
+    ctx.fillStyle = '#ffd98a'; ctx.font = '800 26px ' + KFONT;
+    ctx.fillText(String((d && d.counts && d.counts.reports24h) || 0), x + 114, y + 53);
+    ctx.fillStyle = 'rgba(246,231,189,.78)'; ctx.font = '700 12px ' + KFONT;
+    ctx.fillText('건 (24시간)', x + 114 + 38, y + 56);
     // 팀오류
     const errOn = !!(d && d.error && d.error.active);
-    ctx.fillStyle = errOn ? '#ff9b96' : 'rgba(246,231,189,.45)';
-    ctx.font = '700 10px ' + KFONT;
-    ctx.fillText(errOn ? '● 팀오류 감지' : '○ 팀오류 없음', x + 108, y + 74);
+    ctx.fillStyle = errOn ? '#ff9b96' : 'rgba(246,231,189,.58)';
+    ctx.font = '700 12px ' + KFONT;
+    ctx.fillText(errOn ? '● 팀오류' : '○ 오류없음', x + 102, y + 77);
     // 팀지시
     const dirOn = !!(d && d.directive && d.directive.active);
-    ctx.fillStyle = dirOn ? '#9ad0ff' : 'rgba(246,231,189,.45)';
-    ctx.fillText(dirOn ? '● 팀지시 가동' : '○ 팀지시 대기', x, y + 74);
+    ctx.fillStyle = dirOn ? '#9ad0ff' : 'rgba(246,231,189,.58)';
+    ctx.fillText(dirOn ? '● 팀지시 가동' : '○ 팀지시 대기', x, y + 77);
     // 갱신 시각
     ctx.textAlign = 'right';
-    ctx.fillStyle = 'rgba(246,231,189,.65)'; ctx.font = '700 10px ' + KFONT;
-    ctx.fillText('갱신 ' + ((d && d.clock) || '--:--'), x + w, y + 74);
+    ctx.fillStyle = 'rgba(246,231,189,.75)'; ctx.font = '700 12px ' + KFONT;
+    ctx.fillText((d && d.clock) || '--:--', x + w, y + 77);
     // 분필 밑줄
-    ctx.strokeStyle = 'rgba(246,231,189,.25)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x, y + 62); ctx.lineTo(x + w, y + 62); ctx.stroke();
+    ctx.strokeStyle = 'rgba(246,231,189,.28)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y + 64); ctx.lineTo(x + w, y + 64); ctx.stroke();
     ctx.restore();
   }
 
