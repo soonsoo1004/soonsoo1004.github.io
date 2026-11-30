@@ -134,13 +134,14 @@
     g.fillStyle = fl; g.fillRect(0, FLOOR, W, H - FLOOR);
 
     /* 러그 */
-    drawRug(g, 210, 480, 178, 86);
+    drawRug(g, 210, 484, 172, 82);
 
     /* 벽 장식 */
     drawWindow(g);
     drawBoardBase(g);
     drawGarland(g);
-    drawCabinet(g, 20, 292, 122);
+    drawCabinet(g, 20, 254, 126);
+    drawWreath(g, 54, 167, 12);
     drawTree(g);
     drawGifts(g);
     drawPlant(g, 26, 424, 1.05);
@@ -178,7 +179,7 @@
     var r = rng(20261225);
     var y = FLOOR + 6, gap = 9, i = 0;
     while (y < H) {
-      g.strokeStyle = 'rgba(130,88,48,.16)'; g.lineWidth = 1;
+      g.strokeStyle = 'rgba(130,88,48,.11)'; g.lineWidth = 1;
       g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
       var sx = -r() * 90, seam = 66 + i * 12;
       while (sx < W) {
@@ -447,7 +448,7 @@
 
   /* ---------- 뒤쪽 낮은 수납장 ---------- */
   function drawCabinet(g, x, y, w) {
-    var h = 62;
+    var h = 66;
     g.save(); g.globalAlpha = 0.18;
     g.beginPath(); g.ellipse(x + w / 2, y + 2, w * 0.54, 9, 0, 0, TAU); g.fillStyle = '#5a3a1e'; g.fill();
     g.restore();
@@ -462,13 +463,30 @@
       ell(g, x + 4 + i * (dw + 4) + (i ? dw - 5 : 5), y - h + 6 + (h - 14) / 2, 1.6, 1.6, '#f6e2b0');
     }
     /* 상판 위 화분 */
-    drawPlant(g, x + 22, y - h - 5, 0.72);
+    drawPlant(g, x + 22, y - h - 5, 0.55);
     /* 책 몇 권 */
     var cols = ['#c9403c', '#3f7bbd', '#e0b03c'];
     for (var b = 0; b < 3; b++) {
       g.fillStyle = cols[b];
       g.fillRect(x + w - 46 + b * 9, y - h - 20 + b * 1.5, 8, 15 - b * 1.5);
     }
+  }
+
+  /* ---------- 벽 리스 ---------- */
+  function drawWreath(g, cx, cy, r) {
+    for (var i = 0; i < 22; i++) {
+      var a = i / 22 * TAU;
+      var rr2 = r * (0.94 + Math.sin(i * 2.1) * 0.05);
+      ball3d(g, cx + Math.cos(a) * rr2, cy + Math.sin(a) * rr2, r * 0.26, i % 3 ? '#2f7a4f' : '#48925f');
+    }
+    for (var b = 0; b < 5; b++) {
+      var a2 = b / 5 * TAU + 0.4;
+      ball3d(g, cx + Math.cos(a2) * r * 0.88, cy + Math.sin(a2) * r * 0.88, 1.8, '#e04a45');
+    }
+    /* 매듭 */
+    ell(g, cx - 4.4, cy + r * 0.98, 4.6, 2.8, '#c9353a');
+    ell(g, cx + 4.4, cy + r * 0.98, 4.6, 2.8, '#c9353a');
+    ell(g, cx, cy + r * 0.98, 2, 2, '#a82b30');
   }
 
   /* ---------- 화분 ---------- */
@@ -751,7 +769,7 @@
 
   function drawChibi(ctx, c, t) {
     var st = STYLES[c.id] || STYLES.linda;
-    var R = 26 * (c.scale || 1);
+    var R = 28 * (c.scale || 1);
     var x = c.x, gy = c.y;
     var hop = c.hop || 0;
     var bob = c.moving ? -Math.abs(Math.sin(c.walkPhase * 2)) * 2.2 : Math.sin(t * 1.7 + c.seed) * 0.85;
