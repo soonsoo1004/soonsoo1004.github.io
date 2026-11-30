@@ -115,11 +115,12 @@ h1 em{font-style:normal;color:var(--accent)}
   font-size:37px;line-height:1;text-align:center;
   background:linear-gradient(155deg,hsl(var(--h,214) 90% 97%),hsl(var(--h,214) 78% 89%))}
 html[data-theme="dark"] .card .art{background:linear-gradient(155deg,hsl(var(--h,214) 42% 23%),hsl(var(--h,214) 34% 15%))}
-.card .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
-.card .nm{font-size:16.5px;font-weight:800;letter-spacing:-.04em;line-height:1.28}
-.card .ds{font-size:clamp(11px,3.05vw,12.5px);color:var(--ink2);letter-spacing:-.03em;line-height:1.4;
+.card .tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.card .row{display:flex;align-items:center;gap:8px;min-width:0}
+.card .nm{font-size:16.5px;font-weight:800;letter-spacing:-.04em;line-height:1.28;min-width:0}
+.card .ds{font-size:clamp(12px,3.3vw,13px);color:var(--ink2);letter-spacing:-.03em;line-height:1.4;
   white-space:nowrap}
-.card .go{color:var(--accent);font-size:21px;font-weight:700;line-height:1;flex:0 0 auto;padding-right:2px}
+.card .go{color:var(--accent);font-size:21px;font-weight:700;line-height:1;flex:0 0 auto;margin-left:auto}
 @media(min-width:820px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .card{padding:12px 15px;gap:15px}
@@ -224,6 +225,9 @@ footer nav a:hover{color:var(--ink)}
   .card{gap:11px;padding:10px 11px}
   .card .art{width:64px;height:64px;border-radius:17px;font-size:33px}
   .card .nm{font-size:15.5px}
+}
+@media (max-width:344px){
+  .card .ds{white-space:normal;font-size:11.5px}
 }
 @media (max-width:640px){
   .btn{width:100%;min-height:52px}
@@ -330,106 +334,146 @@ a.xb:focus-visible,.xnew:focus-visible{outline:3px solid var(--xa);outline-offse
       <div class="cards">
         <a class="card" href="one-minute-just-tap.html" aria-label="1분 승부 · 저스트 탭 래더 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:210">⏱️</span>
-          <span class="tx"><span class="nm">1분 승부 · 저스트 탭 래더</span><span class="ds">노란 존에 맞춰 탭하는 60초 타이밍</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">1분 승부 · 저스트 탭 래더</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">노란 존에 맞춰 탭하는 60초 타이밍</span>
+          </span>
         </a>
         <a class="card" href="one-minute-color.html" aria-label="1분 승부 · 색깔 함정 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:285">🎨</span>
-          <span class="tx"><span class="nm">1분 승부 · 색깔 함정</span><span class="ds">글자와 색이 어긋난 함정, 60초 승부</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">1분 승부 · 색깔 함정</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">글자와 색이 어긋난 함정, 60초 승부</span>
+          </span>
         </a>
         <a class="card" href="one-minute-number.html" aria-label="1분 승부 · 숫자 순서 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:170">🧮</span>
-          <span class="tx"><span class="nm">1분 승부 · 숫자 순서</span><span class="ds">1부터 차례로 눌러 판을 깨는 순발력</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">1분 승부 · 숫자 순서</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">1부터 차례로 눌러 판을 깨는 순발력</span>
+          </span>
         </a>
         <a class="card" href="missing-fourth.html" aria-label="사라진 네 번째 것 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:250">🕵️</span>
-          <span class="tx"><span class="nm">사라진 네 번째 것</span><span class="ds">흔적 3개로 사라진 물건 맞히는 추리</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">사라진 네 번째 것</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">흔적 3개로 사라진 물건 맞히는 추리</span>
+          </span>
         </a>
         <a class="card" href="questions-only.html" aria-label="대답하면 져! 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:18">❓</span>
-          <span class="tx"><span class="nm">대답하면 져!</span><span class="ds">5초 안에 질문으로만 받아치는 말싸움</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">대답하면 져!</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">5초 안에 질문으로만 받아치는 말싸움</span>
+          </span>
         </a>
         <a class="card" href="blind-tank.html" aria-label="수머라탱크 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:350">🎯</span>
-          <span class="tx"><span class="nm">수머라탱크</span><span class="ds">7×7 바다에서 숨은 탱크 찾아 쏘기</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">수머라탱크</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">7×7 바다에서 숨은 탱크 찾아 쏘기</span>
+          </span>
         </a>
         <a class="card" href="wrong-museum.html" aria-label="헛소리 박물관 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:45">🏛️</span>
-          <span class="tx"><span class="nm">헛소리 박물관</span><span class="ds">거창한 유물 이름 속 진짜를 골라내기</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">헛소리 박물관</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">거창한 유물 이름 속 진짜를 골라내기</span>
+          </span>
         </a>
         <a class="card" href="dual-racket-3d.html" aria-label="테니스 & 탁구 듀얼 3D 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:95">🎾</span>
-          <span class="tx"><span class="nm">테니스 &amp; 탁구 듀얼 3D</span><span class="ds">테니스와 탁구를 함께 즐기는 3D</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">테니스 &amp; 탁구 듀얼 3D</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">테니스와 탁구를 함께 즐기는 3D</span>
+          </span>
         </a>
         <a class="card" href="cute-worm.html" aria-label="꼬물꼬물 지렁이 대모험 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:140">🐛</span>
-          <span class="tx"><span class="nm">꼬물꼬물 지렁이 대모험</span><span class="ds">화면 어디든 끌어 조종하는 지렁이</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">꼬물꼬물 지렁이 대모험</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">화면 어디든 끌어 조종하는 지렁이</span>
+          </span>
         </a>
         <a class="card" href="../byeol-piano/" aria-label="별빛 피아노 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:265">🎹</span>
-          <span class="tx"><span class="nm">별빛 피아노</span><span class="ds">떨어지는 음에 맞춰 치는 리듬 건반</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">별빛 피아노</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">떨어지는 음에 맞춰 치는 리듬 건반</span>
+          </span>
         </a>
         <a class="card" href="cyber-tower-climb.html" aria-label="사이버 타워 오르기 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:200">🏙️</span>
-          <span class="tx"><span class="nm">사이버 타워 오르기</span><span class="ds">무너지기 전 발판을 눌러 오르는 타워</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">사이버 타워 오르기</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">무너지기 전 발판을 눌러 오르는 타워</span>
+          </span>
         </a>
         <a class="card" href="neon-block-combo.html" aria-label="네온 블록 콤보 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:190">💠</span>
-          <span class="tx"><span class="nm">네온 블록 콤보</span><span class="ds">네온 블록을 끌어 줄을 터뜨리는 퍼즐</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">네온 블록 콤보</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">네온 블록을 끌어 줄을 터뜨리는 퍼즐</span>
+          </span>
         </a>
         <a class="card" href="starlight-block/" aria-label="별빛 블록 드롭 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:48">🌟</span>
-          <span class="tx"><span class="nm">별빛 블록 드롭</span><span class="ds">떨어지는 블록으로 줄을 지우는 퍼즐</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">별빛 블록 드롭</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">떨어지는 블록으로 줄을 지우는 퍼즐</span>
+          </span>
         </a>
         <a class="card" href="brick-breaker.html" aria-label="힐링 벽돌깨기 · 석재 던전 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:22">🏰</span>
-          <span class="tx"><span class="nm">힐링 벽돌깨기 · 석재 던전</span><span class="ds">보석 박힌 돌벽돌을 깨는 힐링 벽돌깨기</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">힐링 벽돌깨기 · 석재 던전</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">보석 박힌 돌벽돌을 깨는 힐링 벽돌깨기</span>
+          </span>
         </a>
         <a class="card" href="combo-puzzle.html" aria-label="힐링 콤보 퍼즐 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:320">🧩</span>
-          <span class="tx"><span class="nm">힐링 콤보 퍼즐</span><span class="ds">같은 캐릭터 3개를 맞춰 터뜨리기</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">힐링 콤보 퍼즐</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">같은 캐릭터 3개를 맞춰 터뜨리기</span>
+          </span>
         </a>
         </div>
       <h3 class="slab" style="margin-top:40px">오픈소스 놀이터 — MIT 라이선스 명작 5종<small>Open-source classics · MIT · original authors credited</small></h3>
       <div class="cards" style="margin-top:16px">
         <a class="card" href="2048/" aria-label="2048 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:220">🔢</span>
-          <span class="tx"><span class="nm">2048</span><span class="ds">같은 숫자를 밀어 합치는 2048 퍼즐</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">2048</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">같은 숫자를 밀어 합치는 2048 퍼즐</span>
+          </span>
         </a>
         <a class="card" href="tower/" aria-label="타워 쌓기 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:35">🏗️</span>
-          <span class="tx"><span class="nm">타워 쌓기</span><span class="ds">한 번 눌러 블록 떨어뜨려 탑 쌓기</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">타워 쌓기</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">한 번 눌러 블록 떨어뜨려 탑 쌓기</span>
+          </span>
         </a>
         <a class="card" href="chogan/" aria-label="Chogan 101종 놀이터 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:232">🎲</span>
-          <span class="tx"><span class="nm">Chogan 101종 놀이터</span><span class="ds">스도쿠부터 바둑까지 101종 놀이</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">Chogan 101종 놀이터</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">스도쿠부터 바둑까지 101종 놀이</span>
+          </span>
         </a>
         <a class="card" href="snake/" aria-label="스네이크 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:120">🐍</span>
-          <span class="tx"><span class="nm">스네이크</span><span class="ds">먹이를 먹고 길어지는 뱀 고전 게임</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">스네이크</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">먹이를 먹고 길어지는 뱀 고전 게임</span>
+          </span>
         </a>
         <a class="card" href="flexbox/" aria-label="Flexbox Froggy 바로 플레이">
           <span class="art" aria-hidden="true" style="--h:100">🐸</span>
-          <span class="tx"><span class="nm">Flexbox Froggy</span><span class="ds">CSS로 개구리를 연잎에 옮기는 퍼즐</span></span>
-          <span class="go" aria-hidden="true">›</span>
+          <span class="tx">
+            <span class="row"><span class="nm">Flexbox Froggy</span><span class="go" aria-hidden="true">›</span></span>
+            <span class="ds">CSS로 개구리를 연잎에 옮기는 퍼즐</span>
+          </span>
         </a>
       </div>
       <p class="note">스무 게임 모두 광고와 추적기가 없고, 점수·설정은 이 기기 브라우저에만 저장됩니다. AI가 만든 열다섯 개는 파일 하나(별빛 피아노만 세 파일)로 끝나고, 아래 오픈소스 다섯 개는 원작 폴더를 그대로 옮겨 와 <b>LICENSE 파일과 저작권 고지를 손대지 않고</b> 함께 실었습니다. 뱀은 아이콘 글꼴, Flexbox Froggy는 글꼴만 외부에서 받아 옵니다.</p>
