@@ -205,7 +205,10 @@ function refresh(){
   if(d&&d.ok&&d.stock){stock=d.stock;paintStock()}
   else{paintStock()}
   return stock;
- }).catch(function(){paintStock()});
+ }).catch(function(){
+  var el=$("stk");
+  if(el && !stock){el.className="pill zero"; el.innerHTML='<span class="dot"></span>재고 확인 실패 · 교환소 확인'}
+ });
 }
 function copyText(txt,btn){
  function done(ok){btn.textContent=ok?"복사했어요":"복사 실패";setTimeout(function(){btn.textContent="복사"},1800)}
@@ -220,9 +223,9 @@ function fallback(t){
 function errBox(msg){
  return '<p class="rmsg err">'+msg+'</p><a class="cta ext" style="margin-top:11px" href="'+EXT+'">교환소에서 '+NAME+' 받기</a>';
 }
-function renderResult(v){
+function renderResult(v,restored){
  var r=$("res"); if(!r) return;
- var url=isUrl(v), h='<div class="rl">'+NAME+(url?" 초대 링크":" 초대 코드")+'</div>';
+ var url=isUrl(v), h='<div class="rl">'+(restored?"이전에 받아 둔 ":"")+NAME+(url?" 초대 링크":" 초대 코드")+'</div>';
  h+= url? '<a class="lk" href="'+v+'">'+v+'</a>' : '<span class="lk">'+v+'</span>';
  h+= '<p class="tip">'+WHEN+'</p><div class="rrow">';
  if(url) h+='<a class="main" href="'+v+'">받은 링크 열기</a>';
@@ -257,7 +260,7 @@ document.addEventListener("DOMContentLoaded",function(){
  var b=$("cta"); if(b) b.addEventListener("click",claim);
  var f=$("rf"); if(f) f.addEventListener("click",function(){var t=f.textContent;f.disabled=true;f.textContent="확인 중…";refresh().then(function(){f.disabled=false;f.textContent=t})});
  refresh();
- var saved=mine(); if(saved) renderResult(saved);
+ var saved=mine(); if(saved) renderResult(saved,true);
 });
 </script>
 </body>
