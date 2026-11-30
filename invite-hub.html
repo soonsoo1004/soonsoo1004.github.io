@@ -197,14 +197,14 @@ footer.fo p{margin-top:6px}
 <button class="go" id="getb" type="button" disabled data-i18n="btn.choose">서비스를 고르세요</button>
 <p class="uns" id="uns" hidden data-i18n="unsup"></p>
 <p class="hint" id="hint" hidden data-i18n="hint.picked"></p>
-<div class="res" id="gres" hidden></div>
+<div class="res" id="gres" aria-live="polite" hidden></div>
 </div>
 <div id="pgive" hidden>
 <label for="gs" data-i18n="give.svc">서비스</label><select id="gs"></select>
 <label for="gl" data-i18n="give.link">내 초대 링크 또는 코드</label><input id="gl" placeholder="https://pickle.com/i/..." autocomplete="off" data-i18n-ph="give.linkPh">
 <label for="gq" data-i18n="give.quota">나눌 수 있는 인원(정원)</label><input id="gq" type="number" min="1" max="50" value="1" inputmode="numeric">
 <button class="go" id="giveb" type="button" style="margin-top:12px" data-i18n="give.btn">등록하기</button>
-<div class="res" id="vres" hidden></div>
+<div class="res" id="vres" aria-live="polite" hidden></div>
 <p class="note" data-i18n="give.note">등록한 링크는 받는 사람에게 한 건씩 전달되고 화면에는 재고 숫자만 보여요. 공식 도메인 링크만 받아요.</p>
 </div>
 </section>
@@ -855,7 +855,7 @@ var SV=[
 /* ---------- state ---------- */
 var lang=(function(){try{var s=localStorage.getItem("ih_lang");if(s&&UI[s])return s;}catch(e){}
  var n=(navigator.language||"ko").toLowerCase();return n.indexOf("ja")===0?"ja":(n.indexOf("en")===0?"en":"ko")})();
-var flt="all",q="",sel=null,stock=null,modalId=null,last=null,lastFocus=null,tab="get";
+var flt="all",q="",sel=null,stock=null,modalId=null,last=null,lastFocus=null,tab="get",giveMsg=null,claimMsg=null;
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function isUrl(s){return /^https:\/\//i.test(String(s||""))}
@@ -905,6 +905,12 @@ function stockText(sv){
  if(!stock)return "…";
  var n=stock[sv.id]||0;
  return n>0?t("stk.in",{n:n}):t("stk.out");
+}
+function stockShort(sv){
+ if(!sv.api)return t("stk.na");
+ if(!stock)return "…";
+ var n=stock[sv.id]||0;
+ return n>0?String(n):t("stk.out");
 }
 
 /* ---------- static i18n ---------- */
@@ -1033,7 +1039,7 @@ function pick(id,scroll){
  sel=id;markSel();
  var b=$("getb");
  b.disabled=false;b.className="go"+(sv.api?"":" ext");b.textContent=btnText();
- $("gres").hidden=true;last=null;
+ $("gres").hidden=true;last=null;claimMsg=null;
  $("uns").hidden=!!sv.api;
  $("hint").hidden=false;
  if(scroll){
@@ -1048,23 +1054,25 @@ function openExternal(sv){
 
 /* ---------- claim ---------- */
 function mine(id){try{var v=localStorage.getItem("ih_"+id);if(!v)return"";var o=JSON.parse(v);return typeof o==="string"?o:(v.length<=300?v:"")}catch(e){return""}}
+function setClaimMsg(type,id){
+ claimMsg={type:type,id:id};
+ var r=$("gres"),s=byId(id);
+ if(type==="result"){claimMsg=null;renderResult();return}
+ r.hidden=false;
+ r.innerHTML=esc(t(type==="nostock"?"err.nostock":"err.load"))+' <a class="inl" href="'+ext(s)+'" target="_blank" rel="noopener noreferrer">'+esc(t("err.nostockLink"))+'</a>';
+}
 function claim(){
  if(!sel)return;
  var sv=byId(sel),b=$("getb");
  if(!sv.api){openExternal(sv);return}
  b.disabled=true;b.textContent=t("btn.loading");$("hint").hidden=true;
  api({action:"claim",service:sel,have:mine(sel)||""}).then(function(d){
-  if(!d||!d.ok){$("gres").hidden=false;$("gres").textContent=t("err.load");return}
-  if(!d.link){
-   var r=$("gres");r.hidden=false;
-   r.innerHTML=esc(t("err.nostock"))+' <a class="inl" href="'+ext(sv)+'" target="_blank" rel="noopener noreferrer">'+esc(t("err.nostockLink"))+'</a>';
-   return;
-  }
+  if(!d||!d.ok){setClaimMsg("load",sel);return}
+  if(!d.link){setClaimMsg("nostock",sel);return}
   try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}
-  last={id:sel,val:d.link};renderResult();
+  last={id:sel,val:d.link};claimMsg=null;renderResult();
   refresh();setTimeout(refresh,1500);
- }).catch(function(){var r=$("gres");r.hidden=false;
-  r.innerHTML=esc(t("err.load"))+' <a class="inl" href="'+ext(sv)+'" target="_blank" rel="noopener noreferrer">'+esc(t("err.nostockLink"))+'</a>';
+ }).catch(function(){setClaimMsg("load",sel)
  }).then(function(){b.disabled=false;b.textContent=btnText()});
 }
 
@@ -1080,7 +1088,7 @@ function refresh(){
 function fillModal(){
  var s=byId(modalId);if(!s)return;
  $("mdt").textContent=esc(nm(s))+" · "+t("m.guide");
- var h='<div class="mstk">'+esc(t("l.stock"))+': '+esc(stockText(s))+'</div>'
+ var h='<div class="mstk">'+esc(t("l.stock"))+': '+esc(stockShort(s))+'</div>'
   +'<p class="lead">'+esc(L(s.what))+'</p>'
   +'<h3>'+esc(t("m.spec"))+'</h3><table class="sp">'
   +'<tr><th>'+esc(t("l.dev"))+'</th><td>'+esc(s.dev)+'</td></tr>'
@@ -1150,26 +1158,36 @@ function validInput(sv,v){
  }
  return sv.code?"":"invalid";
 }
+function paintGive(){
+ var r=$("vres");
+ if(!giveMsg){r.hidden=true;r.textContent="";return}
+ var type=giveMsg.type,sv=byId(giveMsg.id);r.hidden=false;
+ if(type==="unsup"||type==="service"){
+  r.innerHTML=esc(t("give.unsup"))+' <a class="inl" href="'+ext(sv)+'" target="_blank" rel="noopener noreferrer">'+esc(t("give.ex"))+'</a>';return;
+ }
+ if(type==="invalid"){r.textContent=t("give.invalid",{rule:ruleText(sv)});return}
+ r.textContent=t("give."+type);
+}
+function setGive(type,id){giveMsg={type:type,id:id||$("gs").value};paintGive()}
 function give(){
- var sv=byId($("gs").value),l=$("gl").value.trim(),r=$("vres");
- r.hidden=false;
- if(!sv){r.textContent=t("give.fail");return}
- if(!sv.api){r.innerHTML=esc(t("give.unsup"))+' <a class="inl" href="'+ext(sv)+'" target="_blank" rel="noopener noreferrer">'+esc(t("give.ex"))+'</a>';return}
+ var sv=byId($("gs").value),l=$("gl").value.trim();
+ if(!sv){setGive("fail","pickle");return}
+ if(!sv.api){setGive("unsup",sv.id);return}
  var bad=validInput(sv,l);
- if(bad==="empty"){r.textContent=t("give.empty");return}
- if(bad==="invalid"){r.textContent=t("give.invalid",{rule:ruleText(sv)});return}
+ if(bad==="empty"){setGive("empty",sv.id);return}
+ if(bad==="invalid"){setGive("invalid",sv.id);return}
  var qn=Math.max(1,Math.min(50,parseInt($("gq").value,10)||1));
- $("giveb").disabled=true;r.textContent=t("give.reg");
+ $("giveb").disabled=true;setGive("reg",sv.id);
  api({action:"give",service:sv.id,link:l,quota:qn}).then(function(d){
   if(!d||!d.ok){
-   if(d&&d.error==="invalid")r.textContent=t("give.invalid",{rule:ruleText(sv)});
-   else if(d&&d.error==="service")r.innerHTML=esc(t("give.unsup"))+' <a class="inl" href="'+ext(sv)+'" target="_blank" rel="noopener noreferrer">'+esc(t("give.ex"))+'</a>';
-   else r.textContent=t("give.fail");
+   if(d&&d.error==="invalid")setGive("invalid",sv.id);
+   else if(d&&d.error==="service")setGive("service",sv.id);
+   else setGive("fail",sv.id);
    return;
   }
-  if(d.duplicate){r.textContent=t("give.dup");return}
-  r.textContent=t("give.ok");$("gl").value="";refresh();setTimeout(refresh,1500);
- }).catch(function(){r.textContent=t("give.fail")}).then(function(){$("giveb").disabled=false});
+  if(d.duplicate){setGive("dup",sv.id);return}
+  setGive("ok",sv.id);$("gl").value="";refresh();setTimeout(refresh,1500);
+ }).catch(function(){setGive("fail",sv.id)}).then(function(){$("giveb").disabled=false});
 }
 
 /* ---------- snow ---------- */
@@ -1193,7 +1211,14 @@ function boot(){
  applyStatic();
  renderChips();renderSelect();renderCards();renderTable();
  setTab("get");
- $("q").addEventListener("input",function(){q=this.value;applyView()});
+ $("q").addEventListener("input",function(){
+  q=this.value;
+  if(q.trim()&&flt!=="all"){
+   flt="all";
+   document.querySelectorAll("#fbar button").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-f")==="all"?"true":"false")});
+  }
+  applyView();
+ });
  document.querySelectorAll("#fbar button").forEach(function(b){
   b.onclick=function(){
    document.querySelectorAll("#fbar button").forEach(function(x){x.setAttribute("aria-pressed","false")});
@@ -1215,7 +1240,8 @@ function boot(){
    lang=v;try{localStorage.setItem("ih_lang",v)}catch(e){}
    applyStatic();renderChips();markSel();renderSelect();renderCards();renderTable();
    if(modalId)fillModal();
-   if(last)renderResult();
+   if(last)renderResult();else if(claimMsg)setClaimMsg(claimMsg.type,claimMsg.id);
+   paintGive();
    $("getb").textContent=btnText();
   };
  });
