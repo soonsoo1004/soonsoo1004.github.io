@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>1분 승부 · 눈송이 받기 — 무설치 1분 겨울 미니게임</title>
+<meta name="description" content="60초 동안 손가락으로 장갑을 움직여 눈송이를 받고 고드름은 피하는 1분 겨울 미니게임. 설치·가입·광고 없이 폰 브라우저에서 바로.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b1a2e">
+<link rel="canonical" href="https://soonsoo1004.github.io/games/one-minute-snow-catch.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1분 승부 · 눈송이 받기">
+<meta property="og:description" content="60초 동안 눈송이는 받고 고드름은 피하세요. 설치·가입·광고 없음.">
+<meta property="og:url" content="https://soonsoo1004.github.io/games/one-minute-snow-catch.html">
+<meta property="og:locale" content="ko_KR">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b1a2e;color:#eef6ff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:relative;width:100%;height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#hud{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:700;font-size:16px}
+#hud a{color:#9cc7ff;text-decoration:none;font-weight:600;font-size:14px}
+.pill{background:rgba(255,255,255,.08);border-radius:999px;padding:6px 12px}
+#time.low{color:#ff8a8a}
+canvas{flex:1;width:100%;min-height:0;display:block;touch-action:none}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(6,14,28,.82);padding:24px;gap:12px}
+#ov h1{margin:0;font-size:26px}
+#ov p{margin:0;line-height:1.55;color:#cfe3ff;font-size:15px}
+#ov .big{font-size:44px;font-weight:800;color:#fff}
+#ov button{margin-top:8px;font-size:18px;font-weight:800;border:0;border-radius:14px;padding:14px 34px;background:#7cc4ff;color:#06203a;cursor:pointer}
+.legend{display:flex;gap:14px;justify-content:center;font-size:14px;color:#cfe3ff}
+.hidden{display:none!important}
+</style></head>
+<body>
+<div id="app">
+  <div id="hud">
+    <a href="./">← 게임 목록</a>
+    <span class="pill">점수 <b id="score">0</b></span>
+    <span class="pill" id="combo">콤보 0</span>
+    <span class="pill" id="time">60.0</span>
+  </div>
+  <canvas id="cv"></canvas>
+  <div id="ov">
+    <h1>❄️ 1분 눈송이 받기</h1>
+    <p>화면을 좌우로 끌어 장갑을 움직이세요.<br>60초 동안 최대한 많이 받으면 됩니다.</p>
+    <div class="legend"><span>❄️ +1</span><span>⭐ +5</span><span>🧊 −3 · 콤보 끊김</span></div>
+    <p>콤보 10부터 점수 ×2, 마지막 10초는 ×2 추가.</p>
+    <p id="best"></p>
+    <button id="start">시작</button>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  var elScore=document.getElementById('score'),elCombo=document.getElementById('combo'),elTime=document.getElementById('time');
+  var ov=document.getElementById('ov'),btn=document.getElementById('start'),elBest=document.getElementById('best');
+  var W=0,H=0,DPR=1,BEST_KEY='snowCatchBest';
+  var state='ready',items=[],sparks=[],score=0,combo=0,timeLeft=60,spawnT=0,lastTs=0;
+  var mitt={x:0,w:70,h:44,tx:0};
+
+  function best(){try{return parseInt(localStorage.getItem(BEST_KEY)||'0',10)||0;}catch(e){return 0;}}
+  function setBest(v){try{localStorage.setItem(BEST_KEY,String(v));}catch(e){}}
+  function showBest(){var b=best();elBest.textContent=b?('내 최고 기록: '+b+'점'):'';}
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    mitt.w=Math.max(60,Math.min(90,W*0.18));
+    if(!mitt.x){mitt.x=mitt.tx=W/2;}
+  }
+  window.addEventListener('resize',resize);
+
+  function pointerX(e){var r=cv.getBoundingClientRect();return e.clientX-r.left;}
+  cv.addEventListener('pointerdown',function(e){mitt.tx=pointerX(e);e.preventDefault();});
+  cv.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons||e.pressure>0){mitt.tx=pointerX(e);}e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')mitt.tx=Math.max(0,mitt.tx-60);
+    if(e.key==='ArrowRight')mitt.tx=Math.min(W,mitt.tx+60);
+  });
+
+  function spawn(){
+    var elapsed=60-timeLeft,r=Math.random(),kind='snow';
+    var iceRate=0.16+elapsed*0.003;
+    if(r<0.06)kind='star';else if(r<0.06+iceRate)kind='ice';
+    var speed=(150+elapsed*4.5)*(kind==='star'?1.25:1)*(0.85+Math.random()*0.3);
+    items.push({kind:kind,x:20+Math.random()*(W-40),y:-24,vy:speed,sway:Math.random()*6.28,size:kind==='ice'?26:24});
+  }
+
+  function burst(x,y,color){for(var i=0;i<8;i++){var a=Math.random()*6.28,s=60+Math.random()*120;sparks.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0.5,color:color});}}
+  function buzz(ms){if(navigator.vibrate){try{navigator.vibrate(ms);}catch(e){}}}
+
+  function start(){
+    resize();items=[];sparks=[];score=0;combo=0;timeLeft=60;spawnT=0;state='play';
+    ov.classList.add('hidden');lastTs=performance.now();updateHud();requestAnimationFrame(loop);
+  }
+  function end(){
+    state='over';var b=best(),isNew=score>b;if(isNew)setBest(score);
+    ov.innerHTML='<h1>⏱️ 끝!</h1><div class="big">'+score+'점</div><p>'+(isNew?'🎉 새 최고 기록!':'최고 기록 '+Math.max(b,score)+'점')+'</p><button id="again">한 판 더</button>';
+    ov.classList.remove('hidden');
+    document.getElementById('again').addEventListener('click',start);
+  }
+  function updateHud(){
+    elScore.textContent=score;elCombo.textContent='콤보 '+combo+(combo>=10?' ×2':'');
+    elTime.textContent=timeLeft.toFixed(1);elTime.classList.toggle('low',timeLeft<=10);
+  }
+
+  function loop(ts){
+    if(state!=='play')return;
+    var dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
+    timeLeft-=dt;if(timeLeft<=0){timeLeft=0;updateHud();draw();end();return;}
+    var elapsed=60-timeLeft;
+    spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(0.22,0.6-elapsed*0.006);}
+    mitt.x+=(mitt.tx-mitt.x)*Math.min(1,dt*18);
+    var my=H-mitt.h-12;
+    for(var i=items.length-1;i>=0;i--){
+      var it=items[i];it.y+=it.vy*dt;it.sway+=dt*3;
+      if(it.kind==='snow')it.x+=Math.sin(it.sway)*20*dt;
+      if(it.y>my-6&&it.y<my+mitt.h&&Math.abs(it.x-mitt.x)<mitt.w/2+8){
+        var mult=(combo>=10?2:1)*(timeLeft<=10?2:1);
+        if(it.kind==='ice'){score=Math.max(0,score-3);combo=0;burst(it.x,my,'#9fe8ff');buzz(60);}
+        else{combo++;score+=(it.kind==='star'?5:1)*mult;burst(it.x,my,it.kind==='star'?'#ffd54a':'#ffffff');}
+        items.splice(i,1);continue;
+      }
+      if(it.y>H+30){if(it.kind!=='ice')combo=0;items.splice(i,1);}
+    }
+    for(var j=sparks.length-1;j>=0;j--){var s=sparks[j];s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;if(s.life<=0)sparks.splice(j,1);}
+    updateHud();draw();requestAnimationFrame(loop);
+  }
+
+  function draw(){
+    var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1a2e');g.addColorStop(1,timeLeft<=10&&state==='play'?'#3a1630':'#16304f');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#e8f2ff';ctx.fillRect(0,H-10,W,10);
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(var i=0;i<items.length;i++){var it=items[i];ctx.font=it.size+'px serif';ctx.fillText(it.kind==='ice'?'🧊':it.kind==='star'?'⭐':'❄️',it.x,it.y);}
+    for(var j=0;j<sparks.length;j++){var s=sparks[j];ctx.globalAlpha=Math.max(0,s.life*2);ctx.fillStyle=s.color;ctx.fillRect(s.x-2,s.y-2,4,4);}
+    ctx.globalAlpha=1;
+    var my=H-mitt.h-12;
+    ctx.fillStyle=combo>=10?'#ff6b8b':'#e0435f';
+    roundRect(mitt.x-mitt.w/2,my,mitt.w,mitt.h,14);ctx.fill();
+    ctx.fillStyle='#fff';roundRect(mitt.x-mitt.w/2,my+mitt.h-12,mitt.w,12,6);ctx.fill();
+  }
+  function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+  btn.addEventListener('click',start);
+  showBest();resize();draw();
+})();
+</script>
+</body></html>
