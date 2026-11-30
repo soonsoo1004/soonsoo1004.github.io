@@ -301,7 +301,8 @@
       b.setAttribute('aria-label', a.name + ' 상세 보기');
       b.innerHTML =
         '<span class="bar" style="background:' + a.color + '"></span>' +
-        '<span class="who"><span class="av" style="background:' + a.color + '"></span>' + a.name +
+        '<span class="who"><span class="av" style="background:' + a.color + '"></span>' +
+        '<span class="nm">' + esc(a.name) + '</span>' +
         '<span class="st ' + cls + '">' + label + '</span></span>' +
         '<span class="tit">' + esc(a.state === 'idle' ? (a.agoMin != null ? '마지막 보고 ' + agoText(a.agoMin) : '보고 없음') : (a.short || '보고 대기')) + '</span>' +
         '<span class="ago">' + (a.agoMin != null ? agoText(a.agoMin) : '기록 없음') + (resting ? ' · 자리 비움' : '') + '</span>';
