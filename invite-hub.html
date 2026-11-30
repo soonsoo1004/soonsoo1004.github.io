@@ -1011,18 +1011,19 @@ function select(id,scroll){
 function mine(id){try{var v=localStorage.getItem("ih_"+id);if(!v)return"";var o=JSON.parse(v);return typeof o==="string"?o:(v.length<=300?v:"")}catch(e){return""}}
 function claim(){
  if(!sel)return;
- var sv=byId(sel),r=$("cres");
+ var sv=byId(sel),r=$("cres"),btn=$("cta");
  if(!sv||!sv.api)return;
+ if(btn){btn.disabled=true;btn.textContent=t("claim.loading")}
+ function reset(){if(btn){btn.disabled=false;btn.textContent=t("claim.btn",{n:nm(sv)})}}
+ function withLink(kind){return '<p class="rmsg'+(kind==="err"?" err":"")+'">'+esc(kind==="err"?t("err.load"):t("err.nostock"))+'</p><a class="rlink" href="'+esc(ext(sv))+'">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>'}
  r.hidden=false;r.innerHTML='<p class="rmsg">'+esc(t("claim.loading"))+'</p>';
  api({action:"claim",service:sel,have:mine(sel)||""}).then(function(d){
-  if(!d||!d.ok){r.innerHTML='<p class="rmsg err">'+esc(t("err.load"))+'</p>';return}
-  if(!d.link){
-   r.innerHTML='<p class="rmsg">'+esc(t("err.nostock"))+'</p><a class="rlink" href="'+esc(ext(sv))+'">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>';
-   return;
-  }
+  if(!d||!d.ok){r.innerHTML=withLink("err");reset();return}
+  if(!d.link){r.innerHTML=withLink("none");reset();return}
   try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}
+  reset();
   last={id:sel,val:d.link};renderResult();refresh();
- }).catch(function(){r.innerHTML='<p class="rmsg err">'+esc(t("err.load"))+'</p>'});
+ }).catch(function(){r.innerHTML=withLink("err");reset()});
 }
 function renderResult(){
  if(!last)return;
