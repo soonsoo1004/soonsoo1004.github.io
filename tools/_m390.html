@@ -1,0 +1,47 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>390px 점검(임시)</title>
+<style>
+body{margin:0;background:#fff;color:#111;font:13px/1.4 system-ui,sans-serif}
+#r{padding:8px 10px;border-bottom:2px solid #111}
+#r b{color:#000}
+#r .ok{color:#0a7a2f;font-weight:700}#r .no{color:#c00;font-weight:700}
+.wrap{width:390px;margin:0 auto;border-left:1px dashed #999;border-right:1px dashed #999}
+iframe{display:block;width:390px;height:900px;border:0}
+</style></head>
+<body>
+<div id="r">측정 중…</div>
+<div class="wrap"><iframe id="f" src="/tools/" title="390px 점검 프레임"></iframe></div>
+<script>
+var f=document.getElementById("f"),r=document.getElementById("r");
+function y(v){return v?'<span class="ok">OK</span>':'<span class="no">NG</span>'}
+f.addEventListener("load",function(){
+ try{
+  var d=f.contentDocument,w=f.contentWindow;
+  var cards=[].slice.call(d.querySelectorAll(".card"));
+  var cols=getComputedStyle(d.getElementById("g")).gridTemplateColumns.split(" ").length;
+  var hScroll=d.documentElement.scrollWidth>d.documentElement.clientWidth;
+  var out=[];
+  out.push("viewport "+w.innerWidth+"px · scrollWidth "+d.documentElement.scrollWidth+"px "+y(!hScroll));
+  out.push("카드 "+cards.length+"개 · 전체표시 "+d.getElementById("n").textContent+" "+y(cards.length===28&&d.getElementById("n").textContent.trim()==="28개"));
+  out.push("2열 그리드 "+cols+"열 "+y(cols===2));
+  out.push("target=_blank "+cards.filter(function(a){return a.target}).length+"건 "+y(cards.filter(function(a){return a.target}).length===0));
+  var minH=Math.min.apply(null,cards.map(function(c){return c.getBoundingClientRect().height}));
+  out.push("최소 카드높이 "+Math.round(minH)+"px "+y(minH>=100));
+  // 검색
+  var q=d.getElementById("q");q.value="번역";q.dispatchEvent(new w.Event("input"));
+  var hit=cards.filter(function(c){return !c.hidden}).map(function(c){return c.querySelector("b").textContent});
+  out.push("검색 '번역' → "+hit.length+"개 ["+hit.join(", ")+"] "+y(hit.length===3));
+  q.value="";q.dispatchEvent(new w.Event("input"));
+  // 칩
+  d.querySelector('.chip[data-cat="life"]').click();
+  var life=cards.filter(function(c){return !c.hidden});
+  out.push("칩 '생활' → "+life.length+"개, 모두 생활 "+y(life.length===8&&life.every(function(c){return c.dataset.cat==="life"})));
+  d.querySelector('.chip[data-cat="all"]').click();
+  out.push("칩 해제 후 "+d.getElementById("n").textContent+" "+y(d.getElementById("n").textContent.trim()==="28개"));
+  r.innerHTML=out.join("<br>");
+ }catch(e){r.textContent="측정 실패: "+e}
+});
+</script>
+</body></html>
