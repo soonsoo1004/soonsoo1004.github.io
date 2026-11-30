@@ -666,7 +666,8 @@
     cue: { skin: '#ffdcc0', hair: '#5c4229', hair2: '#38250f', cloth: '#fff8ee', accent: '#e0902f', style: 'spiky', hat: 'reindeer', prop: 'headset' },
     keyring: { skin: '#ffe6d3', hair: '#f0618c', hair2: '#b93c63', cloth: '#fff6fa', accent: '#e0568a', style: 'pony', hat: 'santa', hatColor: '#e0568a', prop: 'key' },
     hark: { skin: '#ffdcc0', hair: '#2b3a55', hair2: '#151f31', cloth: '#f2f7ff', accent: '#3d7fd0', style: 'short', hat: 'santa', hatColor: '#3d7fd0', prop: 'wrench' },
-    waffi: { skin: '#ffe9d8', hair: '#f2c14e', hair2: '#c4932a', cloth: '#fffaf0', accent: '#d9a63a', style: 'long', hat: 'reindeer', prop: 'clapper', rudolph: true }
+    waffi: { skin: '#ffe9d8', hair: '#f2c14e', hair2: '#c4932a', cloth: '#fffaf0', accent: '#d9a63a', style: 'long', hat: 'reindeer', prop: 'clapper', rudolph: true },
+    gemini: { skin: '#ffe6d2', hair: '#5c8bf6', hair2: '#8a5cf5', cloth: '#f5f7ff', accent: '#6b6cf0', style: 'wave', hat: 'santa', hatColor: '#5f6bf2', prop: 'sparkle', pin: '#fff2a8' }
   };
 
   const STATE_COLOR = { active: '#2f9e6f', working: '#3d7fd0', idle: '#9b968c', error: '#d9534f' };
@@ -696,6 +697,13 @@
     } else if (st.style === 'twin') {
       ell(ctx, x - r * 1.02, cy + r * .04, r * .36, r * .36, g);
       ell(ctx, x + r * 1.02, cy + r * .04, r * .36, r * .36, g);
+    } else if (st.style === 'wave') {
+      ctx.beginPath();
+      ctx.moveTo(x - r * 1.03, cy - r * .1);
+      ctx.quadraticCurveTo(x - r * 1.26, cy + r * .92, x - r * .84, cy + r * 1.2);
+      ctx.quadraticCurveTo(x, cy + r * 1.4, x + r * .84, cy + r * 1.2);
+      ctx.quadraticCurveTo(x + r * 1.26, cy + r * .92, x + r * 1.03, cy - r * .1);
+      ctx.closePath(); ctx.fill();
     }
   }
 
@@ -752,6 +760,14 @@
     } else if (st.style === 'pony') {
       ctx.strokeStyle = '#f2a53c'; ctx.lineWidth = Math.max(1, r * .1);
       ctx.beginPath(); ctx.moveTo(x - dir * r * .86, cy - r * .24); ctx.lineTo(x - dir * r * 1.06, cy - r * .16); ctx.stroke();
+    } else if (st.style === 'wave') {
+      [-1, 1].forEach(s => {
+        ctx.beginPath();
+        ctx.moveTo(x + s * r * 1.02, cy - r * .22);
+        ctx.quadraticCurveTo(x + s * r * 1.32, cy + r * .32, x + s * r * 1.02, cy + r * .82);
+        ctx.quadraticCurveTo(x + s * r * .76, cy + r * .34, x + s * r * .64, cy - r * .04);
+        ctx.closePath(); ctx.fill();
+      });
     }
 
     /* 머리카락 광택 */
@@ -861,6 +877,15 @@
       ctx.translate(px, py); ctx.rotate(dir * -.16);
       box(ctx, -r * .3, -r * .24, r * .6, r * .46, 2, '#2b333c', '#1b2027', 1);
       ctx.fillStyle = '#f7f2e3'; ctx.fillRect(-r * .3, -r * .24, r * .6, r * .11);
+    } else if (st.prop === 'sparkle') {
+      ctx.translate(px, py); ctx.rotate(dir * -.12);
+      ctx.strokeStyle = '#c9a86a'; ctx.lineWidth = Math.max(1, r * .075); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, r * .42); ctx.lineTo(0, -r * .04); ctx.stroke();
+      star(ctx, 0, -r * .3, r * .28, '#7ea8ff');
+      star(ctx, 0, -r * .3, r * .13, '#fffdf4');
+      ctx.save(); ctx.globalAlpha = .85;
+      star(ctx, dir * r * .3, -r * .06, r * .1, '#c9b8ff');
+      ctx.restore();
     }
     ctx.restore();
   }
@@ -1097,6 +1122,14 @@
     /* 앞머리 */
     drawHairFront(ctx, st, x, headCY, headR, dir);
 
+    /* 헤어 핀 (제미나이 ✨) */
+    if (st.pin) {
+      ctx.save(); ctx.globalAlpha = .95;
+      star(ctx, x + dir * headR * .74, headCY - headR * .46, headR * .17, st.pin);
+      star(ctx, x + dir * headR * .74, headCY - headR * .46, headR * .09, '#7ea8ff');
+      ctx.restore();
+    }
+
     /* 크리스마스 포인트 */
     if (st.hat === 'santa') drawSantaHat(ctx, x, headCY, headR, dir, st.hatColor);
     else if (st.hat === 'reindeer') drawAntlers(ctx, x, headCY, headR);
@@ -1232,6 +1265,7 @@
     const x = 344, y = 55, w = 240;
     const act = (d && d.counts && d.counts.active) || 0;
     const rep = (d && d.counts && d.counts.reports24h) || 0;
+    const total = (d && d.agents && d.agents.length) || 7;
     const errOn = !!(d && d.error && d.error.active);
     const dirOn = !!(d && d.directive && d.directive.active);
     const clock = (d && d.clock) || '--:--';
@@ -1248,7 +1282,7 @@
     ctx.fillText(String(act), x, y + 44);
     const aw = ctx.measureText(String(act)).width;
     ctx.font = '700 12px ' + KFONT; ctx.fillStyle = 'rgba(246,231,189,.85)';
-    ctx.fillText('/ 6 가동', x + aw + 5, y + 44);
+    ctx.fillText('/ ' + total + ' 가동', x + aw + 5, y + 44);
 
     ctx.textAlign = 'right';
     ctx.font = '800 12.5px ' + KFONT; ctx.fillStyle = '#f6e7bd';
@@ -1371,7 +1405,8 @@
         cue: { home: [320, 674], lane: 620 },
         keyring: { home: [505, 610], lane: 560 },
         hark: { home: [648, 604], lane: 620 },
-        waffi: { home: [150, 800], lane: 726 }
+        waffi: { home: [150, 800], lane: 726 },
+        gemini: { home: [540, 486], lane: 560 }
       };
       return L[slot] || { home: [380, 640], lane: 560 };
     }
@@ -1534,11 +1569,11 @@
     }
 
     mailSpot(c) {
-      const off = { linda: 0, vooy: -46, cue: -16, keyring: 20, hark: 48, waffi: 34 }[c.id] || 0;
+      const off = { linda: 0, vooy: -46, cue: -16, keyring: 20, hark: 48, waffi: 34, gemini: 60 }[c.id] || 0;
       return [392 + off, 566];
     }
     shelfSpot(c) {
-      const spots = { linda: [330, 452], vooy: [588, 432], cue: [610, 424], keyring: [596, 438], hark: [620, 430], waffi: [600, 448] };
+      const spots = { linda: [330, 452], vooy: [588, 432], cue: [610, 424], keyring: [596, 438], hark: [620, 430], waffi: [600, 448], gemini: [552, 442] };
       return spots[c.id] || [600, 432];
     }
     collabSpot(c) {
@@ -1549,7 +1584,7 @@
       return [clamp(o.home[0] + (c.home[0] < o.home[0] ? -54 : 54), 40, 720), lane];
     }
     loungeSpot(c) {
-      const spots = { linda: [540, 790], vooy: [582, 792], cue: [622, 792], keyring: [662, 792], hark: [700, 792], waffi: [618, 770] };
+      const spots = { linda: [540, 790], vooy: [582, 792], cue: [622, 792], keyring: [662, 792], hark: [700, 792], waffi: [618, 770], gemini: [510, 788] };
       return spots[c.id] || [600, 792];
     }
     coffeeSpot() { return [700, 762]; }
