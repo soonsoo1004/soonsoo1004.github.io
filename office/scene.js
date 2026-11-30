@@ -559,11 +559,11 @@
 
     ctx.beginPath();
     ctx.arc(x, cy, r * 1.01, Math.PI, TAU);
-    ctx.quadraticCurveTo(x + r * 0.97, cy + r * 0.2, x + r * 0.72, cy + r * 0.06);
-    ctx.quadraticCurveTo(x + r * 0.42, cy - r * 0.08, x + r * 0.1, cy + r * 0.12);
-    ctx.quadraticCurveTo(x, cy + r * 0.2, x - r * 0.1, cy + r * 0.12);
-    ctx.quadraticCurveTo(x - r * 0.42, cy - r * 0.08, x - r * 0.72, cy + r * 0.06);
-    ctx.quadraticCurveTo(x - r * 0.97, cy + r * 0.2, x - r * 1.01, cy);
+    ctx.quadraticCurveTo(x + r * 0.97, cy - r * 0.1, x + r * 0.74, cy - r * 0.18);
+    ctx.quadraticCurveTo(x + r * 0.44, cy - r * 0.32, x + r * 0.12, cy - r * 0.22);
+    ctx.quadraticCurveTo(x, cy - r * 0.18, x - r * 0.12, cy - r * 0.22);
+    ctx.quadraticCurveTo(x - r * 0.44, cy - r * 0.32, x - r * 0.74, cy - r * 0.18);
+    ctx.quadraticCurveTo(x - r * 0.97, cy - r * 0.1, x - r * 1.01, cy);
     ctx.closePath(); ctx.fill();
 
     if (st.style === 'bob') {
@@ -857,7 +857,7 @@
     ell(ctx, x + hw + R * 0.17, armY + R * 0.32 - lift, R * 0.15, R * 0.15, gloveG);
 
     /* 목도리 */
-    var scarfY = bodyTop + R * 0.02;
+    var scarfY = bodyTop + R * 0.36;
     var scarfG = ctx.createLinearGradient(x, scarfY - R * 0.2, x, scarfY + R * 0.34);
     scarfG.addColorStop(0, shade(st.accent, 0.38));
     scarfG.addColorStop(0.55, st.accent);
@@ -906,7 +906,7 @@
         ell(ctx, ex - erx * 0.3, ey - ery * 0.42, erx * 0.42, ery * 0.34, 'rgba(255,255,255,.95)');
         ell(ctx, ex + erx * 0.32, ey + ery * 0.42, erx * 0.2, ery * 0.16, 'rgba(255,255,255,.8)');
       }
-      ctx.strokeStyle = 'rgba(40,28,24,.72)'; ctx.lineWidth = headR * 0.07; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(40,28,24,.55)'; ctx.lineWidth = headR * 0.055; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.arc(ex, ey + erx * 0.15, erx * 1.25, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
     });
 
