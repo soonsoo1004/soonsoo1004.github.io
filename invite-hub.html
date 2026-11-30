@@ -5,7 +5,7 @@
 <meta name="description" content="피클·Muse·vooy·키링·Claude·Manus·Pally 등 AI 10종의 초대 방식과 재고를 한 화면에서. 서비스별 4단계 가입 안내·체크리스트·FAQ를 페이지 이동 없이 모달로 보고 바로 받으세요.">
 <meta name="keywords" content="피클 AI 초대코드, AI 비서 초대장, vooy 초대코드, Muse 초대코드, Manus 크레딧, 무료 AI 초대장, AI 초대코드 나눔, AI 비서 비교, Claude Guest Pass">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#080c18">
 <link rel="canonical" href="https://soonsoo1004.github.io/invite-hub.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI 초대장 허브 — AI 10종 초대코드 재고·가이드">
@@ -17,94 +17,115 @@
 <meta name="twitter:title" content="AI 초대장 허브 — AI 10종 초대코드 모음">
 <meta name="twitter:description" content="AI 10종 공식 사이트·초대 방식·재고를 한 페이지에서. 가이드 모달과 비교표로 바로 확인.">
 <style>
-[hidden]{display:none!important}*{box-sizing:border-box;margin:0}
-html{background:#0b1020;-webkit-text-size-adjust:100%}
-body{font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#eef1fa;background:transparent;min-height:100vh;min-height:100dvh;padding:0 12px calc(28px + env(safe-area-inset-bottom));touch-action:manipulation;position:relative;overflow-x:hidden;max-width:980px;margin:0 auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}
+:root{--bg:#080c18;--ink:#eef2ff;--mut:#a6b1cf;--line:rgba(255,255,255,.12);--blue:#6b8cff;--violet:#b06bff;--mint:#5ce0b4}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);min-height:100vh;min-height:100dvh;padding:0 14px calc(30px + env(safe-area-inset-bottom));touch-action:manipulation;position:relative;overflow-x:hidden;max-width:900px;margin:0 auto;overflow-wrap:anywhere}
 html[lang=ko] body{word-break:keep-all}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 30% at 20% 18%,rgba(80,120,255,.26),transparent),radial-gradient(35% 30% at 82% 68%,rgba(190,80,255,.20),transparent),radial-gradient(30% 25% at 50% 96%,rgba(0,200,170,.15),transparent);animation:d 26s ease-in-out infinite alternate}
-@keyframes d{to{transform:translate3d(4%,3%,0);opacity:.82}}
-header.top{position:sticky;top:0;z-index:20;padding:calc(8px + env(safe-area-inset-top)) 0 6px;background:rgba(11,16,32,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
-.hrow{display:flex;align-items:center;gap:8px}
-.hrow h1{font-size:clamp(15px,4.5vw,19px);letter-spacing:-.03em;flex:1;line-height:1.25}
-.season{display:inline-flex;align-items:center;gap:4px;font-size:calc(clamp(15px,4.5vw,19px) * .92);color:#ffd86b}
-.lang{display:flex;gap:2px;padding:2px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);flex:0 0 auto}
-.lang button{min-height:34px;min-width:40px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#c9d0e6;font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em}
-.lang button[aria-pressed=true]{background:#4f6bff;color:#fff}
-.tag{font-size:12px;color:#aab3cf;margin:4px 0 0;line-height:1.35}
-h2{font-size:15px;letter-spacing:-.02em}
-.sc{margin:14px 0 0}
-.sc>h2{margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.qwrap{position:relative;margin:10px 0 8px}
-.qwrap input{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:#fff;font:inherit;font-size:14px;padding:0 12px}
-.qwrap input::placeholder{color:#8e99b5}
-.f{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px}
-.f button{flex:0 0 auto;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#c9d0e6;font:inherit;font-size:13px;letter-spacing:-.02em;white-space:nowrap}
-.f button[aria-pressed=true]{background:#4f6bff;color:#fff;font-weight:700;border-color:#8fa2ff}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;background:radial-gradient(42% 32% at 18% 12%,rgba(84,124,255,.30),transparent),radial-gradient(38% 32% at 84% 62%,rgba(188,84,255,.22),transparent),radial-gradient(34% 26% at 46% 98%,rgba(0,208,178,.16),transparent);animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,3%,0) scale(1.06);opacity:.85}}
 button,a{-webkit-tap-highlight-color:rgba(143,162,255,.25)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd86b;outline-offset:2px}
-.hero{display:grid;gap:8px;grid-template-columns:1fr;margin:10px 0 0}
-@media(min-width:560px){.hero{grid-template-columns:1.35fr 1fr}}
-.hero a{min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;background:linear-gradient(135deg,#4f6bff,#a24fff);color:#fff;text-decoration:none;font-size:14px;font-weight:800;text-align:center;padding:0 10px}
-.hero a.sec{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);font-weight:600;font-size:13px}
-.flow{margin:8px 0 0;font-size:12.5px;color:#a9b3cf}
-.xb{margin:12px 0 0;padding:13px;border-radius:16px;background:rgba(255,255,255,.065);border:1px solid rgba(143,162,255,.42)}
-.xb h2{margin-bottom:6px}
-.xsub{font-size:12px;color:#a9b3cf;margin-bottom:9px}
-.tabs{display:flex;gap:6px;margin-bottom:10px}
-.tabs button{flex:1;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#c9d0e6;font:inherit;font-weight:700;font-size:13.5px}
-.tabs button[aria-selected=true]{background:#4f6bff;color:#fff;border-color:#8fa2ff}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chips button{min-height:42px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#dfe4f5;font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:5px;max-width:100%}
-.chips button[aria-pressed=true]{background:#a24fff;color:#fff;border-color:#d3a8ff}
-.left{font-size:11.5px;color:#9aa5c2;background:rgba(255,255,255,.1);border-radius:6px;padding:1px 5px;min-width:18px;text-align:center}
-.chips button[aria-pressed=true] .left{color:#fff;background:rgba(0,0,0,.25)}
-.left.has{color:#0b1020;background:#8ff0c9;font-weight:700}
-.go{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(135deg,#4f6bff,#a24fff);color:#fff;font:inherit;font-size:16px;font-weight:800;padding:0 12px}
-.go:disabled{opacity:.55}
-a.go{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-weight:800}
-.go.ext{background:linear-gradient(135deg,#2bb58a,#1f8a9b)}
-.hint{margin-top:8px;font-size:12.5px;color:#ffd86b}
-.uns{font-size:12px;color:#a9b3cf;margin-top:8px;line-height:1.45}
-.res{margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.28);font-size:14px;word-break:break-all;border:1px solid rgba(255,255,255,.1)}
-.res .rl{font-size:12px;color:#a9b3cf;margin-bottom:4px}
-.res .lk{display:block;margin:2px 0 8px;color:#a8ffdc;font-weight:700;font-size:15px;word-break:break-all}
-.res .tip{font-size:12.5px;color:#ffd86b;line-height:1.45;margin-bottom:8px}
-.res .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
-.res .row a,.res .row button{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:13px;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 6px;text-align:center}
-.res .row .main{background:#2bb58a;border-color:transparent;font-weight:700}
-.res .note{font-size:12px;color:#a9b3cf;margin-top:8px}
-.res a.inl{color:#a8ffdc;font-weight:700;text-decoration:underline;display:inline-flex;align-items:center;min-height:40px}
-.xb label{display:block;font-size:13px;color:#aab3cf;margin:9px 0 4px}
-.xb input,.xb select{width:100%;min-height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.3);color:#fff;font:inherit;padding:0 10px;font-size:14px}
-.note{font-size:12px;color:#a9b3cf;margin-top:8px;line-height:1.5}
-#cnt{font-size:12.5px;color:#aab3cf;margin:12px 0 0}
-.g{display:grid;gap:10px;grid-template-columns:1fr;margin:8px 0 0}
-@media(min-width:600px){.g{grid-template-columns:1fr 1fr}}
-@media(min-width:920px){.g{grid-template-columns:repeat(3,1fr)}}
-.c{padding:12px;border-radius:16px;background:rgba(255,255,255,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid hsla(var(--h),70%,65%,.42);border-top-color:rgba(255,255,255,.3);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 14px hsla(var(--h),70%,60%,.1);display:flex;flex-direction:column;gap:8px}
-.c .r{display:flex;align-items:center;gap:8px}
-.c .r b{flex:1;font-size:15px;letter-spacing:-.02em}
-.i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:hsl(var(--h),55%,40%);font-size:13px;flex:0 0 auto}
-em{font-style:normal;font-size:11px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap;flex:0 0 auto}
-em.ok{background:rgba(124,245,199,.16);color:#a8ffdc}
-.c p{font-size:12.5px;color:#b6bed6;line-height:1.5;flex:1}
-.stk{font-size:11.5px;padding:4px 9px;border-radius:8px;align-self:flex-start;background:rgba(124,245,199,.13);color:#a8ffdc;font-weight:700}
-.stk.zero{background:rgba(255,255,255,.08);color:#9aa5c2;font-weight:600}
-.a{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.b{min-height:44px;padding:0 6px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#fff;text-decoration:none;font-size:13px;font-family:inherit;cursor:pointer}
-.b.main{background:hsl(var(--h),55%,40%);border-color:transparent;font-weight:700}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(0,0,0,.18);margin-top:8px}
-.tw:focus-visible{outline:3px solid #ffd86b;outline-offset:2px}
-#tb{border-collapse:separate;border-spacing:0;width:100%;min-width:780px;font-size:12px}
+
+/* header */
+main{position:relative;z-index:1}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 2px 10px;background:linear-gradient(180deg,rgba(8,12,24,.97) 58%,rgba(8,12,24,.72) 82%,rgba(8,12,24,0));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header.top h1{flex:1;display:flex;align-items:center;gap:6px;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+header.top h1 .tree{font-size:17px;filter:drop-shadow(0 2px 6px rgba(255,200,90,.45))}
+.lang{display:flex;gap:2px;padding:3px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 6px 14px -10px #000;flex:0 0 auto}
+.lang button{min-height:32px;min-width:38px;padding:0 6px;border:0;border-radius:9px;background:transparent;color:#c3cce6;font:inherit;font-size:12px;font-weight:800;letter-spacing:.02em}
+.lang button[aria-pressed=true]{background:linear-gradient(150deg,#5a7bff,#a05cff);color:#fff;box-shadow:0 4px 12px -6px #7b6bff}
+h2{font-size:16.5px;letter-spacing:-.02em;line-height:1.3}
+.csub{font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.5}
+
+/* claim panel — 3D glass slab */
+.claim{position:relative;margin-top:16px;padding:15px 14px 14px;border-radius:24px;background:linear-gradient(165deg,rgba(255,255,255,.17),rgba(255,255,255,.055) 42%,rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.15);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 10px 0 -6px rgba(10,14,30,.75),0 26px 44px -22px rgba(0,0,0,.95);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);transform-style:preserve-3d}
+.claim::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,rgba(128,156,255,.95),rgba(186,116,255,.55) 38%,rgba(92,224,180,.35) 68%,rgba(255,255,255,.05));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;opacity:.85}
+.xmasline{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#ffd98a;background:rgba(255,205,110,.12);border:1px solid rgba(255,205,110,.28);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.claim h2{font-size:18px;font-weight:800}
+.tabs{display:flex;gap:4px;margin:12px 0 2px;padding:3px;border-radius:13px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1)}
+.tabs button{flex:1;min-height:38px;border:0;border-radius:10px;background:transparent;color:#b9c3de;font:inherit;font-size:13px;font-weight:700}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 14px -10px #000}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 13px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));color:#dde4f7;font:inherit;font-size:12.5px;font-weight:700;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 5px 10px -8px #000;transition:transform .16s,box-shadow .16s,background .16s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{border-color:rgba(150,172,255,.95);background:linear-gradient(150deg,#5a7bff,#a05cff);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 10px 20px -10px #7b6bff}
+.chip .n{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.3);color:#c5cfea}
+.chip .n.has{background:rgba(92,224,180,.24);color:#9dffd9}
+.chip .n.zero{background:rgba(255,255,255,.07);color:#8d99b8}
+.cta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;padding:0 12px;border:0;border-radius:16px;font:inherit;font-size:15.5px;font-weight:800;color:#fff;text-decoration:none;text-align:center;background:linear-gradient(140deg,#5a7bff,#9a54ff);box-shadow:0 2px 0 rgba(255,255,255,.35) inset,0 -10px 18px -12px rgba(0,0,0,.9) inset,0 16px 28px -16px rgba(122,92,255,.95);cursor:pointer;transition:transform .14s}
+.cta:active{transform:translateY(1px) scale(.995)}
+.cta[disabled]{opacity:1;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.22);color:#8f9bb8;box-shadow:none;font-size:14px;font-weight:700}
+.cta.ext{background:linear-gradient(140deg,#12a17a,#0f8fa8);box-shadow:0 2px 0 rgba(255,255,255,.32) inset,0 -10px 18px -12px rgba(0,0,0,.85) inset,0 16px 28px -16px rgba(18,180,150,.9)}
+.cres{margin-top:11px;padding:12px;border-radius:16px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.12);box-shadow:0 1px 0 rgba(255,255,255,.1) inset;font-size:14px}
+.cres .rl{font-size:11.5px;color:var(--mut);letter-spacing:.02em}
+.cres .lk{display:block;margin:3px 0 8px;font-size:15px;font-weight:800;color:#a8ffdc;word-break:break-all;line-height:1.35}
+.cres .tip{font-size:12px;color:#ffd98a;line-height:1.5;margin-bottom:9px}
+.cres .rmsg{font-size:13.5px;color:#d6ddf0;line-height:1.5}
+.cres .rmsg.err{color:#ffb9b9}
+.cres .rlink{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:9px;border-radius:12px;background:linear-gradient(140deg,#12a17a,#0f8fa8);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+.rrow{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.rrow a,.rrow button{min-height:45px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:13px;font-weight:700;text-decoration:none;padding:0 6px;text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.18) inset}
+.rrow .main{background:linear-gradient(140deg,#12a17a,#0f8fa8);border-color:transparent}
+.cres .note{font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.5}
+
+/* share form */
+#pgive label{display:block;font-size:12.5px;color:var(--mut);margin:11px 0 4px}
+#pgive input,#pgive select{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.34);color:#fff;font:inherit;font-size:14px;padding:0 11px}
+#pgive .go{margin-top:14px}
+.res{margin-top:11px;padding:12px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.5}
+.res a.inl{color:#a8ffdc;font-weight:700;text-decoration:underline}
+.note{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.5}
+
+/* cards */
+.cards{margin-top:24px}
+.secHead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.live{font-size:11px;font-weight:800;color:#9dffd9;background:rgba(92,224,180,.14);border:1px solid rgba(92,224,180,.3);border-radius:999px;padding:3px 9px}
+.g{display:grid;grid-template-columns:1fr;gap:13px;margin-top:12px;perspective:1000px}
+@media(min-width:620px){.g{grid-template-columns:1fr 1fr}}
+@media(min-width:880px){.g{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;display:flex;flex-direction:column;gap:9px;padding:13px 13px 12px;border-radius:20px;background:linear-gradient(158deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 46%,rgba(255,255,255,.025));border:1px solid hsla(var(--h),75%,70%,.32);box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 -14px 26px -20px hsla(var(--h),95%,65%,.9) inset,0 7px 0 -3px rgba(9,13,27,.9),0 14px 0 -7px rgba(9,13,27,.5),0 26px 34px -20px rgba(0,0,0,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) rotateX(6deg)}to{opacity:1}}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 85% at 12% -18%,hsla(var(--h),100%,78%,.5),transparent 58%);opacity:.6;pointer-events:none}
+.card::after{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);opacity:.5}
+@media(hover:hover){.card:hover{box-shadow:0 1px 0 rgba(255,255,255,.34) inset,0 -14px 26px -18px hsla(var(--h),95%,65%,1) inset,0 9px 0 -3px rgba(9,13,27,.95),0 18px 0 -7px rgba(9,13,27,.55),0 34px 44px -22px rgba(0,0,0,1)}}
+.ctop{display:flex;align-items:center;gap:9px;position:relative;z-index:1;transform:translateZ(18px)}
+.ico{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:11px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(160deg,hsl(var(--h),80%,62%),hsl(var(--h),80%,42%));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -4px 8px -4px rgba(0,0,0,.7) inset,0 8px 14px -8px hsl(var(--h),90%,55%)}
+.cnm{flex:1;min-width:0;line-height:1.2}
+.cnm b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnm small{display:block;font-size:10.5px;color:#93a0c0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:8px;background:rgba(92,224,180,.16);color:#9dffd9;box-shadow:0 1px 0 rgba(255,255,255,.14) inset}
+.stk.zero{background:rgba(255,255,255,.08);color:#9aa6c4}
+.cdesc{position:relative;z-index:1;font-size:12.5px;color:#c2cbe2;line-height:1.5;flex:1;transform:translateZ(10px)}
+.cact{display:grid;grid-template-columns:1fr 1.35fr;gap:7px;position:relative;z-index:1;transform:translateZ(14px)}
+.cact .b{min-height:42px;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#e8ecfb;font:inherit;font-size:12.5px;font-weight:700;text-decoration:none;padding:0 4px;text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.16) inset}
+.cact .b:active{transform:scale(.98)}
+.cact .b.main{background:linear-gradient(150deg,#5a7bff,#9256f0);border-color:transparent;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 10px 18px -12px #7b6bff}
+.cact .b.site{background:rgba(255,255,255,.07);border-color:hsla(var(--h),85%,74%,.45);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 14px -12px hsla(var(--h),90%,60%,.8)}
+
+/* folds */
+details.fold{margin-top:22px;border-radius:16px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.04);box-shadow:0 1px 0 rgba(255,255,255,.1) inset;overflow:hidden}
+details.fold>summary{min-height:50px;display:flex;align-items:center;padding:0 14px;font-size:13.5px;font-weight:800;cursor:pointer;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";margin-left:auto;color:#9fb2ff;font-weight:800}
+details.fold[open]>summary::after{content:"−"}
+details.fold .inner{padding:0 12px 12px}
+details.fold details{border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03);margin-top:8px;overflow:hidden}
+details.fold details summary{min-height:46px;display:flex;align-items:center;padding:0 12px;font-size:12.5px;font-weight:700;cursor:pointer;list-style:none}
+details.fold details summary::-webkit-details-marker{display:none}
+details.fold details summary::after{content:"+";margin-left:auto;color:#9fb2ff;font-weight:800}
+details.fold details[open] summary::after{content:"−"}
+details.fold details p{padding:0 12px 12px;font-size:12.5px;color:#b8c0d6;line-height:1.6}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;background:rgba(0,0,0,.2);margin-top:10px}
+#tb{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:12px}
 #tb thead th{position:sticky;top:0;z-index:2;background:#141d38;color:#c6cee6;font-size:11px;text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.14);white-space:nowrap}
-#tb tbody th,#tb tbody td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;line-height:1.45;color:#cdd4e8}
+#tb tbody th,#tb tbody td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;line-height:1.45;color:#cdd4e8;overflow-wrap:break-word}
 #tb tbody th{position:sticky;left:0;z-index:1;background:#111a33;color:#fff;font-size:12px;white-space:nowrap;font-weight:700}
 #tb tbody tr:last-child th,#tb tbody tr:last-child td{border-bottom:0}
 #tb tbody td.w{min-width:150px}
-#tb tbody th,#tb tbody td{overflow-wrap:break-word}
 @media(max-width:719px){
- .tw{overflow:visible;border:0;background:transparent;border-radius:0}
+ .tw{overflow:visible;background:transparent}
  #tb{min-width:0;width:100%;display:block}
  #tb thead{display:none}
  #tb tbody{display:block}
@@ -117,122 +138,95 @@ em.ok{background:rgba(124,245,199,.16);color:#a8ffdc}
  #tb tbody td .gb{width:100%;min-height:42px}
  .hintswipe{display:none}
 }
-.gb{min-height:36px;padding:0 10px;border-radius:9px;border:1px solid rgba(143,162,255,.5);background:rgba(79,107,255,.18);color:#dfe6ff;font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}
-details{border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);margin-top:8px;overflow:hidden}
-summary{min-height:46px;display:flex;align-items:center;padding:0 12px;font-size:13.5px;font-weight:700;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-left:auto;color:#9fb2ff;font-weight:800}
-details[open] summary::after{content:"−"}
-details p{padding:0 12px 12px;font-size:12.5px;color:#b6bed6;line-height:1.6}
+.gb{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(143,162,255,.5);background:rgba(79,107,255,.18);color:#dfe6ff;font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}
+
+/* footer */
+footer{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);font-size:12px;color:#8f9bb8;line-height:1.7}
+footer .fnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
+footer .fnav a{display:inline-flex;align-items:center;min-height:40px;color:#cfd8f2;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(207,216,242,.35)}
+footer p{margin-top:4px}
+
+/* modal */
 .md{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
-.mbd{position:absolute;inset:0;background:rgba(6,9,20,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.ms{position:relative;width:100%;max-width:560px;max-height:92dvh;display:flex;flex-direction:column;background:#0f1730;border:1px solid rgba(143,162,255,.38);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
-@media(min-width:640px){.md{align-items:center}.ms{border-radius:18px;max-height:88dvh}}
-.mh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1);flex:0 0 auto}
-.mh h2{font-size:15px;flex:1;line-height:1.3}
-.mc{width:44px;height:44px;flex:0 0 auto;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:17px;line-height:1}
-.mbody{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:12px 14px 4px;-webkit-overflow-scrolling:touch}
-.mbody h3{font-size:12.5px;color:#9fb2ff;letter-spacing:.02em;margin:14px 0 6px}
-.mbody .lead{font-size:13.5px;color:#cfd6ea;line-height:1.55}
-.mstk{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:9px;background:rgba(124,245,199,.12);color:#a8ffdc;margin-bottom:8px;font-weight:700}
+body.lock{overflow:hidden}
+.mbd{position:absolute;inset:0;background:rgba(5,8,18,.74);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ms{position:relative;width:100%;max-width:560px;max-height:92dvh;display:flex;flex-direction:column;background:linear-gradient(170deg,#121c38,#0c1428 60%);border:1px solid rgba(143,162,255,.4);border-radius:22px 22px 0 0;box-shadow:0 -12px 50px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.22) inset;animation:up .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(22px);opacity:.6}to{transform:none;opacity:1}}
+@media(min-width:640px){.md{align-items:center}.ms{border-radius:22px;max-height:88dvh}}
+.mh{display:flex;align-items:center;gap:8px;padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.1);flex:0 0 auto}
+.mh h2{font-size:15.5px;flex:1;line-height:1.3}
+.mc{width:44px;height:44px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:17px;line-height:1}
+.mbody{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:12px 14px 6px;-webkit-overflow-scrolling:touch}
+.mbody h3{font-size:12px;color:#9fb2ff;letter-spacing:.03em;margin:15px 0 6px}
+.mbody .lead{font-size:13.5px;color:#d3daf0;line-height:1.55}
+.mtop{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:9px}
+.mstk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:5px 10px;border-radius:9px;background:rgba(92,224,180,.14);color:#9dffd9;font-weight:800}
+.mstk.zero{background:rgba(255,255,255,.08);color:#9aa6c4}
+.mdev{font-size:11.5px;color:#8f9bb8}
 .sp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12.5px;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden}
-.sp th,.sp td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.09);line-height:1.45;overflow-wrap:anywhere;word-break:normal}
-.sp th{width:34%;color:#aab3cf;font-weight:600;background:rgba(255,255,255,.04)}
+.sp th,.sp td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.09);line-height:1.45;overflow-wrap:anywhere}
+.sp th{width:34%;color:#a6b1cf;font-weight:600;background:rgba(255,255,255,.04)}
 .sp tr:last-child th,.sp tr:last-child td{border-bottom:0}
+.sp a{color:#a8ffdc;font-weight:700}
 ol.stp{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:7px}
-ol.stp li{counter-increment:s;position:relative;padding:9px 11px 9px 38px;border-radius:11px;background:rgba(255,255,255,.05);font-size:13px;line-height:1.5;color:#d5dbec}
-ol.stp li::before{content:counter(s);position:absolute;left:9px;top:9px;width:21px;height:21px;border-radius:7px;background:#4f6bff;color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center}
+ol.stp li{counter-increment:s;position:relative;padding:9px 11px 9px 38px;border-radius:12px;background:rgba(255,255,255,.05);font-size:13px;line-height:1.5;color:#d7ddee}
+ol.stp li::before{content:counter(s);position:absolute;left:9px;top:9px;width:21px;height:21px;border-radius:7px;background:linear-gradient(150deg,#5a7bff,#9a54ff);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center}
 ul.chk{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 ul.chk li{position:relative;padding-left:22px;font-size:12.5px;line-height:1.5;color:#c6cee6}
 ul.chk li::before{content:"✓";position:absolute;left:2px;top:0;color:#8ff0c9;font-weight:800}
-.mf{flex:0 0 auto;display:grid;grid-template-columns:1fr;gap:6px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1)}
-.mf a,.mf button{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;font:inherit;font-size:14px;font-weight:800;text-decoration:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;padding:0 10px;text-align:center}
-.mf .main{background:linear-gradient(135deg,#4f6bff,#a24fff);border-color:transparent}
-@media(min-width:480px){.mf{grid-template-columns:1.2fr 1fr}}
-body.lock{overflow:hidden}
-.sn{position:fixed;top:-12px;z-index:3;color:#dbe6ff;pointer-events:none;opacity:.65;animation:fall linear infinite;font-size:12px;user-select:none}
-@keyframes fall{to{transform:translate3d(14px,105vh,0)}}
-.xmas{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 11px;border-radius:13px;background:linear-gradient(120deg,rgba(224,69,63,.18),rgba(31,138,91,.16));border:1px solid rgba(255,216,107,.35);font-size:12.5px;color:#e9eefb;line-height:1.4}
-.xmas>span:last-child{flex:1;min-width:0}
-.xmas .ics{display:flex;align-items:center;gap:2px;flex:0 0 auto}
-.xmas .ics svg{display:block}
-.xmas b{color:#ffd86b;font-weight:800}
-footer.fo{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#9aa5c2;line-height:1.6}
-footer.fo a{color:#9fb2ff;display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
-footer.fo p{margin-top:6px}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}.sn{display:none}.c{transition:none}}
-</style></head><body>
+.mf{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1)}
+.mf a,.mf button{min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:13px;font:inherit;font-size:13.5px;font-weight:800;text-decoration:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;padding:0 8px;text-align:center}
+.mf .main{background:linear-gradient(140deg,#5a7bff,#9a54ff);border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 12px 22px -14px #7b6bff}
 
+/* snow */
+.sn{position:fixed;top:-4vh;z-index:0;color:rgba(226,238,255,.75);pointer-events:none;animation:fall linear infinite;will-change:transform}
+@keyframes fall{to{transform:translate3d(var(--dx,14px),108vh,0) rotate(220deg)}}
+@media(prefers-reduced-motion:reduce){.sn{display:none}.card{animation:none}body::before{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
 <header class="top">
-<div class="hrow">
-<h1><span class="season">🎄</span> <span data-i18n="h1">AI 초대장 허브</span></h1>
+<h1><span class="tree" aria-hidden="true">🎄</span><span data-i18n="h1">AI 초대장 허브</span></h1>
 <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.aria">
 <button type="button" data-lang="ko" aria-pressed="true">KO</button>
 <button type="button" data-lang="en" aria-pressed="false">EN</button>
 <button type="button" data-lang="ja" aria-pressed="false">JA</button>
 </div>
-</div>
-<p class="tag" data-i18n="tag">AI 10종 초대장을 한 화면에서 — 재고 확인, 가이드, 바로 받기</p>
 </header>
-
-<div class="xmas" aria-hidden="true">
-<span class="ics">
-<svg viewBox="0 0 40 48" width="26" height="31"><polygon points="20,3 32,19 26,19 34,31 27,31 36,43 4,43 13,31 6,31 14,19 8,19" fill="#1f8a5b"/><rect x="17" y="43" width="6" height="4" rx="1" fill="#7a4a24"/><circle cx="20" cy="5" r="2.6" fill="#ffd86b"/></svg>
-<svg viewBox="0 0 40 40" width="24" height="24"><circle cx="20" cy="23" r="8.6" fill="#f6c9a8"/><path d="M9 19a11 11 0 0 1 22 0z" fill="#e0453f"/><circle cx="31" cy="15" r="3.2" fill="#fff"/><circle cx="20" cy="12" r="2" fill="#fff"/><circle cx="17" cy="22" r="1.2" fill="#2b2b2b"/><circle cx="23" cy="22" r="1.2" fill="#2b2b2b"/><path d="M15 29h10a5 5 0 0 1-10 0z" fill="#fff"/></svg>
-<svg viewBox="0 0 40 40" width="24" height="24"><path d="M13 13 9 4M13 13l-1-9M27 13l4-9M27 13l1-9" stroke="#a8712f" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="23" rx="9" ry="8" fill="#a8712f"/><ellipse cx="20" cy="29" rx="5" ry="3.6" fill="#e6c39a"/><circle cx="20" cy="28" r="1.5" fill="#d2453f"/><circle cx="16" cy="20" r="1.3" fill="#2b2b2b"/><circle cx="24" cy="20" r="1.3" fill="#2b2b2b"/></svg>
-</span>
-<span data-i18n="xmas">12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요</span>
-</div>
-
-<div class="hero">
-<a href="https://ai-invite-web.vercel.app/ko/" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.ex">교환소 열기</span> →</a>
-<a class="sec" href="https://cafe.naver.com/f-e/cafes/31818824/menus/6" target="_blank" rel="noopener noreferrer" data-i18n="hero.cafe">카페 초대권 게시판</a>
-</div>
-<p class="flow" data-i18n="flow">① 교환함에서 받기 → ② 공식 사이트에서 가입</p>
-
-<div class="qwrap">
-<label class="sr" for="q" data-i18n="search">서비스 이름 검색</label>
-<input id="q" type="search" autocomplete="off" data-i18n-ph="search" placeholder="서비스 이름 검색 (피클, Manus…)">
-</div>
-<div class="f" role="group" aria-label="Filter" id="fbar">
-<button type="button" aria-pressed="true" data-f="all" data-i18n="f.all">전체</button>
-<button type="button" aria-pressed="false" data-f="official" data-i18n="f.official">공식 사이트</button>
-<button type="button" aria-pressed="false" data-f="unk" data-i18n="f.unk">확인 중</button>
-<button type="button" aria-pressed="false" data-f="ko" data-i18n="f.ko">한국어지원</button>
-<button type="button" aria-pressed="false" data-f="stock" id="fstk" data-i18n="f.stock">지금 재고 있음</button>
-</div>
-
-<section class="xb" id="xh" aria-labelledby="xht">
-<h2 id="xht" data-i18n="box.t">초대장 교환함</h2>
-<p class="xsub" data-i18n="box.sub">서비스를 고르면 실시간 재고가 보이고, 받은 초대는 화면에만 한 건씩 표시돼요.</p>
-<div class="tabs" role="tablist">
+<main>
+<section class="claim" aria-labelledby="ct">
+<p class="xmasline"><span aria-hidden="true">🎅</span><span data-i18n="xmas">12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요</span></p>
+<h2 id="ct" data-i18n="claim.t">초대장 바로 받기</h2>
+<p class="csub" data-i18n="claim.sub">서비스를 고르면 실시간 재고를 확인하고 링크나 코드를 바로 받아요.</p>
+<div class="tabs" role="tablist" aria-labelledby="ct">
 <button type="button" role="tab" aria-selected="true" data-t="get" data-i18n="tab.get">초대장 받기</button>
 <button type="button" role="tab" aria-selected="false" data-t="give" data-i18n="tab.give">내 초대장 나누기</button>
 </div>
-<div id="pget">
-<div class="chips" id="chips"></div>
-<button class="go" id="getb" type="button" disabled data-i18n="btn.choose">서비스를 고르세요</button>
-<a class="go ext" id="geta" hidden target="_blank" rel="noopener noreferrer"></a>
-<p class="uns" id="uns" hidden data-i18n="unsup"></p>
-<p class="hint" id="hint" hidden data-i18n="hint.picked"></p>
-<div class="res" id="gres" aria-live="polite" hidden></div>
+<div id="pget" role="tabpanel">
+<div class="chips" id="chips" role="group" aria-label="서비스 선택" data-i18n-aria="chips.aria"></div>
+<div id="ctabox"></div>
+<div class="cres" id="cres" aria-live="polite" hidden></div>
 </div>
-<div id="pgive" hidden>
+<div id="pgive" role="tabpanel" hidden>
 <label for="gs" data-i18n="give.svc">서비스</label><select id="gs"></select>
-<label for="gl" data-i18n="give.link">내 초대 링크 또는 코드</label><input id="gl" placeholder="https://pickle.com/i/..." autocomplete="off" data-i18n-ph="give.linkPh">
+<label for="gl" data-i18n="give.link">내 초대 링크 또는 코드</label><input id="gl" placeholder="https://pickle.com/i/..." autocomplete="off" inputmode="url" data-i18n-ph="give.linkPh">
 <label for="gq" data-i18n="give.quota">나눌 수 있는 인원(정원)</label><input id="gq" type="number" min="1" max="50" value="1" inputmode="numeric">
-<button class="go" id="giveb" type="button" style="margin-top:12px" data-i18n="give.btn">등록하기</button>
+<button class="cta go" id="giveb" type="button" data-i18n="give.btn">등록하기</button>
 <div class="res" id="vres" aria-live="polite" hidden></div>
 <p class="note" data-i18n="give.note">등록한 링크는 받는 사람에게 한 건씩 전달되고 화면에는 재고 숫자만 보여요. 공식 도메인 링크만 받아요.</p>
 </div>
 </section>
 
-<p id="cnt" aria-live="polite">10개 중 10개</p>
-<main class="g" id="g"></main>
-<p class="note" id="none" hidden>조건에 맞는 서비스가 없어요.</p>
+<section class="cards" aria-labelledby="cs">
+<div class="secHead"><h2 id="cs" data-i18n="sec.cards">서비스 둘러보기</h2><span class="live" id="live"></span></div>
+<p class="csub" data-i18n="sec.cardsSub">카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.</p>
+<div class="g" id="g"></div>
+</section>
 
-<section class="sc" aria-labelledby="tt">
-<h2 id="tt" data-i18n="table.t">10개 AI 서비스 초대·레퍼럴 조건 비교표</h2>
+<details class="fold">
+<summary data-i18n="table.t">10개 서비스 조건 비교표</summary>
+<div class="inner">
 <p class="note" data-i18n="table.sub">링크형인지 코드형인지, 언제 어디에 넣는지 먼저 확인하세요.</p>
 <div class="tw" id="tw" tabindex="0" role="region" aria-label="비교표" data-i18n-aria="table.t">
 <table id="tb"><thead><tr>
@@ -245,22 +239,25 @@ footer.fo p{margin-top:6px}
 <th scope="col" data-i18n="th.guide">가이드</th>
 </tr></thead><tbody id="tbb"></tbody></table>
 </div>
-<p class="note hintswipe" data-i18n="table.hint">← 옆으로 밀면 전체 조건이 보여요.</p>
-</section>
+</div>
+</details>
 
-<section class="sc" aria-labelledby="ft">
-<h2 id="ft" data-i18n="foot.t">이용 안내</h2>
+<details class="fold">
+<summary data-i18n="foot.t">이용 안내</summary>
+<div class="inner">
 <details><summary data-i18n="foot.q1">정말 무료인가요?</summary><p data-i18n="foot.a1">네. 받기·나누기·재고 확인 모두 무료입니다. 돈을 받고 초대를 파는 글은 운영 원칙상 받지 않습니다.</p></details>
 <details><summary data-i18n="foot.q2">링크형과 코드형은 무엇이 다른가요?</summary><p data-i18n="foot.a2">링크형은 주소를 열면 초대가 바로 붙습니다. 코드형은 가입 화면이나 설정의 코드 칸에 직접 넣어야 하니, 카드의 가이드에서 서비스별 위치를 확인하세요.</p></details>
 <details><summary data-i18n="foot.q3">만료된 초대를 받으면 어떻게 하나요?</summary><p data-i18n="foot.a3">결과 화면의 만료 신고를 누르면 목록에서 내려갑니다. 재고가 남아 있으면 다른 초대를 이어서 받을 수 있습니다.</p></details>
 <details><summary data-i18n="foot.q4">개발사와 제휴한 사이트인가요?</summary><p data-i18n="foot.a4">아닙니다. 사용자가 남는 초대를 자발적으로 나누는 독립 공간이며, 각 서비스의 상표권과 운영 권한은 해당 개발사에 있습니다.</p></details>
-</section>
+</div>
+</details>
 
-<footer class="fo">
+<footer>
+<div class="fnav"><a href="https://cafe.naver.com/f-e/cafes/31818824/menus/6" data-i18n="hero.cafe">카페 초대권 게시판</a><a href="https://ai-invite-web.vercel.app/ko/" data-i18n="hero.ex">실시간 교환소</a></div>
 <p data-i18n="foot.legend">표시 기준 — 공식 확인: 공식 도메인과 초대 방식이 확인된 서비스 · 확인 중: 미국 계정·결제 정보처럼 조건이 붙어 국내에서 바로 쓸 수 없는지 확인이 더 필요한 서비스.</p>
-<p><a href="https://cafe.naver.com/f-e/cafes/31818824/menus/6" target="_blank" rel="noopener noreferrer" data-i18n="hero.cafe">카페 초대권 게시판</a> · <a href="https://ai-invite-web.vercel.app/ko/" target="_blank" rel="noopener noreferrer" data-i18n="hero.ex">교환소</a></p>
 <p data-i18n="foot.src">조건 확인일 2026-11-30 · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요.</p>
 </footer>
+</main>
 
 <div class="md" id="md" hidden>
 <div class="mbd" data-close="1"></div>
@@ -275,137 +272,117 @@ footer.fo p{margin-top:6px}
 (function(){
 "use strict";
 var API="https://script.google.com/macros/s/AKfycby-O_wIUK17EzTATwPK5UUtzTw-981fOo6JqTVaV6eOXAYdyzwUDtb5anaekjGC_YqC/exec";
-var EXT="https://ai-invite-web.vercel.app/ko/";
+var EXT="https://ai-invite-web.vercel.app/";
 var LANGS=["ko","en","ja"];
 
 /* ---------- interface copy ---------- */
 var UI={
 ko:{ "doc.title":"AI 초대장 허브 — AI 10종 초대코드 재고·가이드 한 화면",
- "doc.desc":"피클·Muse·vooy·키링·Claude·Manus·Pally 등 AI 10종의 초대 방식과 재고를 한 화면에서. 서비스별 4단계 안내·체크리스트·FAQ를 모달로 보고 바로 받으세요.",
- h1:"AI 초대장 허브", tag:"AI 10종 초대장을 한 화면에서 — 재고 확인, 가이드, 바로 받기",
- xmas:"12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요",
- "hero.ex":"교환소 열기", "hero.cafe":"카페 초대권 게시판", flow:"① 교환함에서 받기 → ② 공식 사이트에서 가입",
- search:"서비스 이름 검색 (피클, Manus…)", "lang.aria":"언어 선택",
- "f.all":"전체", "f.official":"공식 사이트", "f.unk":"확인 중", "f.ko":"한국어지원", "f.stock":"지금 재고 있음",
- "box.t":"초대장 교환함", "box.sub":"서비스를 고르면 실시간 재고가 보이고, 받은 초대는 화면에만 한 건씩 표시돼요.",
- "tab.get":"초대장 받기", "tab.give":"내 초대장 나누기",
- "btn.choose":"서비스를 고르세요", "btn.claim":"{n} 초대장 받기", "btn.external":"교환소에서 받기", "btn.loading":"확인 중…",
- unsup:"이 서비스는 아직 우리 교환함에 연결되지 않았어요. 위 버튼이 외부 교환소로 연결됩니다.",
- "hint.picked":"교환함에서 골랐어요. 초대장 받기를 누르면 배정됩니다.",
- "stk.in":"재고 {n}장", "stk.out":"품절", "stk.na":"교환소",
+ "doc.desc":"피클·Muse·vooy·키링·Claude·Manus·Pally 등 AI 10종의 초대 방식과 재고를 한 화면에서. 서비스별 4단계 가입 안내·체크리스트·FAQ를 모달로 보고 바로 받으세요.",
+ h1:"AI 초대장 허브", xmas:"12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요",
+ "claim.t":"초대장 바로 받기", "claim.sub":"서비스를 고르면 실시간 재고를 확인하고 링크나 코드를 바로 받아요.",
+ "tab.get":"초대장 받기", "tab.give":"내 초대장 나누기", "lang.aria":"언어 선택", "chips.aria":"서비스 선택",
+ choose:"서비스를 고르세요", "claim.btn":"{n} 초대장 받기", "claim.ext":"교환소에서 {n} 받기", "claim.loading":"초대장을 찾는 중…",
+ "stk.in":"재고 {n}장", "stk.out":"품절", "stk.na":"교환소", "live.n":"지금 재고 {c}/10",
  "badge.official":"공식 확인", "badge.unk":"확인 중",
- "card.guide":"가이드", "card.site":"공식", "card.get":"받기", "card.ex":"교환소",
- "table.t":"10개 AI 서비스 초대·레퍼럴 조건 비교표", "table.sub":"링크형인지 코드형인지, 언제 어디에 넣는지 먼저 확인하세요.",
- "table.hint":"← 옆으로 밀면 전체 조건이 보여요.",
- "th.svc":"서비스", "th.dev":"개발사", "th.form":"초대 방식", "th.when":"입력 시점·조건", "th.region":"지역·계정", "th.benefit":"혜택", "th.guide":"가이드",
- "read.guide":"가이드 읽기", "m.guide":"가이드", "m.spec":"초대장 기본 사양", "m.steps":"4단계 가입 안내",
- "m.checks":"가입 전 체크리스트", "m.faq":"자주 묻는 질문", "m.close":"닫기", "m.cta":"이 서비스 초대장 받기",
- "m.ex":"교환소에서 받기", "m.site":"공식 사이트 열기",
- "l.dev":"개발사", "l.form":"초대 형태", "l.when":"등록·입력 시점", "l.region":"계정·지역 조건", "l.benefit":"초대 혜택", "l.domain":"공식 도메인", "l.stock":"지금 재고",
- "res.link":"{n} 초대 링크", "res.code":"{n} 초대 코드", "res.dom":"주소창 도메인이 공식 사이트인지 확인한 뒤 가입하세요.",
+ "card.guide":"가이드", "card.site":"공식 바로가기",
+ "sec.cards":"서비스 둘러보기", "sec.cardsSub":"카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.",
+ "res.link":"{n} 초대 링크", "res.code":"{n} 초대 코드", "res.dom":"주소창이 공식 도메인인지 확인한 뒤 가입하세요.",
  "res.incode":"가입 화면의 코드 칸에 이 값을 넣으세요.", "res.tip":"가입 위치 — {t}",
- "act.open":"바로 열기", "act.official":"공식 사이트", "act.copy":"복사", "act.copied":"복사했어요", "act.copyfail":"복사가 안 됐어요. 길게 눌러 복사하세요.",
+ "act.open":"바로 열기", "act.official":"공식 사이트", "act.copy":"복사", "act.copied":"복사했어요", "act.copyfail":"길게 눌러 복사하세요",
  "act.report":"만료 신고", "act.reported":"신고했어요", "act.reportfail":"신고를 못 했어요",
- "err.load":"불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.", "err.nostock":"지금 남은 초대장이 없어요.",
- "err.nostockLink":"교환소에서 받기 →", count:"{n}개 중 {c}개", none:"조건에 맞는 서비스가 없어요.", "loading.stock":"재고를 불러오는 중…",
+ "err.load":"불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.", "err.nostock":"지금 우리 교환함에는 남은 초대장이 없어요.",
+ "err.exLink":"교환소에서 {n} 받기 →",
  "give.svc":"서비스", "give.link":"내 초대 링크 또는 코드", "give.linkPh":"https://pickle.com/i/...", "give.quota":"나눌 수 있는 인원(정원)",
  "give.btn":"등록하기", "give.reg":"등록 중…", "give.ok":"등록됐어요. 바로 교환함에 올라갑니다. 고마워요!",
  "give.dup":"이미 등록된 초대장이에요.", "give.empty":"초대 링크나 코드를 적어 주세요.",
  "give.invalid":"이 서비스는 {rule} 형식만 등록할 수 있어요.", "give.ruleCode":"영문·숫자 코드", "give.ruleLink":"공식 도메인({d}) 주소",
  "give.fail":"등록하지 못했어요. 다시 눌러 주세요.", "give.note":"등록한 링크는 받는 사람에게 한 건씩 전달되고 화면에는 재고 숫자만 보여요. 공식 도메인 링크만 받아요.",
  "give.unsup":"이 서비스는 아직 우리 교환함에 연결되지 않았어요. 외부 교환소에서 나눠 주세요.", "give.ex":"교환소에서 나누기 →",
- "foot.t":"이용 안내",
+ "table.t":"10개 서비스 조건 비교표", "table.sub":"링크형인지 코드형인지, 언제 어디에 넣는지 먼저 확인하세요.",
+ "th.svc":"서비스", "th.dev":"개발사", "th.form":"초대 방식", "th.when":"입력 시점·조건", "th.region":"지역·계정", "th.benefit":"혜택", "th.guide":"가이드",
+ "read.guide":"가이드 읽기", "m.guide":"가이드", "m.spec":"초대장 기본 사양", "m.steps":"4단계 가입 안내",
+ "m.checks":"가입 전 체크리스트", "m.faq":"자주 묻는 질문", "m.close":"닫기", "m.cta":"이 서비스 초대장 받기",
+ "m.site":"공식 사이트", "l.dev":"개발사", "l.form":"초대 형태", "l.when":"등록·입력 시점", "l.region":"계정·지역 조건",
+ "l.benefit":"초대 혜택", "l.domain":"공식 도메인", "l.stock":"지금 재고",
+ "foot.t":"이용 안내", "hero.cafe":"카페 초대권 게시판", "hero.ex":"실시간 교환소",
  "foot.q1":"정말 무료인가요?", "foot.a1":"네. 받기·나누기·재고 확인 모두 무료입니다. 돈을 받고 초대를 파는 글은 운영 원칙상 받지 않습니다.",
  "foot.q2":"링크형과 코드형은 무엇이 다른가요?", "foot.a2":"링크형은 주소를 열면 초대가 바로 붙습니다. 코드형은 가입 화면이나 설정의 코드 칸에 직접 넣어야 하니, 카드의 가이드에서 서비스별 위치를 확인하세요.",
  "foot.q3":"만료된 초대를 받으면 어떻게 하나요?", "foot.a3":"결과 화면의 만료 신고를 누르면 목록에서 내려갑니다. 재고가 남아 있으면 다른 초대를 이어서 받을 수 있습니다.",
  "foot.q4":"개발사와 제휴한 사이트인가요?", "foot.a4":"아닙니다. 사용자가 남는 초대를 자발적으로 나누는 독립 공간이며, 각 서비스의 상표권과 운영 권한은 해당 개발사에 있습니다.",
  "foot.legend":"표시 기준 — 공식 확인: 공식 도메인과 초대 방식이 확인된 서비스 · 확인 중: 미국 계정·결제 정보처럼 조건이 붙어 국내에서 바로 쓸 수 없는지 확인이 더 필요한 서비스.",
- "foot.src":"조건 확인일 2026-11-30 · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요."
-},
+ "foot.src":"조건 확인일 2026-11-30 · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요."},
 en:{ "doc.title":"AI Invite Hub — live stock and guides for 10 AI services",
- "doc.desc":"Invite types, stock and requirements for 10 AI services in one page. Open each service's 4-step guide, checklist and FAQ in a modal, then claim an invite.",
- h1:"AI Invite Hub", tag:"Ten AI invites on one page — check stock, read the guide, claim it",
- xmas:"December season — share the invites you don't need",
- "hero.ex":"Open the exchange", "hero.cafe":"Cafe invite board", flow:"① Claim in the exchange box → ② Sign up on the official site",
- search:"Search a service (Pickle, Manus…)", "lang.aria":"Language",
- "f.all":"All", "f.official":"Official site", "f.unk":"Needs checking", "f.ko":"Korean UI", "f.stock":"In stock now",
- "box.t":"Invite exchange", "box.sub":"Pick a service to see live stock. Each invite you claim is shown only on your screen, one at a time.",
- "tab.get":"Claim an invite", "tab.give":"Share my invite",
- "btn.choose":"Choose a service", "btn.claim":"Get {n} invite", "btn.external":"Open the exchange", "btn.loading":"Checking…",
- unsup:"This service isn't wired to our exchange yet, so the button opens the outside exchange.",
- "hint.picked":"Selected in the exchange box. Press the claim button to receive it.",
- "stk.in":"{n} left", "stk.out":"Sold out", "stk.na":"Exchange",
- "badge.official":"Verified", "badge.unk":"Needs checking",
- "card.guide":"Guide", "card.site":"Site", "card.get":"Get", "card.ex":"Link",
- "table.t":"Invite and referral terms for 10 AI services", "table.sub":"Check whether it is a link or a code, and where the code goes.",
- "table.hint":"← Swipe sideways for every condition.",
- "th.svc":"Service", "th.dev":"Maker", "th.form":"Invite type", "th.when":"Where and when", "th.region":"Region / account", "th.benefit":"Benefit", "th.guide":"Guide",
- "read.guide":"Read guide", "m.guide":"guide", "m.spec":"Invite specs", "m.steps":"Four steps to join",
- "m.checks":"Before you start", "m.faq":"Questions", "m.close":"Close", "m.cta":"Claim this invite",
- "m.ex":"Open the exchange", "m.site":"Open official site",
- "l.dev":"Maker", "l.form":"Invite type", "l.when":"When to enter", "l.region":"Account / region", "l.benefit":"Benefit", "l.domain":"Official domain", "l.stock":"In stock",
+ "doc.desc":"Invite methods and live stock for 10 AI services — Pickle, Muse, vooy, Keyring, Claude, Manus, Pally and more — on one page. Read the four-step guide, checklist and FAQ in a modal, then claim right away.",
+ h1:"AI Invite Hub", xmas:"December — pass on the invites you don't need, Santa style",
+ "claim.t":"Get an invite now", "claim.sub":"Pick a service to see live stock, then take its link or code.",
+ "tab.get":"Get an invite", "tab.give":"Share my invite", "lang.aria":"Language", "chips.aria":"Choose a service",
+ choose:"Choose a service", "claim.btn":"Get a {n} invite", "claim.ext":"Get {n} at the exchange", "claim.loading":"Looking for an invite…",
+ "stk.in":"{n} left", "stk.out":"None left", "stk.na":"Exchange", "live.n":"In stock {c}/10",
+ "badge.official":"Verified", "badge.unk":"Checking",
+ "card.guide":"Guide", "card.site":"Official site",
+ "sec.cards":"Browse services", "sec.cardsSub":"Tap Guide on a card for the invite method, sign-up order and official address in one place.",
  "res.link":"Your {n} invite link", "res.code":"Your {n} invite code", "res.dom":"Check the address bar shows the official domain before signing up.",
  "res.incode":"Paste this into the code field on the sign-up screen.", "res.tip":"Where it goes — {t}",
- "act.open":"Open link", "act.official":"Official site", "act.copy":"Copy", "act.copied":"Copied", "act.copyfail":"Copy failed — press and hold to copy.",
+ "act.open":"Open link", "act.official":"Official site", "act.copy":"Copy", "act.copied":"Copied", "act.copyfail":"Press and hold to copy",
  "act.report":"Report expired", "act.reported":"Reported", "act.reportfail":"Report failed",
- "err.load":"Couldn't load. Please tap again in a moment.", "err.nostock":"No invites are left right now.",
- "err.nostockLink":"Get one at the exchange →", count:"{c} of {n}", none:"No service matches these filters.", "loading.stock":"Loading stock…",
+ "err.load":"Couldn't load it. Please tap again in a moment.", "err.nostock":"Our exchange has no invites left right now.",
+ "err.exLink":"Get {n} at the exchange →",
  "give.svc":"Service", "give.link":"My invite link or code", "give.linkPh":"https://pickle.com/i/...", "give.quota":"How many people",
  "give.btn":"Register", "give.reg":"Registering…", "give.ok":"Registered. It's live in the exchange now — thank you!",
  "give.dup":"That invite is already registered.", "give.empty":"Add an invite link or code first.",
  "give.invalid":"Only {rule} can be registered for this service.", "give.ruleCode":"an alphanumeric code", "give.ruleLink":"a link on {d}",
  "give.fail":"Registration failed. Please tap again.", "give.note":"A registered link goes to one person at a time; only the stock number is public. Official domains only.",
  "give.unsup":"This service isn't wired to our exchange yet. Share it at the outside exchange.", "give.ex":"Share at the exchange →",
- "foot.t":"How this works",
+ "table.t":"Invite terms for 10 services", "table.sub":"Check whether it is a link or a code, and where the code goes.",
+ "th.svc":"Service", "th.dev":"Maker", "th.form":"Invite type", "th.when":"Where and when", "th.region":"Region / account", "th.benefit":"Benefit", "th.guide":"Guide",
+ "read.guide":"Read guide", "m.guide":"guide", "m.spec":"Invite specs", "m.steps":"Four steps to join",
+ "m.checks":"Before you start", "m.faq":"Questions", "m.close":"Close", "m.cta":"Get this invite",
+ "m.site":"Official site", "l.dev":"Maker", "l.form":"Invite type", "l.when":"When to enter", "l.region":"Account / region",
+ "l.benefit":"Benefit", "l.domain":"Official domain", "l.stock":"In stock",
+ "foot.t":"How this works", "hero.cafe":"Cafe invite board", "hero.ex":"Live exchange",
  "foot.q1":"Is it really free?", "foot.a1":"Yes — claiming, sharing and stock checks are free. Posts selling invites are not accepted.",
  "foot.q2":"Link invites versus code invites?", "foot.a2":"A link applies the invite as soon as it opens. A code must be typed into the sign-up screen or settings, so check the card's guide for the exact spot.",
  "foot.q3":"The invite I received has expired.", "foot.a3":"Tap report on the result panel and it drops out of the pool. If stock remains you can claim another one.",
  "foot.q4":"Are you partnered with the makers?", "foot.a4":"No. This is an independent space where people pass on spare invites. Trademarks and service rights belong to each maker.",
- "foot.legend":"Labels — Verified: official domain and invite type confirmed · Needs checking: limited by a US account or payment details, so usability may vary.",
- "foot.src":"Conditions checked 2026-11-30. Policies change — trust the sign-up screen first."
-},
+ "foot.legend":"Labels — Verified: official domain and invite type confirmed · Checking: limited by a US account or payment details, so usability may vary.",
+ "foot.src":"Conditions checked 2026-11-30. Policies change — trust the sign-up screen first."},
 ja:{ "doc.title":"AI招待状ハブ — AI 10種の在庫とガイドを1画面で",
  "doc.desc":"Pickle・Muse・vooy・Keyring・Claude・Manus・Pally などAI 10種の招待方式と在庫を1ページに。4ステップの案内・チェックリスト・FAQをモーダルで確認して、そのまま受け取れます。",
- h1:"AI招待状ハブ", tag:"AI 10種の招待状を1画面で — 在庫確認・ガイド・受け取り",
- xmas:"12月シーズン — 余った招待状はサンタのように分け合いましょう",
- "hero.ex":"交換所を開く", "hero.cafe":"カフェ招待掲示板", flow:"① 交換ボックスで受け取る → ② 公式サイトで登録",
- search:"サービス名で検索（Pickle、Manus…）", "lang.aria":"言語",
- "f.all":"すべて", "f.official":"公式サイト", "f.unk":"確認中", "f.ko":"韓国語対応", "f.stock":"在庫あり",
- "box.t":"招待状の交換ボックス", "box.sub":"サービスを選ぶと在庫が出ます。受け取った招待状は画面に1件ずつだけ表示されます。",
- "tab.get":"招待状を受け取る", "tab.give":"自分の招待状を分ける",
- "btn.choose":"サービスを選んでください", "btn.claim":"{n} の招待状を受け取る", "btn.external":"交換所で受け取る", "btn.loading":"確認中…",
- unsup:"このサービスはまだ当ハブに接続されていないため、ボタンは外部の交換所につながります。",
- "hint.picked":"交換ボックスで選びました。受け取りボタンで割り当てられます。",
- "stk.in":"残り{n}", "stk.out":"品切れ", "stk.na":"交換所",
+ h1:"AI招待状ハブ", xmas:"12月シーズン — 余った招待状はサンタのように分け合いましょう",
+ "claim.t":"招待状をすぐ受け取る", "claim.sub":"サービスを選ぶと在庫が出ます。リンクかコードをその場で受け取れます。",
+ "tab.get":"招待状を受け取る", "tab.give":"自分の招待状を分ける", "lang.aria":"言語", "chips.aria":"サービスの選択",
+ choose:"サービスを選んでください", "claim.btn":"{n} の招待状を受け取る", "claim.ext":"交換所で {n} を受け取る", "claim.loading":"招待状を探しています…",
+ "stk.in":"残り{n}", "stk.out":"品切れ", "stk.na":"交換所", "live.n":"在庫あり {c}/10",
  "badge.official":"公式確認", "badge.unk":"確認中",
- "card.guide":"ガイド", "card.site":"公式", "card.get":"受取", "card.ex":"交換所",
- "table.t":"AI 10種の招待・紹介条件の比較表", "table.sub":"リンク型かコード型か、どこで入力するかを先に確認しましょう。",
- "table.hint":"← 横にスクロールすると全条件が見えます。",
- "th.svc":"サービス", "th.dev":"開発元", "th.form":"招待方式", "th.when":"入力の時期", "th.region":"地域・アカウント", "th.benefit":"特典", "th.guide":"ガイド",
- "read.guide":"ガイドを読む", "m.guide":"ガイド", "m.spec":"招待状の基本仕様", "m.steps":"4ステップの参加案内",
- "m.checks":"始める前のチェック", "m.faq":"よくある質問", "m.close":"閉じる", "m.cta":"この招待状を受け取る",
- "m.ex":"交換所で受け取る", "m.site":"公式サイトを開く",
- "l.dev":"開発元", "l.form":"招待の形", "l.when":"入力のタイミング", "l.region":"アカウント・地域", "l.benefit":"特典", "l.domain":"公式ドメイン", "l.stock":"現在の在庫",
+ "card.guide":"ガイド", "card.site":"公式サイト",
+ "sec.cards":"サービス一覧", "sec.cardsSub":"カードのガイドを押すと、招待方法・登録手順・公式アドレスがまとめて開きます。",
  "res.link":"{n} の招待リンク", "res.code":"{n} の招待コード", "res.dom":"アドレスバーが公式ドメインか確認してから登録してください。",
  "res.incode":"登録画面のコード欄にこの値を入れてください。", "res.tip":"入力場所 — {t}",
- "act.open":"リンクを開く", "act.official":"公式サイト", "act.copy":"コピー", "act.copied":"コピーしました", "act.copyfail":"コピーできません。長押しでコピーしてください。",
+ "act.open":"リンクを開く", "act.official":"公式サイト", "act.copy":"コピー", "act.copied":"コピーしました", "act.copyfail":"長押しでコピーしてください",
  "act.report":"期限切れを報告", "act.reported":"報告しました", "act.reportfail":"報告できませんでした",
- "err.load":"読み込めませんでした。少し後にもう一度押してください。", "err.nostock":"いま残っている招待状はありません。",
- "err.nostockLink":"交換所で受け取る →", count:"{n}件中{c}件", none:"条件に合うサービスがありません。", "loading.stock":"在庫を読み込み中…",
+ "err.load":"読み込めませんでした。少し後にもう一度押してください。", "err.nostock":"いま当交換ボックスに残っている招待状はありません。",
+ "err.exLink":"交換所で {n} を受け取る →",
  "give.svc":"サービス", "give.link":"自分の招待リンクまたはコード", "give.linkPh":"https://pickle.com/i/...", "give.quota":"分けられる人数",
  "give.btn":"登録する", "give.reg":"登録中…", "give.ok":"登録できました。すぐ交換ボックスに並びます。ありがとうございます！",
  "give.dup":"すでに登録済みの招待状です。", "give.empty":"招待リンクかコードを入力してください。",
  "give.invalid":"このサービスは{rule}の形式のみ登録できます。", "give.ruleCode":"英数字のコード", "give.ruleLink":"公式ドメイン（{d}）のリンク",
  "give.fail":"登録できませんでした。もう一度押してください。", "give.note":"登録したリンクは1人に1件ずつ渡り、画面には在庫数だけが出ます。公式ドメインのみ受け付けます。",
  "give.unsup":"このサービスはまだ当ハブに接続されていません。外部の交換所で分けてください。", "give.ex":"交換所で分ける →",
- "foot.t":"ご利用案内",
+ "table.t":"10サービスの条件比較表", "table.sub":"リンク型かコード型か、どこで入力するかを先に確認しましょう。",
+ "th.svc":"サービス", "th.dev":"開発元", "th.form":"招待方式", "th.when":"入力の時期", "th.region":"地域・アカウント", "th.benefit":"特典", "th.guide":"ガイド",
+ "read.guide":"ガイドを読む", "m.guide":"ガイド", "m.spec":"招待状の基本仕様", "m.steps":"4ステップの参加案内",
+ "m.checks":"始める前のチェック", "m.faq":"よくある質問", "m.close":"閉じる", "m.cta":"この招待状を受け取る",
+ "m.site":"公式サイト", "l.dev":"開発元", "l.form":"招待の形", "l.when":"入力のタイミング", "l.region":"アカウント・地域",
+ "l.benefit":"特典", "l.domain":"公式ドメイン", "l.stock":"現在の在庫",
+ "foot.t":"ご利用案内", "hero.cafe":"カフェ招待掲示板", "hero.ex":"リアルタイム交換所",
  "foot.q1":"本当に無料ですか？", "foot.a1":"はい。受け取り・共有・在庫確認はすべて無料です。招待状の売買投稿は受け付けていません。",
  "foot.q2":"リンク型とコード型の違いは？", "foot.a2":"リンク型は開いた時点で適用されます。コード型は登録画面や設定のコード欄に入れる必要があるので、カードのガイドで場所を確認してください。",
  "foot.q3":"期限切れの招待状が届きました。", "foot.a3":"結果画面の報告を押すと一覧から外れます。在庫があれば別の招待状を受け取れます。",
  "foot.q4":"開発元と提携していますか？", "foot.a4":"いいえ。余った招待状を利用者が自発的に分け合う独立の場です。商標と運営権は各開発元にあります。",
  "foot.legend":"表示の基準 — 公式確認：公式ドメインと招待方式を確認済み · 確認中：米国アカウントや支払い情報などの条件があり、国内での利用可否をさらに確認する必要があるサービス。",
- "foot.src":"条件の確認日 2026-11-30 · 各サービスの方針は変わるため、登録画面の案内を優先してください。"
-}};
+ "foot.src":"条件の確認日 2026-11-30 · 各サービスの方針は変わるため、登録画面の案内を優先してください。"}
+};
 
 function m(ko,en,ja){return {ko:ko,en:en,ja:ja}}
 
@@ -873,15 +850,17 @@ var SV=[
 /* ---------- state ---------- */
 var lang=(function(){try{var s=localStorage.getItem("ih_lang");if(s&&UI[s])return s;}catch(e){}
  var n=(navigator.language||"ko").toLowerCase();return n.indexOf("ja")===0?"ja":(n.indexOf("en")===0?"en":"ko")})();
-var flt="all",q="",sel=null,stock=null,modalId=null,last=null,lastFocus=null,tab="get",giveMsg=null,claimMsg=null;
+var sel=null,stock=null,tab="get",modalId=null,last=null,lastFocus=null,giveMsg=null;
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function isUrl(s){return /^https:\/\//i.test(String(s||""))}
 function L(o){if(!o)return "";return typeof o==="string"?o:(o[lang]||o.ko||"")}
 function t(k,v){var s=(UI[lang]&&UI[lang][k])||UI.ko[k]||k;if(v){Object.keys(v).forEach(function(x){s=s.split("{"+x+"}").join(v[x])})}return s}
 function byId(id){for(var i=0;i<SV.length;i++)if(SV[i].id===id)return SV[i];return null}
-function ext(sv){return sv.slug?EXT+sv.slug+"/":EXT}
+function ext(sv){var p=LANG_OK();return sv&&sv.slug?EXT+p+"/"+sv.slug+"/":EXT+p+"/"}
+function LANG_OK(){return lang==="ko"||lang==="en"||lang==="ja"?lang:"ko"}
 function nm(sv){return L(sv.name)}
+function cards(){return SV.filter(function(s){return !s.noCard})}
 
 /* ---------- JSONP ---------- */
 var jn=0;
@@ -917,12 +896,17 @@ function copyText(txt,btn){
  }else{done(copyFallback(txt))}
 }
 
-/** stock badge text for an id */
+/* ---------- stock text ---------- */
 function stockText(sv){
  if(!sv.api)return t("stk.na");
  if(!stock)return "…";
  var n=stock[sv.id]||0;
  return n>0?t("stk.in",{n:n}):t("stk.out");
+}
+function stockClass(sv){
+ if(!sv.api)return " zero";
+ if(!stock)return " zero";
+ return (stock[sv.id]||0)>0?"":" zero";
 }
 function stockShort(sv){
  if(!sv.api)return t("stk.na");
@@ -930,10 +914,13 @@ function stockShort(sv){
  var n=stock[sv.id]||0;
  return n>0?String(n):t("stk.out");
 }
+function liveCount(){
+ var c=0;cards().forEach(function(s){if(s.api&&stock&&(stock[s.id]||0)>0)c++});return c;
+}
 
 /* ---------- static i18n ---------- */
 function applyStatic(){
- var h=document.documentElement;h.lang=lang;
+ document.documentElement.lang=lang;
  document.title=t("doc.title");
  var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",t("doc.desc"));
  var og=document.querySelector('meta[property="og:description"]');if(og)og.setAttribute("content",t("doc.desc"));
@@ -941,61 +928,55 @@ function applyStatic(){
  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph")))});
  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria")))});
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false")});
- var qEl=$("q");if(qEl.value)qEl.value=q;
 }
 
-/* ---------- cards ---------- */
-function cardHTML(s){
- var badge=s.status==="official"?('<em class="ok">'+esc(t("badge.official"))+'</em>'):('<em>'+esc(t("badge.unk"))+'</em>');
- return '<article class="c" data-id="'+s.id+'" data-s="'+s.status+'" data-ko="'+(s.ko?1:0)+'" data-k="'+esc((s.name.ko+" "+s.name.en+" "+s.name.ja+" "+s.dev).toLowerCase())+'" style="--h:'+s.hue+'">'
-  +'<div class="r"><span class="i" aria-hidden="true">'+esc(s.letter)+'</span><b>'+esc(nm(s))+'</b>'+badge+'</div>'
-  +'<p>'+esc(L(s.what))+'</p>'
-  +'<div class="stk'+(s.api&&stock&&(stock[s.id]||0)===0?" zero":"")+'" data-stk="'+s.id+'">'+esc(stockText(s))+'</div>'
-  +'<div class="a">'
-  +'<button class="b" type="button" data-guide="'+s.id+'">'+esc(t("card.guide"))+'</button>'
-  +'<a class="b" href="'+esc(s.site)+'" target="_blank" rel="noopener noreferrer">'+esc(t("card.site"))+'</a>'
-  +(s.api
-    ?'<button class="b main" type="button" data-claim="'+s.id+'">'+esc(t("card.get"))+'</button>'
-    :'<a class="b main" href="'+esc(ext(s))+'">'+esc(t("card.ex"))+'</a>')
-  +'</div></article>';
-}
-function renderCards(){
- var h="";
- SV.forEach(function(s){if(s.noCard)return;h+=cardHTML(s)});
- $("g").innerHTML=h;
- renderStock();applyView();
-}
-function renderStock(){
- document.querySelectorAll("[data-stk]").forEach(function(el){
-  var s=byId(el.getAttribute("data-stk"));if(!s)return;
-  el.textContent=stockText(s);
-  el.classList.toggle("zero",!!(s.api&&stock&&(stock[s.id]||0)===0));
- });
-}
-
-/* ---------- chips / select ---------- */
+/* ---------- chips ---------- */
 function renderChips(){
  var h="";
- SV.forEach(function(s){
-  var n=s.api?(stock?(stock[s.id]||0):"…"):t("stk.na");
-  h+='<button type="button" data-id="'+s.id+'" aria-pressed="'+(sel===s.id)+'">'+esc(nm(s))+'<span class="left'+(s.api&&stock&&(stock[s.id]||0)>0?" has":"")+'">'+esc(String(n))+'</span></button>';
+ cards().forEach(function(s){
+  var n=s.api?(stock?(stock[s.id]||0):""):"";
+  var cls=s.api?((stock&&(stock[s.id]||0)>0)?" has":" zero"):" zero";
+  h+='<button type="button" class="chip" data-id="'+s.id+'" aria-pressed="'+(sel===s.id)+'">'+esc(nm(s))
+   +(s.api?'<span class="n'+cls+'">'+esc(String(n===""?"…":n))+'</span>':'')+'</button>';
  });
  $("chips").innerHTML=h;
 }
 function renderSelect(){
  var v=$("gs").value,h="";
- SV.forEach(function(s){h+='<option value="'+s.id+'">'+esc(nm(s))+(s.api?"":" · "+t("stk.na"))+'</option>'});
+ cards().forEach(function(s){h+='<option value="'+s.id+'">'+esc(nm(s))+(s.api?"":" · "+t("stk.na"))+'</option>'});
  $("gs").innerHTML=h;if(v)$("gs").value=v;
 }
-function markSel(){
- $("chips").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-id")===sel?"true":"false")});
+
+/* ---------- cards ---------- */
+function renderCards(){
+ var h="";
+ cards().forEach(function(s,i){
+  h+='<article class="card" data-id="'+s.id+'" style="--h:'+s.hue+';animation-delay:'+(i*40)+'ms">'
+   +'<div class="ctop"><span class="ico" aria-hidden="true">'+esc(s.letter)+'</span>'
+   +'<div class="cnm"><b>'+esc(nm(s))+'</b><small>'+esc(s.dev)+'</small></div>'
+   +'<span class="stk'+stockClass(s)+'" data-stk="'+s.id+'">'+esc(stockText(s))+'</span></div>'
+   +'<p class="cdesc">'+esc(L(s.what))+'</p>'
+   +'<div class="cact">'
+   +'<button class="b main" type="button" data-guide="'+s.id+'">'+esc(t("card.guide"))+'</button>'
+   +'<a class="b site" href="'+esc(s.site)+'" rel="noopener">'+esc(t("card.site"))+'</a>'
+   +'</div></article>';
+ });
+ $("g").innerHTML=h;
+ var lv=$("live");
+ if(stock)lv.textContent=t("live.n",{c:liveCount()});else lv.textContent="";
+}
+function renderStock(){
+ document.querySelectorAll("[data-stk]").forEach(function(el){
+  var s=byId(el.getAttribute("data-stk"));if(!s)return;
+  el.textContent=stockText(s);
+  el.className="stk"+stockClass(s);
+ });
 }
 
 /* ---------- table ---------- */
 function renderTable(){
  var h="";
- SV.forEach(function(s){
-  if(s.noCard)return;
+ cards().forEach(function(s){
   h+='<tr><th scope="row">'+esc(nm(s))+'</th>'
    +'<td data-l="'+esc(t("th.dev"))+'">'+esc(s.dev)+'</td>'
    +'<td class="w" data-l="'+esc(t("th.form"))+'">'+esc(L(s.form))+'</td>'
@@ -1007,115 +988,72 @@ function renderTable(){
  $("tbb").innerHTML=h;
 }
 
-/* ---------- filter ---------- */
-function applyView(){
- var ql=q.trim().toLowerCase(),c=0,n=0;
- document.querySelectorAll("#g .c").forEach(function(el){
-  n++;
-  var id=el.getAttribute("data-id"),s=byId(id),ok=true;
-  if(flt==="official"&&s.status!=="official")ok=false;
-  else if(flt==="unk"&&s.status==="official")ok=false;
-  else if(flt==="ko"&&!s.ko)ok=false;
-  else if(flt==="stock"&&!(stock&&(stock[s.id]||0)>0))ok=false;
-  if(ok&&ql&&el.getAttribute("data-k").indexOf(ql)<0)ok=false;
-  el.hidden=!ok;if(ok)c++;
- });
- $("cnt").textContent=t("count",{n:n,c:c});
- var none=$("none");
- if(c===0){none.hidden=false;none.textContent=(flt==="stock"&&!stock)?t("loading.stock"):t("none")}
- else none.hidden=true;
- var live=0;if(stock)SV.forEach(function(s){if(s.api&&(stock[s.id]||0)>0)live++});
- $("fstk").textContent=t("f.stock")+(stock?" ("+live+")":"");
+/* ---------- CTA ---------- */
+function renderCTA(){
+ var box=$("ctabox"),sv=sel?byId(sel):null;
+ if(!sv){box.innerHTML='<button class="cta" type="button" disabled>'+esc(t("choose"))+'</button>';return}
+ if(!sv.api){box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(t("claim.ext",{n:nm(sv)}))+' →</a>';return}
+ if(stock&&(stock[sv.id]||0)===0){
+  box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(t("claim.ext",{n:nm(sv)}))+' →</a>';return;
+ }
+ box.innerHTML='<button class="cta" type="button" id="cta">'+esc(t("claim.btn",{n:nm(sv)}))+'</button>';
+ $("cta").onclick=claim;
+}
+function select(id,scroll){
+ var sv=byId(id);if(!sv)return;
+ if(tab!=="get")setTab("get");
+ sel=id;last=null;$("cres").hidden=true;$("cres").innerHTML="";
+ renderChips();renderCTA();
+ if(scroll){try{$("ct").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}
 }
 
-/* ---------- result panel ---------- */
+/* ---------- claim ---------- */
+function mine(id){try{var v=localStorage.getItem("ih_"+id);if(!v)return"";var o=JSON.parse(v);return typeof o==="string"?o:(v.length<=300?v:"")}catch(e){return""}}
+function claim(){
+ if(!sel)return;
+ var sv=byId(sel),r=$("cres");
+ if(!sv||!sv.api)return;
+ r.hidden=false;r.innerHTML='<p class="rmsg">'+esc(t("claim.loading"))+'</p>';
+ api({action:"claim",service:sel,have:mine(sel)||""}).then(function(d){
+  if(!d||!d.ok){r.innerHTML='<p class="rmsg err">'+esc(t("err.load"))+'</p>';return}
+  if(!d.link){
+   r.innerHTML='<p class="rmsg">'+esc(t("err.nostock"))+'</p><a class="rlink" href="'+esc(ext(sv))+'">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>';
+   return;
+  }
+  try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}
+  last={id:sel,val:d.link};renderResult();refresh();
+ }).catch(function(){r.innerHTML='<p class="rmsg err">'+esc(t("err.load"))+'</p>'});
+}
 function renderResult(){
  if(!last)return;
- var sv=byId(last.id),v=last.val,url=isUrl(v),r=$("gres");
+ var sv=byId(last.id),v=last.val,url=isUrl(v),r=$("cres");
  r.hidden=false;
- var btns='';
- if(url)btns+='<a class="main" href="'+esc(v)+'" target="_blank" rel="noopener noreferrer">'+esc(t("act.open"))+'</a>';
- if(sv.site)btns+='<a href="'+esc(sv.site)+'" target="_blank" rel="noopener noreferrer">'+esc(t("act.official"))+'</a>';
+ var btns="";
+ if(url)btns+='<a class="main" href="'+esc(v)+'" rel="noopener">'+esc(t("act.open"))+'</a>';
+ if(sv.site)btns+='<a href="'+esc(sv.site)+'" rel="noopener">'+esc(t("act.official"))+'</a>';
  btns+='<button type="button" data-copy="1">'+esc(t("act.copy"))+'</button>';
  btns+='<button type="button" data-rep="1">'+esc(t("act.report"))+'</button>';
  r.innerHTML='<div class="rl">'+esc(t(url?"res.link":"res.code",{n:nm(sv)}))+'</div>'
   +'<span class="lk">'+esc(v)+'</span>'
   +'<p class="tip">'+esc(t("res.tip",{t:L(sv.when)}))+'</p>'
-  +'<div class="row">'+btns+'</div>'
+  +'<div class="rrow">'+btns+'</div>'
   +'<p class="note">'+esc(url?t("res.dom"):t("res.incode"))+'</p>';
  var cp=r.querySelector("[data-copy]");
  if(cp)cp.onclick=function(){copyText(v,cp)};
  var rp=r.querySelector("[data-rep]");
  if(rp)rp.onclick=function(){
-  rp.disabled=true;rp.textContent=t("btn.loading");
+  rp.disabled=true;rp.textContent=t("claim.loading");
   api({action:"report",service:last.id,link:v}).then(function(d){
-   if(d&&d.ok){try{localStorage.removeItem("ih_"+last.id)}catch(e){}rp.textContent=t("act.reported");refresh()}
+   if(d&&d.ok){try{localStorage.removeItem("ih_"+last.id)}catch(e){}rp.textContent=t("act.reported");rp.disabled=true;refresh()}
    else{rp.disabled=false;rp.textContent=t("act.reportfail")}
   }).catch(function(){rp.disabled=false;rp.textContent=t("act.reportfail")});
  };
 }
 
-/* ---------- picking a service ---------- */
-function btnText(){var s=sel?byId(sel):null;if(!s)return t("btn.choose");return s.api?t("btn.claim",{n:nm(s)}):t("btn.external")}
-function pick(id,scroll){
- var sv=byId(id);if(!sv)return;
- if(tab!=="get")setTab("get");
- sel=id;markSel();
- var b=$("getb"),a=$("geta");
- $("gres").hidden=true;last=null;claimMsg=null;
- $("uns").hidden=!!sv.api;
- $("hint").hidden=!sv.api;
- if(sv.api){
-  b.hidden=false;b.disabled=false;b.className="go";b.textContent=btnText();
-  a.hidden=true;a.removeAttribute("href");
- }else{
-  b.hidden=true;
-  a.hidden=false;a.className="go ext";a.href=ext(sv);a.textContent=t("btn.external");
- }
- if(scroll){
-  $("xh").scrollIntoView({behavior:"smooth",block:"start"});
-  setTimeout(function(){var f=sv.api?b:a;try{f.focus({preventScroll:true})}catch(e){f.focus()}},320);
- }
-}
-function openExternal(sv){
- var a=document.createElement("a");a.href=ext(sv);a.target="_blank";a.rel="noopener noreferrer";
- document.body.appendChild(a);a.click();document.body.removeChild(a);
-}
-function syncGetBtn(){
- var b=$("getb"),a=$("geta"),sv=sel?byId(sel):null;
- if(!sv){b.hidden=false;b.disabled=true;b.className="go";b.textContent=t("btn.choose");a.hidden=true;return}
- if(sv.api){b.hidden=false;b.className="go";b.textContent=btnText();a.hidden=true}
- else{b.hidden=true;a.hidden=false;a.className="go ext";a.href=ext(sv);a.textContent=t("btn.external")}
-}
-
-/* ---------- claim ---------- */
-function mine(id){try{var v=localStorage.getItem("ih_"+id);if(!v)return"";var o=JSON.parse(v);return typeof o==="string"?o:(v.length<=300?v:"")}catch(e){return""}}
-function setClaimMsg(type,id){
- claimMsg={type:type,id:id};
- var r=$("gres"),s=byId(id);
- if(type==="result"){claimMsg=null;renderResult();return}
- r.hidden=false;
- r.innerHTML=esc(t(type==="nostock"?"err.nostock":"err.load"))+' <a class="inl" href="'+ext(s)+'" target="_blank" rel="noopener noreferrer">'+esc(t("err.nostockLink"))+'</a>';
-}
-function claim(){
- if(!sel)return;
- var sv=byId(sel),b=$("getb");
- if(!sv||!sv.api)return;
- b.disabled=true;b.textContent=t("btn.loading");$("hint").hidden=true;
- api({action:"claim",service:sel,have:mine(sel)||""}).then(function(d){
-  if(!d||!d.ok){setClaimMsg("load",sel);return}
-  if(!d.link){setClaimMsg("nostock",sel);return}
-  try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}
-  last={id:sel,val:d.link};claimMsg=null;renderResult();
-  refresh();setTimeout(refresh,1500);
- }).catch(function(){setClaimMsg("load",sel)
- }).then(function(){b.disabled=false;b.textContent=btnText()});
-}
-
-/* ---------- stock ---------- */
+/* ---------- stock refresh ---------- */
 function refresh(){
  return api({action:"stock"}).then(function(d){
-  if(d&&d.ok&&d.stock){stock=d.stock;renderChips();markSel();renderStock();applyView();if(modalId)fillModal()}
+  if(d&&d.ok&&d.stock){stock=d.stock;renderChips();renderCards();renderStock();renderCTA();if(modalId)fillModal()}
   return stock;
  });
 }
@@ -1123,22 +1061,22 @@ function refresh(){
 /* ---------- guide modal ---------- */
 function fillModal(){
  var s=byId(modalId);if(!s)return;
- $("mdt").textContent=esc(nm(s))+" · "+t("m.guide");
- var h='<div class="mstk">'+esc(t("l.stock"))+': '+esc(stockShort(s))+'</div>'
+ $("mdt").textContent=nm(s)+" · "+t("m.guide");
+ var h='<div class="mtop"><span class="mstk'+stockClass(s)+'">'+esc(t("l.stock"))+": "+esc(stockShort(s))+'</span>'
+  +'<span class="mdev">'+esc(s.dev)+'</span></div>'
   +'<p class="lead">'+esc(L(s.what))+'</p>'
   +'<h3>'+esc(t("m.spec"))+'</h3><table class="sp">'
-  +'<tr><th>'+esc(t("l.dev"))+'</th><td>'+esc(s.dev)+'</td></tr>'
   +'<tr><th>'+esc(t("l.form"))+'</th><td>'+esc(L(s.form))+'</td></tr>'
   +'<tr><th>'+esc(t("l.when"))+'</th><td>'+esc(L(s.when))+'</td></tr>'
   +'<tr><th>'+esc(t("l.region"))+'</th><td>'+esc(L(s.region))+'</td></tr>'
   +'<tr><th>'+esc(t("l.benefit"))+'</th><td>'+esc(L(s.benefit))+'</td></tr>'
-  +'<tr><th>'+esc(t("l.domain"))+'</th><td>'+esc(s.d&&s.d.length?s.d[0]:"-")+'</td></tr>'
+  +'<tr><th>'+esc(t("l.domain"))+'</th><td><a href="'+esc(s.site)+'" rel="noopener">'+esc(s.d&&s.d.length?s.d[0]:"-")+'</a></td></tr>'
   +'</table>'
   +'<h3>'+esc(t("m.steps"))+'</h3><ol class="stp">';
- s.steps.forEach(function(x){h+='<li>'+esc(L(x))+'</li>'});
+ s.steps.forEach(function(x){h+="<li>"+esc(L(x))+"</li>"});
  h+='</ol><h3>'+esc(t("m.checks"))+'</h3><ul class="chk">';
- s.checks.forEach(function(x){h+='<li>'+esc(L(x))+'</li>'});
- h+='</ul>';
+ s.checks.forEach(function(x){h+="<li>"+esc(L(x))+"</li>"});
+ h+="</ul>";
  if(s.faq&&s.faq.length){
   h+='<h3>'+esc(t("m.faq"))+'</h3>';
   s.faq.forEach(function(f){h+='<details><summary>'+esc(L(f.q))+'</summary><p>'+esc(L(f.a))+'</p></details>'});
@@ -1148,10 +1086,10 @@ function fillModal(){
  var mf=$("mf");
  if(s.api){
   mf.innerHTML='<button class="main" type="button" data-mcta="'+s.id+'">'+esc(t("m.cta"))+'</button>'
-   +'<a href="'+esc(s.site)+'" target="_blank" rel="noopener noreferrer">'+esc(t("m.site"))+'</a>';
+   +'<a href="'+esc(s.site)+'" rel="noopener">'+esc(t("m.site"))+'</a>';
  }else{
-  mf.innerHTML='<a class="main" href="'+esc(ext(s)) +'" target="_blank" rel="noopener noreferrer">'+esc(t("m.ex"))+'</a>'
-   +'<a href="'+esc(s.site)+'" target="_blank" rel="noopener noreferrer">'+esc(t("m.site"))+'</a>';
+  mf.innerHTML='<a class="main" href="'+esc(ext(s))+'">'+esc(t("claim.ext",{n:nm(s)}))+'</a>'
+   +'<a href="'+esc(s.site)+'" rel="noopener">'+esc(t("m.site"))+'</a>';
  }
  $("mbody").scrollTop=0;
 }
@@ -1166,7 +1104,7 @@ function closeGuide(){
  if($("md").hidden)return;
  $("md").hidden=true;document.body.classList.remove("lock");
  $("mbody").innerHTML="";$("mf").innerHTML="";
- var id=modalId;modalId=null;
+ modalId=null;
  if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true})}catch(e){}}
 }
 
@@ -1177,7 +1115,7 @@ function setTab(v){
  $("pget").hidden=v!=="get";$("pgive").hidden=v==="get";
 }
 
-/* ---------- give ---------- */
+/* ---------- share ---------- */
 function ruleText(sv){
  var parts=[];
  if(sv.code)parts.push(t("give.ruleCode"));
@@ -1200,7 +1138,7 @@ function paintGive(){
  if(!giveMsg){r.hidden=true;r.textContent="";return}
  var type=giveMsg.type,sv=byId(giveMsg.id);r.hidden=false;
  if(type==="unsup"||type==="service"){
-  r.innerHTML=esc(t("give.unsup"))+' <a class="inl" href="'+ext(sv)+'" target="_blank" rel="noopener noreferrer">'+esc(t("give.ex"))+'</a>';return;
+  r.innerHTML=esc(t("give.unsup"))+' <a class="inl" href="'+esc(ext(sv))+'">'+esc(t("give.ex"))+'</a>';return;
  }
  if(type==="invalid"){r.textContent=t("give.invalid",{rule:ruleText(sv)});return}
  r.textContent=t("give."+type);
@@ -1223,69 +1161,65 @@ function give(){
    return;
   }
   if(d.duplicate){setGive("dup",sv.id);return}
-  setGive("ok",sv.id);$("gl").value="";refresh();setTimeout(refresh,1500);
+  setGive("ok",sv.id);$("gl").value="";refresh();
  }).catch(function(){setGive("fail",sv.id)}).then(function(){$("giveb").disabled=false});
 }
 
 /* ---------- snow ---------- */
 function snow(){
  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- var n=14,host=document.body;
+ if(window.matchMedia&&window.matchMedia("(max-width: 719px)").matches){/* still light on mobile */}
+ var n=12,host=document.body;
  for(var i=0;i<n;i++){
   var s=document.createElement("span");
   s.className="sn";s.textContent=i%3?"❄":"✦";
   s.style.left=(Math.random()*100).toFixed(2)+"%";
   s.style.fontSize=(9+Math.random()*7).toFixed(1)+"px";
-  s.style.animationDuration=(11+Math.random()*13).toFixed(1)+"s";
-  s.style.animationDelay=(-Math.random()*20).toFixed(1)+"s";
+  s.style.setProperty("--dx",((Math.random()*60)-30).toFixed(0)+"px");
+  s.style.animationDuration=(12+Math.random()*14).toFixed(1)+"s";
+  s.style.animationDelay=(-Math.random()*22).toFixed(1)+"s";
   s.setAttribute("aria-hidden","true");
   host.appendChild(s);
  }
 }
 
+/* ---------- 3D tilt (fine pointer only) ---------- */
+function tilt(){
+ try{
+  if(!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+ }catch(e){return}
+ document.querySelectorAll(".card").forEach(function(c){
+  c.addEventListener("pointermove",function(e){
+   var r=c.getBoundingClientRect();
+   var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   c.style.setProperty("--ry",(x*9).toFixed(2)+"deg");
+   c.style.setProperty("--rx",(-y*9).toFixed(2)+"deg");
+  });
+  c.addEventListener("pointerleave",function(){c.style.removeProperty("--rx");c.style.removeProperty("--ry")});
+ });
+}
+
 /* ---------- wiring ---------- */
 function boot(){
  applyStatic();
- renderChips();renderSelect();renderCards();renderTable();
- setTab("get");
- $("q").addEventListener("input",function(){
-  q=this.value;
-  if(q.trim()&&flt!=="all"){
-   flt="all";
-   document.querySelectorAll("#fbar button").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-f")==="all"?"true":"false")});
-  }
-  applyView();
- });
- document.querySelectorAll("#fbar button").forEach(function(b){
-  b.onclick=function(){
-   document.querySelectorAll("#fbar button").forEach(function(x){x.setAttribute("aria-pressed","false")});
-   b.setAttribute("aria-pressed","true");flt=b.getAttribute("data-f");applyView();
-  };
- });
- document.querySelectorAll(".tabs button").forEach(function(b){
-  b.onclick=function(){setTab(b.getAttribute("data-t"))};
- });
+ renderChips();renderSelect();renderCards();renderTable();renderCTA();setTab("get");
  $("chips").addEventListener("click",function(e){
   var b=e.target.closest("[data-id]");if(!b)return;
-  pick(b.getAttribute("data-id"),false);
+  select(b.getAttribute("data-id"),false);
  });
- $("getb").onclick=claim;
+ document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){setTab(b.getAttribute("data-t"))}});
  document.querySelectorAll(".lang button").forEach(function(b){
   b.onclick=function(){
-   var v=b.getAttribute("data-lang");
-   if(!UI[v])return;
+   var v=b.getAttribute("data-lang");if(!UI[v])return;
    lang=v;try{localStorage.setItem("ih_lang",v)}catch(e){}
-   applyStatic();renderChips();markSel();renderSelect();renderCards();renderTable();
+   applyStatic();renderChips();renderSelect();renderCards();renderTable();renderCTA();
    if(modalId)fillModal();
-   if(last)renderResult();else if(claimMsg)setClaimMsg(claimMsg.type,claimMsg.id);
+   if(last)renderResult();else if(!$("cres").hidden){}
    paintGive();
-   syncGetBtn();
   };
  });
  $("g").addEventListener("click",function(e){
-  var g=e.target.closest("[data-guide]");if(g){openGuide(g.getAttribute("data-guide"));return}
-  var c=e.target.closest("[data-claim]");
-  if(c){pick(c.getAttribute("data-claim"),true)}
+  var g=e.target.closest("[data-guide]");if(g)openGuide(g.getAttribute("data-guide"));
  });
  $("tbb").addEventListener("click",function(e){
   var g=e.target.closest("[data-guide]");if(g)openGuide(g.getAttribute("data-guide"));
@@ -1293,11 +1227,11 @@ function boot(){
  $("md").addEventListener("click",function(e){
   if(e.target.closest("[data-close]")){closeGuide();return}
   var c=e.target.closest("[data-mcta]");
-  if(c){closeGuide();pick(c.getAttribute("data-mcta"),true)}
+  if(c){var id=c.getAttribute("data-mcta");closeGuide();select(id,true);setTimeout(claim,60)}
  });
  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeGuide()});
  $("giveb").onclick=give;
- snow();
+ snow();tilt();
  refresh().then(function(){if(!stock)setTimeout(refresh,2500)}).catch(function(){setTimeout(refresh,2500)});
 }
 boot();
