@@ -295,16 +295,20 @@
       const resting = a.resting && a.state === 'working';
       const label = resting ? '휴식' : STATE_LABEL[a.state];
       const cls = resting ? STATE_CLASS.idle : STATE_CLASS[a.state];
+      const sub = a.state === 'idle'
+        ? (a.agoMin != null ? '마지막 보고 ' + agoText(a.agoMin) : '보고 없음')
+        : shortTitle(a.short || a.title || '보고 대기', 22);
       const b = document.createElement('button');
       b.className = 'card' + (el.openId === a.id ? ' sel' : '');
       b.type = 'button';
       b.setAttribute('aria-label', a.name + ' 상세 보기');
       b.innerHTML =
-        '<span class="bar" style="background:' + a.color + '"></span>' +
-        '<span class="who"><span class="av" style="background:' + a.color + '"></span>' + a.name +
+        '<span class="av" style="--c:' + a.color + '">' + esc(a.name.slice(0, 1)) + '</span>' +
+        '<span class="tx">' +
+        '<span class="r1"><span class="nm">' + esc(a.name) + '</span>' +
         '<span class="st ' + cls + '">' + label + '</span></span>' +
-        '<span class="tit">' + esc(a.state === 'idle' ? (a.agoMin != null ? '마지막 보고 ' + agoText(a.agoMin) : '보고 없음') : (a.short || '보고 대기')) + '</span>' +
-        '<span class="ago">' + (a.agoMin != null ? agoText(a.agoMin) : '기록 없음') + (resting ? ' · 자리 비움' : '') + '</span>';
+        '<span class="r2">' + esc(sub) + '</span>' +
+        '</span>';
       b.addEventListener('click', () => openSheet(a.id));
       box.appendChild(b);
     });
@@ -370,7 +374,9 @@
     if (lastData) renderCards(lastData);
   }
   function fillSheet(a, d) {
-    $('sheetAv').style.background = a.color;
+    const av = $('sheetAv');
+    av.style.background = a.color;
+    av.textContent = a.name.slice(0, 1);
     $('sheetName').textContent = a.name;
     $('sheetRole').textContent = a.role;
     const stTxt = (a.resting && a.state === 'working' ? '휴식 (60분 이상 무보고)' : STATE_LABEL[a.state]);
@@ -387,6 +393,10 @@
     };
     $('sheetNote').textContent = notes[a.source] || notes.gmail;
   }
+
+  /* ---------- 이벤트·안내 시트 ---------- */
+  function openLog() { $('logsheet').hidden = false; }
+  function closeLog() { $('logsheet').hidden = true; }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -408,7 +418,12 @@
     $('refresh').addEventListener('click', () => load(true));
     $('sheetX').addEventListener('click', closeSheet);
     $('sheetBd').addEventListener('click', closeSheet);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+    if ($('logBtn')) $('logBtn').addEventListener('click', openLog);
+    if ($('logX')) $('logX').addEventListener('click', closeLog);
+    if ($('logBd')) $('logBd').addEventListener('click', closeLog);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeSheet(); closeLog(); }
+    });
     $('updated').title = '불러온 시각';
     load(true);
     timer = setInterval(() => {
