@@ -1084,7 +1084,10 @@ function fillModal(){
  h+='<div style="height:8px"></div>';
  $("mbody").innerHTML=h;
  var mf=$("mf");
- if(s.api){
+ if(s.api&&stock&&(stock[s.id]||0)===0){
+  mf.innerHTML='<a class="main" href="'+esc(ext(s))+'" rel="noopener">'+esc(t("claim.ext",{n:nm(s)}))+' →</a>'
+   +'<a href="'+esc(s.site)+'" rel="noopener">'+esc(t("m.site"))+'</a>';
+ }else if(s.api){
   mf.innerHTML='<button class="main" type="button" data-mcta="'+s.id+'">'+esc(t("m.cta"))+'</button>'
    +'<a href="'+esc(s.site)+'" rel="noopener">'+esc(t("m.site"))+'</a>';
  }else{
