@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40Z0FSENYQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-40Z0FSENYQ');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>무료 도구함 — PDF·사진·번역·생활 사이트 한 화면</title>
+<meta name="description" content="PDF 합치기, 사진 용량 줄이기, 배경 제거, 번역, 정부24·복지로까지 — 회원가입 없이 바로 쓰는 무료 도구 13개를 카테고리별로 한 화면에 모았습니다.">
+<meta name="keywords" content="무료 도구 모음, 사진 용량 줄이기, PDF 합치기, 배경 제거, 무료 번역, 정부24, 복지로, 어카운트인포, 뽀모도로 타이머">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#080c18">
+<link rel="canonical" href="https://soonsoo1004.github.io/tools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무료 도구함 — PDF·사진·번역·생활 사이트 한 화면">
+<meta property="og:description" content="회원가입 없이 바로 쓰는 무료 도구 13개. 공식 사이트로 바로 연결합니다.">
+<meta property="og:url" content="https://soonsoo1004.github.io/tools/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="무료 도구함">
+<meta name="twitter:card" content="summary">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}
+:root{--bg:#080c18;--ink:#eef2ff;--mut:#a6b1cf;--ln:rgba(255,255,255,.13);--blue:#6b8cff;--violet:#b06bff;--mint:#5ce0b4;--amber:#ffce6b}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);min-height:100dvh;padding:0 14px calc(26px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere;word-break:keep-all;position:relative;touch-action:manipulation}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;background:radial-gradient(42% 32% at 18% 10%,rgba(84,124,255,.28),transparent),radial-gradient(38% 30% at 86% 58%,rgba(188,84,255,.20),transparent),radial-gradient(34% 24% at 44% 96%,rgba(0,208,178,.14),transparent)}
+a{-webkit-tap-highlight-color:rgba(143,162,255,.22)}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #ffd86b;outline-offset:2px}
+
+/* header */
+main{position:relative;z-index:1;padding-top:calc(16px + env(safe-area-inset-top))}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header.top h1{flex:1;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
+header.top h1 span{font-size:18px;filter:drop-shadow(0 2px 6px rgba(255,200,90,.4))}
+.home{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:11px;border:1px solid var(--ln);background:rgba(255,255,255,.06);color:#c9d2ea;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.18) inset}
+.sub{font-size:12.5px;color:var(--mut);margin:-8px 0 14px;letter-spacing:-.01em}
+
+/* search + filters */
+.find{position:relative;margin-bottom:10px}
+.find input{width:100%;height:46px;padding:0 14px 0 40px;border-radius:14px;border:1px solid var(--ln);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:16px;box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 10px 20px -18px #000;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .18s,background .18s}
+.find input::placeholder{color:#8e9ab8}
+.find input:focus{border-color:rgba(150,172,255,.8);background:rgba(255,255,255,.1);outline:none}
+.find .mag{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.65;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:#cdd6ee;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.chip[aria-pressed=true]{border-color:rgba(150,172,255,.9);background:linear-gradient(150deg,#5a7bff,#a05cff);color:#fff;box-shadow:0 8px 16px -12px #7b6bff}
+.count{font-size:11.5px;color:#7f8bab;margin:0 2px 10px;letter-spacing:.01em}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.card{position:relative;display:flex;flex-direction:column;gap:2px;min-height:112px;padding:13px 12px 12px;border-radius:20px;text-decoration:none;color:inherit;
+background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 46%,rgba(255,255,255,.02));
+border:1px solid rgba(255,255,255,.13);
+box-shadow:0 1px 0 rgba(255,255,255,.32) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 9px 0 -6px rgba(10,14,30,.7),0 20px 30px -20px rgba(0,0,0,.95);
+backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+transition:transform .18s ease,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);border-color:rgba(150,172,255,.45);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 13px 0 -7px rgba(10,14,30,.7),0 26px 34px -22px rgba(0,0,0,.95)}
+.card:active{transform:translateY(-1px) scale(.992)}
+.card .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:8px;
+background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.16);
+box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 6px 12px -8px #000}
+.card b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.card small{font-size:11.5px;color:var(--mut);line-height:1.35;letter-spacing:-.01em}
+.card[data-cat=ours]{border-color:rgba(139,124,255,.42);background:linear-gradient(160deg,rgba(124,92,255,.26),rgba(124,92,255,.08) 50%,rgba(255,255,255,.02))}
+.card[data-cat=ours] .ico{background:linear-gradient(160deg,rgba(150,130,255,.5),rgba(90,70,200,.25))}
+.card[data-cat=doc] .ico{background:linear-gradient(160deg,rgba(96,150,255,.42),rgba(60,90,190,.2))}
+.card[data-cat=img] .ico{background:linear-gradient(160deg,rgba(255,140,190,.38),rgba(190,80,140,.18))}
+.card[data-cat=life] .ico{background:linear-gradient(160deg,rgba(92,224,180,.36),rgba(30,150,120,.18))}
+.empty{font-size:12.5px;color:#8e9ab8;padding:18px 2px;text-align:center}
+
+/* notes */
+details.tip{margin-top:16px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+details.tip summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:12.5px;font-weight:700;color:#c2cbe4;display:flex;align-items:center;justify-content:space-between}
+details.tip summary::-webkit-details-marker{display:none}
+details.tip summary::after{content:"＋";font-size:13px;color:#8f9bb8}
+details.tip[open] summary::after{content:"－"}
+details.tip .body{padding:0 14px 13px;font-size:12px;color:var(--mut);line-height:1.65}
+details.tip .body p+p{margin-top:5px}
+footer{margin-top:18px;font-size:11px;color:#6e7a99;line-height:1.6}
+footer a{color:#93a0c2;text-decoration:none;border-bottom:1px solid rgba(147,160,194,.35)}
+</style></head>
+<body>
+<main>
+<header class="top">
+<h1><span>🧰</span> 무료 도구함</h1>
+<a class="home" href="../index.html">홈</a>
+</header>
+<p class="sub">회원가입 없이 바로 쓰는 도구 13개</p>
+
+<div class="find">
+<span class="mag" aria-hidden="true">🔍</span>
+<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="도구 이름으로 찾기" aria-label="도구 이름으로 찾기">
+</div>
+
+<div class="chips" role="group" aria-label="분류">
+<button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button>
+<button class="chip" type="button" data-cat="ours" aria-pressed="false">우리 도구</button>
+<button class="chip" type="button" data-cat="doc" aria-pressed="false">문서·번역</button>
+<button class="chip" type="button" data-cat="img" aria-pressed="false">이미지·영상</button>
+<button class="chip" type="button" data-cat="life" aria-pressed="false">생활·공공</button>
+</div>
+<p class="count" id="n" aria-live="polite">13개</p>
+
+<div class="grid" id="g">
+<a class="card" data-cat="ours" data-k="목표 kb 압축기 사진 pdf 용량 줄이기 kb-compress" href="./kb-compress.html">
+<span class="ico" aria-hidden="true">🗜️</span><b>목표 KB 압축기</b><small>내 폰에서 용량 맞춤</small></a>
+
+<a class="card" data-cat="ours" data-k="ai 초대장 허브 초대코드 피클 invite" href="../invite-hub.html">
+<span class="ico" aria-hidden="true">🎟️</span><b>AI 초대장 허브</b><small>AI 초대코드 나눔</small></a>
+
+<a class="card" data-cat="doc" data-k="ilovepdf 아이러브pdf pdf 합치기 나누기 변환" href="https://www.ilovepdf.com/ko">
+<span class="ico" aria-hidden="true">📄</span><b>iLovePDF</b><small>PDF 합치고 나누기</small></a>
+
+<a class="card" data-cat="doc" data-k="deepl 디플 번역 영어 일어" href="https://www.deepl.com/translator">
+<span class="ico" aria-hidden="true">🌐</span><b>DeepL</b><small>문장이 자연스러운 번역</small></a>
+
+<a class="card" data-cat="doc" data-k="파파고 papago 네이버 번역" href="https://papago.naver.com/">
+<span class="ico" aria-hidden="true">🅿️</span><b>파파고</b><small>한국어에 강한 번역</small></a>
+
+<a class="card" data-cat="doc" data-k="tinywow 타이니와우 파일 변환 pdf 도구" href="https://tinywow.com/">
+<span class="ico" aria-hidden="true">🧰</span><b>TinyWow</b><small>파일 변환 200가지</small></a>
+
+<a class="card" data-cat="img" data-k="squoosh 스쿠시 이미지 사진 압축" href="https://squoosh.app/">
+<span class="ico" aria-hidden="true">🖼️</span><b>Squoosh</b><small>사진 용량 줄이기</small></a>
+
+<a class="card" data-cat="img" data-k="remove bg 리무브 배경 제거 지우기" href="https://www.remove.bg/ko">
+<span class="ico" aria-hidden="true">✂️</span><b>remove.bg</b><small>배경 한 번에 지우기</small></a>
+
+<a class="card" data-cat="img" data-k="canva 캔바 디자인 카드뉴스 포스터" href="https://www.canva.com/ko_kr/">
+<span class="ico" aria-hidden="true">🎨</span><b>Canva</b><small>카드뉴스·포스터 만들기</small></a>
+
+<a class="card" data-cat="life" data-k="정부24 gov 민원 서류 발급" href="https://www.gov.kr/">
+<span class="ico" aria-hidden="true">🏛️</span><b>정부24</b><small>민원서류 발급·확인</small></a>
+
+<a class="card" data-cat="life" data-k="복지로 bokjiro 복지 서비스 신청" href="https://www.bokjiro.go.kr/">
+<span class="ico" aria-hidden="true">🤝</span><b>복지로</b><small>복지 신청·자격 확인</small></a>
+
+<a class="card" data-cat="life" data-k="어카운트인포 payinfo 계좌 보험 찾기" href="https://www.payinfo.or.kr/">
+<span class="ico" aria-hidden="true">🏦</span><b>어카운트인포</b><small>잊은 계좌·보험 찾기</small></a>
+
+<a class="card" data-cat="life" data-k="pomofocus 뽀모도로 집중 타이머" href="https://pomofocus.io/">
+<span class="ico" aria-hidden="true">🍅</span><b>Pomofocus</b><small>25분 집중 타이머</small></a>
+</div>
+<p class="empty" id="empty" hidden>조건에 맞는 도구가 없어요.</p>
+
+<details class="tip">
+<summary>쓰기 전 한 줄 안내</summary>
+<div class="body">
+<p>· 사진·PDF는 무료 한도가 있어 큰 파일은 하루 몇 번까지일 수 있어요.</p>
+<p>· 공공 사이트는 본인확인·로그인이 필요하고, 나머지는 대부분 가입 없이 씁니다.</p>
+<p>· 민감한 서류는 각 사이트의 처리 방침을 먼저 확인하고 올리세요.</p>
+</div>
+</details>
+
+<footer>
+<p>공식 사이트로 바로 연결하는 무료 사이트 모음이며, 제휴·공식 운영 사이트가 아닙니다. 상표권은 각 서비스에 있습니다.</p>
+</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var q=document.getElementById("q"),cards=[].slice.call(document.querySelectorAll(".card")),
+chips=[].slice.call(document.querySelectorAll(".chip")),n=document.getElementById("n"),empty=document.getElementById("empty"),cat="all";
+function apply(){
+var t=q.value.trim().toLowerCase(),c=0;
+for(var i=0;i<cards.length;i++){var el=cards[i],ok=(cat==="all"||el.getAttribute("data-cat")===cat)&&(!t||el.getAttribute("data-k").indexOf(t)>-1);el.hidden=!ok;if(ok)c++;}
+n.textContent=c+"개";empty.hidden=c>0;
+}
+for(var i=0;i<chips.length;i++){chips[i].addEventListener("click",function(){
+cat=this.getAttribute("data-cat");
+for(var j=0;j<chips.length;j++)chips[j].setAttribute("aria-pressed",chips[j]===this?"true":"false");
+apply();});}
+q.addEventListener("input",apply);
+})();
+</script>
+</body></html>
