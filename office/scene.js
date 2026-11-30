@@ -937,7 +937,7 @@
 
     /* 안경 */
     if (st.glasses) {
-      ctx.strokeStyle = 'rgba(70,50,38,.55)'; ctx.lineWidth = Math.max(0.8, headR * 0.05);
+      ctx.strokeStyle = 'rgba(80,60,45,.38)'; ctx.lineWidth = Math.max(0.7, headR * 0.045);
       ctx.beginPath(); ctx.arc(x - eo, ey, erx * 1.55, 0, TAU); ctx.stroke();
       ctx.beginPath(); ctx.arc(x + eo, ey, erx * 1.55, 0, TAU); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x - eo + erx * 1.55, ey); ctx.lineTo(x + eo - erx * 1.55, ey); ctx.stroke();
