@@ -101,6 +101,20 @@ tbody th,tbody td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.08)
 tbody th{position:sticky;left:0;z-index:1;background:#111a33;color:#fff;font-size:12px;white-space:nowrap;font-weight:700}
 tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 tbody td.w{min-width:150px}
+tbody th,tbody td{overflow-wrap:break-word}
+@media(max-width:719px){
+ .tw{overflow:visible;border:0;background:transparent;border-radius:0}
+ table{min-width:0;width:100%;display:block}
+ thead{display:none}
+ tbody{display:block}
+ tbody tr{display:block;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.045);margin-bottom:8px;padding:11px 12px}
+ tbody th{position:static;display:block;background:transparent;border:0;padding:0 0 7px;font-size:14.5px}
+ tbody td{display:block;border:0;padding:3px 0;font-size:12.5px}
+ tbody td::before{content:attr(data-l);display:block;font-size:10.5px;color:#8e99b5;margin-bottom:1px}
+ tbody td:last-child{padding-top:9px}
+ tbody td .gb{width:100%;min-height:42px}
+ .hintswipe{display:none}
+}
 .gb{min-height:36px;padding:0 10px;border-radius:9px;border:1px solid rgba(143,162,255,.5);background:rgba(79,107,255,.18);color:#dfe6ff;font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}
 details{border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);margin-top:8px;overflow:hidden}
 summary{min-height:46px;display:flex;align-items:center;padding:0 12px;font-size:13.5px;font-weight:700;cursor:pointer;list-style:none}
@@ -228,7 +242,7 @@ footer.fo p{margin-top:6px}
 <th scope="col" data-i18n="th.guide">가이드</th>
 </tr></thead><tbody id="tbb"></tbody></table>
 </div>
-<p class="note" data-i18n="table.hint">← 옆으로 밀면 전체 조건이 보여요.</p>
+<p class="note hintswipe" data-i18n="table.hint">← 옆으로 밀면 전체 조건이 보여요.</p>
 </section>
 
 <section class="sc" aria-labelledby="ft">
@@ -977,9 +991,13 @@ function renderTable(){
  var h="";
  SV.forEach(function(s){
   if(s.noCard)return;
-  h+='<tr><th scope="row">'+esc(nm(s))+'</th><td>'+esc(s.dev)+'</td><td class="w">'+esc(L(s.form))+'</td>'
-   +'<td class="w">'+esc(L(s.when))+'</td><td class="w">'+esc(L(s.region))+'</td><td class="w">'+esc(L(s.benefit))+'</td>'
-   +'<td><button class="gb" type="button" data-guide="'+s.id+'">'+esc(t("read.guide"))+'</button></td></tr>';
+  h+='<tr><th scope="row">'+esc(nm(s))+'</th>'
+   +'<td data-l="'+esc(t("th.dev"))+'">'+esc(s.dev)+'</td>'
+   +'<td class="w" data-l="'+esc(t("th.form"))+'">'+esc(L(s.form))+'</td>'
+   +'<td class="w" data-l="'+esc(t("th.when"))+'">'+esc(L(s.when))+'</td>'
+   +'<td class="w" data-l="'+esc(t("th.region"))+'">'+esc(L(s.region))+'</td>'
+   +'<td class="w" data-l="'+esc(t("th.benefit"))+'">'+esc(L(s.benefit))+'</td>'
+   +'<td data-l="'+esc(t("th.guide"))+'"><button class="gb" type="button" data-guide="'+s.id+'">'+esc(t("read.guide"))+'</button></td></tr>';
  });
  $("tbb").innerHTML=h;
 }
