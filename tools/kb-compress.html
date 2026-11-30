@@ -505,7 +505,7 @@ function resCard(r,kb){
   var sub=document.createElement("p");sub.className="res-sub";
   var name=r.file.name.replace(/\.[^.]+$/,"")||"photo";
   var ext=kb.ext;
-  var outName=name+"-"+kb.label+"."+ext;
+  var outName=r.keep?r.file.name:(name+"-"+kb.label+"."+ext);
   if(r.keep){
     sub.textContent="원본 "+fmtB(r.file.size)+" · 이미 목표 이하입니다";
   }else{
