@@ -62,6 +62,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .left.has{color:#0b1020;background:#8ff0c9;font-weight:700}
 .go{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(135deg,#4f6bff,#a24fff);color:#fff;font:inherit;font-size:16px;font-weight:800;padding:0 12px}
 .go:disabled{opacity:.55}
+a.go{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-weight:800}
 .go.ext{background:linear-gradient(135deg,#2bb58a,#1f8a9b)}
 .hint{margin-top:8px;font-size:12.5px;color:#ffd86b}
 .uns{font-size:12px;color:#a9b3cf;margin-top:8px;line-height:1.45}
@@ -210,6 +211,7 @@ footer.fo p{margin-top:6px}
 <div id="pget">
 <div class="chips" id="chips"></div>
 <button class="go" id="getb" type="button" disabled data-i18n="btn.choose">서비스를 고르세요</button>
+<a class="go ext" id="geta" hidden target="_blank" rel="noopener noreferrer"></a>
 <p class="uns" id="uns" hidden data-i18n="unsup"></p>
 <p class="hint" id="hint" hidden data-i18n="hint.picked"></p>
 <div class="res" id="gres" aria-live="polite" hidden></div>
@@ -951,7 +953,9 @@ function cardHTML(s){
   +'<div class="a">'
   +'<button class="b" type="button" data-guide="'+s.id+'">'+esc(t("card.guide"))+'</button>'
   +'<a class="b" href="'+esc(s.site)+'" target="_blank" rel="noopener noreferrer">'+esc(t("card.site"))+'</a>'
-  +'<button class="b main" type="button" data-claim="'+s.id+'">'+esc(s.api?t("card.get"):t("card.ex"))+'</button>'
+  +(s.api
+    ?'<button class="b main" type="button" data-claim="'+s.id+'">'+esc(t("card.get"))+'</button>'
+    :'<a class="b main" href="'+esc(ext(s))+'">'+esc(t("card.ex"))+'</a>')
   +'</div></article>';
 }
 function renderCards(){
@@ -1056,19 +1060,31 @@ function pick(id,scroll){
  var sv=byId(id);if(!sv)return;
  if(tab!=="get")setTab("get");
  sel=id;markSel();
- var b=$("getb");
- b.disabled=false;b.className="go"+(sv.api?"":" ext");b.textContent=btnText();
+ var b=$("getb"),a=$("geta");
  $("gres").hidden=true;last=null;claimMsg=null;
  $("uns").hidden=!!sv.api;
- $("hint").hidden=false;
+ $("hint").hidden=!sv.api;
+ if(sv.api){
+  b.hidden=false;b.disabled=false;b.className="go";b.textContent=btnText();
+  a.hidden=true;a.removeAttribute("href");
+ }else{
+  b.hidden=true;
+  a.hidden=false;a.className="go ext";a.href=ext(sv);a.textContent=t("btn.external");
+ }
  if(scroll){
   $("xh").scrollIntoView({behavior:"smooth",block:"start"});
-  setTimeout(function(){try{b.focus({preventScroll:true})}catch(e){b.focus()}},320);
+  setTimeout(function(){var f=sv.api?b:a;try{f.focus({preventScroll:true})}catch(e){f.focus()}},320);
  }
 }
 function openExternal(sv){
  var a=document.createElement("a");a.href=ext(sv);a.target="_blank";a.rel="noopener noreferrer";
  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+function syncGetBtn(){
+ var b=$("getb"),a=$("geta"),sv=sel?byId(sel):null;
+ if(!sv){b.hidden=false;b.disabled=true;b.className="go";b.textContent=t("btn.choose");a.hidden=true;return}
+ if(sv.api){b.hidden=false;b.className="go";b.textContent=btnText();a.hidden=true}
+ else{b.hidden=true;a.hidden=false;a.className="go ext";a.href=ext(sv);a.textContent=t("btn.external")}
 }
 
 /* ---------- claim ---------- */
@@ -1083,7 +1099,7 @@ function setClaimMsg(type,id){
 function claim(){
  if(!sel)return;
  var sv=byId(sel),b=$("getb");
- if(!sv.api){openExternal(sv);return}
+ if(!sv||!sv.api)return;
  b.disabled=true;b.textContent=t("btn.loading");$("hint").hidden=true;
  api({action:"claim",service:sel,have:mine(sel)||""}).then(function(d){
   if(!d||!d.ok){setClaimMsg("load",sel);return}
@@ -1261,13 +1277,13 @@ function boot(){
    if(modalId)fillModal();
    if(last)renderResult();else if(claimMsg)setClaimMsg(claimMsg.type,claimMsg.id);
    paintGive();
-   $("getb").textContent=btnText();
+   syncGetBtn();
   };
  });
  $("g").addEventListener("click",function(e){
   var g=e.target.closest("[data-guide]");if(g){openGuide(g.getAttribute("data-guide"));return}
   var c=e.target.closest("[data-claim]");
-  if(c){var id=c.getAttribute("data-claim"),sv=byId(id);if(!sv)return;if(sv.api)pick(id,true);else openExternal(sv)}
+  if(c){pick(c.getAttribute("data-claim"),true)}
  });
  $("tbb").addEventListener("click",function(e){
   var g=e.target.closest("[data-guide]");if(g)openGuide(g.getAttribute("data-guide"));
