@@ -174,7 +174,8 @@ $("giveb").onclick=function(){
  .then(function(){$("giveb").disabled=false});
 };
 document.querySelectorAll(".tabs button").forEach(function(t){t.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected","false")});t.setAttribute("aria-selected","true");$("pget").hidden=t.dataset.t!="get";$("pgive").hidden=t.dataset.t==="get"}});
-chips();refresh().catch(function(){});
+function boot(n){refresh().catch(function(){if(n>0)setTimeout(function(){boot(n-1)},2500)})}
+chips();boot(2);
 })();
 </script>
 </body></html>
