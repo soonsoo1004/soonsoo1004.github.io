@@ -292,6 +292,9 @@
     const box = $('cards');
     box.innerHTML = '';
     d.agents.forEach((a) => {
+      const resting = a.resting && a.state === 'working';
+      const label = resting ? '휴식' : STATE_LABEL[a.state];
+      const cls = resting ? STATE_CLASS.idle : STATE_CLASS[a.state];
       const b = document.createElement('button');
       b.className = 'card' + (el.openId === a.id ? ' sel' : '');
       b.type = 'button';
@@ -299,9 +302,9 @@
       b.innerHTML =
         '<span class="bar" style="background:' + a.color + '"></span>' +
         '<span class="who"><span class="av" style="background:' + a.color + '"></span>' + a.name +
-        '<span class="st ' + STATE_CLASS[a.state] + '">' + STATE_LABEL[a.state] + '</span></span>' +
+        '<span class="st ' + cls + '">' + label + '</span></span>' +
         '<span class="tit">' + esc(a.state === 'idle' ? (a.agoMin != null ? '마지막 보고 ' + agoText(a.agoMin) : '보고 없음') : (a.short || '보고 대기')) + '</span>' +
-        '<span class="ago">' + (a.agoMin != null ? agoText(a.agoMin) : '기록 없음') + (a.resting && a.state === 'working' ? ' · 휴식' : '') + '</span>';
+        '<span class="ago">' + (a.agoMin != null ? agoText(a.agoMin) : '기록 없음') + (resting ? ' · 자리 비움' : '') + '</span>';
       b.addEventListener('click', () => openSheet(a.id));
       box.appendChild(b);
     });
@@ -315,7 +318,9 @@
     });
     if (d.directive && d.directive.title && d.directive.kst) {
       const ts = parseKst(d.directive.kst);
-      items.push({ ts: ts || 0, name: '과장', color: COLOR.linda, title: d.directive.title, state: d.directive.active ? 'active' : 'working' });
+      const linda = d.agents.find((x) => x.id === 'linda');
+      const dup = linda && linda.lastTs && Math.abs(linda.lastTs - (ts || 0)) < 60000;
+      if (!dup) items.push({ ts: ts || 0, name: '과장', color: COLOR.linda, title: d.directive.title, state: d.directive.active ? 'active' : 'working' });
     }
     if (d.error && d.error.active && d.error.title) {
       const ts = parseKst(d.error.kst || '');
@@ -327,10 +332,19 @@
       ul.innerHTML = '<li class="empty">아직 표시할 보고가 없습니다.</li>';
       return;
     }
+    const now = new Date();
+    const todayKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
     items.slice(0, 8).forEach((it) => {
+      let t = '--:--';
+      if (it.ts) {
+        const dt = new Date(it.ts);
+        const key = dt.getFullYear() + '-' + dt.getMonth() + '-' + dt.getDate();
+        const hm = fmtKst(it.ts).slice(-5);
+        t = key === todayKey ? hm : fmtKst(it.ts).slice(0, 5) + ' ' + hm;
+      }
       const li = document.createElement('li');
       li.innerHTML =
-        '<span class="t">' + (it.ts ? fmtKst(it.ts).slice(-5) : '--:--') + '</span>' +
+        '<span class="t">' + t + '</span>' +
         '<span class="nm" style="color:' + it.color + '">' + esc(it.name) + '</span>' +
         '<span class="tt">' + esc(shortTitle(it.title, 54)) + '</span>';
       ul.appendChild(li);
@@ -359,7 +373,7 @@
     $('sheetAv').style.background = a.color;
     $('sheetName').textContent = a.name;
     $('sheetRole').textContent = a.role;
-    const stTxt = STATE_LABEL[a.state] + (a.resting && a.state === 'working' ? ' · 60분+ 무보고로 휴식' : '');
+    const stTxt = (a.resting && a.state === 'working' ? '휴식 (60분 이상 무보고)' : STATE_LABEL[a.state]);
     $('sheetState').innerHTML = '<b style="color:' + a.color + '">' + esc(stTxt) + '</b>';
     $('sheetTitle').textContent = a.title || (a.source === 'routine' ? '08:50 정기 루틴 (지메일 밖)' : '최근 24시간 보고 없음');
     $('sheetTime').textContent = (a.lastKst || '–') + (a.agoMin != null ? '  (' + agoText(a.agoMin) + ')' : '');
