@@ -6,14 +6,15 @@
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzUz27fE2oYcAy9bdznpx9RwoJfqe2zt19cbwx4-V-8pribZeuiH7Y8omuXwaQdDoyKxQ/exec';
   const AUTO_MS = 60000;
 
-  const ORDER = ['linda', 'vooy', 'cue', 'keyring', 'hark', 'waffi'];
+  const ORDER = ['linda', 'vooy', 'cue', 'keyring', 'hark', 'waffi', 'gemini'];
   const ROLE = {
     linda: '과장 · 총괄',
     vooy: '시장조사 · 기획',
     cue: '영상 · 업로드',
     keyring: '카피 · 제목',
     hark: '코딩 · 검수',
-    waffi: '쇼츠 제작 · 납품'
+    waffi: '쇼츠 제작 · 납품',
+    gemini: '리서치 · 팩트체크 · 대본 초안'
   };
   const MISSION = {
     linda: '업무 분해 · 지시 · 검수 · 취합',
@@ -21,11 +22,26 @@
     cue: '영상 제작 · 업로드 · 설명란',
     keyring: '감성 카피 · 제목 · 태그',
     hark: '웹게임·도구 코딩 · 교차 검수',
-    waffi: '영상 실물 제작 · 08:50 정기 납품'
+    waffi: '영상 실물 제작 · 08:50 정기 납품',
+    gemini: '1차 원문 리서치 · 팩트체크 · 대본 초안 (Tasks 보고)'
   };
   const COLOR = {
     linda: '#2f9e6f', vooy: '#7a63e8', cue: '#e0902f',
-    keyring: '#e0568a', hark: '#3d7fd0', waffi: '#d9a63a'
+    keyring: '#e0568a', hark: '#3d7fd0', waffi: '#d9a63a',
+    gemini: '#6b6cf0'
+  };
+  /* 카드·아바타 배경만 그라데이션 (글자색은 COLOR 사용) */
+  const GRAD = {
+    gemini: 'linear-gradient(135deg,#4f8dfd 0%,#8a5cf6 100%)'
+  };
+  /* 제미나이는 구글 할 일(Tasks)에 보고 → 상태 API가 아직 gemini를 주지 않을 때 최근 보고로 채움 */
+  const SEED = {
+    gemini: {
+      source: 'tasks',
+      lastKst: '11-30 21:17',
+      title: '[제미나이보고] 사진용량 줄이기 훅 2안 · 창문단열 쇼츠 대본 초안',
+      short: '훅 2안 · 창문단열 쇼츠 대본'
+    }
   };
   const STATE_LABEL = { active: '가동 중', working: '작업 중', idle: '휴식', error: '오류' };
   const STATE_CLASS = { active: 's-active', working: 's-working', idle: 's-idle', error: 's-error' };
@@ -79,7 +95,17 @@
     const errOn = !!(raw.error && raw.error.active);
     const agents = ORDER.map((id) => {
       const a = (base.agents || []).find((x) => x.id === id) || {};
-      const lastTs = typeof a.lastTs === 'number' ? a.lastTs : (a.lastKst ? parseKst(a.lastKst) : null);
+      const seed = SEED[id];
+      let lastTs = typeof a.lastTs === 'number' ? a.lastTs : (a.lastKst ? parseKst(a.lastKst) : null);
+      let title = a.title || null;
+      let short = a.short || shortTitle(a.title, 26);
+      let source = a.source || 'gmail';
+      if (!lastTs && seed) {
+        lastTs = parseKst(seed.lastKst);
+        title = seed.title;
+        short = seed.short;
+        source = seed.source;
+      }
       let ago = lastTs ? (now - lastTs) / 60000 : null;
       if (ago != null) ago = Math.max(0, ago);
       let state = a.state || calcState(ago);
@@ -90,17 +116,18 @@
       if (errOn && id === 'hark') state = 'error';
       return {
         id: id,
-        name: a.name || ({ linda: '린다', vooy: '브이', cue: '큐', keyring: '키링', hark: '하크', waffi: '와피' })[id],
+        name: a.name || ({ linda: '린다', vooy: '브이', cue: '큐', keyring: '키링', hark: '하크', waffi: '와피', gemini: '제미나이' })[id],
         role: a.role || ROLE[id],
         color: COLOR[id],
+        grad: GRAD[id] || null,
         state: state,
         resting: resting,
         agoMin: ago,
         lastTs: lastTs,
         lastKst: a.lastKst || (lastTs ? fmtKst(lastTs) : null),
-        title: a.title || null,
-        short: a.short || shortTitle(a.title, 26),
-        source: a.source || 'gmail',
+        title: title,
+        short: short,
+        source: source,
         mission: a.mission || MISSION[id],
         note: a.note || ''
       };
@@ -189,7 +216,8 @@
         mk('cue', 24, '[큐보고] 08:51 지시문 수령 · 업로드 채널 점검', 'active'),
         mk('keyring', 96, '[키링보고] 네일샵 릴스 대본 5편', 'working'),
         mk('hark', 18, '[하크보고] check.sh 결함 2건 수정 · 28/28 테스트', 'active'),
-        mk('waffi', 101, '08:50 정기 납품 · 국내용 쇼츠 루틴', 'working')
+        mk('waffi', 101, '08:50 정기 납품 · 국내용 쇼츠 루틴', 'working'),
+        mk('gemini', 5, SEED.gemini.title, 'active')
       ]
     };
   }
@@ -231,6 +259,7 @@
   function apply(d) {
     if (!d) return;
     $('nActive').textContent = d.counts.active;
+    if ($('nTotal')) $('nTotal').textContent = d.agents.length;
     $('nReports').textContent = d.counts.reports24h;
     $('updated').textContent = '갱신 ' + d.kst;
     const mode = $('mode');
@@ -296,12 +325,12 @@
       const label = resting ? '휴식' : STATE_LABEL[a.state];
       const cls = resting ? STATE_CLASS.idle : STATE_CLASS[a.state];
       const b = document.createElement('button');
-      b.className = 'card' + (el.openId === a.id ? ' sel' : '');
+      b.className = 'card' + (el.openId === a.id ? ' sel' : '') + (String(a.name).length >= 4 ? ' tight' : '');
       b.type = 'button';
       b.setAttribute('aria-label', a.name + ' 상세 보기');
       b.innerHTML =
-        '<span class="bar" style="background:' + a.color + '"></span>' +
-        '<span class="who"><span class="av" style="background:' + a.color + '"></span>' +
+        '<span class="bar" style="background:' + (a.grad || a.color) + '"></span>' +
+        '<span class="who"><span class="av" style="background:' + (a.grad || a.color) + '"></span>' +
         '<span class="nm">' + esc(a.name) + '</span>' +
         '<span class="st ' + cls + '">' + label + '</span></span>' +
         '<span class="tit">' + esc(a.state === 'idle' ? (a.agoMin != null ? '마지막 보고 ' + agoText(a.agoMin) : '보고 없음') : (a.short || '보고 대기')) + '</span>' +
@@ -371,7 +400,7 @@
     if (lastData) renderCards(lastData);
   }
   function fillSheet(a, d) {
-    $('sheetAv').style.background = a.color;
+    $('sheetAv').style.background = a.grad || a.color;
     $('sheetName').textContent = a.name;
     $('sheetRole').textContent = a.role;
     const stTxt = (a.resting && a.state === 'working' ? '휴식 (60분 이상 무보고)' : STATE_LABEL[a.state]);
@@ -383,6 +412,7 @@
       gmail: '지메일 제목·시각만 읽습니다. 본문·주소는 표시하지 않습니다.',
       directive: '[팀지시] 갱신 시각을 기준으로 한 상태입니다.',
       routine: '클론 대화는 지메일에 없어 08:50 정기 루틴 시각으로 상태를 계산합니다.',
+      tasks: '구글 할 일(Tasks) 보고 제목·시각만 봅니다. 본문은 표시하지 않습니다.',
       none: '최근 24시간 해당 보고 메일이 없습니다.',
       demo: '데모 데이터입니다. 연결되면 실제 보고로 바뀝니다.'
     };
