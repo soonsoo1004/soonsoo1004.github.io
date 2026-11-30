@@ -46,7 +46,8 @@ header.top h1 span{font-size:17px;filter:drop-shadow(0 2px 6px rgba(255,200,90,.
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:#cdd6ee;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
 .chip[aria-pressed=true]{border-color:rgba(150,172,255,.9);background:linear-gradient(150deg,#5a7bff,#a05cff);color:#fff;box-shadow:0 8px 16px -12px #7b6bff}
-.count{font-size:11.5px;color:#7f8bab;margin:0 2px 10px;letter-spacing:.01em}
+.count{font-size:11.5px;color:#7f8bab;margin:0 2px 6px;letter-spacing:.01em}
+.hint{font-size:11px;line-height:1.5;color:#8b97b6;margin:0 2px 10px;letter-spacing:-.01em}
 
 /* 3d glass grid */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -64,6 +65,7 @@ background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));b
 box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 6px 12px -8px #000}
 .card b{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
 .card small{font-size:11.5px;color:var(--mut);line-height:1.35;letter-spacing:-.01em}
+.card em{display:block;margin-top:auto;padding-top:6px;font-style:normal;font-size:10.5px;font-weight:700;color:#8fa4d8;letter-spacing:-.01em;line-height:1.3}
 .card .gh{position:absolute;top:10px;right:10px;font-size:9px;font-weight:800;letter-spacing:.02em;color:#b9c6ea;padding:2px 6px;border-radius:7px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07)}
 .card[data-cat=doc] .ico{background:linear-gradient(160deg,rgba(96,150,255,.42),rgba(60,90,190,.2))}
 .card[data-cat=media] .ico{background:linear-gradient(160deg,rgba(255,140,190,.38),rgba(190,80,140,.18))}
@@ -72,6 +74,8 @@ box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 6px 12px -8px #000}
 .card[data-cat=ai] .ico{background:linear-gradient(160deg,rgba(150,130,255,.5),rgba(90,70,200,.25))}
 .card[data-cat=dev] .ico{background:linear-gradient(160deg,rgba(140,180,255,.4),rgba(70,110,200,.2))}
 .empty{font-size:12.5px;color:#8e9ab8;padding:18px 2px;text-align:center}
+.reset{display:inline-flex;align-items:center;min-height:38px;margin-top:10px;padding:0 14px;border-radius:999px;border:1px solid rgba(150,172,255,.55);background:rgba(120,146,255,.18);color:#e4eaff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.reset:active{background:rgba(120,146,255,.32)}
 
 /* join banners */
 .join{margin-top:18px}
@@ -119,159 +123,160 @@ footer a{color:#93a0c2;text-decoration:none;border-bottom:1px solid rgba(147,160
 <button class="chip" type="button" data-cat="dev" aria-pressed="false">웹·개발</button>
 </div>
 <p class="count" id="n" aria-live="polite">50개</p>
+<p class="hint">카드를 누르면 공식 영문 사이트가 열립니다 · 받는 법은 카드에 한글로 적었어요</p>
 
 <div class="grid" id="g">
 <a class="card" data-cat="doc" data-k="libreoffice 리브레오피스 오피스 문서 워드 엑셀 표 발표 프레젠테이션" href="https://www.libreoffice.org/">
-<span class="ico" aria-hidden="true">📘</span><b>LibreOffice</b><small>문서·표·발표 오피스 한 벌</small></a>
+<span class="ico" aria-hidden="true">📘</span><b>LibreOffice</b><small>워드·엑셀·PPT 대신 쓰는 무료 오피스</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="doc" data-k="onlyoffice 온리오피스 오피스 워드 엑셀 파워포인트 호환" href="https://www.onlyoffice.com/">
-<span class="ico" aria-hidden="true">📝</span><b>ONLYOFFICE</b><small>MS 파일과 호환되는 오피스</small></a>
+<span class="ico" aria-hidden="true">📝</span><b>ONLYOFFICE</b><small>MS 오피스 파일 그대로 열고 저장</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="doc" data-k="stirling pdf 스털링 피디에프 합치기 나누기 편집" href="https://github.com/Stirling-Tools/Stirling-PDF">
-<span class="gh">GitHub</span><span class="ico" aria-hidden="true">📄</span><b>Stirling PDF</b><small>PDF 합치고 나누기</small></a>
+<span class="gh">GitHub</span><span class="ico" aria-hidden="true">📄</span><b>Stirling PDF</b><small>PDF 합치기·나누기·회전·압축</small><em>서버 설치(Docker)</em></a>
 
 <a class="card" data-cat="doc" data-k="pandoc 판독 문서 변환 마크다운 워드 epub" href="https://pandoc.org/">
-<span class="ico" aria-hidden="true">🔄</span><b>Pandoc</b><small>문서 형식 자유 변환</small></a>
+<span class="ico" aria-hidden="true">🔄</span><b>Pandoc</b><small>워드·마크다운·EPUB 서로 바꾸기</small><em>터미널 설치</em></a>
 
 <a class="card" data-cat="doc" data-k="sumatra pdf 수마트라 뷰어 읽기 가벼움" href="https://www.sumatrapdfreader.org/">
-<span class="ico" aria-hidden="true">📖</span><b>SumatraPDF</b><small>가볍고 빠른 PDF 뷰어</small></a>
+<span class="ico" aria-hidden="true">📖</span><b>SumatraPDF</b><small>가볍게 빨리 열리는 PDF 뷰어</small><em>윈도우 전용 · Download</em></a>
 
 <a class="card" data-cat="doc" data-k="zotero 조테로 논문 자료 출처 참고문헌 관리" href="https://www.zotero.org/">
-<span class="ico" aria-hidden="true">📚</span><b>Zotero</b><small>논문·자료 출처 관리</small></a>
+<span class="ico" aria-hidden="true">📚</span><b>Zotero</b><small>논문·자료 출처 자동 정리</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="doc" data-k="typst 티프스트 문서 조판 레이아웃" href="https://typst.app/">
-<span class="ico" aria-hidden="true">✒️</span><b>Typst</b><small>코드로 쓰는 빠른 문서</small></a>
+<span class="ico" aria-hidden="true">✒️</span><b>Typst</b><small>코드로 빠르게 문서 만들기</small><em>웹에서 바로</em></a>
 
 <a class="card" data-cat="doc" data-k="calibre 칼리버 전자책 ebook 변환 정리" href="https://calibre-ebook.com/">
-<span class="ico" aria-hidden="true">📕</span><b>Calibre</b><small>전자책 정리·형식 변환</small></a>
+<span class="ico" aria-hidden="true">📕</span><b>Calibre</b><small>전자책 정리·형식 변환·전송</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="gimp 김프 이미지 사진 편집 포토샵" href="https://www.gimp.org/">
-<span class="ico" aria-hidden="true">🖌️</span><b>GIMP</b><small>포토샵 대신 이미지 편집</small></a>
+<span class="ico" aria-hidden="true">🖌️</span><b>GIMP</b><small>포토샵 대신 쓰는 사진 편집</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="inkscape 잉크스케이프 벡터 로고 svg 그리기" href="https://inkscape.org/">
-<span class="ico" aria-hidden="true">✏️</span><b>Inkscape</b><small>벡터·로고 그리기</small></a>
+<span class="ico" aria-hidden="true">✏️</span><b>Inkscape</b><small>로고·벡터 그림(SVG) 그리기</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="krita 크리타 그림 일러스트 드로잉 태블릿" href="https://krita.org/">
-<span class="ico" aria-hidden="true">🎨</span><b>Krita</b><small>그림·일러스트 작업</small></a>
+<span class="ico" aria-hidden="true">🎨</span><b>Krita</b><small>그림·일러스트 그리기</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="blender 블렌더 3d 애니메이션 모델링 렌더링" href="https://github.com/blender/blender">
-<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🧊</span><b>Blender</b><small>3D·애니메이션 제작</small></a>
+<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🧊</span><b>Blender</b><small>3D 모델링·애니메이션 제작</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="darktable 다크테이블 사진 보정 raw 현상" href="https://www.darktable.org/">
-<span class="ico" aria-hidden="true">🌗</span><b>darktable</b><small>사진 보정·RAW 현상</small></a>
+<span class="ico" aria-hidden="true">🌗</span><b>darktable</b><small>사진 RAW 보정·현상</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="shotcut 숏컷 영상 편집 자르기 컷" href="https://shotcut.org/">
-<span class="ico" aria-hidden="true">🎬</span><b>Shotcut</b><small>무료 영상 편집</small></a>
+<span class="ico" aria-hidden="true">🎬</span><b>Shotcut</b><small>영상 자르고 붙이는 편집</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="handbrake 핸드브레이크 영상 용량 변환 인코딩 mp4" href="https://handbrake.fr/">
-<span class="ico" aria-hidden="true">🗜️</span><b>HandBrake</b><small>영상 용량·형식 변환</small></a>
+<span class="ico" aria-hidden="true">🗜️</span><b>HandBrake</b><small>영상 용량 줄이고 MP4 변환</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="obs studio 방송 녹화 화면 캡처 스트리밍" href="https://obsproject.com/">
-<span class="ico" aria-hidden="true">🔴</span><b>OBS Studio</b><small>화면 녹화·방송</small></a>
+<span class="ico" aria-hidden="true">🔴</span><b>OBS Studio</b><small>화면 녹화·인터넷 방송</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="vlc 브이엘씨 동영상 재생 플레이어 자막" href="https://www.videolan.org/vlc/">
-<span class="ico" aria-hidden="true">▶️</span><b>VLC</b><small>거의 모든 영상 재생</small></a>
+<span class="ico" aria-hidden="true">▶️</span><b>VLC</b><small>거의 모든 영상·음악 재생</small><em>PC+폰 · Download</em></a>
 
 <a class="card" data-cat="media" data-k="audacity 오다시티 음성 녹음 소리 편집 오디오" href="https://www.audacityteam.org/">
-<span class="ico" aria-hidden="true">🎙️</span><b>Audacity</b><small>음성 녹음·소리 편집</small></a>
+<span class="ico" aria-hidden="true">🎙️</span><b>Audacity</b><small>음성 녹음·소리 편집</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="files" data-k="syncthing 싱크씽 파일 동기화 백업 기기" href="https://syncthing.net/">
-<span class="ico" aria-hidden="true">🔗</span><b>Syncthing</b><small>내 기기끼리 파일 동기화</small></a>
+<span class="ico" aria-hidden="true">🔗</span><b>Syncthing</b><small>내 폰·PC끼리 파일 자동 맞춤</small><em>PC+폰 · Download</em></a>
 
 <a class="card" data-cat="files" data-k="nextcloud 넥스트클라우드 서버 클라우드 공유" href="https://nextcloud.com/">
-<span class="ico" aria-hidden="true">☁️</span><b>Nextcloud</b><small>내 서버로 쓰는 클라우드</small></a>
+<span class="ico" aria-hidden="true">☁️</span><b>Nextcloud</b><small>내 서버로 쓰는 클라우드</small><em>서버 설치(Docker)</em></a>
 
 <a class="card" data-cat="files" data-k="localsend 로컬센드 파일 전송 와이파이 폰 컴퓨터" href="https://localsend.org/">
-<span class="ico" aria-hidden="true">📲</span><b>LocalSend</b><small>같은 와이파이로 파일 전송</small></a>
+<span class="ico" aria-hidden="true">📲</span><b>LocalSend</b><small>같은 와이파이로 파일 보내기</small><em>PC+폰 · Download</em></a>
 
 <a class="card" data-cat="files" data-k="rustdesk 러스트데스크 원격 데스크톱 접속 제어" href="https://rustdesk.com/">
-<span class="ico" aria-hidden="true">🖥️</span><b>RustDesk</b><small>원격 데스크톱 접속</small></a>
+<span class="ico" aria-hidden="true">🖥️</span><b>RustDesk</b><small>다른 컴퓨터 원격 조종</small><em>PC+폰 · Download</em></a>
 
 <a class="card" data-cat="files" data-k="winscp 윈에스시피 서버 파일 전송 sftp ftp" href="https://winscp.net/">
-<span class="ico" aria-hidden="true">📤</span><b>WinSCP</b><small>서버로 파일 올리고 받기</small></a>
+<span class="ico" aria-hidden="true">📤</span><b>WinSCP</b><small>서버에 파일 올리고 받기</small><em>윈도우 전용 · Download</em></a>
 
 <a class="card" data-cat="files" data-k="filezilla 파일질라 ftp 서버 전송" href="https://filezilla-project.org/">
-<span class="ico" aria-hidden="true">📡</span><b>FileZilla</b><small>FTP 파일 전송</small></a>
+<span class="ico" aria-hidden="true">📡</span><b>FileZilla</b><small>FTP로 파일 주고받기</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="files" data-k="7-zip 세븐집 압축 풀기 zip 반디집" href="https://www.7-zip.org/">
-<span class="ico" aria-hidden="true">🗂️</span><b>7-Zip</b><small>압축 풀기·만들기</small></a>
+<span class="ico" aria-hidden="true">🗂️</span><b>7-Zip</b><small>압축 풀기·만들기</small><em>윈도우 전용 · Download</em></a>
 
 <a class="card" data-cat="files" data-k="rclone 알클론 클라우드 복사 이전 동기화" href="https://rclone.org/">
-<span class="ico" aria-hidden="true">🔁</span><b>rclone</b><small>클라우드끼리 파일 복사</small></a>
+<span class="ico" aria-hidden="true">🔁</span><b>rclone</b><small>클라우드끼리 파일 복사·이전</small><em>터미널 설치</em></a>
 
 <a class="card" data-cat="work" data-k="joplin 조플린 메모 노트 할일 동기화" href="https://joplinapp.org/">
-<span class="ico" aria-hidden="true">🗒️</span><b>Joplin</b><small>메모·할 일 한데 모으기</small></a>
+<span class="ico" aria-hidden="true">🗒️</span><b>Joplin</b><small>메모·할 일 폰과 PC에 같이</small><em>PC+폰 · Download</em></a>
 
 <a class="card" data-cat="work" data-k="logseq 로그시크 노트 생각 연결 지식" href="https://logseq.com/">
-<span class="ico" aria-hidden="true">🧠</span><b>Logseq</b><small>생각을 연결하는 노트</small></a>
+<span class="ico" aria-hidden="true">🧠</span><b>Logseq</b><small>생각을 연결하는 노트</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="work" data-k="appflowy 앱플로우 노션 워크스페이스 문서" href="https://appflowy.io/">
-<span class="ico" aria-hidden="true">📋</span><b>AppFlowy</b><small>노션 대신 쓰는 작업 공간</small></a>
+<span class="ico" aria-hidden="true">📋</span><b>AppFlowy</b><small>노션 대신 쓰는 작업 공간</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="work" data-k="super productivity 할일 시간 기록 집중 뽀모도로" href="https://super-productivity.com/">
-<span class="ico" aria-hidden="true">⏱️</span><b>Super Productivity</b><small>할 일·시간 기록</small></a>
+<span class="ico" aria-hidden="true">⏱️</span><b>Super Productivity</b><small>할 일·걸린 시간 기록</small><em>PC+폰 · Download</em></a>
 
 <a class="card" data-cat="work" data-k="thunderbird 썬더버드 메일 일정 캘린더 아웃룩" href="https://www.thunderbird.net/">
-<span class="ico" aria-hidden="true">📧</span><b>Thunderbird</b><small>메일·일정 한 앱에</small></a>
+<span class="ico" aria-hidden="true">📧</span><b>Thunderbird</b><small>메일·일정을 한 앱에</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="work" data-k="keepassxc 키패스 비밀번호 보관 저장 오프라인" href="https://keepassxc.org/">
-<span class="ico" aria-hidden="true">🔐</span><b>KeePassXC</b><small>비밀번호 오프라인 보관</small></a>
+<span class="ico" aria-hidden="true">🔐</span><b>KeePassXC</b><small>비밀번호를 내 PC에만 보관</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="work" data-k="bitwarden 비트워든 비밀번호 관리 공유" href="https://bitwarden.com/">
-<span class="ico" aria-hidden="true">🔑</span><b>Bitwarden</b><small>비밀번호 여러 기기에서</small></a>
+<span class="ico" aria-hidden="true">🔑</span><b>Bitwarden</b><small>비밀번호를 여러 기기에서</small><em>웹+폰 · Download</em></a>
 
 <a class="card" data-cat="work" data-k="anki 앙키 암기 카드 단어 학습" href="https://apps.ankiweb.net/">
-<span class="ico" aria-hidden="true">🃏</span><b>Anki</b><small>암기 카드 반복 학습</small></a>
+<span class="ico" aria-hidden="true">🃏</span><b>Anki</b><small>암기 카드로 반복 학습</small><em>PC+폰 · Download</em></a>
 
 <a class="card" data-cat="work" data-k="drawio 다이어그램 순서도 구성도 마인드맵" href="https://www.drawio.com/">
-<span class="ico" aria-hidden="true">🧩</span><b>diagrams.net</b><small>순서도·구성도 그리기</small></a>
+<span class="ico" aria-hidden="true">🧩</span><b>diagrams.net</b><small>순서도·구성도·마인드맵</small><em>웹에서 바로</em></a>
 
 <a class="card" data-cat="ai" data-k="ollama 올라마 로컬 ai 모델 실행 llama" href="https://ollama.com/">
-<span class="ico" aria-hidden="true">🦙</span><b>Ollama</b><small>내 PC에서 AI 모델 실행</small></a>
+<span class="ico" aria-hidden="true">🦙</span><b>Ollama</b><small>내 PC에서 AI 모델 돌리기</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="ai" data-k="open webui 오픈웹유이 ai 채팅 화면 챗봇" href="https://openwebui.com/">
-<span class="ico" aria-hidden="true">💬</span><b>Open WebUI</b><small>내 AI 채팅 화면</small></a>
+<span class="ico" aria-hidden="true">💬</span><b>Open WebUI</b><small>내 AI 채팅 화면 만들기</small><em>서버 설치(Docker)</em></a>
 
 <a class="card" data-cat="ai" data-k="stable diffusion webui 스테이블 디퓨전 이미지 생성 그림" href="https://github.com/AUTOMATIC1111/stable-diffusion-webui">
-<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🖼️</span><b>Stable Diffusion WebUI</b><small>이미지 생성 AI 화면</small></a>
+<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🖼️</span><b>Stable Diffusion WebUI</b><small>이미지 만드는 AI 화면</small><em>설치 안내(README)</em></a>
 
 <a class="card" data-cat="ai" data-k="comfyui 컴피유 노드 이미지 생성 워크플로" href="https://www.comfy.org/">
-<span class="ico" aria-hidden="true">🕸️</span><b>ComfyUI</b><small>노드로 그리는 AI 이미지</small></a>
+<span class="ico" aria-hidden="true">🕸️</span><b>ComfyUI</b><small>노드로 AI 이미지 만들기</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="ai" data-k="whisper 위스퍼 음성 받아쓰기 자막 변환 stt" href="https://github.com/openai/whisper">
-<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🗣️</span><b>Whisper</b><small>음성을 글자로 받아쓰기</small></a>
+<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🗣️</span><b>Whisper</b><small>음성을 글자로 받아쓰기</small><em>터미널 설치</em></a>
 
 <a class="card" data-cat="ai" data-k="tesseract 테서랙트 ocr 글자 추출 스캔" href="https://github.com/tesseract-ocr/tesseract">
-<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🔎</span><b>Tesseract</b><small>사진 속 글자 뽑기</small></a>
+<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🔎</span><b>Tesseract</b><small>사진 속 글자 뽑아내기(OCR)</small><em>터미널 설치</em></a>
 
 <a class="card" data-cat="ai" data-k="n8n 엔에이트엔 자동화 워크플로 업무 반복" href="https://n8n.io/">
-<span class="ico" aria-hidden="true">⚙️</span><b>n8n</b><small>반복 업무 자동화</small></a>
+<span class="ico" aria-hidden="true">⚙️</span><b>n8n</b><small>반복 업무 자동화 만들기</small><em>웹에서 무료 시작</em></a>
 
 <a class="card" data-cat="ai" data-k="dify 디파이 ai 에이전트 앱 챗봇 만들기" href="https://dify.ai/">
-<span class="ico" aria-hidden="true">🤖</span><b>Dify</b><small>AI 에이전트·앱 만들기</small></a>
+<span class="ico" aria-hidden="true">🤖</span><b>Dify</b><small>AI 챗봇·앱 만들기</small><em>웹에서 무료 시작</em></a>
 
 <a class="card" data-cat="dev" data-k="visual studio code 브이에스코드 코드 편집기 프로그래밍" href="https://code.visualstudio.com/">
-<span class="ico" aria-hidden="true">💻</span><b>VS Code</b><small>코드 편집의 표준</small></a>
+<span class="ico" aria-hidden="true">💻</span><b>VS Code</b><small>코드 편집의 표준</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="dev" data-k="notepad++ 노트패드 플러스 텍스트 편집기 메모장" href="https://notepad-plus-plus.org/">
-<span class="ico" aria-hidden="true">🗃️</span><b>Notepad++</b><small>가볍고 강한 텍스트 편집</small></a>
+<span class="ico" aria-hidden="true">🗃️</span><b>Notepad++</b><small>가볍고 강한 글 편집기</small><em>윈도우 전용 · Download</em></a>
 
 <a class="card" data-cat="dev" data-k="ublock origin 유블록 광고 차단 추적 차단" href="https://github.com/gorhill/uBlock">
-<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🛡️</span><b>uBlock Origin</b><small>광고·추적 차단</small></a>
+<span class="gh">GitHub</span><span class="ico" aria-hidden="true">🛡️</span><b>uBlock Origin</b><small>광고·추적 차단</small><em>브라우저 확장</em></a>
 
 <a class="card" data-cat="dev" data-k="git 깃 버전 관리 코드 이력 커밋" href="https://git-scm.com/">
-<span class="ico" aria-hidden="true">🌿</span><b>Git</b><small>코드 변경 이력 관리</small></a>
+<span class="ico" aria-hidden="true">🌿</span><b>Git</b><small>코드 변경 이력 관리</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="dev" data-k="bruno 브루노 api 테스트 클라이언트 postman" href="https://www.usebruno.com/">
-<span class="ico" aria-hidden="true">🧪</span><b>Bruno</b><small>API 주고받기 테스트</small></a>
+<span class="ico" aria-hidden="true">🧪</span><b>Bruno</b><small>API 주고받기 테스트</small><em>PC 설치 · Download</em></a>
 
 <a class="card" data-cat="dev" data-k="rufus 루퍼스 부팅 usb 만들기 윈도우 설치" href="https://rufus.ie/">
-<span class="ico" aria-hidden="true">💾</span><b>Rufus</b><small>부팅 USB 만들기</small></a>
+<span class="ico" aria-hidden="true">💾</span><b>Rufus</b><small>부팅 USB 만들기</small><em>윈도우 전용 · Download</em></a>
 
 <a class="card" data-cat="dev" data-k="wireshark 와이어샤크 네트워크 패킷 분석" href="https://www.wireshark.org/">
-<span class="ico" aria-hidden="true">📶</span><b>Wireshark</b><small>네트워크 흐름 들여다보기</small></a>
+<span class="ico" aria-hidden="true">📶</span><b>Wireshark</b><small>네트워크 흐름 들여다보기</small><em>PC 설치 · Download</em></a>
 </div>
-<p class="empty" id="empty" hidden>조건에 맞는 도구가 없어요.</p>
+<p class="empty" id="empty" hidden>조건에 맞는 도구가 없어요.<br><button class="reset" type="button" id="reset">전체 보기로 돌아가기</button></p>
 
 <section class="join" aria-labelledby="jt">
 <h2 id="jt">함께 쓰는 곳</h2>
@@ -293,6 +298,8 @@ footer a{color:#93a0c2;text-decoration:none;border-bottom:1px solid rgba(147,160
 <p>· 모두 무료로 공개된 오픈소스이고, 사용 조건은 각 프로젝트의 라이선스(예: GPL·MIT·Apache)를 따릅니다. 회사·단체에서 쓸 때는 그 라이선스를 한 번 확인하세요.</p>
 <p>· 설치형 프로그램은 제작사 공식 배포처에서만 받으세요. 검색 광고의 비슷한 이름 사이트는 피하는 게 안전합니다.</p>
 <p>· AI 도구는 그래픽카드·메모리 사양을 탑니다. 사양이 낮으면 웹 버전이나 공식 문서의 최소 사양을 먼저 보세요.</p>
+<p>· 카드가 여는 사이트는 모두 영문입니다. 화면의 <b>Download</b>(내려받기)나 <b>Get started</b> 단어를 찾으면 됩니다. 서버·터미널 도구는 첫 화면의 설치 안내(README)를 따라가세요.</p>
+<p>· 브라우저에 번역 버튼이 보이면 눌러 보세요(크롬: 오른쪽 위 ⋮ → 한국어로 번역). 버튼이 없는 브라우저도 있습니다.</p>
 <p>· 이 페이지는 방문 통계(GA4)만 익명으로 수집합니다.</p>
 </div>
 </details>
@@ -318,6 +325,10 @@ apply();});}
 q.addEventListener("input",function(){
 if(q.value.trim()&&cat!=="all"){cat="all";for(var j=0;j<chips.length;j++)chips[j].setAttribute("aria-pressed",chips[j].getAttribute("data-cat")==="all"?"true":"false");}
 apply();});
+document.getElementById("reset").addEventListener("click",function(){
+q.value="";cat="all";
+for(var j=0;j<chips.length;j++)chips[j].setAttribute("aria-pressed",chips[j].getAttribute("data-cat")==="all"?"true":"false");
+apply();q.focus();});
 })();
 </script>
 </body></html>
