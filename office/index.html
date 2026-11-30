@@ -4,203 +4,196 @@
 <meta charset="utf-8">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-40Z0FSENYQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-40Z0FSENYQ');</script>
+<script>
+window.__officeErrs=[];
+window.addEventListener('error',function(e){try{window.__officeErrs.push(String((e&&e.message)||(e&&e.target&&e.target.src)||'error'));}catch(_){}} ,true);
+window.addEventListener('unhandledrejection',function(e){try{window.__officeErrs.push('rejection:'+String(e&&e.reason));}catch(_){}});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🏰 AI 오피스 — 천장지구 팀 실시간 상태판</title>
-<meta name="description" content="린다 과장과 AI 팀 5명이 지메일 보고 상태에 맞춰 움직이는 마비노기풍 2D 오피스. 제목·시각만 표시하고 본문·주소는 다루지 않습니다.">
-<meta name="theme-color" content="#f4e4c6">
+<title>🎄 AI 오피스 — 천장지구 팀 실시간 상태판</title>
+<meta name="description" content="린다 과장과 AI 팀 5명이 지메일 보고 상태에 맞춰 움직이는 3D 대두 오피스. 제목·시각만 표시하고 본문·주소는 다루지 않습니다.">
+<meta name="theme-color" content="#f8efe1">
 <link rel="icon" href="../favicon.ico">
 <style>
 :root{
-  --wall:#f5e7ca; --wall2:#efd9b4; --wood:#c8844a; --wood2:#a9692f; --wood3:#e0a367;
-  --ink:#4a3524; --ink2:#6f563f; --cream:#fffaf0; --line:#e3c9a3;
-  --green:#2f9e6f; --blue:#3d7fd0; --amber:#e0902f; --gray:#9b968c; --red:#d9534f;
-  --shadow:0 6px 18px rgba(90,60,30,.13);
+  --ink:#3d2f22; --ink2:#7d6a55; --cream:#fffaf1; --line:#ecdcc0;
+  --green:#1f7a55; --blue:#2f6fbf; --amber:#b4761c; --red:#cc4038; --gray:#8d8577;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{height:100%;margin:0;padding:0}
 body{
   font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-  color:var(--ink);
-  background:
-    radial-gradient(1200px 500px at 50% -10%, #fff6e2 0%, rgba(255,246,226,0) 70%),
-    linear-gradient(180deg,#f7ead2 0%,#f2dfbf 60%,#eed6b3 100%);
-  min-height:100vh; -webkit-text-size-adjust:100%;
+  color:var(--ink); background:#f7eddd; overflow:hidden;
+  -webkit-text-size-adjust:100%; overscroll-behavior:none;
 }
-.wrap{max-width:1120px;margin:0 auto;padding:10px 12px 28px}
+.app{
+  height:100svh; max-width:520px; margin:0 auto;
+  display:flex; flex-direction:column; gap:6px;
+  padding:8px 10px calc(7px + env(safe-area-inset-bottom));
+}
 
-/* ---------- header ---------- */
-.top{display:flex;align-items:center;gap:10px;padding:6px 2px 8px}
-.logo{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(120,80,30,.25))}
-.brand h1{font-size:19px;margin:0;letter-spacing:-.4px}
-.brand p{margin:1px 0 0;font-size:11.5px;color:var(--ink2)}
+/* ---------- 상단 바 ---------- */
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:28px}
+.bar .tree{font-size:17px;line-height:1;filter:drop-shadow(0 1px 2px rgba(120,60,20,.25))}
+.bar .tt{min-width:0}
+.bar h1{font-size:15.5px;margin:0;letter-spacing:-.5px;white-space:nowrap;line-height:1.15}
+.bar .team{font-size:9px;color:var(--ink2);white-space:nowrap;line-height:1.2}
 .grow{flex:1}
-.btn{
-  appearance:none;border:2px solid #d9b98c;background:linear-gradient(#fffdf6,#f8ecd6);
-  color:var(--ink);font:inherit;font-size:12px;font-weight:700;border-radius:12px;
-  padding:8px 11px;box-shadow:0 2px 0 #d9b98c, var(--shadow);cursor:pointer;
-  display:inline-flex;align-items:center;gap:5px;
-}
-.btn:active{transform:translateY(1px);box-shadow:0 1px 0 #d9b98c}
-.btn[disabled]{opacity:.55;cursor:default}
-.btn .ico{font-size:14px;line-height:1}
-.spin{animation:spin 1s linear infinite;display:inline-block}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ---------- status line ---------- */
-.statusline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 2px 8px}
-.chip{
-  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
-  background:rgba(255,250,240,.85);border:1.5px solid var(--line);border-radius:999px;
-  padding:4px 9px;color:var(--ink2);white-space:nowrap
-}
-.chip b{color:var(--ink);font-size:12.5px}
-.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,158,111,.18)}
-.badge{
-  margin-left:auto;font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;
-  border:1.5px solid transparent;white-space:nowrap
-}
+.badge{font-size:9px;font-weight:800;border-radius:999px;padding:3px 7px;border:1px solid transparent;white-space:nowrap}
 .badge.live{background:#e7f7ee;border-color:#a8dcc0;color:#1c7a53}
 .badge.demo{background:#fff1d9;border-color:#f0cf9a;color:#a1651a}
 .badge.err{background:#fdeaea;border-color:#f0b6b6;color:#a63431}
-
-/* ---------- stage ---------- */
-.stage{
-  position:relative;background:#f7e9cd;border:2px solid #cfa877;border-radius:18px;
-  box-shadow:var(--shadow);overflow:hidden;
+.icon{
+  width:29px;height:29px;flex:0 0 auto;border-radius:9px;border:1.5px solid #e3cdaa;
+  background:linear-gradient(#fffdf7,#f8edd8);color:#6b4c2c;font-size:13px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 1.5px 0 #e3cdaa;padding:0;
 }
-.stage canvas{display:block;width:100%;height:auto;touch-action:manipulation}
-.stage-cap{
-  position:absolute;left:0;right:0;bottom:0;padding:5px 10px;font-size:10.5px;color:#6b4c2c;
-  background:linear-gradient(rgba(255,247,231,0),rgba(255,244,224,.88));
-  display:flex;justify-content:space-between;gap:8px;pointer-events:none
+.icon:active{transform:translateY(1px);box-shadow:none}
+.spin{animation:spin 1s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 상태 스트립 ---------- */
+.strip{flex:0 0 auto;display:flex;gap:4px;align-items:center;overflow:hidden}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;color:var(--ink2);
+  background:rgba(255,252,244,.82);border:1px solid var(--line);border-radius:999px;
+  padding:3px 7px;white-space:nowrap
+}
+.pill b{color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:-.2px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2.5px rgba(47,158,111,.16);flex:0 0 auto}
+
+/* ---------- 본문 ---------- */
+main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.stage{
+  position:relative;flex:1 1 auto;min-height:0;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#fdf7ec 0%,#f1e2cb 30%,#d9aa77 33%,#c8945f 100%);
+  border:2px solid #e6cda6;box-shadow:0 5px 16px rgba(90,60,30,.13)
+}
+.stage canvas{position:absolute;left:0;top:0;right:0;bottom:0;margin:auto;display:block;touch-action:manipulation}
+.cap{
+  position:absolute;right:7px;bottom:5px;font-size:8.5px;font-weight:700;color:rgba(108,74,40,.62);
+  background:rgba(255,250,240,.62);border-radius:8px;padding:2px 6px;pointer-events:none
 }
 .errbar{
-  margin:8px 0 0;background:#fdeeee;border:1.5px solid #f0bcbc;color:#9a312e;
-  border-radius:12px;padding:7px 10px;font-size:11.5px;font-weight:700;display:flex;gap:6px
+  flex:0 0 auto;background:#fdeeee;border:1px solid #f0bcbc;color:#9a312e;border-radius:9px;
+  padding:4px 8px;font-size:9.5px;font-weight:700;display:flex;gap:5px;align-items:center
 }
 .errbar[hidden]{display:none}
 
-/* ---------- cards ---------- */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+/* ---------- 6인 카드 ---------- */
+.cards{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .card{
-  position:relative;text-align:left;appearance:none;font:inherit;cursor:pointer;
-  background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:8px 8px 7px;
-  box-shadow:0 2px 0 #e7d2ae;overflow:hidden;color:var(--ink)
+  position:relative;display:flex;align-items:center;gap:6px;text-align:left;font:inherit;cursor:pointer;
+  background:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:6px 7px;
+  color:var(--ink);box-shadow:0 2px 0 #eedcbb;overflow:hidden
 }
 .card:active{transform:translateY(1px);box-shadow:none}
-.card .bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gray)}
-.card .who{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;letter-spacing:-.2px}
-.card .who .av{width:16px;height:16px;border-radius:50%;flex:0 0 auto;border:1.5px solid rgba(0,0,0,.12)}
-.card .st{font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 6px;margin-left:auto;white-space:nowrap}
-.card .tit{font-size:10.5px;line-height:1.3;color:var(--ink2);margin-top:3px;height:27px;overflow:hidden;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.card .ago{font-size:9.5px;color:#9a8265;margin-top:2px}
-.card.sel{outline:3px solid #f2b23e;outline-offset:1px}
+.card.sel{outline:2.5px solid #f0b64a;outline-offset:-.5px}
+.card .av{
+  width:27px;height:27px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-size:11.5px;font-weight:900;letter-spacing:-.5px;text-shadow:0 1px 1px rgba(0,0,0,.2);
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.8),rgba(255,255,255,0) 58%),var(--c);
+  border:1.5px solid rgba(0,0,0,.07)
+}
+.card .tx{min-width:0;flex:1}
+.card .r1{display:flex;align-items:center;gap:4px;min-width:0}
+.card .nm{font-size:11.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+.card .st{font-size:8.5px;font-weight:800;border-radius:999px;padding:1px 5px;white-space:nowrap;flex:0 0 auto}
+.card .r2{font-size:9.5px;color:var(--ink2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-active{background:#e7f7ee;color:#1c7a53}
 .s-working{background:#e8f1fd;color:#22599c}
 .s-idle{background:#f0eee9;color:#7a736a}
 .s-error{background:#fdeaea;color:#a63431}
+.fine{flex:0 0 auto;margin:0;text-align:center;font-size:8.5px;color:#9c8a72;line-height:1.2}
 
-/* ---------- timeline ---------- */
-.panel{background:rgba(255,250,240,.92);border:2px solid var(--line);border-radius:16px;padding:10px 11px;margin-top:10px;box-shadow:var(--shadow)}
-.panel h2{margin:0 0 6px;font-size:13px;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
-.panel h2 .hint{font-size:10px;font-weight:600;color:#9a8265;margin-left:auto}
-.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
-.log li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed #ecd8b6;font-size:11.5px;line-height:1.35}
-.log li:first-child{border-top:0}
-.log .t{font-variant-numeric:tabular-nums;color:#9a8265;font-size:10.5px;padding-top:1px;flex:0 0 auto;width:58px}
-.log .nm{font-weight:800;flex:0 0 auto}
-.log .tt{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.log .empty{color:#9a8265;font-size:11.5px;padding:6px 0}
-
-footer{margin-top:14px;font-size:10.5px;color:#8a7156;line-height:1.5;text-align:center}
-footer b{color:#6b4c2c}
-
-/* ---------- detail sheet ---------- */
+/* ---------- 모달 ---------- */
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.sheet .bd{position:absolute;inset:0;background:rgba(60,40,20,.42)}
+.sheet .bd{position:absolute;inset:0;background:rgba(50,34,18,.45)}
 .sheet .box{
   position:relative;width:100%;max-width:520px;background:var(--cream);border-radius:20px 20px 0 0;
-  border-top:3px solid #e2bd88;padding:14px 16px calc(16px + env(safe-area-inset-bottom));
-  box-shadow:0 -8px 30px rgba(60,40,20,.25);animation:up .18s ease-out
+  border-top:3px solid #e2bd88;padding:13px 15px calc(14px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 30px rgba(60,40,20,.28);animation:up .18s ease-out;
+  max-height:86svh;overflow:auto
 }
 @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
 .sheet .hd{display:flex;align-items:center;gap:9px}
-.sheet .av{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.1)}
-.sheet .nm{font-size:16px;font-weight:800}
-.sheet .rl{font-size:11px;color:var(--ink2)}
+.sheet .av{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.08);display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px}
+.sheet .nm{font-size:16px;font-weight:800;letter-spacing:-.4px}
+.sheet .rl{font-size:10.5px;color:var(--ink2)}
 .sheet .x{margin-left:auto;border:0;background:#f2e4ca;border-radius:10px;width:32px;height:32px;font-size:15px;cursor:pointer;color:#6b4c2c}
-.sheet dl{margin:12px 0 0;display:grid;grid-template-columns:64px 1fr;gap:7px 10px;font-size:12.5px}
-.sheet dt{color:#96795b;font-weight:700;font-size:11px}
+.sheet dl{margin:12px 0 0;display:grid;grid-template-columns:62px 1fr;gap:7px 10px;font-size:12.5px}
+.sheet dt{color:#96795b;font-weight:700;font-size:10.5px}
 .sheet dd{margin:0;line-height:1.45;word-break:break-word}
-.sheet .note{margin-top:11px;font-size:10.5px;color:#96795b;border-top:1px dashed #ecd8b6;padding-top:8px;line-height:1.5}
+.sheet .note{margin-top:11px;font-size:10px;color:#96795b;border-top:1px dashed #ecd8b6;padding-top:8px;line-height:1.5}
+.log{list-style:none;margin:10px 0 0;padding:0}
+.log li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed #ecd8b6;font-size:11px;line-height:1.35}
+.log li:first-child{border-top:0}
+.log .t{font-variant-numeric:tabular-nums;color:#9a8265;font-size:10px;padding-top:1px;flex:0 0 auto;width:56px}
+.log .nm{font-weight:800;flex:0 0 auto}
+.log .tt{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.log .empty{color:#9a8265}
+.guide{margin-top:10px;font-size:10.5px;line-height:1.6;color:var(--ink2);border-top:1px solid #ecd8b6;padding-top:9px}
+.guide b{color:#5c4327}
 
-@media (min-width:720px){
-  .wrap{padding:16px 20px 34px}
-  .brand h1{font-size:22px}
-  main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
-  .left,.right{min-width:0}
-  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .stage{margin-inline:auto}
+@media (min-width:760px){
+  .app{max-width:1040px;height:100svh;padding:16px 20px 14px;gap:10px}
+  .bar h1{font-size:19px}
+  .bar .team{font-size:10.5px}
+  .pill{font-size:11px;padding:4px 10px}
+  .pill b{font-size:13px}
+  main{
+    display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);
+    grid-template-rows:1fr auto;grid-template-areas:"stage cards" "err cards";gap:14px
+  }
+  .stage{grid-area:stage;border-radius:20px}
+  .errbar{grid-area:err}
+  .cards{grid-area:cards;align-content:start;gap:8px}
+  .card{padding:10px 11px;border-radius:14px}
+  .card .av{width:34px;height:34px;font-size:13px}
+  .card .nm{font-size:13px}
+  .card .r2{font-size:11px}
+  .fine{font-size:9.5px}
 }
-@media (min-width:1000px){ .cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <span class="logo" aria-hidden="true">🏰</span>
-    <div class="brand">
+<div class="app">
+  <header class="bar">
+    <span class="tree" aria-hidden="true">🎄</span>
+    <div class="tt">
       <h1>AI 오피스</h1>
-      <p>천장지구 팀 · 지메일 실시간 상태판</p>
+      <div class="team">천장지구 팀 · 지메일 실시간</div>
     </div>
     <div class="grow"></div>
-    <button class="btn" id="refresh" aria-label="지금 새로고침"><span class="ico" id="refIco">↻</span> 새로고침</button>
+    <span class="badge demo" id="mode">불러오는 중</span>
+    <button class="icon" id="refresh" aria-label="지금 새로고침"><span id="refIco">↻</span></button>
+    <button class="icon" id="logBtn" aria-label="실시간 이벤트·안내 열기">☰</button>
   </header>
 
-  <div class="statusline">
-    <span class="chip"><span class="dot" id="liveDot"></span><b id="nActive">–</b>/6 가동</span>
-    <span class="chip">오늘 보고 <b id="nReports">–</b></span>
-    <span class="chip" id="updated">갱신 –</span>
-    <span class="badge demo" id="mode">불러오는 중</span>
+  <div class="strip">
+    <span class="pill"><span class="dot" id="liveDot"></span><b id="nActive">–</b>/6 가동</span>
+    <span class="pill">오늘 보고 <b id="nReports">–</b></span>
+    <span class="pill" id="updated">갱신 –</span>
   </div>
 
   <main>
-    <div class="left">
-      <section class="stage" aria-label="AI 오피스 장면">
-        <canvas id="scene" width="760" height="860" role="img" aria-label="마비노기풍 AI 오피스에서 팀원들이 움직이는 그림"></canvas>
-        <div class="stage-cap"><span id="capL">카드를 누르면 최신 보고를 봅니다</span><span id="capR"></span></div>
-      </section>
-      <div class="errbar" id="errbar" hidden><span aria-hidden="true">❗</span><span id="errtext"></span></div>
-      <section class="cards" id="cards" aria-label="팀원 6인 상태"></section>
-    </div>
-    <div class="right">
-      <section class="panel">
-        <h2>실시간 이벤트 <span class="hint">지메일 제목·시각만</span></h2>
-        <ul class="log" id="log"><li class="empty">불러오는 중…</li></ul>
-      </section>
-      <section class="panel">
-        <h2>사무실 안내</h2>
-        <div style="font-size:11.5px;line-height:1.6;color:var(--ink2)">
-          과장석 · 작업 책상 존 · 서버/배포실 · 스튜디오 · 중앙 우체통 · 라운지.<br>
-          <b>일하는 중</b>이면 책상↔우체통↔협업 자리를 걷고, <b>2시간 넘게 보고가 없으면</b> 라운지에서 쉽니다. 부하가 안 도는데 일하는 것처럼 보이지 않게, 자리와 표정으로 구분합니다.
-        </div>
-      </section>
-    </div>
+    <section class="stage" aria-label="AI 오피스 장면">
+      <canvas id="scene" width="420" height="440" role="img" aria-label="크리스마스 AI 오피스에서 3D 대두 팀원들이 움직이는 그림"></canvas>
+      <div class="cap" id="capR">60초 자동 갱신</div>
+    </section>
+    <div class="errbar" id="errbar" hidden><span aria-hidden="true">❗</span><span id="errtext"></span></div>
+    <section class="cards" id="cards" aria-label="팀원 6인 상태"></section>
   </main>
 
-  <footer>
-    표시 항목은 <b>보고 제목 · 시각 · 상태</b>뿐이며 본문·이메일 주소는 읽지도 내보내지도 않습니다.<br>
-    창이 멈추면 보고가 0건이 되므로, 마지막 보고가 오래된 팀원은 라운지에서 쉽니다.
-  </footer>
+  <p class="fine">제목·시각·상태만 표시 · 본문·주소는 읽지도 내보내지도 않습니다</p>
 </div>
 
 <div class="sheet" id="sheet" hidden>
   <div class="bd" id="sheetBd"></div>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="sheetName">
     <div class="hd">
-      <span class="av" id="sheetAv"></span>
+      <span class="av" id="sheetAv">린</span>
       <div>
         <div class="nm" id="sheetName">–</div>
         <div class="rl" id="sheetRole">–</div>
@@ -214,6 +207,29 @@ footer b{color:#6b4c2c}
       <dt>현재 임무</dt><dd id="sheetMission">–</dd>
     </dl>
     <div class="note" id="sheetNote"></div>
+  </div>
+</div>
+
+<div class="sheet" id="logsheet" hidden>
+  <div class="bd" id="logBd"></div>
+  <div class="box" role="dialog" aria-modal="true" aria-label="실시간 이벤트와 사무실 안내">
+    <div class="hd">
+      <div>
+        <div class="nm">실시간 이벤트</div>
+        <div class="rl">지메일 제목·시각만</div>
+      </div>
+      <button class="x" id="logX" aria-label="닫기">✕</button>
+    </div>
+    <ul class="log" id="log"><li class="empty">불러오는 중…</li></ul>
+    <div class="guide">
+      <b>사무실 안내</b><br>
+      과장석 · 작업 책상 존 · 중앙 우체통 · 라운지.<br>
+      <b>일하는 중</b>이면 자리를 오가며 일하고, <b>보고가 오래없으면</b> 라운지에서 쉽니다. 부하가 안 도는데 일하는 것처럼 보이지 않게, 자리와 표정으로 구분합니다.
+    </div>
+    <div class="note">
+      표시 항목은 <b>보고 제목 · 시각 · 상태</b>뿐이며 본문·이메일 주소는 읽지도 내보내지도 않습니다.
+      창이 멈추면 보고가 0건이 되므로, 마지막 보고가 오래된 팀원은 라운지에서 쉽니다.
+    </div>
   </div>
 </div>
 
