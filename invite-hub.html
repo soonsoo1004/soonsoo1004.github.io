@@ -19,7 +19,8 @@
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box;margin:0}
 html{background:#0b1020;-webkit-text-size-adjust:100%}
-body{font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#eef1fa;background:transparent;min-height:100vh;min-height:100dvh;padding:0 12px calc(28px + env(safe-area-inset-bottom));touch-action:manipulation;position:relative;overflow-x:hidden;max-width:980px;margin:0 auto;word-break:keep-all}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#eef1fa;background:transparent;min-height:100vh;min-height:100dvh;padding:0 12px calc(28px + env(safe-area-inset-bottom));touch-action:manipulation;position:relative;overflow-x:hidden;max-width:980px;margin:0 auto;overflow-wrap:anywhere}
+html[lang=ko] body{word-break:keep-all}
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 30% at 20% 18%,rgba(80,120,255,.26),transparent),radial-gradient(35% 30% at 82% 68%,rgba(190,80,255,.20),transparent),radial-gradient(30% 25% at 50% 96%,rgba(0,200,170,.15),transparent);animation:d 26s ease-in-out infinite alternate}
 @keyframes d{to{transform:translate3d(4%,3%,0);opacity:.82}}
 header.top{position:sticky;top:0;z-index:20;padding:calc(8px + env(safe-area-inset-top)) 0 6px;background:rgba(11,16,32,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
@@ -37,8 +38,7 @@ h2{font-size:15px;letter-spacing:-.02em}
 .qwrap{position:relative;margin:10px 0 8px}
 .qwrap input{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:#fff;font:inherit;font-size:14px;padding:0 12px}
 .qwrap input::placeholder{color:#8e99b5}
-.f{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.f::-webkit-scrollbar{display:none}
+.f{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px}
 .f button{flex:0 0 auto;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#c9d0e6;font:inherit;font-size:13px;letter-spacing:-.02em;white-space:nowrap}
 .f button[aria-pressed=true]{background:#4f6bff;color:#fff;font-weight:700;border-color:#8fa2ff}
 button,a{-webkit-tap-highlight-color:rgba(143,162,255,.25)}
@@ -55,7 +55,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .tabs button{flex:1;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#c9d0e6;font:inherit;font-weight:700;font-size:13.5px}
 .tabs button[aria-selected=true]{background:#4f6bff;color:#fff;border-color:#8fa2ff}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chips button{min-height:42px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#dfe4f5;font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.chips button{min-height:42px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#dfe4f5;font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:5px;max-width:100%}
 .chips button[aria-pressed=true]{background:#a24fff;color:#fff;border-color:#d3a8ff}
 .left{font-size:11.5px;color:#9aa5c2;background:rgba(255,255,255,.1);border-radius:6px;padding:1px 5px;min-width:18px;text-align:center}
 .chips button[aria-pressed=true] .left{color:#fff;background:rgba(0,0,0,.25)}
@@ -137,6 +137,7 @@ body.lock{overflow:hidden}
 .sn{position:fixed;top:-12px;z-index:3;color:#dbe6ff;pointer-events:none;opacity:.65;animation:fall linear infinite;font-size:12px;user-select:none}
 @keyframes fall{to{transform:translate3d(14px,105vh,0)}}
 .xmas{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 11px;border-radius:13px;background:linear-gradient(120deg,rgba(224,69,63,.18),rgba(31,138,91,.16));border:1px solid rgba(255,216,107,.35);font-size:12.5px;color:#e9eefb;line-height:1.4}
+.xmas>span:last-child{flex:1;min-width:0}
 .xmas .ics{display:flex;align-items:center;gap:2px;flex:0 0 auto}
 .xmas .ics svg{display:block}
 .xmas b{color:#ffd86b;font-weight:800}
