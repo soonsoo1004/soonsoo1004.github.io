@@ -74,8 +74,9 @@ body{
 .stage-cap{
   position:absolute;left:0;right:0;bottom:0;padding:6px 11px;font-size:12px;color:#6b4c2c;
   background:linear-gradient(rgba(255,247,231,0),rgba(255,244,224,.88));
-  display:flex;justify-content:space-between;gap:8px;pointer-events:none
+  display:flex;justify-content:space-between;gap:8px;pointer-events:none;white-space:nowrap;overflow:hidden
 }
+@media (max-width:380px){.stage-cap{font-size:10.5px}}
 .errbar{
   margin:8px 0 0;background:#fdeeee;border:1.5px solid #f0bcbc;color:#9a312e;
   border-radius:12px;padding:8px 11px;font-size:13px;font-weight:700;display:flex;gap:6px
