@@ -1152,12 +1152,23 @@
     }
 
     resize() {
-      const cssW = this.canvas.clientWidth || 360;
+      const holder = this.canvas.parentElement;
+      const col = (holder && holder.parentElement) || holder;
+      const maxW = Math.max(240, (col ? col.clientWidth : 360) - 6);
+      const vh = window.innerHeight || 800;
+      let cssW = maxW;
+      if (window.innerWidth >= 720) cssW = Math.min(maxW, vh * 0.72 * W / H);
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       const cssH = Math.round(cssW * H / W);
       this.canvas.width = Math.round(cssW * dpr);
       this.canvas.height = Math.round(cssH * dpr);
+      this.canvas.style.width = Math.round(cssW) + 'px';
       this.canvas.style.height = cssH + 'px';
+      if (holder) {
+        holder.style.width = Math.round(cssW + 4) + 'px';
+        holder.style.marginLeft = 'auto';
+        holder.style.marginRight = 'auto';
+      }
       this.k = (cssW * dpr) / W;
       this.cssW = cssW; this.cssH = cssH; this.dpr = dpr;
     }
