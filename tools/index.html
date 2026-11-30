@@ -3,15 +3,15 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-40Z0FSENYQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-40Z0FSENYQ');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>무료 도구함 — PDF·사진·번역·생활 사이트 한 화면</title>
-<meta name="description" content="PDF 합치기, 사진 용량 줄이기, 배경 제거, 번역, 맞춤법 검사, 무료 폰트, 홈택스·건강보험·날씨까지 — 회원가입 없이 바로 쓰는 무료 도구 28개를 카테고리별로 한 화면에 모았습니다.">
-<meta name="keywords" content="무료 도구 모음, 사진 용량 줄이기, PDF 합치기, 배경 제거, 무료 번역, 맞춤법 검사기, 무료 한글 폰트, 정부24, 복지로, 홈택스, 국민건강보험, 기상청 날씨, 네이버 지도, 어카운트인포, 뽀모도로 타이머">
+<title>무료 도구함 — PDF·사진·번역·AI 실습·생활 사이트 한 화면</title>
+<meta name="description" content="EBS AI이솦 무료 AI 실습, PDF 합치기, 사진 용량 줄이기, 배경 제거, 번역, 맞춤법 검사, 무료 폰트, 홈택스·건강보험·날씨까지 — 회원가입 없이 바로 쓰는 무료 도구 29개를 카테고리별로 한 화면에 모았습니다.">
+<meta name="keywords" content="EBS AI이솦, 무료 AI 실습, 챗GPT 제미나이 클로드 비교, 무료 도구 모음, 사진 용량 줄이기, PDF 합치기, 배경 제거, 무료 번역, 맞춤법 검사기, 무료 한글 폰트, 정부24, 복지로, 홈택스, 국민건강보험, 기상청 날씨, 네이버 지도, 어카운트인포, 뽀모도로 타이머">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#080c18">
 <link rel="canonical" href="https://soonsoo1004.github.io/tools/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="무료 도구함 — PDF·사진·번역·생활 사이트 한 화면">
-<meta property="og:description" content="회원가입 없이 바로 쓰는 무료 도구 28개. 공식 사이트로 바로 연결합니다.">
+<meta property="og:description" content="회원가입 없이 바로 쓰는 무료 도구 29개. 공식 사이트로 바로 연결합니다.">
 <meta property="og:url" content="https://soonsoo1004.github.io/tools/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="무료 도구함">
@@ -66,6 +66,8 @@ box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 6px 12px -8px #000}
 .card[data-cat=doc] .ico{background:linear-gradient(160deg,rgba(96,150,255,.42),rgba(60,90,190,.2))}
 .card[data-cat=img] .ico{background:linear-gradient(160deg,rgba(255,140,190,.38),rgba(190,80,140,.18))}
 .card[data-cat=life] .ico{background:linear-gradient(160deg,rgba(92,224,180,.36),rgba(30,150,120,.18))}
+.card[data-cat=ai] .ico{background:linear-gradient(160deg,rgba(150,130,255,.5),rgba(90,70,200,.25))}
+.card[data-cat=ai]{border-color:rgba(150,130,255,.42)}
 .empty{font-size:12.5px;color:#8e9ab8;padding:18px 2px;text-align:center}
 .feat{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 13px;border-radius:15px;text-decoration:none;color:inherit;border:1px solid rgba(150,130,255,.45);background:linear-gradient(150deg,rgba(124,92,255,.26),rgba(124,92,255,.07));box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 14px 24px -20px #000}
 .feat b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em}
@@ -89,7 +91,7 @@ footer a{color:#93a0c2;text-decoration:none;border-bottom:1px solid rgba(147,160
 <h1><span>🧰</span> 무료 도구함</h1>
 <a class="home" href="../index.html">홈</a>
 </header>
-<p class="sub">회원가입 없이 바로 쓰는 도구 28개</p>
+<p class="sub">회원가입 없이 바로 쓰는 도구 29개</p>
 
 <a class="feat" href="./github-top50.html">
 <span aria-hidden="true" style="font-size:18px">🚀</span>
@@ -104,13 +106,17 @@ footer a{color:#93a0c2;text-decoration:none;border-bottom:1px solid rgba(147,160
 <div class="chips" role="group" aria-label="분류">
 <button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button>
 <button class="chip" type="button" data-cat="ours" aria-pressed="false">우리 도구</button>
+<button class="chip" type="button" data-cat="ai" aria-pressed="false">AI·학습</button>
 <button class="chip" type="button" data-cat="doc" aria-pressed="false">문서</button>
 <button class="chip" type="button" data-cat="img" aria-pressed="false">이미지</button>
 <button class="chip" type="button" data-cat="life" aria-pressed="false">생활</button>
 </div>
-<p class="count" id="n" aria-live="polite">28개</p>
+<p class="count" id="n" aria-live="polite">29개</p>
 
 <div class="grid" id="g">
+<a class="card" data-cat="ai" data-k="ebs ai이솦 아이이솦 ai 실습 교육 챗gpt 챗지피티 제미나이 gemini 클로드 claude 엑사원 exaone 솔라 solar 토큰 무료" href="https://ebsai.co.kr">
+<span class="ico" aria-hidden="true">🤖</span><b>EBS AI이솦</b><small>무료 AI 5종 비교 실습</small></a>
+
 <a class="card" data-cat="ours" data-k="목표 kb 압축기 사진 pdf 용량 줄이기 kb-compress" href="./kb-compress.html">
 <span class="ico" aria-hidden="true">🗜️</span><b>목표 KB 압축기</b><small>내 폰에서 용량 맞춤</small></a>
 
