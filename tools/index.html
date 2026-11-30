@@ -170,7 +170,9 @@ for(var i=0;i<chips.length;i++){chips[i].addEventListener("click",function(){
 cat=this.getAttribute("data-cat");
 for(var j=0;j<chips.length;j++)chips[j].setAttribute("aria-pressed",chips[j]===this?"true":"false");
 apply();});}
-q.addEventListener("input",apply);
+q.addEventListener("input",function(){
+if(q.value.trim()&&cat!=="all"){cat="all";for(var j=0;j<chips.length;j++)chips[j].setAttribute("aria-pressed",chips[j].getAttribute("data-cat")==="all"?"true":"false");}
+apply();});
 })();
 </script>
 </body></html>
