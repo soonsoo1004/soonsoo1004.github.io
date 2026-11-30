@@ -1165,6 +1165,7 @@ function openGuide(id){
 function closeGuide(){
  if($("md").hidden)return;
  $("md").hidden=true;document.body.classList.remove("lock");
+ $("mbody").innerHTML="";$("mf").innerHTML="";
  var id=modalId;modalId=null;
  if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true})}catch(e){}}
 }
