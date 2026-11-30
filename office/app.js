@@ -295,8 +295,9 @@
       const resting = a.resting && a.state === 'working';
       const label = resting ? '휴식' : STATE_LABEL[a.state];
       const cls = resting ? STATE_CLASS.idle : STATE_CLASS[a.state];
+      const isOn = !resting && (a.state === 'active' || a.state === 'working');
       const b = document.createElement('button');
-      b.className = 'card' + (el.openId === a.id ? ' sel' : '');
+      b.className = 'card' + (isOn ? ' is-on' : ' is-off') + (el.openId === a.id ? ' sel' : '');
       b.type = 'button';
       b.setAttribute('aria-label', a.name + ' 상세 보기');
       b.innerHTML =
