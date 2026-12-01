@@ -320,8 +320,11 @@
     } else if (d.jsonAge != null && d.jsonAge <= FRESH_MIN) {
       mode.textContent = '실시간 (' + Math.round(d.jsonAge) + '분 전)';
       mode.className = 'badge live';
+    } else if (d.jsonAge != null && d.jsonAge <= 360) {
+      mode.textContent = '파일 갱신 ' + Math.round(d.jsonAge / 60) + '시간 전';
+      mode.className = 'badge demo';
     } else {
-      mode.textContent = d.jsonAge == null ? '보고 파일만' : '지연 (' + Math.round(d.jsonAge / 60) + '시간 전)';
+      mode.textContent = d.jsonAge == null ? '보고 파일만' : '오래된 파일 (' + Math.round(d.jsonAge / 60) + '시간 전)';
       mode.className = 'badge demo';
     }
     $('liveDot').style.background = d.error.active ? '#d9534f' : '#2f9e6f';
