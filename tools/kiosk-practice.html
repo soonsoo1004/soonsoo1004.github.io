@@ -1,0 +1,2157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40Z0FSENYQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-40Z0FSENYQ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>키오스크 연습 · 카페·병원·발권기 무료 연습</title>
+<meta name="description" content="카페·패스트푸드·병원 접수·무인 발권기 키오스크를 큰 글씨와 단계별 안내로 미리 눌러 보는 무료 연습 화면. 실제 결제나 개인정보 입력이 없습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="키오스크 연습 · 카페·병원·발권기 무료 연습">
+<meta property="og:description" content="부모님께 카톡으로 보내 주세요. 큰 글씨로 천천히 눌러 보는 키오스크 연습, 실제 돈은 안 나가요.">
+<meta property="og:url" content="https://soonsoo1004.github.io/tools/kiosk-practice.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --bg:#eef2f7; --card:#ffffff; --ink:#111721; --ink2:#3a4556;
+  --line:#c8d2e0; --line2:#e4eaf2;
+  --brand:#0b4a9e; --brand2:#083a7d; --brand-soft:#e8effb;
+  --ok:#0a6b39; --ok2:#07522b; --ok-soft:#e3f4ea;
+  --warn:#ffd43b; --warn-line:#c69b00; --warn-ink:#241c00;
+  --danger:#a4231f; --danger-soft:#fbe9e8;
+  --r:18px; --r-sm:12px;
+  --shadow:0 1px 0 rgba(17,23,33,.05), 0 10px 24px rgba(17,23,33,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:17px}
+html.big{font-size:20.5px}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 60% at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(180deg,#f2f6fb 0%, #e9eff7 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  font-size:1rem; line-height:1.5;
+  word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+}
+img,svg{max-width:100%}
+button{font-family:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; gap:6px;
+  background:#fff; border-bottom:2px solid var(--line);
+  padding:6px 10px;
+}
+.hub-link{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:0 10px; border-radius:12px;
+  color:var(--brand); font-weight:800; text-decoration:none; font-size:.92rem;
+  flex:0 0 auto;
+}
+.hub-link:active{background:var(--brand-soft)}
+.topbar-title{
+  flex:1 1 auto; min-width:0; text-align:center;
+  font-weight:900; font-size:1rem; letter-spacing:-.01em;
+}
+.icon-btn{
+  flex:0 0 auto; width:46px; height:46px; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:1.25rem; line-height:1;
+  border:2px solid var(--line); border-radius:12px;
+  background:#f4f7fb; color:var(--ink); cursor:pointer;
+}
+.icon-btn:active{background:var(--line2)}
+.safety-strip{
+  background:var(--ok-soft); color:#07461f;
+  border-bottom:1px solid #bfe3cc;
+  text-align:center; font-weight:800; font-size:.9rem;
+  padding:7px 10px;
+}
+
+/* ---------- layout ---------- */
+.wrap{width:100%; max-width:520px; margin:0 auto; padding:0 12px}
+main.wrap{padding-bottom:28px}
+
+/* ---------- progress ---------- */
+.progress-wrap{padding-top:12px}
+.progress-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px}
+.quit-btn{
+  margin-left:auto; min-height:44px; padding:0 12px;
+  border:2px solid var(--line); border-radius:11px; background:#fff;
+  color:var(--ink2); font-weight:800; font-size:.82rem; cursor:pointer;
+}
+.quit-btn:active{background:#e6ecf5}
+.progress-text{font-weight:900; font-size:.92rem; color:var(--ink)}
+.progress-mode{font-weight:800; font-size:.85rem; color:var(--ink2)}
+.timer-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  background:#fff; border:2px solid var(--line); border-radius:999px;
+  padding:2px 10px; font-weight:900; font-size:.82rem; color:var(--ink);
+}
+.progress{height:10px; background:#dbe3ee; border-radius:999px; overflow:hidden}
+.progress i{display:block; height:100%; width:0; background:var(--brand); border-radius:999px; transition:width .25s ease}
+
+/* ---------- guide ---------- */
+.guide{
+  display:flex; align-items:flex-start; gap:10px;
+  background:var(--warn); color:var(--warn-ink);
+  border:2px solid var(--warn-line); border-radius:var(--r);
+  padding:12px; margin:12px 0 0;
+}
+.guide-pin{font-size:1.35rem; line-height:1.2; flex:0 0 auto}
+.guide-body{flex:1 1 auto; min-width:0}
+.guide-label{
+  display:inline-block; background:#241c00; color:#ffe680;
+  font-size:.72rem; font-weight:900; letter-spacing:.04em;
+  padding:2px 8px; border-radius:999px; margin-bottom:5px;
+}
+.guide-where{margin:0; font-size:1.12rem; font-weight:900; line-height:1.35; letter-spacing:-.01em}
+.guide-tip{margin:5px 0 0; font-size:.9rem; font-weight:600; line-height:1.45; color:#3a2c00}
+.guide-speak{
+  flex:0 0 auto; width:46px; height:46px; min-height:44px;
+  border:2px solid #241c00; border-radius:12px; background:#fff6cf;
+  font-size:1.2rem; cursor:pointer; color:var(--ink);
+}
+
+/* ---------- home ---------- */
+.hero{padding:20px 2px 10px}
+.hero h1{margin:0 0 8px; font-size:1.62rem; line-height:1.25; font-weight:900; letter-spacing:-.03em}
+.hero p{margin:0; color:var(--ink2); font-size:.98rem; font-weight:600}
+.hero-badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.hero-badge{
+  display:inline-flex; align-items:center; gap:5px;
+  background:#fff; border:1.5px solid var(--line); border-radius:999px;
+  padding:5px 10px; font-size:.8rem; font-weight:800; color:var(--ink2);
+}
+.mode-list{display:grid; gap:10px; margin-top:14px}
+.mode-card{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  width:100%; min-height:84px; padding:14px;
+  background:#fff; border:2px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); text-align:left; cursor:pointer; color:var(--ink);
+}
+.mode-card:active{border-color:var(--brand); background:var(--brand-soft)}
+.mode-emoji{
+  flex:0 0 auto; width:56px; height:56px; border-radius:16px;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:1.7rem; background:#eef3fb; border:1.5px solid var(--line2);
+}
+.mode-body{flex:1 1 140px; min-width:0; display:block}
+.mode-body b{display:block; font-size:1.08rem; font-weight:900; letter-spacing:-.01em}
+.mode-body small{display:block; margin-top:3px; font-size:.83rem; font-weight:700; color:var(--ink2); line-height:1.4}
+.mode-steps{
+  display:inline-block; margin-top:5px; padding:2px 9px;
+  font-size:.72rem; font-weight:900; color:var(--brand);
+  background:var(--brand-soft); border:1.5px solid #c7d8f2; border-radius:999px;
+}
+.mode-go{
+  flex:0 0 auto; margin-left:auto;
+  background:var(--brand); color:#fff; border-radius:999px;
+  padding:8px 13px; font-size:.85rem; font-weight:900; white-space:nowrap;
+}
+
+/* settings summary */
+.setting-summary{
+  margin-top:14px; background:#fff; border:2px solid var(--line); border-radius:var(--r);
+  padding:12px; display:grid; gap:10px;
+}
+.setting-line{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.setting-line span{font-weight:800; font-size:.92rem}
+.setting-line b{font-weight:900; font-size:.92rem; color:var(--brand)}
+.setting-open{
+  min-height:44px; padding:0 14px; border-radius:12px;
+  border:2px solid var(--line); background:#f4f7fb; color:var(--ink);
+  font-weight:800; font-size:.9rem; cursor:pointer;
+}
+
+/* share */
+.share-card{
+  margin-top:14px; background:#fff; border:2px solid var(--line); border-radius:var(--r);
+  padding:14px; box-shadow:var(--shadow);
+}
+.share-card h2{margin:0 0 4px; font-size:1.05rem; font-weight:900}
+.share-card p{margin:0 0 10px; font-size:.88rem; color:var(--ink2); font-weight:600}
+.share-msg{
+  background:#f4f7fb; border:1.5px dashed var(--line);
+  border-radius:var(--r-sm); padding:10px; margin-bottom:10px;
+  font-size:.9rem; font-weight:700; color:var(--ink2); line-height:1.5;
+}
+.share-card .btn{margin-top:8px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:56px; padding:12px 16px;
+  font-size:1rem; font-weight:900; line-height:1.25; letter-spacing:-.01em;
+  border-radius:14px; border:2px solid transparent;
+  background:#eef2f8; color:var(--ink); cursor:pointer; text-align:center;
+  width:auto;
+}
+.btn.primary{background:var(--brand); color:#fff; border-color:var(--brand); box-shadow:0 2px 0 #062f66}
+.btn.primary:active{background:var(--brand2)}
+.btn.ok{background:var(--ok); color:#fff; border-color:var(--ok); box-shadow:0 2px 0 #053f21}
+.btn.ok:active{background:var(--ok2)}
+.btn.ghost{background:#eef2f8; color:var(--ink); border-color:#b9c4d6}
+.btn.ghost:active{background:#dfe7f2}
+.btn.wide{width:100%}
+.btn.small{min-height:44px; padding:8px 12px; font-size:.9rem; border-radius:11px}
+
+/* ---------- kiosk ---------- */
+.screen{padding-top:14px}
+.kiosk{
+  background:#fff; border:3px solid #1b2432; border-radius:20px;
+  overflow:hidden; box-shadow:var(--shadow);
+  margin-top:12px;
+}
+.kiosk-top{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  background:#1b2432; color:#fff; padding:8px 14px;
+  font-size:.82rem; font-weight:800; letter-spacing:.02em;
+}
+.kiosk-body{padding:18px 16px 8px}
+.kiosk-h2{margin:0 0 4px; font-size:1.3rem; font-weight:900; line-height:1.3; letter-spacing:-.02em}
+.kiosk-sub{margin:0 0 12px; font-size:.9rem; font-weight:700; color:var(--ink2); line-height:1.45}
+.kiosk-foot{
+  display:flex; gap:10px; align-items:stretch;
+  padding:12px; border-top:2px dashed var(--line); background:#f7f9fc;
+}
+.kiosk-foot .btn{flex:1 1 0; min-width:0}
+.kiosk-foot .btn.ghost{flex:0 0 auto; max-width:44%}
+
+/* ---------- choices ---------- */
+.choice-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:12px}
+.choice{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  min-height:112px; padding:14px 10px;
+  background:#f7f9fd; border:2px solid var(--line); border-radius:16px;
+  color:var(--ink); cursor:pointer; text-align:center;
+}
+.choice-emoji{font-size:1.9rem; line-height:1.1}
+.choice-t{font-size:1.02rem; font-weight:900; line-height:1.3}
+.choice-s{font-size:.8rem; font-weight:700; color:var(--ink2); line-height:1.3}
+.choice[aria-pressed="true"]{background:var(--brand-soft); border-color:var(--brand); box-shadow:inset 0 0 0 2px var(--brand)}
+.choice[aria-pressed="true"] .choice-t::after{content:" ✓"; color:var(--brand)}
+
+/* menu list */
+.menu-list{display:grid; gap:9px; margin-bottom:12px}
+.menu-item{
+  display:flex; align-items:center; gap:10px;
+  min-height:68px; padding:10px 12px; text-align:left;
+  background:#f7f9fd; border:2px solid var(--line); border-radius:14px;
+  color:var(--ink); font-size:1rem; font-weight:800; cursor:pointer;
+}
+.menu-emoji{font-size:1.5rem; line-height:1; flex:0 0 auto}
+.menu-t{flex:1 1 auto; min-width:0; font-weight:900}
+.menu-p{flex:0 0 auto; font-weight:900; color:var(--brand)}
+.menu-item[aria-pressed="true"]{background:var(--brand-soft); border-color:var(--brand); box-shadow:inset 0 0 0 2px var(--brand)}
+.menu-item[aria-pressed="true"] .menu-p::after{content:" ✓"}
+
+/* segmented */
+.field-label{margin:14px 0 7px; font-size:.9rem; font-weight:900; color:var(--ink2)}
+.field-label:first-child{margin-top:2px}
+.seg-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:9px}
+.seg-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg-btn{
+  min-height:58px; padding:10px 8px; border-radius:14px;
+  background:#f7f9fd; border:2px solid var(--line); color:var(--ink);
+  font-size:1rem; font-weight:900; cursor:pointer; line-height:1.3;
+}
+.seg-btn small{display:block; font-size:.78rem; font-weight:800; color:var(--ink2); margin-top:2px}
+.seg-btn[aria-pressed="true"]{background:var(--brand-soft); border-color:var(--brand); box-shadow:inset 0 0 0 2px var(--brand)}
+.seg-btn[aria-pressed="true"]::before{content:"✓ "; color:var(--brand)}
+
+.toggle-btn{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  width:100%; min-height:60px; padding:12px 14px;
+  background:#f7f9fd; border:2px solid var(--line); border-radius:14px;
+  font-size:1rem; font-weight:900; color:var(--ink); cursor:pointer;
+}
+.toggle-state{
+  flex:0 0 auto; font-size:.82rem; font-weight:900;
+  background:#e7ecf4; color:var(--ink2); border-radius:999px; padding:4px 10px;
+}
+.toggle-btn[aria-pressed="true"]{background:var(--brand-soft); border-color:var(--brand)}
+.toggle-btn[aria-pressed="true"] .toggle-state{background:var(--brand); color:#fff}
+
+/* cart / stepper */
+.cart-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  border:2px solid var(--line); border-radius:14px; background:#fbfcfe;
+  padding:10px 12px; margin-bottom:10px; flex-wrap:wrap;
+}
+.cart-name{flex:1 1 120px; min-width:0; text-align:left}
+.cart-name b{display:block; font-size:1rem; font-weight:900; line-height:1.3}
+.cart-name small{display:block; font-size:.8rem; font-weight:700; color:var(--ink2); margin-top:2px}
+.stepper{display:flex; align-items:center; gap:6px; flex:0 0 auto}
+.step-btn{
+  width:48px; height:48px; min-height:44px; border-radius:12px;
+  border:2px solid var(--line); background:#fff; color:var(--ink);
+  font-size:1.35rem; font-weight:900; line-height:1; cursor:pointer;
+}
+.step-btn:active{background:var(--brand-soft)}
+.step-num{
+  min-width:44px; text-align:center; font-size:1.2rem; font-weight:900;
+  padding:0 4px;
+}
+
+/* bill */
+.bill{
+  border:2px solid var(--line); border-radius:14px; overflow:hidden;
+  margin-bottom:12px; background:#fbfcfe;
+}
+.bill-row{display:flex; justify-content:space-between; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line2); font-size:.95rem; font-weight:700}
+.bill-row:last-child{border-bottom:0}
+.bill-row span:first-child{color:var(--ink2); flex:0 0 auto}
+.bill-row b{font-weight:900; text-align:right}
+.bill-row.total{background:var(--brand-soft)}
+.bill-row.total b{font-size:1.18rem; color:var(--brand)}
+.total-bar{margin:10px 0 4px; font-size:.92rem; font-weight:800; color:var(--ink2)}
+.total-bar b{color:var(--brand); font-size:1.05rem}
+
+.note-line{margin:8px 0 4px; font-size:.88rem; font-weight:700; color:var(--ink2); line-height:1.5}
+.ad-banner{
+  width:100%; min-height:48px; margin-bottom:10px;
+  background:#fff5d6; border:2px dashed #d8b33a; border-radius:12px;
+  color:#5a4400; font-weight:800; font-size:.9rem; cursor:pointer;
+}
+
+/* ---------- coupon / card ---------- */
+.coupon-card{
+  background:#fff; border:2px solid var(--ink); border-radius:16px;
+  padding:14px; text-align:center; margin-bottom:10px;
+}
+.coupon-brand{font-size:.85rem; font-weight:900; color:var(--ink2); margin-bottom:10px}
+.barcode{
+  height:70px; border-radius:6px; margin:0 auto 8px; max-width:320px;
+  background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 7px,#fff 7px 9px,#111 9px 10px,#fff 10px 13px,#111 13px 16px,#fff 16px 18px);
+}
+.barcode-num{font-size:1rem; font-weight:900; letter-spacing:.14em}
+.card-slot{
+  height:96px; border-radius:16px; margin-bottom:8px;
+  background:linear-gradient(180deg,#2a3547,#1b2432);
+  display:flex; align-items:center; justify-content:center;
+}
+.card-insert{font-size:2rem}
+.big-number{
+  display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
+  background:var(--brand-soft); border:2px solid var(--brand); border-radius:16px;
+  padding:16px 12px; margin-bottom:10px;
+}
+.big-number span{font-size:1rem; font-weight:900; color:var(--brand)}
+.big-number b{font-size:2.4rem; font-weight:900; color:var(--brand); letter-spacing:.02em; line-height:1}
+.receipt-out{
+  border:2px dashed var(--line); border-radius:12px; background:#fbfcfe;
+  padding:12px; margin:10px 0 4px;
+}
+.receipt-title{font-size:.82rem; font-weight:900; color:var(--ink2); letter-spacing:.14em; margin-bottom:8px}
+.receipt-out .bill-row{padding:6px 0; font-size:.86rem}
+
+/* ---------- hospital keypad ---------- */
+.field-block{
+  border:2px solid var(--line); border-radius:14px; background:#fbfcfe;
+  padding:10px 12px; margin-bottom:9px; width:100%; text-align:left;
+  cursor:pointer;
+}
+.field-block.active{border-color:var(--brand); box-shadow:inset 0 0 0 2px var(--brand)}
+.field-top{display:flex; justify-content:space-between; gap:8px; align-items:baseline; margin-bottom:6px}
+.field-top span:first-child{font-size:.88rem; font-weight:900; color:var(--ink)}
+.field-top span:last-child{font-size:.78rem; font-weight:800; color:var(--ink2)}
+.digits{display:flex; gap:6px}
+.digit{
+  flex:1 1 0; min-width:0; height:46px; border-radius:10px;
+  background:#fff; border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; font-weight:900; color:var(--ink);
+}
+.digit.filled{background:#eef3fb; border-color:#a9b8d0}
+.keypad{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:10px 0 4px}
+.key{
+  min-height:56px; border-radius:12px; border:2px solid var(--line);
+  background:#fff; color:var(--ink); font-size:1.32rem; font-weight:900; cursor:pointer;
+}
+.key:active{background:var(--brand-soft)}
+.key-spacer{min-height:56px}
+
+/* ---------- ticket ---------- */
+.ticket-out{
+  border:2px solid var(--ink); border-radius:16px; overflow:hidden;
+  margin:12px 0 4px; background:#fff;
+}
+.ticket-head{background:var(--brand); color:#fff; padding:8px 12px; font-size:.85rem; font-weight:900}
+.ticket-route{padding:10px 12px 4px; font-size:1.15rem; font-weight:900}
+.ticket-out .bill-row{padding:7px 12px; font-size:.9rem}
+.ticket-code{padding:10px 12px; font-size:.85rem; font-weight:900; color:var(--ink2)}
+.qr{
+  width:104px; height:104px; margin:0 12px 12px;
+  background:repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 0 0/12px 12px;
+  border:6px solid #fff; outline:2px solid #111;
+}
+
+/* ---------- done ---------- */
+.done-card{
+  background:#fff; border:2px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:20px 16px; margin-top:16px; text-align:center;
+}
+.done-badge{font-size:3rem; line-height:1.1; margin-bottom:4px}
+.done-card h2{margin:0 0 6px; font-size:1.4rem; font-weight:900; letter-spacing:-.02em}
+.done-card p{margin:0 0 12px; font-size:.92rem; font-weight:700; color:var(--ink2); line-height:1.5}
+.done-stats{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0}
+.done-stat{background:#f4f7fb; border:1.5px solid var(--line2); border-radius:12px; padding:10px}
+.done-stat span{display:block; font-size:.76rem; font-weight:800; color:var(--ink2); margin-bottom:2px}
+.done-stat b{font-size:1.1rem; font-weight:900}
+.done-summary{text-align:left; margin-bottom:14px}
+.done-actions{display:grid; gap:8px}
+
+/* ---------- footer ---------- */
+.foot{
+  padding:22px 16px 30px; text-align:center;
+  font-size:.8rem; color:#46536a; line-height:1.6; font-weight:600;
+}
+.foot p{margin:0 0 4px}
+.foot a{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:0 6px; margin:2px 0;
+  color:var(--brand); font-weight:800; text-decoration:underline;
+  text-decoration-thickness:2px; text-underline-offset:3px;
+}
+
+/* ---------- toast / sheet / busy / modal ---------- */
+.sheet-backdrop{position:fixed; inset:0; z-index:65; background:rgba(17,23,33,.46)}
+.toast{
+  position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+  z-index:60; max-width:min(440px,calc(100% - 24px));
+  background:#1b2432; color:#fff; border-radius:14px;
+  padding:12px 16px; font-size:.92rem; font-weight:800; line-height:1.45;
+  box-shadow:0 10px 30px rgba(0,0,0,.28); text-align:center;
+}
+.toast.hint{background:#4a3400; color:#fff3c4}
+.sheet{
+  position:fixed; inset:auto 0 0 0; z-index:70;
+  background:#fff; border-top:3px solid var(--ink);
+  border-radius:22px 22px 0 0; padding:14px 14px 22px;
+  box-shadow:0 -12px 40px rgba(0,0,0,.25);
+  max-height:88vh; overflow:auto;
+}
+.sheet-inner{max-width:520px; margin:0 auto}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+.sheet-head h2{margin:0; font-size:1.15rem; font-weight:900}
+.setting-row{
+  border:2px solid var(--line); border-radius:14px; padding:12px;
+  margin-bottom:10px; display:grid; gap:9px;
+}
+.setting-row b{font-size:.98rem; font-weight:900}
+.setting-row p{margin:2px 0 0; font-size:.82rem; font-weight:700; color:var(--ink2); line-height:1.4}
+.seg{display:flex; gap:6px; flex-wrap:wrap}
+.seg button{
+  flex:1 1 110px; min-height:48px; padding:8px 10px;
+  border-radius:11px; border:2px solid var(--line); background:#f4f7fb;
+  color:var(--ink); font-weight:900; font-size:.9rem; cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff}
+.sheet-note{margin:6px 0 0; font-size:.78rem; font-weight:700; color:var(--ink2); text-align:center}
+.busy{
+  position:fixed; inset:0; z-index:80; background:rgba(17,23,33,.62);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+}
+.busy-box{
+  background:#fff; border-radius:18px; padding:22px 20px; text-align:center;
+  max-width:320px; width:100%;
+}
+.spinner{
+  width:44px; height:44px; margin:0 auto 12px; border-radius:50%;
+  border:5px solid #dbe3ee; border-top-color:var(--brand);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.busy-box p{margin:0; font-size:.95rem; font-weight:900}
+.modal{
+  position:fixed; inset:0; z-index:90; background:rgba(17,23,33,.62);
+  display:flex; align-items:center; justify-content:center; padding:18px;
+}
+.modal-box{background:#fff; border-radius:18px; padding:16px; max-width:460px; width:100%}
+.modal-box h2{margin:0 0 8px; font-size:1.05rem; font-weight:900}
+.modal-box p{margin:0 0 10px; font-size:.86rem; font-weight:700; color:var(--ink2)}
+.modal-box textarea{
+  width:100%; min-height:110px; border:2px solid var(--line); border-radius:12px;
+  padding:10px; font-family:inherit; font-size:.86rem; font-weight:700; color:var(--ink);
+}
+
+/* ---------- pulse ---------- */
+.pulse{outline:4px solid #ff9f0a; outline-offset:2px; animation:pulseA 1.6s ease-in-out infinite}
+@keyframes pulseA{0%,100%{box-shadow:0 0 0 0 rgba(255,159,10,.55)}50%{box-shadow:0 0 0 9px rgba(255,159,10,0)}}
+.shake{animation:shakeA .3s ease}
+@keyframes shakeA{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+}
+@media (max-width:370px){
+  .guide{padding:10px; gap:8px; border-radius:14px}
+  .guide-where{font-size:1.02rem}
+  .guide-tip{font-size:.84rem; line-height:1.4}
+  .guide-speak{width:44px; height:44px}
+  .kiosk-body{padding:14px 12px 6px}
+  .kiosk-foot{padding:10px}
+  .safety-full{display:none}
+  .safety-short{display:inline}
+  .quit-text{display:none}
+  .quit-btn{width:44px; padding:0}
+}
+.safety-short{display:none}
+@media (min-width:430px){
+  .hero h1{font-size:1.78rem}
+}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="padding:16px;background:#fff3c4;color:#241c00;font-weight:800;text-align:center">
+    이 연습 화면은 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.
+  </div>
+</noscript>
+
+<header class="topbar">
+  <a class="hub-link" href="https://soonsoo1004.github.io/tools/">← 도구함</a>
+  <div class="topbar-title" id="topTitle">키오스크 연습</div>
+  <button class="icon-btn" id="settingsBtn" type="button" aria-expanded="false" aria-controls="settingsPanel">⚙<span class="sr-only">설정 열기</span></button>
+</header>
+<div class="safety-strip">
+  <span class="safety-full">연습용 화면이에요 · 실제 결제·개인정보 저장 없음</span>
+  <span class="safety-short">연습용 · 실제 결제·정보 저장 없음</span>
+</div>
+
+<div class="wrap" id="practiceHead" hidden>
+  <div class="progress-wrap">
+    <div class="progress-row">
+      <span class="progress-text" id="progressText">1 / 6 단계</span>
+      <span class="progress-mode" id="progressMode">카페</span>
+      <span class="timer-chip" id="timerChip" hidden><span aria-hidden="true">⏱</span><span id="timerText">00:00</span></span>
+      <button class="quit-btn" type="button" data-act="home" aria-label="연습을 그만두고 처음 화면으로">✕<span class="quit-text"> 그만두기</span></button>
+    </div>
+    <div class="progress" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" aria-label="연습 진행 정도">
+      <i id="progressFill"></i>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="guide" id="guideBar" role="region" aria-label="지금 누를 곳 안내" hidden>
+    <span class="guide-pin" aria-hidden="true">👉</span>
+    <div class="guide-body" aria-live="polite">
+      <span class="guide-label">지금 누를 곳</span>
+      <p class="guide-where" id="guideWhere">안내</p>
+      <p class="guide-tip" id="guideTip"></p>
+    </div>
+    <button class="guide-speak" id="guideSpeak" type="button" aria-label="안내를 소리로 다시 듣기">🔊</button>
+  </div>
+</div>
+
+<main class="wrap" id="app">
+
+  <!-- ================= HOME ================= -->
+  <section class="screen" id="homeScreen">
+    <div class="hero">
+      <h1>키오스크, 혼자서도<br>차근차근 연습해요</h1>
+      <p>카페·패스트푸드·병원·발권기를 실제처럼 눌러 보세요. 틀려도 괜찮아요.</p>
+      <div class="hero-badges">
+        <span class="hero-badge">🔒 돈 안 나감</span>
+        <span class="hero-badge">🙅 개인정보 저장 없음</span>
+        <span class="hero-badge">🅰 글씨 크게</span>
+      </div>
+    </div>
+
+    <div class="setting-summary">
+      <div class="setting-line">
+        <span>안내 모드</span>
+        <b id="sumGuide">안내 켜기 (연습)</b>
+      </div>
+      <div class="setting-line">
+        <span>글씨 크기</span>
+        <b id="sumSize">기본</b>
+      </div>
+      <div class="setting-line">
+        <span>음성 안내</span>
+        <b id="sumVoice">꺼짐</b>
+      </div>
+      <button class="setting-open" type="button" id="openSettings2">설정 바꾸기</button>
+    </div>
+
+    <div class="mode-list">
+      <button class="mode-card" type="button" data-start="cafe">
+        <span class="mode-emoji" aria-hidden="true">☕</span>
+        <span class="mode-body"><b>카페 키오스크</b><small>주문부터 기프티콘 결제까지</small><span class="mode-steps">6단계</span></span>
+        <span class="mode-go">연습 시작</span>
+      </button>
+      <button class="mode-card" type="button" data-start="ff">
+        <span class="mode-emoji" aria-hidden="true">🍔</span>
+        <span class="mode-body"><b>패스트푸드 키오스크</b><small>세트 고르기·수량 바꾸기</small><span class="mode-steps">6단계</span></span>
+        <span class="mode-go">연습 시작</span>
+      </button>
+      <button class="mode-card" type="button" data-start="hosp">
+        <span class="mode-emoji" aria-hidden="true">🏥</span>
+        <span class="mode-body"><b>병원 무인 접수기</b><small>본인 확인·진료과 선택</small><span class="mode-steps">5단계</span></span>
+        <span class="mode-go">연습 시작</span>
+      </button>
+      <button class="mode-card" type="button" data-start="tick">
+        <span class="mode-emoji" aria-hidden="true">🚆</span>
+        <span class="mode-body"><b>무인 발권기</b><small>KTX 표·좌석·경로 할인</small><span class="mode-steps">7단계</span></span>
+        <span class="mode-go">연습 시작</span>
+      </button>
+    </div>
+
+    <div class="share-card">
+      <h2>부모님께 카톡으로 보내 주세요</h2>
+      <p>아래 문구와 링크가 함께 복사돼요. 카톡에 붙여 넣기만 하면 됩니다.</p>
+      <div class="share-msg" id="shareMsgPreview">엄마, 아빠! 카페·병원 키오스크, 여기서 천천히 눌러 보면서 연습해 보세요. 실제 돈은 안 나가요 😊</div>
+      <button class="btn primary wide" type="button" data-act="share">💬 문구와 링크 복사</button>
+      <button class="btn ghost wide" type="button" data-act="share-url">🔗 링크만 복사</button>
+    </div>
+  </section>
+
+  <!-- ================= CAFE ================= -->
+  <section class="screen step-screen" data-mode="cafe" data-step="1" data-label="1" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>☕ 연습용 카페</span><span>주문하기</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">어디에서 드시나요?</h2>
+        <p class="kiosk-sub">하나를 골라 주세요.</p>
+        <div class="choice-grid">
+          <button class="choice" type="button" data-pick="cafe.place" data-val="in" data-target="cafe-1" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🍽️</span>
+            <span class="choice-t">매장에서 먹기</span>
+            <span class="choice-s">먹고 가기</span>
+          </button>
+          <button class="choice" type="button" data-pick="cafe.place" data-val="out" data-target="cafe-1" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🥤</span>
+            <span class="choice-t">포장하기</span>
+            <span class="choice-s">테이크아웃</span>
+          </button>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="home">← 처음으로</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="cafe" data-step="2" data-label="2" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>☕ 연습용 카페</span><span>메뉴 고르기</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">메뉴를 골라 주세요</h2>
+        <p class="kiosk-sub">사진을 누르면 골라져요.</p>
+        <button class="ad-banner" type="button" data-trap="이건 이벤트 광고예요. 눌러도 괜찮아요. 아래 메뉴에서 골라 주세요.">🎉 신메뉴 이벤트 보기 (광고)</button>
+        <div class="menu-list">
+          <button class="menu-item" type="button" data-pick="cafe.menu" data-val="americano" data-target="cafe-2" aria-pressed="false">
+            <span class="menu-emoji" aria-hidden="true">☕</span><span class="menu-t">아메리카노</span><span class="menu-p">3,000원</span>
+          </button>
+          <button class="menu-item" type="button" data-pick="cafe.menu" data-val="latte" aria-pressed="false">
+            <span class="menu-emoji" aria-hidden="true">🥛</span><span class="menu-t">카페라떼</span><span class="menu-p">3,500원</span>
+          </button>
+          <button class="menu-item" type="button" data-pick="cafe.menu" data-val="juice" aria-pressed="false">
+            <span class="menu-emoji" aria-hidden="true">🍓</span><span class="menu-t">딸기주스</span><span class="menu-p">4,000원</span>
+          </button>
+        </div>
+        <div class="total-bar">고른 메뉴: <b id="cafePickNote">아직 없음</b></div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="cafe" data-step="3" data-label="3" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>☕ 연습용 카페</span><span>옵션 고르기</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">옵션을 골라 주세요</h2>
+        <p class="kiosk-sub">온도 · 사이즈 · 샷 추가</p>
+        <div class="field-label">1. 온도</div>
+        <div class="seg-grid two">
+          <button class="seg-btn" type="button" data-pick="cafe.temp" data-val="ice" data-target="cafe-3" aria-pressed="false">🧊 ICE</button>
+          <button class="seg-btn" type="button" data-pick="cafe.temp" data-val="hot" aria-pressed="false">☕ HOT</button>
+        </div>
+        <div class="field-label">2. 사이즈</div>
+        <div class="seg-grid two">
+          <button class="seg-btn" type="button" data-pick="cafe.size" data-val="regular" aria-pressed="true">레귤러</button>
+          <button class="seg-btn" type="button" data-pick="cafe.size" data-val="large" aria-pressed="false">라지<small>+500원</small></button>
+        </div>
+        <div class="field-label">3. 샷 추가 (필요 없으면 그냥 넘어가세요)</div>
+        <button class="toggle-btn" type="button" data-toggle="cafe.shot" aria-pressed="false">
+          <span>샷 추가</span><span class="toggle-state" id="cafeShotState">추가 안 함</span>
+        </button>
+        <div class="total-bar">지금까지 금액: <b id="cafeOptTotal">3,000원</b></div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="cafe" data-step="4" data-label="4" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>☕ 연습용 카페</span><span>주문 확인</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">주문을 확인해 주세요</h2>
+        <p class="kiosk-sub">내용이 맞으면 ‘결제하기’를 눌러 주세요.</p>
+        <div class="bill" id="cafeBill"></div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next" data-target="cafe-4">결제하기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="cafe" data-step="5" data-label="5" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>☕ 연습용 카페</span><span>결제하기</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">어떻게 결제할까요?</h2>
+        <p class="kiosk-sub">결제 금액: <b id="cafePayAmt">3,000원</b></p>
+        <div class="choice-grid">
+          <button class="choice" type="button" data-pick="cafe.pay" data-val="coupon" data-target="cafe-5" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">📱</span>
+            <span class="choice-t">모바일 쿠폰</span>
+            <span class="choice-s">기프티콘 바코드</span>
+          </button>
+          <button class="choice" type="button" data-pick="cafe.pay" data-val="card" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">💳</span>
+            <span class="choice-t">카드 결제</span>
+            <span class="choice-s">카드를 꽂아요</span>
+          </button>
+        </div>
+        <p class="note-line">쿠폰을 쓰면 돈이 나가지 않아요. 결제한 뒤 아래 파란 버튼을 꼭 눌러 주세요.</p>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">결제하기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="cafe" data-step="5b" data-label="5" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>☕ 연습용 카페</span><span>모바일 쿠폰</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">휴대폰 쿠폰 바코드를 비춰 주세요</h2>
+        <p class="kiosk-sub">기계 아래쪽 빨간 불빛(스캐너)에 바코드를 대요.</p>
+        <div class="coupon-card">
+          <div class="coupon-brand">모바일 쿠폰 · 아메리카노 1잔</div>
+          <div class="barcode" aria-hidden="true"></div>
+          <div class="barcode-num">8812 3456 7890</div>
+        </div>
+        <p class="note-line">바코드를 댄 뒤 아래 ‘바코드 스캔하기’를 눌러 주세요.</p>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="scan" data-target="cafe-5b">바코드 스캔하기</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="cafe" data-step="5c" data-label="5" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>☕ 연습용 카페</span><span>카드 결제</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">카드를 넣어 주세요</h2>
+        <p class="kiosk-sub">결제 금액: <b id="cafeCardAmt">3,000원</b></p>
+        <div class="card-slot" aria-hidden="true"><span class="card-insert">💳</span></div>
+        <p class="note-line">화면 아래 카드 투입구에 넣으면 잠시 뒤 카드가 다시 나와요.</p>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="card" data-target="cafe-5c">카드 넣기 (연습)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="cafe" data-step="6" data-label="6" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>☕ 연습용 카페</span><span>주문 완료</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">주문이 완료되었어요!</h2>
+        <div class="big-number"><span>대기번호</span><b>27</b></div>
+        <p class="kiosk-sub">대기번호를 기억하고 이름이 불릴 때까지 기다리세요.</p>
+        <button class="btn ghost wide" type="button" data-act="print" data-print="cafeReceipt">🧾 영수증 출력해 보기</button>
+        <div class="receipt-out" id="cafeReceipt" hidden>
+          <div class="receipt-title">영 수 증</div>
+          <div id="cafeReceiptRows"></div>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ok" type="button" data-act="finish">연습 마치기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAST FOOD ================= -->
+  <section class="screen step-screen" data-mode="ff" data-step="1" data-label="1" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🍔 연습용 패스트푸드</span><span>주문하기</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">어디에서 드시나요?</h2>
+        <p class="kiosk-sub">하나를 골라 주세요.</p>
+        <div class="choice-grid">
+          <button class="choice" type="button" data-pick="ff.place" data-val="in" data-target="ff-1" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🍽️</span>
+            <span class="choice-t">매장에서 먹기</span>
+            <span class="choice-s">먹고 가기</span>
+          </button>
+          <button class="choice" type="button" data-pick="ff.place" data-val="out" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🥡</span>
+            <span class="choice-t">포장하기</span>
+            <span class="choice-s">가져가기</span>
+          </button>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="home">← 처음으로</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="ff" data-step="2" data-label="2" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🍔 연습용 패스트푸드</span><span>메뉴 고르기</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">메뉴를 골라 주세요</h2>
+        <p class="kiosk-sub">세트는 사이드와 음료가 함께 와요.</p>
+        <div class="menu-list">
+          <button class="menu-item" type="button" data-pick="ff.kind" data-val="bulgogi-set" data-target="ff-2" aria-pressed="false">
+            <span class="menu-emoji" aria-hidden="true">🍔</span><span class="menu-t">불고기버거 세트</span><span class="menu-p">6,500원</span>
+          </button>
+          <button class="menu-item" type="button" data-pick="ff.kind" data-val="bulgogi-only" aria-pressed="false">
+            <span class="menu-emoji" aria-hidden="true">🍔</span><span class="menu-t">불고기버거 단품</span><span class="menu-p">4,500원</span>
+          </button>
+          <button class="menu-item" type="button" data-pick="ff.kind" data-val="shrimp-set" aria-pressed="false">
+            <span class="menu-emoji" aria-hidden="true">🍤</span><span class="menu-t">새우버거 세트</span><span class="menu-p">7,000원</span>
+          </button>
+        </div>
+        <p class="note-line">단품으로 바꾸고 싶으면 ‘단품’을, 세트로 바꾸고 싶으면 ‘세트’를 누르면 돼요.</p>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="ff" data-step="3" data-label="3" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🍔 연습용 패스트푸드</span><span>세트 구성</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">세트 구성을 골라 주세요</h2>
+        <p class="kiosk-sub">사이드와 음료를 하나씩 골라요.</p>
+        <div class="field-label">1. 사이드</div>
+        <div class="seg-grid two">
+          <button class="seg-btn" type="button" data-pick="ff.side" data-val="fries" data-target="ff-3" aria-pressed="false">🍟 감자튀김</button>
+          <button class="seg-btn" type="button" data-pick="ff.side" data-val="cheese" aria-pressed="false">🧀 치즈스틱<small>+500원</small></button>
+        </div>
+        <div class="field-label">2. 음료</div>
+        <div class="seg-grid">
+          <button class="seg-btn" type="button" data-pick="ff.drink" data-val="cola" aria-pressed="false">🥤 콜라</button>
+          <button class="seg-btn" type="button" data-pick="ff.drink" data-val="cider" aria-pressed="false">🥤 사이다</button>
+          <button class="seg-btn" type="button" data-pick="ff.drink" data-val="zero" aria-pressed="false">🥤 제로콜라</button>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="ff" data-step="4" data-label="4" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🍔 연습용 패스트푸드</span><span>장바구니</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">장바구니를 확인해 주세요</h2>
+        <p class="kiosk-sub">수량은 − 와 ＋ 로 바꿀 수 있어요.</p>
+        <div class="cart-row">
+          <div class="cart-name">
+            <b id="ffName">불고기버거 세트</b>
+            <small id="ffDetail">감자튀김 · 콜라</small>
+          </div>
+          <div class="stepper">
+            <button class="step-btn" type="button" data-stepv="ff.qty" data-delta="-1" aria-label="수량 줄이기">−</button>
+            <span class="step-num" id="ffQty" aria-live="polite">1</span>
+            <button class="step-btn" type="button" data-stepv="ff.qty" data-delta="1" aria-label="수량 늘리기">＋</button>
+          </div>
+        </div>
+        <div class="bill">
+          <div class="bill-row"><span>메뉴 금액</span><b id="ffUnit">6,500원</b></div>
+          <div class="bill-row total"><span>합계</span><b id="ffTotal">6,500원</b></div>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next" data-target="ff-4">주문하기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="ff" data-step="5" data-label="5" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🍔 연습용 패스트푸드</span><span>카드 결제</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">카드로 결제해 주세요</h2>
+        <p class="kiosk-sub">결제 금액: <b id="ffPayAmt">6,500원</b></p>
+        <div class="card-slot" aria-hidden="true"><span class="card-insert">💳</span></div>
+        <p class="note-line">카드 투입구에 카드를 넣고 ‘카드 넣기’를 눌러 주세요.</p>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="card" data-target="ff-5">카드 넣기 (연습)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="ff" data-step="6" data-label="6" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🍔 연습용 패스트푸드</span><span>주문 완료</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">주문이 완료되었어요!</h2>
+        <div class="big-number"><span>주문번호</span><b>42</b></div>
+        <p class="kiosk-sub">번호표를 들고 자리에 앉아 기다리세요.</p>
+        <button class="btn ghost wide" type="button" data-act="print" data-print="ffReceipt">🧾 주문표 출력해 보기</button>
+        <div class="receipt-out" id="ffReceipt" hidden>
+          <div class="receipt-title">주 문 표</div>
+          <div id="ffReceiptRows"></div>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ok" type="button" data-act="finish">연습 마치기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOSPITAL ================= -->
+  <section class="screen step-screen" data-mode="hosp" data-step="1" data-label="1" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🏥 연습용 병원</span><span>무인 접수</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">무엇을 하시겠어요?</h2>
+        <p class="kiosk-sub">오늘은 접수를 연습해요.</p>
+        <div class="choice-grid">
+          <button class="choice" type="button" data-pick="hosp.task" data-val="receive" data-target="hosp-1" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🩺</span>
+            <span class="choice-t">접수하기</span>
+            <span class="choice-s">진료 받으러 왔어요</span>
+          </button>
+          <button class="choice" type="button" data-trap="진료비 수납은 진료가 끝난 뒤에 해요. 오늘은 ‘접수하기’로 연습해 볼게요." aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">💳</span>
+            <span class="choice-t">진료비 수납</span>
+            <span class="choice-s">진료가 끝난 뒤에 해요</span>
+          </button>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="home">← 처음으로</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="hosp" data-step="2" data-label="2" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🏥 연습용 병원</span><span>본인 확인</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">본인 확인을 해 주세요</h2>
+        <p class="kiosk-sub">연습용이에요. 실제 개인정보는 넣지 말고 ‘예시 번호 채우기’를 눌러 주세요.</p>
+        <button class="btn primary wide" type="button" data-act="sample" data-target="hosp-2">✨ 예시 번호 채우기</button>
+        <div class="field-block active" data-field="birth" tabindex="0" role="button" aria-label="생년월일 6자리 입력칸">
+          <div class="field-top"><span>생년월일 6자리</span><span id="birthCount">0 / 6</span></div>
+          <div class="digits" id="birthDigits"></div>
+        </div>
+        <div class="field-block" data-field="phone" tabindex="0" role="button" aria-label="휴대폰 번호 뒷자리 4자리 입력칸">
+          <div class="field-top"><span>휴대폰 번호 뒷자리 4자리</span><span id="phoneCount">0 / 4</span></div>
+          <div class="digits" id="phoneDigits"></div>
+        </div>
+        <div class="keypad" role="group" aria-label="숫자 입력">
+          <button class="key" type="button" data-key="1">1</button>
+          <button class="key" type="button" data-key="2">2</button>
+          <button class="key" type="button" data-key="3">3</button>
+          <button class="key" type="button" data-key="4">4</button>
+          <button class="key" type="button" data-key="5">5</button>
+          <button class="key" type="button" data-key="6">6</button>
+          <button class="key" type="button" data-key="7">7</button>
+          <button class="key" type="button" data-key="8">8</button>
+          <button class="key" type="button" data-key="9">9</button>
+          <button class="key" type="button" data-key="del" aria-label="한 자리 지우기">⌫</button>
+          <button class="key" type="button" data-key="0">0</button>
+          <span class="key-spacer" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">확인 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="hosp" data-step="3" data-label="3" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🏥 연습용 병원</span><span>진료과 선택</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">어느 과를 보시겠어요?</h2>
+        <p class="kiosk-sub">진료과를 하나 골라 주세요.</p>
+        <div class="seg-grid two">
+          <button class="seg-btn" type="button" data-pick="hosp.dept" data-val="내과" data-target="hosp-3" aria-pressed="false">내과</button>
+          <button class="seg-btn" type="button" data-pick="hosp.dept" data-val="정형외과" aria-pressed="false">정형외과</button>
+          <button class="seg-btn" type="button" data-pick="hosp.dept" data-val="안과" aria-pressed="false">안과</button>
+          <button class="seg-btn" type="button" data-pick="hosp.dept" data-val="이비인후과" aria-pressed="false">이비인후과</button>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="hosp" data-step="4" data-label="4" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🏥 연습용 병원</span><span>접수 확인</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">이렇게 접수할까요?</h2>
+        <div class="bill" id="hospBill"></div>
+        <p class="note-line">맞으면 ‘접수하기’를 눌러 주세요.</p>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next" data-target="hosp-4">접수하기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="hosp" data-step="5" data-label="5" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🏥 연습용 병원</span><span>접수 완료</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">접수가 끝났어요!</h2>
+        <div class="big-number"><span>대기번호</span><b>15</b></div>
+        <p class="kiosk-sub">접수증을 받고 대기실에서 기다리세요.</p>
+        <button class="btn ghost wide" type="button" data-act="print" data-print="hospReceipt">🧾 접수증 출력해 보기</button>
+        <div class="receipt-out" id="hospReceipt" hidden>
+          <div class="receipt-title">접 수 증</div>
+          <div id="hospReceiptRows"></div>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ok" type="button" data-act="finish">연습 마치기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKET ================= -->
+  <section class="screen step-screen" data-mode="tick" data-step="1" data-label="1" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🚆 연습용 발권기</span><span>승차권 발권</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">출발역을 골라 주세요</h2>
+        <p class="kiosk-sub">기차를 타는 역이에요.</p>
+        <div class="seg-grid">
+          <button class="seg-btn" type="button" data-pick="tick.from" data-val="서울" data-target="tick-1" aria-pressed="false">서울</button>
+          <button class="seg-btn" type="button" data-pick="tick.from" data-val="용산" aria-pressed="false">용산</button>
+          <button class="seg-btn" type="button" data-pick="tick.from" data-val="수원" aria-pressed="false">수원</button>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="home">← 처음으로</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="tick" data-step="2" data-label="2" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🚆 연습용 발권기</span><span>도착역 선택</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">도착역을 골라 주세요</h2>
+        <p class="kiosk-sub" id="tickFromEcho">출발역: 서울</p>
+        <div class="seg-grid">
+          <button class="seg-btn" type="button" data-pick="tick.to" data-val="부산" data-target="tick-2" aria-pressed="false">부산</button>
+          <button class="seg-btn" type="button" data-pick="tick.to" data-val="대전" aria-pressed="false">대전</button>
+          <button class="seg-btn" type="button" data-pick="tick.to" data-val="강릉" aria-pressed="false">강릉</button>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="tick" data-step="3" data-label="3" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🚆 연습용 발권기</span><span>시간 선택</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">몇 시 기차를 타시나요?</h2>
+        <p class="kiosk-sub" id="tickRouteEcho">서울 → 부산</p>
+        <div class="menu-list">
+          <button class="menu-item" type="button" data-pick="tick.time" data-val="08:30" data-target="tick-3" aria-pressed="false">
+            <span class="menu-t">08:30</span><span class="menu-p" id="tickPriceA">59,800원</span>
+          </button>
+          <button class="menu-item" type="button" data-pick="tick.time" data-val="10:00" aria-pressed="false">
+            <span class="menu-t">10:00</span><span class="menu-p" id="tickPriceB">59,800원</span>
+          </button>
+          <button class="menu-item" type="button" data-pick="tick.time" data-val="13:20" aria-pressed="false">
+            <span class="menu-t">13:20</span><span class="menu-p" id="tickPriceC">59,800원</span>
+          </button>
+        </div>
+        <p class="note-line">표시된 금액은 일반 어른 1명 기준이에요.</p>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="tick" data-step="4" data-label="4" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🚆 연습용 발권기</span><span>좌석 선택</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">좌석을 골라 주세요</h2>
+        <p class="kiosk-sub">좌석 등급과 앉을 자리를 골라요.</p>
+        <div class="field-label">1. 좌석 등급</div>
+        <div class="seg-grid two">
+          <button class="seg-btn" type="button" data-pick="tick.cls" data-val="normal" data-target="tick-4" aria-pressed="false">일반실</button>
+          <button class="seg-btn" type="button" data-pick="tick.cls" data-val="special" aria-pressed="false">특실<small>+30,000원</small></button>
+        </div>
+        <div class="field-label">2. 좌석 위치</div>
+        <div class="seg-grid two">
+          <button class="seg-btn" type="button" data-pick="tick.seat" data-val="window" aria-pressed="false">창가 자리</button>
+          <button class="seg-btn" type="button" data-pick="tick.seat" data-val="aisle" aria-pressed="false">복도 자리</button>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="tick" data-step="5" data-label="5" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🚆 연습용 발권기</span><span>승객 선택</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">누구 표를 살까요?</h2>
+        <p class="kiosk-sub">만 65세 이상은 ‘경로’를 고르면 30% 싸요.</p>
+        <div class="choice-grid">
+          <button class="choice" type="button" data-pick="tick.who" data-val="senior" data-target="tick-5" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">👵</span>
+            <span class="choice-t">경로</span>
+            <span class="choice-s">만 65세 이상</span>
+          </button>
+          <button class="choice" type="button" data-pick="tick.who" data-val="adult" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🧑</span>
+            <span class="choice-t">일반</span>
+            <span class="choice-s">어른 1명</span>
+          </button>
+        </div>
+        <div class="cart-row">
+          <div class="cart-name"><b>표 매수</b><small>1장부터 4장까지</small></div>
+          <div class="stepper">
+            <button class="step-btn" type="button" data-stepv="tick.qty" data-delta="-1" aria-label="매수 줄이기">−</button>
+            <span class="step-num" id="tickQty" aria-live="polite">1</span>
+            <button class="step-btn" type="button" data-stepv="tick.qty" data-delta="1" aria-label="매수 늘리기">＋</button>
+          </div>
+        </div>
+        <div class="bill">
+          <div class="bill-row total"><span>합계</span><b id="tickTotal">41,900원</b></div>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="next">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="tick" data-step="6" data-label="6" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🚆 연습용 발권기</span><span>결제</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">카드로 결제해 주세요</h2>
+        <p class="kiosk-sub">결제 금액: <b id="tickPayAmt">41,900원</b></p>
+        <div class="bill" id="tickBill"></div>
+        <div class="card-slot" aria-hidden="true"><span class="card-insert">💳</span></div>
+        <p class="note-line">카드 투입구에 카드를 넣고 ‘카드 넣기’를 눌러 주세요.</p>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ghost" type="button" data-act="prev">← 이전</button>
+        <button class="btn primary" type="button" data-act="card" data-target="tick-6">카드 넣기 (연습)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen step-screen" data-mode="tick" data-step="7" data-label="7" hidden>
+    <div class="kiosk">
+      <div class="kiosk-top"><span>🚆 연습용 발권기</span><span>발권</span></div>
+      <div class="kiosk-body">
+        <h2 class="kiosk-h2">표를 어떻게 받으시겠어요?</h2>
+        <p class="kiosk-sub">휴대폰으로 받거나 종이로 뽑을 수 있어요.</p>
+        <div class="choice-grid">
+          <button class="choice" type="button" data-pick="tick.out" data-val="mobile" data-target="tick-7" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">📱</span>
+            <span class="choice-t">모바일 승차권</span>
+            <span class="choice-s">휴대폰으로 받기</span>
+          </button>
+          <button class="choice" type="button" data-pick="tick.out" data-val="paper" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🎫</span>
+            <span class="choice-t">종이 승차권</span>
+            <span class="choice-s">기계에서 뽑기</span>
+          </button>
+        </div>
+        <div class="ticket-out" id="tickResult" hidden>
+          <div class="ticket-head" id="tickResultHead">🚄 KTX 승차권</div>
+          <div class="ticket-route" id="tickResultRoute">서울 → 부산</div>
+          <div id="tickResultRows"></div>
+          <div class="ticket-code" id="tickResultCode">모바일 승차권 · QR</div>
+          <div class="qr" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="kiosk-foot">
+        <button class="btn ok" type="button" data-act="finish">연습 마치기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DONE ================= -->
+  <section class="screen" id="doneScreen" hidden>
+    <div class="done-card">
+      <div class="done-badge" id="doneBadge" aria-hidden="true">🏅</div>
+      <h2 id="doneTitle">연습 완료!</h2>
+      <p id="doneSub">끝까지 눌러 봤어요.</p>
+      <div class="done-stats">
+        <div class="done-stat"><span>걸린 시간</span><b id="doneTime">—</b></div>
+        <div class="done-stat"><span>완주한 단계</span><b id="doneSteps">—</b></div>
+      </div>
+      <div class="done-summary" id="doneSummary"></div>
+      <div class="done-actions">
+        <button class="btn primary" type="button" data-act="again">같은 연습 다시 하기</button>
+        <button class="btn ghost" type="button" data-act="home">다른 연습 고르기</button>
+        <button class="btn ghost" type="button" data-act="share">부모님께 카톡으로 보내기</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>연습용 화면입니다. 실제 결제·개인정보 저장 없이 이 기기 안에서만 움직여요. 방문 통계만 익명으로 집계합니다.</p>
+  <p><a href="https://soonsoo1004.github.io/tools/">홍익인간 도구함</a> · 무료 도구 · 광고 없음</p>
+</footer>
+
+<!-- settings sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">설정</h2>
+      <button class="btn ghost small" type="button" id="closeSettings">닫기</button>
+    </div>
+    <div class="setting-row">
+      <div><b>안내 모드</b><p>‘안내 켜기’는 지금 누를 곳을 노랗게 알려 줘요. ‘안내 끄기’는 실제 매장처럼 혼자 해 봐요.</p></div>
+      <div class="seg" role="group" aria-label="안내 모드">
+        <button type="button" data-guide="on" aria-pressed="true">안내 켜기 (연습)</button>
+        <button type="button" data-guide="off" aria-pressed="false">안내 끄기 (실전)</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><b>글씨 크기</b><p>눈이 편한 크기로 바꿔 보세요.</p></div>
+      <div class="seg" role="group" aria-label="글씨 크기">
+        <button type="button" data-size="normal" aria-pressed="true">기본</button>
+        <button type="button" data-size="big" aria-pressed="false">더 크게</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><b>음성 안내</b><p>안내 문구를 소리로 읽어 줘요. 기기가 지원할 때만 들려요.</p></div>
+      <div class="seg" role="group" aria-label="음성 안내">
+        <button type="button" data-voice="on" aria-pressed="false">켜기</button>
+        <button type="button" data-voice="off" aria-pressed="true">끄기</button>
+      </div>
+    </div>
+    <p class="sheet-note">설정은 바로 적용되고, 이 기기에만 기억돼요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="busy" id="busy" hidden>
+  <div class="busy-box">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="busyText">처리 중이에요…</p>
+  </div>
+</div>
+
+<div class="modal" id="copyModal" hidden>
+  <div class="modal-box">
+    <h2>복사가 안 될 때는 이렇게 해 주세요</h2>
+    <p>아래 글자를 길게 눌러 모두 선택한 뒤 복사해서 카톡에 붙여 넣으세요.</p>
+    <textarea id="copyArea" readonly></textarea>
+    <button class="btn primary wide" type="button" id="closeCopyModal" style="margin-top:10px">닫기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* ---------- constants ---------- */
+  var SHARE_URL = 'https://soonsoo1004.github.io/tools/kiosk-practice.html';
+  var SHARE_TEXT = '엄마, 아빠! 카페·병원 키오스크, 여기서 천천히 눌러 보면서 연습해 보세요. 실제 돈은 안 나가요 😊';
+
+  var MODES = {
+    cafe: { name:'카페 키오스크', short:'카페', emoji:'☕', total:6 },
+    ff:   { name:'패스트푸드 키오스크', short:'패스트푸드', emoji:'🍔', total:6 },
+    hosp: { name:'병원 무인 접수기', short:'병원', emoji:'🏥', total:5 },
+    tick: { name:'무인 발권기', short:'발권기', emoji:'🚆', total:7 }
+  };
+
+  var MENU = {
+    americano: { n:'아메리카노', p:3000 },
+    latte: { n:'카페라떼', p:3500 },
+    juice: { n:'딸기주스', p:4000 }
+  };
+  var FF = {
+    'bulgogi-set':  { n:'불고기버거 세트', p:6500, set:true },
+    'bulgogi-only': { n:'불고기버거 단품', p:4500, set:false },
+    'shrimp-set':   { n:'새우버거 세트', p:7000, set:true }
+  };
+  var SIDE = { fries:'감자튀김', cheese:'치즈스틱' };
+  var DRINK = { cola:'콜라', cider:'사이다', zero:'제로콜라' };
+  var TRAIN_PRICE = { '부산':59800, '대전':23800, '강릉':27600 };
+
+  var GUIDE = {
+    'cafe-1': { where:'‘매장에서 먹기’ / ‘포장하기’', tip:'고른 뒤 아래 파란 ‘다음’ 버튼을 꼭 눌러요.' },
+    'cafe-2': { where:'메뉴 하나 (예: 아메리카노)', tip:'사진을 누르면 골라져요. 고른 뒤 ‘다음’을 눌러야 넘어가요.' },
+    'cafe-3': { where:'‘ICE’ 또는 ‘HOT’', tip:'사이즈·샷은 그다음이에요. 필요 없으면 그냥 ‘다음’을 눌러도 돼요.' },
+    'cafe-4': { where:'‘결제하기’ 버튼', tip:'주문 내역과 금액을 한 번만 확인해 보세요.' },
+    'cafe-5': { where:'‘모바일 쿠폰’ / ‘카드 결제’', tip:'쿠폰이 있으면 ‘모바일 쿠폰’, 카드면 ‘카드 결제’를 눌러요.' },
+    'cafe-5b': { where:'‘바코드 스캔하기’ 버튼', tip:'빨간 불빛(스캐너)에 바코드를 대고 눌러요.' },
+    'cafe-5c': { where:'‘카드 넣기’ 버튼', tip:'카드는 화면 아래 투입구에 넣어요. 방향은 상관없어요.' },
+    'cafe-6': { where:'‘영수증 출력’ 버튼', tip:'대기번호를 보고 이름이 불릴 때까지 기다려요.' },
+
+    'ff-1': { where:'‘매장에서 먹기’ / ‘포장하기’', tip:'하나를 고르고 ‘다음’을 눌러요.' },
+    'ff-2': { where:'‘불고기버거 세트’', tip:'세트를 고르면 사이드와 음료를 더 골라요.' },
+    'ff-3': { where:'사이드 하나, 음료 하나', tip:'둘 다 골라야 넘어가요. 치즈스틱은 500원 더 비싸요.' },
+    'ff-4': { where:'‘＋’ 로 수량 바꾸고 ‘주문하기’', tip:'‘＋’를 누르면 수량과 금액이 바로 바뀌어요.' },
+    'ff-5': { where:'‘카드 넣기’ 버튼', tip:'카드를 넣고 잠시 기다리면 끝나요.' },
+    'ff-6': { where:'‘주문표 출력’ 버튼', tip:'주문번호 42번을 기억하세요.' },
+
+    'hosp-1': { where:'‘접수하기’', tip:'수납은 진료가 끝난 뒤예요. 오늘은 접수를 연습해요.' },
+    'hosp-2': { where:'‘예시 번호 채우기’ 버튼', tip:'실제 정보는 넣지 말고 예시 번호를 채워요.' },
+    'hosp-3': { where:'진료과 하나 (예: 내과)', tip:'아픈 곳에 맞는 과를 골라요. 모르면 내과를 골라도 돼요.' },
+    'hosp-4': { where:'‘접수하기’ 버튼', tip:'이름과 진료과가 맞는지 확인하세요.' },
+    'hosp-5': { where:'‘접수증 출력’ 버튼', tip:'대기번호 15번을 보고 기다리세요.' },
+
+    'tick-1': { where:'출발역 (예: 서울)', tip:'기차를 타는 역을 골라요.' },
+    'tick-2': { where:'도착역 (예: 부산)', tip:'출발역과 같은 역은 고를 수 없어요.' },
+    'tick-3': { where:'시간 하나 (예: 08:30)', tip:'타고 싶은 시간을 눌러요. 금액은 어른 1명 기준이에요.' },
+    'tick-4': { where:'일반실, 그리고 창가 자리', tip:'특실은 3만 원 더 비싸요. 창가·복도 중에 골라요.' },
+    'tick-5': { where:'‘경로’ (만 65세 이상)', tip:'경로를 고르면 30% 싸져요. 매수는 ‘＋’로 늘려요.' },
+    'tick-6': { where:'‘카드 넣기’ 버튼', tip:'금액을 확인하고 카드를 넣어요.' },
+    'tick-7': { where:'‘모바일 승차권’', tip:'휴대폰으로 받으면 QR이 나와요. 종이로 뽑아도 돼요.' }
+  };
+
+  var NEXT = {
+    'cafe-1':'cafe-2', 'cafe-2':'cafe-3', 'cafe-3':'cafe-4', 'cafe-4':'cafe-5',
+    'ff-1':'ff-2', 'ff-2':'ff-3', 'ff-3':'ff-4', 'ff-4':'ff-5', 'ff-5':'ff-6',
+    'hosp-1':'hosp-2', 'hosp-2':'hosp-3', 'hosp-3':'hosp-4', 'hosp-4':'hosp-5',
+    'tick-1':'tick-2', 'tick-2':'tick-3', 'tick-3':'tick-4', 'tick-4':'tick-5', 'tick-5':'tick-6', 'tick-6':'tick-7'
+  };
+
+  /* ---------- state ---------- */
+  function fresh(){
+    return {
+      cafe: { place:null, menu:null, temp:null, size:'regular', shot:false, pay:null },
+      ff:   { place:null, kind:null, side:null, drink:null, qty:1 },
+      hosp: { task:null, birth:'', phone:'', dept:null, active:'birth' },
+      tick: { from:null, to:null, time:null, cls:null, seat:null, who:null, qty:1, out:null }
+    };
+  }
+  var S = fresh();
+
+  var mode = null, curKey = null, hist = [], startTs = 0, timerId = null;
+  var guide = true, voice = false, big = false, lastSoft = 0;
+
+  /* ---------- helpers ---------- */
+  function won(n){ return (Number(n)||0).toLocaleString('ko-KR') + '원'; }
+  function digitsOnly(s){ return String(s||'').replace(/[^0-9]/g,''); }
+
+  function cafeTotal(){
+    var m = MENU[S.cafe.menu];
+    if(!m) return 0;
+    var t = m.p;
+    if(S.cafe.size === 'large') t += 500;
+    if(S.cafe.shot) t += 500;
+    return t;
+  }
+  function ffUnit(){
+    var f = FF[S.ff.kind];
+    if(!f) return 0;
+    return f.p + (S.ff.side === 'cheese' ? 500 : 0);
+  }
+  function ffTotal(){ return ffUnit() * S.ff.qty; }
+  function tickUnit(){
+    if(!S.tick.to) return 0;
+    var base = TRAIN_PRICE[S.tick.to] || 0;
+    var p = (S.tick.who === 'senior') ? Math.round(base * 0.7 / 100) * 100 : base;
+    if(S.tick.cls === 'special') p += 30000;
+    return p;
+  }
+  function tickTotal(){ return tickUnit() * S.tick.qty; }
+  function tickFullBase(){
+    if(!S.tick.to) return 0;
+    var base = TRAIN_PRICE[S.tick.to] || 0;
+    return S.tick.cls === 'special' ? base + 30000 : base;
+  }
+
+  function store(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg, kind){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.className = 'toast' + (kind === 'hint' ? ' hint' : '');
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.hidden = true; }, 3200);
+  }
+
+  /* ---------- speech ---------- */
+  function speak(text){
+    if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){
+      toast('이 기기에서는 음성 안내를 쓸 수 없어요. 글씨 안내를 봐 주세요.');
+      return;
+    }
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text||''));
+      u.lang = 'ko-KR'; u.rate = 0.9; u.pitch = 1;
+      var ko = null;
+      try{
+        var vs = window.speechSynthesis.getVoices() || [];
+        for(var i=0;i<vs.length;i++){ if(vs[i].lang && vs[i].lang.indexOf('ko') === 0){ ko = vs[i]; break; } }
+      }catch(e){}
+      if(ko) u.voice = ko;
+      window.speechSynthesis.speak(u);
+    }catch(e){
+      toast('이 기기에서는 음성 안내를 쓸 수 없어요.');
+    }
+  }
+  function guideText(key){
+    var g = GUIDE[key];
+    if(!g) return '';
+    return g.where + '. ' + g.tip;
+  }
+
+  /* ---------- rendering ---------- */
+  function stepSection(key){
+    var parts = key.split('-');
+    return $('.step-screen[data-mode="' + parts[0] + '"][data-step="' + parts[1] + '"]');
+  }
+  function totalOf(m){ return MODES[m] ? MODES[m].total : 0; }
+
+  function updateProgress(label){
+    var total = totalOf(mode);
+    var n = parseInt(label, 10) || 1;
+    $('#progressText').textContent = n + ' / ' + total + ' 단계';
+    $('#progressMode').textContent = MODES[mode] ? (MODES[mode].short + (guide ? '' : ' · 실전')) : '';
+    $('#progressFill').style.width = Math.max(4, Math.min(100, (n / total) * 100)) + '%';
+    var bar = $('#progressBar');
+    bar.setAttribute('aria-valuemax', String(total));
+    bar.setAttribute('aria-valuenow', String(n));
+  }
+
+  function paintPulse(key){
+    $$('.pulse').forEach(function(e){ e.classList.remove('pulse'); });
+    if(!guide) return;
+    $$('[data-target="' + key + '"]').forEach(function(e){ e.classList.add('pulse'); });
+  }
+
+  function render(key){
+    $$('.step-screen').forEach(function(el){ el.hidden = true; });
+    $('#homeScreen').hidden = true;
+    $('#doneScreen').hidden = true;
+
+    var el = stepSection(key);
+    if(!el){ showHome(); return; }
+    el.hidden = false;
+    curKey = key;
+    mode = key.split('-')[0];
+
+    $('#practiceHead').hidden = false;
+    $('#topTitle').textContent = MODES[mode].name;
+    updateProgress(el.dataset.label || '1');
+
+    var g = GUIDE[key];
+    if(guide && g){
+      $('#guideBar').hidden = false;
+      $('#guideWhere').textContent = g.where;
+      $('#guideTip').textContent = g.tip;
+      paintPulse(key);
+      if(voice) speak(guideText(key));
+    }else{
+      $('#guideBar').hidden = true;
+      paintPulse('');
+    }
+
+    // per-step dynamic fill
+    if(key === 'cafe-2'){ syncCafePickNote(); }
+    if(key === 'cafe-3'){ $('#cafeOptTotal').textContent = won(cafeTotal()); }
+    if(key === 'cafe-4'){ fillCafeBill(); }
+    if(key === 'cafe-5'){ $('#cafePayAmt').textContent = won(cafeTotal()); }
+    if(key === 'cafe-5c'){ $('#cafeCardAmt').textContent = won(cafeTotal()); }
+    if(key === 'cafe-6'){ fillCafeReceipt(); }
+    if(key === 'ff-4'){ fillFF(); }
+    if(key === 'ff-5'){ $('#ffPayAmt').textContent = won(ffTotal()); }
+    if(key === 'ff-6'){ fillFFReceipt(); }
+    if(key === 'hosp-2'){ renderDigits(); }
+    if(key === 'hosp-4'){ fillHospBill(); }
+    if(key === 'hosp-5'){ fillHospReceipt(); }
+    if(key === 'tick-2'){ $('#tickFromEcho').textContent = '출발역: ' + (S.tick.from || '—'); }
+    if(key === 'tick-3'){ syncTickPrices(); }
+    if(key === 'tick-5'){ $('#tickTotal').textContent = won(tickTotal()); }
+    if(key === 'tick-6'){ fillTickBill(); }
+    if(key === 'tick-7'){ syncTicket(); }
+
+    window.scrollTo(0, 0);
+  }
+
+  function showHome(){
+    mode = null; curKey = null; hist = [];
+    stopTimer();
+    $$('.step-screen').forEach(function(el){ el.hidden = true; });
+    $('#doneScreen').hidden = true;
+    $('#homeScreen').hidden = false;
+    $('#practiceHead').hidden = true;
+    $('#guideBar').hidden = true;
+    $('#topTitle').textContent = '키오스크 연습';
+    $$('.pulse').forEach(function(e){ e.classList.remove('pulse'); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- bills ---------- */
+  function row(label, value, cls){
+    return '<div class="bill-row' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><b>' + value + '</b></div>';
+  }
+  function cafeOptionText(){
+    var t = (S.cafe.temp === 'ice' ? 'ICE' : (S.cafe.temp === 'hot' ? 'HOT' : '—'));
+    t += ' · ' + (S.cafe.size === 'large' ? '라지' : '레귤러');
+    if(S.cafe.shot) t += ' · 샷 추가';
+    return t;
+  }
+  function fillCafeBill(){
+    var m = MENU[S.cafe.menu];
+    if(!m){ $('#cafeBill').innerHTML = row('주문', '아직 없음'); return; }
+    var html = '';
+    html += row('메뉴', m.n + ' 1잔');
+    html += row('옵션', cafeOptionText());
+    if(S.cafe.size === 'large') html += row('라지', '+500원');
+    if(S.cafe.shot) html += row('샷 추가', '+500원');
+    html += row('받는 방법', S.cafe.place === 'out' ? '포장' : '매장');
+    html += row('합계', won(cafeTotal()), 'total');
+    $('#cafeBill').innerHTML = html;
+  }
+  function fillCafeReceipt(){
+    var m = MENU[S.cafe.menu];
+    var html = '';
+    html += row('아메리카노 외', '1잔');
+    html += row('금액', S.cafe.pay === 'coupon' ? '0원 (쿠폰)' : won(cafeTotal()));
+    html += row('결제', S.cafe.pay === 'coupon' ? '모바일 쿠폰' : '카드');
+    html += row('대기번호', '27번');
+    $('#cafeReceiptRows').innerHTML = html;
+  }
+  function syncCafePickNote(){
+    var m = MENU[S.cafe.menu];
+    $('#cafePickNote').textContent = m ? m.n + ' ' + won(m.p) : '아직 없음';
+  }
+  function fillFF(){
+    var f = FF[S.ff.kind];
+    if(!f){ return; }
+    $('#ffName').textContent = f.n;
+    var d = [];
+    if(f.set){ d.push(SIDE[S.ff.side] || '사이드'); d.push(DRINK[S.ff.drink] || '음료'); }
+    $('#ffDetail').textContent = d.length ? d.join(' · ') : '단품';
+    $('#ffQty').textContent = String(S.ff.qty);
+    $('#ffUnit').textContent = won(ffUnit());
+    $('#ffTotal').textContent = won(ffTotal());
+  }
+  function fillFFReceipt(){
+    var f = FF[S.ff.kind] || { n:'메뉴' };
+    var html = '';
+    html += row('주문', f.n + ' × ' + S.ff.qty);
+    html += row('받는 방법', S.ff.place === 'out' ? '포장' : '매장');
+    html += row('결제', won(ffTotal()) + ' (카드)');
+    html += row('주문번호', '42번');
+    $('#ffReceiptRows').innerHTML = html;
+  }
+  function fillHospBill(){
+    var b = S.hosp.birth || '';
+    var p = S.hosp.phone || '';
+    var html = '';
+    html += row('이름', '홍길동 (연습용)');
+    html += row('생년월일', b ? b.slice(0,2) + '.' + b.slice(2,4) + '.' + b.slice(4,6) : '—');
+    html += row('휴대폰 뒤 4자리', p ? '****' + p : '—');
+    html += row('진료과', S.hosp.dept || '—');
+    $('#hospBill').innerHTML = html;
+  }
+  function fillHospReceipt(){
+    var html = '';
+    html += row('접수번호', '15번');
+    html += row('진료과', S.hosp.dept || '내과');
+    html += row('진료실', '3번 진료실');
+    html += row('기다리는 순서', '15번째');
+    $('#hospReceiptRows').innerHTML = html;
+  }
+  function syncTickPrices(){
+    var base = tickFullBase();
+    $('#tickRouteEcho').textContent = (S.tick.from || '—') + ' → ' + (S.tick.to || '—');
+    ['tickPriceA','tickPriceB','tickPriceC'].forEach(function(id){
+      var n = $( '#' + id ); if(n) n.textContent = won(base);
+    });
+  }
+  function fillTickBill(){
+    var html = '';
+    html += row('구간', (S.tick.from || '—') + ' → ' + (S.tick.to || '—'));
+    html += row('시간', (S.tick.time || '—'));
+    html += row('좌석', (S.tick.cls === 'special' ? '특실' : '일반실') + ' · ' + (S.tick.seat === 'aisle' ? '복도' : '창가'));
+    html += row('승객', (S.tick.who === 'senior' ? '경로' : '일반') + ' ' + S.tick.qty + '매');
+    html += row('합계', won(tickTotal()), 'total');
+    $('#tickBill').innerHTML = html;
+    $('#tickPayAmt').textContent = won(tickTotal());
+  }
+  function syncTicket(){
+    var res = $('#tickResult');
+    if(!S.tick.out){ res.hidden = true; return; }
+    $('#tickResultRoute').textContent = (S.tick.from || '—') + ' → ' + (S.tick.to || '—');
+    var html = '';
+    html += row('시간', (S.tick.time || '—') + ' 출발');
+    html += row('좌석', (S.tick.cls === 'special' ? '특실' : '일반실') + ' · ' + (S.tick.seat === 'aisle' ? '복도' : '창가'));
+    html += row('승객', (S.tick.who === 'senior' ? '경로' : '일반') + ' ' + S.tick.qty + '매');
+    html += row('금액', won(tickTotal()));
+    $('#tickResultRows').innerHTML = html;
+    $('#tickResultHead').textContent = S.tick.out === 'paper' ? '🎫 종이 승차권' : '📱 모바일 승차권';
+    $('#tickResultCode').textContent = S.tick.out === 'paper' ? '종이 승차권 · 개찰구에 넣으세요' : '모바일 승차권 · QR을 개찰구에 비추세요';
+    res.hidden = false;
+  }
+
+  /* ---------- hospital digits ---------- */
+  function slotHtml(n, val){
+    var out = '';
+    for(var i=0;i<n;i++){
+      var ch = val[i] || '';
+      out += '<span class="digit' + (ch ? ' filled' : '') + '">' + (ch || '·') + '</span>';
+    }
+    return out;
+  }
+  function renderDigits(){
+    $('#birthDigits').innerHTML = slotHtml(6, S.hosp.birth);
+    $('#phoneDigits').innerHTML = slotHtml(4, S.hosp.phone);
+    $('#birthCount').textContent = S.hosp.birth.length + ' / 6';
+    $('#phoneCount').textContent = S.hosp.phone.length + ' / 4';
+    $$('.field-block').forEach(function(el){
+      el.classList.toggle('active', el.dataset.field === S.hosp.active);
+    });
+  }
+  function pressKey(k){
+    var f = S.hosp.active;
+    var max = f === 'birth' ? 6 : 4;
+    if(k === 'del'){
+      S.hosp[f] = S.hosp[f].slice(0, -1);
+    }else if(/^[0-9]$/.test(k)){
+      if(S.hosp[f].length < max) S.hosp[f] += k;
+    }
+    if(f === 'birth' && S.hosp.birth.length === 6 && k !== 'del'){ S.hosp.active = 'phone'; }
+    if(f === 'phone' && S.hosp.phone.length === 4 && k === 'del'){ S.hosp.active = 'birth'; }
+    renderDigits();
+  }
+
+  /* ---------- guide helpers ---------- */
+  function focusNextButton(){
+    if(!guide) return;
+    var el = stepSection(curKey);
+    if(!el) return;
+    var nb = $('[data-act="next"]', el) || $('[data-act="card"]', el) || $('[data-act="scan"]', el);
+    if(!nb) return;
+    $$('.pulse').forEach(function(e){ e.classList.remove('pulse'); });
+    nb.classList.add('pulse');
+    var label = (nb.textContent || '').replace(/[→←]/g, '').trim();
+    $('#guideWhere').textContent = '아래 ‘' + label + '’ 버튼';
+    $('#guideTip').textContent = '골랐으면 꼭 이 버튼을 눌러요.';
+  }
+  function softHint(){
+    if(!guide) return;
+    var now = Date.now();
+    if(now - lastSoft < 2600) return;
+    lastSoft = now;
+    toast('괜찮아요. 노란 테두리가 있는 곳을 눌러 보세요.', 'hint');
+  }
+
+  /* ---------- gates ---------- */
+  function gate(key){
+    switch(key){
+      case 'cafe-1': return !!S.cafe.place;
+      case 'cafe-2': return !!S.cafe.menu;
+      case 'cafe-3': return !!S.cafe.temp;
+      case 'cafe-4': return true;
+      case 'cafe-5': return !!S.cafe.pay;
+      case 'ff-1': return !!S.ff.place;
+      case 'ff-2': return !!S.ff.kind;
+      case 'ff-3': return !!S.ff.side && !!S.ff.drink;
+      case 'ff-4': return S.ff.qty >= 1;
+      case 'hosp-1': return S.hosp.task === 'receive';
+      case 'hosp-2': return S.hosp.birth.length === 6 && S.hosp.phone.length === 4;
+      case 'hosp-3': return !!S.hosp.dept;
+      case 'tick-1': return !!S.tick.from;
+      case 'tick-2': return !!S.tick.to && S.tick.to !== S.tick.from;
+      case 'tick-3': return !!S.tick.time;
+      case 'tick-4': return !!S.tick.cls && !!S.tick.seat;
+      case 'tick-5': return !!S.tick.who && S.tick.qty >= 1;
+      default: return true;
+    }
+  }
+  function needText(key){
+    switch(key){
+      case 'cafe-1': return '먼저 매장에서 먹을지 포장할지 골라 주세요.';
+      case 'cafe-2': return '먼저 메뉴를 하나 골라 주세요.';
+      case 'cafe-3': return '먼저 ICE 또는 HOT을 골라 주세요.';
+      case 'cafe-5': return '먼저 결제 방법을 골라 주세요.';
+      case 'ff-1': return '먼저 매장에서 먹을지 포장할지 골라 주세요.';
+      case 'ff-2': return '먼저 메뉴를 하나 골라 주세요.';
+      case 'ff-3': return '사이드와 음료를 하나씩 골라 주세요.';
+      case 'hosp-1': return '먼저 ‘접수하기’를 눌러 주세요.';
+      case 'hosp-2': return '생년월일 6자리와 휴대폰 뒤 4자리를 채워 주세요. ‘예시 번호 채우기’를 눌러도 돼요.';
+      case 'hosp-3': return '진료과를 하나 골라 주세요.';
+      case 'tick-1': return '출발역을 골라 주세요.';
+      case 'tick-2': return S.tick.to && S.tick.to === S.tick.from ? '출발역과 같은 역이에요. 다른 역을 골라 주세요.' : '도착역을 골라 주세요.';
+      case 'tick-3': return '시간을 골라 주세요.';
+      case 'tick-4': return '좌석 등급과 자리를 골라 주세요.';
+      case 'tick-5': return '경로와 일반 중 하나를 고르고 매수를 확인해 주세요.';
+      default: return '먼저 위에서 하나를 골라 주세요.';
+    }
+  }
+
+  function failNext(msg){
+    var el = stepSection(curKey);
+    var nb = el ? $('[data-act="next"]', el) : null;
+    if(nb){
+      nb.classList.remove('shake');
+      void nb.offsetWidth;
+      nb.classList.add('shake');
+    }
+    toast(msg, 'hint');
+  }
+
+  /* ---------- navigation ---------- */
+  function advance(){
+    var k = curKey;
+    var n = NEXT[k];
+    if(k === 'cafe-5'){ n = (S.cafe.pay === 'coupon') ? 'cafe-5b' : 'cafe-5c'; }
+    if(k === 'cafe-5b' || k === 'cafe-5c'){ n = (S.cafe.pay === 'card') ? 'cafe-6' : 'cafe-6'; }
+    if(k === 'ff-2'){ n = (FF[S.ff.kind] && FF[S.ff.kind].set) ? 'ff-3' : 'ff-4'; }
+    if(!n){ return; }
+    hist.push(curKey);
+    render(n);
+  }
+  function back(){
+    if(!hist.length){ showHome(); return; }
+    var prev = hist.pop();
+    render(prev);
+  }
+
+  function startMode(m){
+    S = fresh();
+    syncUI();
+    mode = m;
+    hist = [];
+    startTs = Date.now();
+    startTimer();
+    render(m + '-1');
+  }
+
+  function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+  function startTimer(){
+    stopTimer();
+    var chip = $('#timerChip');
+    chip.hidden = !!guide;
+    $('#timerText').textContent = '00:00';
+    timerId = setInterval(function(){
+      var s = Math.floor((Date.now() - startTs) / 1000);
+      var mm = String(Math.floor(s/60)).padStart(2,'0');
+      var ss = String(s%60).padStart(2,'0');
+      $('#timerText').textContent = mm + ':' + ss;
+    }, 500);
+  }
+
+  /* ---------- completion ---------- */
+  function summaryHtml(m){
+    var html = '';
+    if(m === 'cafe'){
+      var mn = MENU[S.cafe.menu] || { n:'아메리카노' };
+      html += row('주문', mn.n + ' 1잔');
+      html += row('옵션', cafeOptionText());
+      html += row('결제', S.cafe.pay === 'coupon' ? '모바일 쿠폰 (0원)' : won(cafeTotal()) + ' (카드)');
+      html += row('대기번호', '27번');
+    }else if(m === 'ff'){
+      var f = FF[S.ff.kind] || { n:'불고기버거 세트' };
+      html += row('주문', f.n + ' × ' + S.ff.qty);
+      html += row('결제', won(ffTotal()) + ' (카드)');
+      html += row('주문번호', '42번');
+    }else if(m === 'hosp'){
+      html += row('접수', (S.hosp.dept || '내과') + ' · 접수번호 15번');
+      html += row('진료실', '3번 진료실');
+      html += row('기다리는 순서', '15번째');
+    }else if(m === 'tick'){
+      html += row('구간', (S.tick.from || '서울') + ' → ' + (S.tick.to || '부산'));
+      html += row('시간', (S.tick.time || '10:00') + ' · ' + (S.tick.cls === 'special' ? '특실' : '일반실'));
+      html += row('승객', (S.tick.who === 'senior' ? '경로' : '일반') + ' ' + S.tick.qty + '매');
+      html += row('결제', won(tickTotal()));
+      html += row('발권', S.tick.out === 'paper' ? '종이 승차권' : '모바일 승차권');
+    }
+    return html;
+  }
+
+  function showDone(){
+    stopTimer();
+    var secs = Math.max(1, Math.round((Date.now() - startTs) / 1000));
+    var mm = Math.floor(secs / 60), ss = secs % 60;
+    var timeText = mm > 0 ? (mm + '분 ' + ss + '초') : (ss + '초');
+
+    $$('.step-screen').forEach(function(el){ el.hidden = true; });
+    $('#homeScreen').hidden = true;
+    $('#doneScreen').hidden = false;
+    $('#practiceHead').hidden = false;
+    $('#guideBar').hidden = true;
+    updateProgress(String(totalOf(mode)));
+    $('#progressText').textContent = '연습 끝';
+    $('#progressMode').textContent = MODES[mode].short + ' ' + totalOf(mode) + '단계 완주' + (guide ? '' : ' · 실전');
+
+    $('#doneBadge').textContent = guide ? '✅' : '🏅';
+    $('#doneTitle').textContent = guide ? '연습 완료!' : '실전 완주 성공!';
+    $('#doneSub').textContent = guide
+      ? '안내를 따라 끝까지 눌러 봤어요. 한 번 더 하면 손이 기억해요.'
+      : '혼자서 끝까지 해냈어요. 이제 진짜 키오스크 앞에서도 할 수 있어요!';
+    $('#doneTime').textContent = timeText;
+    $('#doneSteps').textContent = totalOf(mode) + '단계';
+    $('#doneSummary').innerHTML = summaryHtml(mode);
+    $('#topTitle').textContent = MODES[mode].name;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- payments ---------- */
+  function busy(on, msg){
+    $('#busyText').textContent = msg || '처리 중이에요…';
+    $('#busy').hidden = !on;
+  }
+  function payFlow(msg, doneMsg, afterKey){
+    busy(true, msg);
+    setTimeout(function(){
+      busy(false);
+      toast(doneMsg);
+      if(afterKey === '__done__'){ showDone(); return; }
+      hist.push(curKey);
+      render(afterKey);
+    }, 1000);
+  }
+
+  /* ---------- copy ---------- */
+  function copyText(txt, okMsg){
+    var settled = false;
+    var done = function(){
+      if(settled) return;
+      settled = true;
+      toast(okMsg || '복사했어요. 카톡에 붙여 넣으세요.');
+    };
+    var fallback = function(){
+      if(settled) return;
+      settled = true;
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly','');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, txt.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if(!ok){ settled = false; openCopyModal(txt); settled = true; }
+      }catch(e){ settled = false; openCopyModal(txt); settled = true; }
+    };
+    setTimeout(function(){ if(!settled){ fallback(); } }, 1300);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ if(!settled){ fallback(); } });
+    }else{
+      fallback();
+    }
+  }
+  function openCopyModal(txt){
+    $('#copyArea').value = txt;
+    $('#copyModal').hidden = false;
+  }
+
+  /* ---------- settings ---------- */
+  function syncSettingsUI(){
+    $$('[data-guide]').forEach(function(b){ b.setAttribute('aria-pressed', String((b.dataset.guide === 'on') === guide)); });
+    $$('[data-size]').forEach(function(b){ b.setAttribute('aria-pressed', String((b.dataset.size === 'big') === big)); });
+    $$('[data-voice]').forEach(function(b){ b.setAttribute('aria-pressed', String((b.dataset.voice === 'on') === voice)); });
+    $('#sumGuide').textContent = guide ? '안내 켜기 (연습)' : '안내 끄기 (실전)';
+    $('#sumSize').textContent = big ? '더 크게' : '기본';
+    $('#sumVoice').textContent = voice ? '켜짐' : '꺼짐';
+  }
+  function setGuide(on){
+    guide = !!on;
+    store('kp.guide', guide ? '1' : '0');
+    syncSettingsUI();
+    if(curKey && $('#doneScreen').hidden){
+      render(curKey);
+    }
+    if(timerId){ $('#timerChip').hidden = !!guide; }
+  }
+  function setBig(on){
+    big = !!on;
+    document.documentElement.classList.toggle('big', big);
+    store('kp.big', big ? '1' : '0');
+    syncSettingsUI();
+  }
+  function setVoice(on){
+    voice = !!on;
+    store('kp.voice', voice ? '1' : '0');
+    syncSettingsUI();
+    if(voice){
+      if(!('speechSynthesis' in window)){ toast('이 기기에서는 음성 안내를 쓸 수 없어요.'); return; }
+      speak('음성 안내를 켰어요.');
+    }
+  }
+  function openSettings(){
+    $('#settingsPanel').hidden = false;
+    $('#sheetBackdrop').hidden = false;
+    $('#settingsBtn').setAttribute('aria-expanded','true');
+  }
+  function closeSettings(){
+    $('#settingsPanel').hidden = true;
+    $('#sheetBackdrop').hidden = true;
+    $('#settingsBtn').setAttribute('aria-expanded','false');
+  }
+
+  /* ---------- state sync for all pick buttons ---------- */
+  function syncUI(){
+    $$('[data-pick]').forEach(function(b){
+      var parts = b.dataset.pick.split('.');
+      var v = S[parts[0]] ? S[parts[0]][parts[1]] : null;
+      b.setAttribute('aria-pressed', String(v === b.dataset.val));
+    });
+    $$('[data-toggle]').forEach(function(b){
+      var parts = b.dataset.toggle.split('.');
+      var on = !!(S[parts[0]] && S[parts[0]][parts[1]]);
+      b.setAttribute('aria-pressed', String(on));
+      var st = $('.toggle-state', b);
+      if(st && b.dataset.toggle === 'cafe.shot') st.textContent = on ? '추가함' : '추가 안 함';
+    });
+    $('#ffQty').textContent = String(S.ff.qty);
+    $('#tickQty').textContent = String(S.tick.qty);
+    renderDigits();
+    $('#ffReceipt').hidden = true;
+    $('#cafeReceipt').hidden = true;
+    $('#hospReceipt').hidden = true;
+    $('#tickResult').hidden = true;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+
+    var startBtn = t.closest('[data-start]');
+    if(startBtn){ startMode(startBtn.dataset.start); return; }
+
+    var pick = t.closest('[data-pick]');
+    if(pick){
+      var parts = pick.dataset.pick.split('.');
+      S[parts[0]][parts[1]] = pick.dataset.val;
+      $$('[data-pick="' + pick.dataset.pick + '"]').forEach(function(b){
+        b.setAttribute('aria-pressed', String(b === pick));
+      });
+      if(pick.dataset.pick === 'cafe.menu'){ syncCafePickNote(); }
+      if(pick.dataset.pick === 'cafe.size' || pick.dataset.pick === 'cafe.temp'){ $('#cafeOptTotal').textContent = won(cafeTotal()); }
+      if(pick.dataset.pick === 'tick.who' || pick.dataset.pick === 'tick.to' || pick.dataset.pick === 'tick.cls'){
+        if($('#tickTotal')) $('#tickTotal').textContent = won(tickTotal());
+      }
+      if(pick.dataset.pick === 'tick.out'){ syncTicket(); }
+      if(pick.dataset.pick !== 'tick.out'){ focusNextButton(); }
+      return;
+    }
+
+    var tog = t.closest('[data-toggle]');
+    if(tog){
+      var tp = tog.dataset.toggle.split('.');
+      S[tp[0]][tp[1]] = !S[tp[0]][tp[1]];
+      tog.setAttribute('aria-pressed', String(!!S[tp[0]][tp[1]]));
+      var stt = $('.toggle-state', tog);
+      if(stt) stt.textContent = S[tp[0]][tp[1]] ? '추가함' : '추가 안 함';
+      $('#cafeOptTotal').textContent = won(cafeTotal());
+      focusNextButton();
+      return;
+    }
+
+    var sv = t.closest('[data-stepv]');
+    if(sv){
+      var sp = sv.dataset.stepv.split('.');
+      var delta = parseInt(sv.dataset.delta, 10) || 0;
+      S[sp[0]][sp[1]] = Math.max(1, Math.min(4, S[sp[0]][sp[1]] + delta));
+      if(sp[0] === 'ff'){ fillFF(); }
+      if(sp[0] === 'tick'){
+        $('#tickQty').textContent = String(S.tick.qty);
+        $('#tickTotal').textContent = won(tickTotal());
+      }
+      return;
+    }
+
+    var key = t.closest('[data-key]');
+    if(key){ pressKey(key.dataset.key); return; }
+
+    var fb = t.closest('[data-field]');
+    if(fb){ S.hosp.active = fb.dataset.field; renderDigits(); return; }
+
+    var trap = t.closest('[data-trap]');
+    if(trap){ toast(trap.dataset.trap, 'hint'); return; }
+
+    var act = t.closest('[data-act]');
+    if(!act){
+      if(guide && t.closest('.kiosk-body')){ softHint(); }
+      return;
+    }
+
+    var a = act.dataset.act;
+
+    if(a === 'next'){
+      if(!gate(curKey)){ failNext(needText(curKey)); return; }
+      advance(); return;
+    }
+    if(a === 'prev'){ back(); return; }
+    if(a === 'home'){ showHome(); return; }
+    if(a === 'sample'){
+      S.hosp.birth = '501010';
+      S.hosp.phone = '1234';
+      S.hosp.active = 'phone';
+      renderDigits();
+      toast('연습용 예시 번호를 채웠어요. 실제 정보는 넣지 않아요.');
+      focusNextButton();
+      return;
+    }
+    if(a === 'print'){
+      var rid = act.dataset.print;
+      var box = rid ? $('#' + rid) : null;
+      if(box){
+        box.hidden = false;
+        toast('출력했어요. (연습이라 종이는 안 나와요)');
+        if(curKey === 'cafe-6' || curKey === 'ff-6' || curKey === 'hosp-5'){ focusFinish(); }
+      }
+      return;
+    }
+    if(a === 'card'){
+      if(curKey === 'cafe-5c'){ payFlow('카드를 확인하는 중이에요…', '결제가 끝났어요. (연습이라 돈은 안 나가요)', 'cafe-6'); return; }
+      if(curKey === 'ff-5'){ payFlow('카드를 확인하는 중이에요…', '결제가 끝났어요. (연습이라 돈은 안 나가요)', 'ff-6'); return; }
+      if(curKey === 'tick-6'){ payFlow('카드를 확인하는 중이에요…', '결제가 끝났어요. (연습이라 돈은 안 나가요)', 'tick-7'); return; }
+      return;
+    }
+    if(a === 'scan'){
+      payFlow('바코드를 읽는 중이에요…', '쿠폰을 확인했어요. 0원으로 결제됐어요.', 'cafe-6');
+      return;
+    }
+    if(a === 'finish'){ showDone(); return; }
+    if(a === 'again'){ startMode(mode); return; }
+    if(a === 'share'){ copyText(SHARE_TEXT + '\n' + SHARE_URL); return; }
+    if(a === 'share-url'){ copyText(SHARE_URL, '링크를 복사했어요.'); return; }
+  });
+
+  function focusFinish(){
+    if(!guide) return;
+    var el = stepSection(curKey);
+    if(!el) return;
+    var fb = $('[data-act="finish"]', el);
+    if(!fb) return;
+    $$('.pulse').forEach(function(e){ e.classList.remove('pulse'); });
+    fb.classList.add('pulse');
+  }
+
+  $('#guideSpeak').addEventListener('click', function(){
+    if(!curKey) return;
+    if(!('speechSynthesis' in window)){ toast('이 기기에서는 음성 안내를 쓸 수 없어요. 글씨 안내를 봐 주세요.'); return; }
+    speak(guideText(curKey));
+  });
+
+  $('#settingsBtn').addEventListener('click', openSettings);
+  $('#openSettings2').addEventListener('click', openSettings);
+  $('#closeSettings').addEventListener('click', closeSettings);
+  $('#sheetBackdrop').addEventListener('click', closeSettings);
+  $('#settingsPanel').addEventListener('click', function(e){
+    var b = e.target.closest('[data-guide],[data-size],[data-voice]');
+    if(!b) return;
+    if(b.dataset.guide){ setGuide(b.dataset.guide === 'on'); }
+    if(b.dataset.size){ setBig(b.dataset.size === 'big'); }
+    if(b.dataset.voice){ setVoice(b.dataset.voice === 'on'); }
+  });
+  document.addEventListener('keydown', function(e){
+    var f = e.target.closest && e.target.closest('[data-field]');
+    if(f && (e.key === 'Enter' || e.key === ' ')){
+      e.preventDefault();
+      S.hosp.active = f.dataset.field;
+      renderDigits();
+    }
+  });
+  $('#closeCopyModal').addEventListener('click', function(){ $('#copyModal').hidden = true; });
+  $('#copyModal').addEventListener('click', function(e){
+    if(e.target.id === 'copyModal'){ $('#copyModal').hidden = true; }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(!$('#settingsPanel').hidden){ closeSettings(); }
+      else if(!$('#copyModal').hidden){ $('#copyModal').hidden = true; }
+    }
+  });
+
+  /* ---------- boot ---------- */
+  (function boot(){
+    var g = load('kp.guide');
+    var b = load('kp.big');
+    var v = load('kp.voice');
+    guide = (g === null) ? true : (g === '1');
+    big = (b === '1');
+    voice = (v === '1');
+    document.documentElement.classList.toggle('big', big);
+    syncSettingsUI();
+    syncUI();
+    showHome();
+  })();
+
+})();
+</script>
+</body>
+</html>
