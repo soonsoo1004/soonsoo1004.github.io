@@ -1,47 +1,39 @@
-/* AI 오피스 — 데이터 연동 · UI */
+/* AI 오피스 — 데이터 연동 · UI
+   1순위: 같은 사이트의 office/status.json (팀 10 전원 · 보고 도착 때마다 갱신)
+   2순위: Apps Script 웹앱(구버전 6명분) — 있으면 최신 보고만 덮어쓴다
+   둘 다 없으면 데모. */
 (function () {
   'use strict';
 
-  /* Apps Script 웹앱 주소 (배포 후 채워짐) */
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzUz27fE2oYcAy9bdznpx9RwoJfqe2zt19cbwx4-V-8pribZeuiH7Y8omuXwaQdDoyKxQ/exec';
+  const STATUS_JSON = 'status.json';
   const AUTO_MS = 60000;
+  const FRESH_MIN = 45;   // status.json 이 이보다 오래되면 '지연' 표시
 
-  const ORDER = ['linda', 'vooy', 'cue', 'keyring', 'hark', 'waffi', 'gemini'];
-  const ROLE = {
-    linda: '과장 · 총괄',
-    vooy: '시장조사 · 기획',
-    cue: '영상 · 업로드',
-    keyring: '카피 · 제목',
-    hark: '코딩 · 검수',
-    waffi: '쇼츠 제작 · 납품',
-    gemini: '리서치 · 팩트체크 · 대본 초안'
-  };
-  const MISSION = {
-    linda: '업무 분해 · 지시 · 검수 · 취합',
-    vooy: '시장조사 · 1차 팩트체크 · 수익화 구조',
-    cue: '영상 제작 · 업로드 · 설명란',
-    keyring: '감성 카피 · 제목 · 태그',
-    hark: '웹게임·도구 코딩 · 교차 검수',
-    waffi: '영상 실물 제작 · 08:50 정기 납품',
-    gemini: '1차 원문 리서치 · 팩트체크 · 대본 초안 (Tasks 보고)'
+  /* 팀 10명 — 카드 순서 */
+  const ORDER = ['linda', 'waffi', 'keyring', 'vooy', 'hark', 'cue', 'gemini', 'grok', 'gpt', 'manus'];
+  const DEF = {
+    linda: { name: '린다', role: '과장 · 총괄', mission: '업무 분해 · 지시 · 검수 · 취합' },
+    waffi: { name: '와피', role: '쇼츠 제작 · 납품', mission: '영상 실물 제작 · 08:50 정기 납품' },
+    keyring: { name: '키링', role: '카피 · 제목', mission: '감성 카피 · 제목 · 태그' },
+    vooy: { name: '브이', role: '시장조사 · 기획', mission: '시장조사 · 1차 팩트체크 · 수익화 구조' },
+    hark: { name: '하크', role: '코딩 · 검수', mission: '웹게임·도구 코딩 · 교차 검수' },
+    cue: { name: '큐', role: '영상 · 대본', mission: '영문 대본 · 1분 게임 · SNS 후킹' },
+    gemini: { name: '제미나이', role: '리서치 · 팩트체크', mission: '1차 원문 리서치 · 팩트체크 · 대본 초안' },
+    grok: { name: '그록', role: '실시간 리서치 · 초안', mission: '실시간 이슈 리서치 · 유입 초안' },
+    gpt: { name: 'GPT', role: '초안 · 카피 비교', mission: '초안·카피 비교 · 보완 문구' },
+    manus: { name: '마누스', role: '유입 분석 · 자동화', mission: '해외·국내 유입 키워드 분석 · 자동화' }
   };
   const COLOR = {
-    linda: '#2f9e6f', vooy: '#7a63e8', cue: '#e0902f',
-    keyring: '#e0568a', hark: '#3d7fd0', waffi: '#d9a63a',
-    gemini: '#6b6cf0'
+    linda: '#2f9e6f', waffi: '#d9a63a', keyring: '#e0568a', vooy: '#7a63e8', hark: '#3d7fd0',
+    cue: '#e0902f', gemini: '#6b6cf0', grok: '#3f4a5a', gpt: '#10a37f', manus: '#b4622a'
   };
-  /* 카드·아바타 배경만 그라데이션 (글자색은 COLOR 사용) */
+  /* 카드 색띠·아바타 배경만 그라데이션 (글자색은 COLOR) */
   const GRAD = {
-    gemini: 'linear-gradient(135deg,#4f8dfd 0%,#8a5cf6 100%)'
-  };
-  /* 제미나이는 구글 할 일(Tasks)에 보고 → 상태 API가 아직 gemini를 주지 않을 때 최근 보고로 채움 */
-  const SEED = {
-    gemini: {
-      source: 'tasks',
-      lastKst: '11-30 21:17',
-      title: '[제미나이보고] 사진용량 줄이기 훅 2안 · 창문단열 쇼츠 대본 초안',
-      short: '훅 2안 · 창문단열 쇼츠 대본'
-    }
+    gemini: 'linear-gradient(135deg,#4f8dfd 0%,#8a5cf6 100%)',
+    grok: 'linear-gradient(135deg,#3f4a5a 0%,#11151c 100%)',
+    gpt: 'linear-gradient(135deg,#19c37d 0%,#0b7a5b 100%)',
+    manus: 'linear-gradient(135deg,#d98b4a 0%,#8a3f14 100%)'
   };
   const STATE_LABEL = { active: '가동 중', working: '작업 중', idle: '휴식', error: '오류' };
   const STATE_CLASS = { active: 's-active', working: 's-working', idle: 's-idle', error: 's-error' };
@@ -72,11 +64,16 @@
   function shortTitle(t, n) {
     if (!t) return '';
     let s = String(t).replace(/\s+/g, ' ').trim();
-    const m = s.match(/^\[[^\]]{1,10}\]\s*/);
-    const tag = m ? m[0].trim() : '';
-    if (m) s = s.slice(m[0].length);
-    if (tag) s = s ? s : tag;
-    if (s.length > (n || 30)) s = s.slice(0, (n || 30) - 1) + '…';
+    s = s.replace(/^(?:\[[^\]]{1,14}\]\s*)+/, '');   // 앞의 [태그] 제거
+    if (!s) return String(t).trim();
+    if (/^[\d\s\-:./()~]+$/.test(s)) return '보고 도착 (' + s + ')';
+    const lim = n || 30;
+    if (s.length > lim) {
+      let cut = s.slice(0, lim);
+      const sp = cut.lastIndexOf(' ');
+      if (sp >= lim * 0.6) cut = cut.slice(0, sp);
+      s = cut.replace(/[\s,·\-—:]+$/, '') + '…';
+    }
     return s;
   }
 
@@ -88,36 +85,26 @@
     return 'idle';
   }
 
-  function normalize(raw) {
+  function normalize(raw, meta) {
     const now = Date.now();
-    const base = raw && raw.agents ? raw : null;
-    if (!base) return null;
-    const errOn = !!(raw.error && raw.error.active);
+    const info = meta || {};
+    const base = raw && raw.agents ? raw : { agents: [] };
+    const errOn = !!(base.error && base.error.active);
+
     const agents = ORDER.map((id) => {
       const a = (base.agents || []).find((x) => x.id === id) || {};
-      const seed = SEED[id];
+      const def = DEF[id];
       let lastTs = typeof a.lastTs === 'number' ? a.lastTs : (a.lastKst ? parseKst(a.lastKst) : null);
-      let title = a.title || null;
-      let short = a.short || shortTitle(a.title, 26);
-      let source = a.source || 'gmail';
-      if (!lastTs && seed) {
-        lastTs = parseKst(seed.lastKst);
-        title = seed.title;
-        short = seed.short;
-        source = seed.source;
-      }
-      let ago = lastTs ? (now - lastTs) / 60000 : null;
-      if (ago != null) ago = Math.max(0, ago);
-      let state = a.state || calcState(ago);
-      if (id !== 'linda' && id !== 'waffi') state = calcState(ago);
-      if (state === 'active' && ago != null && ago > 30) state = 'working';
-      // 60분 넘게 보고가 없으면 라운지에서 쉬는 표시(작업 중이어도)
-      const resting = ago != null && ago >= 60 && state !== 'error';
+      if (lastTs && lastTs > now + 6 * 3600000) lastTs = null;   // 미래 시각 방어
+      const ago = lastTs ? Math.max(0, (now - lastTs) / 60000) : null;
+      const title = a.title || null;
+      let state = ago == null ? (a.source && a.source !== 'none' ? (a.state || 'idle') : 'none') : calcState(ago);
       if (errOn && id === 'hark') state = 'error';
+      const resting = ago != null && ago >= 60 && state !== 'error' && state !== 'none';
       return {
         id: id,
-        name: a.name || ({ linda: '린다', vooy: '브이', cue: '큐', keyring: '키링', hark: '하크', waffi: '와피', gemini: '제미나이' })[id],
-        role: a.role || ROLE[id],
+        name: a.name || def.name,
+        role: a.role || def.role,
         color: COLOR[id],
         grad: GRAD[id] || null,
         state: state,
@@ -126,24 +113,27 @@
         lastTs: lastTs,
         lastKst: a.lastKst || (lastTs ? fmtKst(lastTs) : null),
         title: title,
-        short: short,
-        source: source,
-        mission: a.mission || MISSION[id],
+        short: title ? shortTitle(title, 30) : (a.short || ''),
+        source: a.source || 'none',
+        mission: a.mission || def.mission,
         note: a.note || ''
       };
     });
-    const counts = {
-      active: agents.filter((a) => a.state === 'active').length,
-      reports24h: (raw.counts && raw.counts.reports24h) || 0
-    };
+
     return {
       agents: agents,
-      directive: raw.directive || { active: false },
-      error: raw.error || { active: false },
-      counts: counts,
-      kst: raw.kst || kstClock(),
-      generatedTs: raw.generatedTs || now,
-      demo: !!raw.demo
+      directive: base.directive || { active: false },
+      error: base.error || { active: false },
+      counts: {
+        active: agents.filter((a) => a.state === 'active').length,
+        reports24h: (base.counts && base.counts.reports24h) || 0
+      },
+      team: ORDER.length,
+      kst: base.kst || kstClock(),
+      generatedTs: base.generatedTs || now,
+      demo: !!base.demo,
+      jsonAge: info.jsonAge == null ? null : info.jsonAge,
+      live: !!info.live
     };
   }
 
@@ -195,6 +185,47 @@
     });
   }
 
+  async function fetchStatus() {
+    try {
+      const r = await fetch(STATUS_JSON + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return null;
+      const d = await r.json();
+      return d && d.agents && d.agents.length ? d : null;
+    } catch (e) { return null; }
+  }
+
+  /* 두 소스를 팀원별로 합친다: 각자 더 최신 보고를 가진 쪽을 쓴다 */
+  function merge(statusJson, liveJson) {
+    const byId = {};
+    (statusJson && statusJson.agents ? statusJson.agents : []).forEach((a) => {
+      if (a && a.id) byId[a.id] = Object.assign({}, a);
+    });
+    (liveJson && liveJson.agents ? liveJson.agents : []).forEach((a) => {
+      if (!a || !a.id) return;
+      const cur = byId[a.id];
+      if (!cur || (a.lastTs || 0) > (cur.lastTs || 0)) {
+        byId[a.id] = Object.assign({}, cur || {}, a, {
+          note: (cur && cur.note) || a.note,
+          mission: (cur && cur.mission) || a.mission
+        });
+      }
+    });
+    const base = statusJson ? Object.assign({}, statusJson) : (liveJson ? Object.assign({}, liveJson) : null);
+    if (!base) return null;
+    base.agents = ORDER.map((id) => byId[id]).filter(Boolean);
+    const pickDir = (x, y) => {
+      const ax = x && typeof x.agoMin === 'number' ? x.agoMin : 99999;
+      const ay = y && typeof y.agoMin === 'number' ? y.agoMin : 99999;
+      return ax <= ay ? x : y;
+    };
+    if (liveJson) {
+      base.directive = pickDir(statusJson && statusJson.directive, liveJson.directive);
+      base.error = pickDir(statusJson && statusJson.error, liveJson.error);
+      if (!statusJson) base.counts = liveJson.counts;
+    }
+    return base;
+  }
+
   function demoData() {
     const now = Date.now();
     const mk = (id, min, title, state) => ({
@@ -207,42 +238,49 @@
       demo: true,
       kst: kstClock(),
       generatedTs: now,
-      counts: { reports24h: 9 },
-      directive: { active: true, title: '[팀지시] 2026-11-30 통합 업무지시 — 전원 현실 수익화 집중 가동', kst: fmtKst(now - 70 * 60000), agoMin: 70 },
+      counts: { reports24h: 0 },
+      directive: { active: false },
       error: { active: false },
       agents: [
-        mk('linda', 44, '[팀지시] 2026-11-30 통합 업무지시 — 전원 현실 수익화 집중 가동', 'active'),
-        mk('vooy', 7, '[브이보고] 11-30 블루오션 3건 · 팩트체크 2건', 'active'),
-        mk('cue', 24, '[큐보고] 08:51 지시문 수령 · 업로드 채널 점검', 'active'),
-        mk('keyring', 96, '[키링보고] 네일샵 릴스 대본 5편', 'working'),
-        mk('hark', 18, '[하크보고] check.sh 결함 2건 수정 · 28/28 테스트', 'active'),
-        mk('waffi', 101, '08:50 정기 납품 · 국내용 쇼츠 루틴', 'working'),
-        mk('gemini', 5, SEED.gemini.title, 'active')
+        mk('linda', 44, '[팀지시] 데모 — 연결되면 실제 통합 팀지시로 바뀝니다', 'working'),
+        mk('waffi', 101, '08:50 정기 납품 · 영상 루틴', 'working'),
+        mk('keyring', 96, '[키링보고] 데모 카피 2안', 'working'),
+        mk('vooy', 300, '[브이보고] 데모 조사 노트', 'idle'),
+        mk('hark', 18, '[하크보고] 데모 검수 통과', 'active'),
+        mk('cue', 240, '[큐보고] 데모 대본', 'idle'),
+        mk('gemini', 90, '[제미나이보고] 데모 팩트체크', 'working'),
+        mk('grok', 7, '[그록보고] 데모 실시간 리서치', 'active'),
+        mk('gpt', 180, '[GPT보고] 데모 초안', 'idle'),
+        mk('manus', 120, '[마누스보고] 데모 유입 분석', 'idle')
       ]
     };
   }
 
-  async function load(force) {
+  async function load() {
     if (loading) return;
     loading = true;
     setBusy(true);
-    let data = null;
-    for (let attempt = 0; attempt < 2 && !data; attempt++) {
-      try {
-        if (ENDPOINT && ENDPOINT.indexOf('script.google.com') > 0) {
-          data = await jsonp(ENDPOINT, 16000);
-        }
-      } catch (e) {
-        data = null;
-        if (attempt === 0) await new Promise((r) => setTimeout(r, 1200));
-      }
+
+    const jobs = [fetchStatus()];
+    if (ENDPOINT && ENDPOINT.indexOf('script.google.com') > 0) {
+      jobs.push(jsonp(ENDPOINT, 16000).catch(() => null));
+    } else {
+      jobs.push(Promise.resolve(null));
     }
-    if (!data || !data.agents || !data.agents.length) {
+    const [statusJson, liveJson] = await Promise.all(jobs);
+
+    let data = merge(statusJson, liveJson);
+    const meta = { live: !!liveJson };
+    if (statusJson && statusJson.generatedTs) {
+      meta.jsonAge = Math.max(0, (Date.now() - statusJson.generatedTs) / 60000);
+    }
+    if (!data || !data.agents.length) {
       data = demoData();
       data.demo = true;
-      data.failReason = ENDPOINT && ENDPOINT.indexOf('script.google.com') > 0 ? 'live_fail' : 'no_endpoint';
+      data.failReason = 'no_data';
     }
-    const norm = normalize(data);
+    const norm = normalize(data, meta);
+    norm.demo = !!data.demo;
     lastData = norm;
     apply(norm);
     loading = false;
@@ -259,26 +297,36 @@
   function apply(d) {
     if (!d) return;
     $('nActive').textContent = d.counts.active;
-    if ($('nTotal')) $('nTotal').textContent = d.agents.length;
+    if ($('nTotal')) $('nTotal').textContent = d.team;
     $('nReports').textContent = d.counts.reports24h;
     $('updated').textContent = '갱신 ' + d.kst;
+
     const mode = $('mode');
     if (d.demo) {
-      mode.textContent = '데모 데이터';
+      mode.textContent = '연결 안 됨 · 데모';
       mode.className = 'badge demo';
-    } else {
+    } else if (d.live) {
       mode.textContent = '실시간';
       mode.className = 'badge live';
+    } else if (d.jsonAge != null && d.jsonAge <= FRESH_MIN) {
+      mode.textContent = '실시간 (' + Math.round(d.jsonAge) + '분 전)';
+      mode.className = 'badge live';
+    } else {
+      mode.textContent = d.jsonAge == null ? '보고 파일만' : '지연 (' + Math.round(d.jsonAge / 60) + '시간 전)';
+      mode.className = 'badge demo';
     }
     $('liveDot').style.background = d.error.active ? '#d9534f' : '#2f9e6f';
 
     const eb = $('errbar');
-    if (d.error && d.error.active) {
+    if (d.error && d.error.title) {
       eb.hidden = false;
-      $('errtext').textContent = '[팀오류] ' + shortTitle(d.error.title, 48) + (d.error.kst ? ' · ' + d.error.kst : '');
+      eb.classList.toggle('old', !d.error.active);
+      $('errtext').textContent = '[팀오류] ' + shortTitle(d.error.title, 46) +
+        (d.error.kst ? ' · ' + d.error.kst : '') +
+        (d.error.active ? '' : ' (지난 오류)');
     } else eb.hidden = true;
 
-    $('capR').textContent = d.demo ? '데모 · 60초 자동 갱신' : '지메일 실시간 · 60초 자동';
+    $('capR').textContent = d.demo ? '데모 · 60초 자동 갱신' : '팀 ' + d.team + '명 · 60초 자동';
     renderCards(d);
     renderLog(d);
     if (scene) scene.setData(toScene(d));
@@ -292,20 +340,22 @@
     const dirOn = !!(d.directive && d.directive.active);
     const agents = d.agents.map((a) => {
       const linda = a.id === 'linda';
+      const st = a.state === 'none' ? 'idle' : a.state;
       return {
         id: a.id,
         name: a.name,
-        state: a.resting && a.state !== 'error' ? 'idle' : a.state,
+        state: a.resting && st !== 'error' ? 'idle' : st,
         title: a.title,
         short: linda ? (dirOn ? '지휘 중 · 팀지시 확인' : '지시 준비 중')
-          : a.state === 'active' ? (a.short || shortTitle(a.title, 24) || '작업 중')
-            : a.state === 'working' ? (a.short ? shortTitle(a.title, 22) : '집중 중')
+          : a.state === 'active' ? (a.short || '작업 중')
+            : a.state === 'working' ? (a.short || '집중 중')
               : null,
         lastTs: a.lastTs,
-        bubble: linda ? (a.state === 'idle' ? '대기 중 · 지시 없음' : (dirOn ? '지휘 중 · 팀지시 확인' : '검수 중'))
-          : a.state === 'idle' ? null
-            : a.state === 'error' ? '팀오류 접수 · 조치 중'
-              : (a.short || (a.state === 'active' ? '작업 중' : '집중 중'))
+        bubble: linda ? (dirOn ? '지휘 중 · 팀지시 확인' : '검수 중')
+          : a.state === 'none' ? null
+            : a.state === 'idle' ? null
+              : a.state === 'error' ? '팀오류 접수 · 조치 중'
+                : (a.short || (a.state === 'active' ? '작업 중' : '집중 중'))
       };
     });
     return {
@@ -322,8 +372,8 @@
     box.innerHTML = '';
     d.agents.forEach((a) => {
       const resting = a.resting && a.state === 'working';
-      const label = resting ? '휴식' : STATE_LABEL[a.state];
-      const cls = resting ? STATE_CLASS.idle : STATE_CLASS[a.state];
+      const label = a.state === 'none' ? '보고 없음' : (resting ? '휴식' : STATE_LABEL[a.state]);
+      const cls = a.state === 'none' ? STATE_CLASS.idle : (resting ? STATE_CLASS.idle : STATE_CLASS[a.state]);
       const b = document.createElement('button');
       b.className = 'card' + (el.openId === a.id ? ' sel' : '') + (String(a.name).length >= 4 ? ' tight' : '');
       b.type = 'button';
@@ -333,7 +383,9 @@
         '<span class="who"><span class="av" style="background:' + (a.grad || a.color) + '"></span>' +
         '<span class="nm">' + esc(a.name) + '</span>' +
         '<span class="st ' + cls + '">' + label + '</span></span>' +
-        '<span class="tit">' + esc(a.state === 'idle' ? (a.agoMin != null ? '마지막 보고 ' + agoText(a.agoMin) : '보고 없음') : (a.short || '보고 대기')) + '</span>' +
+        '<span class="tit">' + esc(a.state === 'none' ? '아직 보고 없음'
+          : (a.state === 'idle' ? (a.agoMin != null ? shortTitle(a.title, 34) || ('마지막 보고 ' + agoText(a.agoMin)) : '보고 없음')
+            : (a.short || '보고 대기'))) + '</span>' +
         '<span class="ago">' + (a.agoMin != null ? agoText(a.agoMin) : '기록 없음') + (resting ? ' · 자리 비움' : '') + '</span>';
       b.addEventListener('click', () => openSheet(a.id));
       box.appendChild(b);
@@ -344,17 +396,13 @@
     const ul = $('log');
     const items = [];
     d.agents.forEach((a) => {
-      if (a.title && a.lastTs) items.push({ ts: a.lastTs, name: a.name, color: a.color, title: a.title, state: a.state });
+      if (a.title && a.lastTs && a.source !== 'routine') items.push({ ts: a.lastTs, name: a.name, color: a.color, title: a.title });
     });
     if (d.directive && d.directive.title && d.directive.kst) {
       const ts = parseKst(d.directive.kst);
       const linda = d.agents.find((x) => x.id === 'linda');
       const dup = linda && linda.lastTs && Math.abs(linda.lastTs - (ts || 0)) < 60000;
-      if (!dup) items.push({ ts: ts || 0, name: '과장', color: COLOR.linda, title: d.directive.title, state: d.directive.active ? 'active' : 'working' });
-    }
-    if (d.error && d.error.active && d.error.title) {
-      const ts = parseKst(d.error.kst || '');
-      items.push({ ts: ts || 0, name: '팀오류', color: '#d9534f', title: d.error.title, state: 'error' });
+      if (!dup) items.push({ ts: ts || 0, name: '과장', color: COLOR.linda, title: d.directive.title });
     }
     items.sort((x, y) => (y.ts || 0) - (x.ts || 0));
     ul.innerHTML = '';
@@ -403,9 +451,10 @@
     $('sheetAv').style.background = a.grad || a.color;
     $('sheetName').textContent = a.name;
     $('sheetRole').textContent = a.role;
-    const stTxt = (a.resting && a.state === 'working' ? '휴식 (60분 이상 무보고)' : STATE_LABEL[a.state]);
+    const stTxt = a.state === 'none' ? '보고 없음'
+      : (a.resting && a.state === 'working' ? '휴식 (60분 이상 무보고)' : STATE_LABEL[a.state]);
     $('sheetState').innerHTML = '<b style="color:' + a.color + '">' + esc(stTxt) + '</b>';
-    $('sheetTitle').textContent = a.title || (a.source === 'routine' ? '08:50 정기 루틴 (지메일 밖)' : '최근 24시간 보고 없음');
+    $('sheetTitle').textContent = a.title || (a.source === 'routine' ? '08:50 정기 루틴 (지메일 밖)' : '최근 보고 없음');
     $('sheetTime').textContent = (a.lastKst || '–') + (a.agoMin != null ? '  (' + agoText(a.agoMin) + ')' : '');
     $('sheetMission').textContent = a.mission;
     const notes = {
@@ -413,10 +462,10 @@
       directive: '[팀지시] 갱신 시각을 기준으로 한 상태입니다.',
       routine: '클론 대화는 지메일에 없어 08:50 정기 루틴 시각으로 상태를 계산합니다.',
       tasks: '구글 할 일(Tasks) 보고 제목·시각만 봅니다. 본문은 표시하지 않습니다.',
-      none: '최근 24시간 해당 보고 메일이 없습니다.',
+      none: '최근 24시간 해당 보고가 없습니다.',
       demo: '데모 데이터입니다. 연결되면 실제 보고로 바뀝니다.'
     };
-    $('sheetNote').textContent = notes[a.source] || notes.gmail;
+    $('sheetNote').textContent = a.note || notes[a.source] || notes.gmail;
   }
 
   function esc(s) {

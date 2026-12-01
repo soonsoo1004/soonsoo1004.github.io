@@ -667,7 +667,10 @@
     keyring: { skin: '#ffe6d3', hair: '#f0618c', hair2: '#b93c63', cloth: '#fff6fa', accent: '#e0568a', style: 'pony', hat: 'santa', hatColor: '#e0568a', prop: 'key' },
     hark: { skin: '#ffdcc0', hair: '#2b3a55', hair2: '#151f31', cloth: '#f2f7ff', accent: '#3d7fd0', style: 'short', hat: 'santa', hatColor: '#3d7fd0', prop: 'wrench' },
     waffi: { skin: '#ffe9d8', hair: '#f2c14e', hair2: '#c4932a', cloth: '#fffaf0', accent: '#d9a63a', style: 'long', hat: 'reindeer', prop: 'clapper', rudolph: true },
-    gemini: { skin: '#ffe6d2', hair: '#5c8bf6', hair2: '#8a5cf5', cloth: '#f5f7ff', accent: '#6b6cf0', style: 'wave', hat: 'santa', hatColor: '#5f6bf2', prop: 'sparkle', pin: '#fff2a8' }
+    gemini: { skin: '#ffe6d2', hair: '#5c8bf6', hair2: '#8a5cf5', cloth: '#f5f7ff', accent: '#6b6cf0', style: 'wave', hat: 'santa', hatColor: '#5f6bf2', prop: 'sparkle', pin: '#fff2a8' },
+    grok: { skin: '#ffdcc0', hair: '#232833', hair2: '#0e1016', cloth: '#eef1f6', accent: '#3f4a5a', style: 'short', hat: 'santa', hatColor: '#2b3340', prop: 'magnifier' },
+    gpt: { skin: '#ffe6d2', hair: '#0f7c5f', hair2: '#0a5741', cloth: '#f2fbf7', accent: '#10a37f', style: 'bob', hat: 'reindeer', prop: 'clipboard', glasses: true },
+    manus: { skin: '#ffe2c9', hair: '#a8562a', hair2: '#743416', cloth: '#fff6ef', accent: '#b4622a', style: 'wave', hat: 'santa', hatColor: '#c9702f', prop: 'sparkle', pin: '#ffd9a8' }
   };
 
   const STATE_COLOR = { active: '#2f9e6f', working: '#3d7fd0', idle: '#9b968c', error: '#d9534f' };
@@ -1406,7 +1409,10 @@
         keyring: { home: [505, 610], lane: 560 },
         hark: { home: [648, 604], lane: 620 },
         waffi: { home: [150, 800], lane: 726 },
-        gemini: { home: [540, 486], lane: 560 }
+        gemini: { home: [540, 486], lane: 560 },
+        grok: { home: [300, 430], lane: 560 },
+        gpt: { home: [430, 442], lane: 560 },
+        manus: { home: [662, 470], lane: 560 }
       };
       return L[slot] || { home: [380, 640], lane: 560 };
     }
@@ -1569,11 +1575,11 @@
     }
 
     mailSpot(c) {
-      const off = { linda: 0, vooy: -46, cue: -16, keyring: 20, hark: 48, waffi: 34, gemini: 60 }[c.id] || 0;
+      const off = { linda: 0, vooy: -46, cue: -16, keyring: 20, hark: 48, waffi: 34, gemini: 60, grok: -70, gpt: 70, manus: 86 }[c.id] || 0;
       return [392 + off, 566];
     }
     shelfSpot(c) {
-      const spots = { linda: [330, 452], vooy: [588, 432], cue: [610, 424], keyring: [596, 438], hark: [620, 430], waffi: [600, 448], gemini: [552, 442] };
+      const spots = { linda: [330, 452], vooy: [588, 432], cue: [610, 424], keyring: [596, 438], hark: [620, 430], waffi: [600, 448], gemini: [552, 442], grok: [452, 430], gpt: [498, 424], manus: [512, 448] };
       return spots[c.id] || [600, 432];
     }
     collabSpot(c) {
@@ -1584,7 +1590,7 @@
       return [clamp(o.home[0] + (c.home[0] < o.home[0] ? -54 : 54), 40, 720), lane];
     }
     loungeSpot(c) {
-      const spots = { linda: [540, 790], vooy: [582, 792], cue: [622, 792], keyring: [662, 792], hark: [700, 792], waffi: [618, 770], gemini: [510, 788] };
+      const spots = { linda: [540, 790], vooy: [582, 792], cue: [622, 792], keyring: [662, 792], hark: [700, 792], waffi: [618, 770], gemini: [510, 788], grok: [470, 792], gpt: [430, 790], manus: [390, 788] };
       return spots[c.id] || [600, 792];
     }
     coffeeSpot() { return [700, 762]; }
