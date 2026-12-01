@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generatedTs": 1796094540014,
- "kst": "12-01 12:09",
+ "generatedTs": 1796104949343,
+ "kst": "12-01 15:02",
  "source": "status.json",
  "team": 10,
  "counts": {
@@ -10,15 +10,15 @@
  },
  "directive": {
   "active": true,
-  "title": "통합 팀지시 (전 부하 공통 · 중복스킵금지 · 무결함스킬)",
-  "kst": "12-01 11:56",
-  "agoMin": 13
+  "title": "전 부하 공통 통합 과제 (2026-12-01 14:20 갱신)",
+  "kst": "12-01 14:20",
+  "agoMin": 42
  },
  "error": {
-  "active": false,
-  "title": "큐 결과물 최신본 확인 불가",
-  "kst": "12-01 09:04",
-  "agoMin": 184
+  "active": true,
+  "title": "크몽 상품 원문 확인 불가",
+  "kst": "12-01 13:07",
+  "agoMin": 115
  },
  "agents": [
   {
@@ -26,13 +26,13 @@
    "name": "린다",
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 검수 · 취합",
-   "state": "active",
+   "state": "working",
    "source": "directive",
-   "title": "통합 팀지시 (전 부하 공통 · 중복스킵금지 · 무결함스킬)",
-   "short": "통합 팀지시 (전 부하 공통 · 중복스킵금지…",
-   "lastTs": 1796093767000,
-   "lastKst": "12-01 11:56",
-   "agoMin": 13
+   "title": "전 부하 공통 통합 과제 (2026-12-01 14:20 갱신)",
+   "short": "전 부하 공통 통합 과제 (2026-12-01…",
+   "lastTs": 1796102438000,
+   "lastKst": "12-01 14:20",
+   "agoMin": 42
   },
   {
    "id": "waffi",
@@ -45,7 +45,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796082600000,
    "lastKst": "12-01 08:50",
-   "agoMin": 199,
+   "agoMin": 372,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -55,11 +55,11 @@
    "mission": "감성 카피 · 제목 · 태그",
    "state": "working",
    "source": "gmail",
-   "title": "겨울 관리 훅 2안 + 크몽 진로·성격유형 카피",
-   "short": "겨울 관리 훅 2안 + 크몽 진로·성격유형 카피",
-   "lastTs": 1796090808000,
-   "lastKst": "12-01 11:06",
-   "agoMin": 62
+   "title": "겨울 차량·바이크 훅 3안 + 크몽·카페 카피",
+   "short": "겨울 차량·바이크 훅 3안 + 크몽·카페 카피",
+   "lastTs": 1796101661000,
+   "lastKst": "12-01 14:07",
+   "agoMin": 55
   },
   {
    "id": "vooy",
@@ -72,20 +72,20 @@
    "short": "처리: 3회차 블루오션 후보 — 라이더 품목 팩트체크…",
    "lastTs": 1795933992000,
    "lastKst": "11-29 15:33",
-   "agoMin": 2676
+   "agoMin": 2849
   },
   {
    "id": "hark",
    "name": "하크",
    "role": "코딩 · 검수",
    "mission": "웹게임·도구 코딩 · 교차 검수",
-   "state": "idle",
+   "state": "error",
    "source": "gmail",
    "title": "검증 - 큐 쇼츠 금속나무 열전도 대본 2026-12-01 09:30",
    "short": "검증 - 큐 쇼츠 금속나무 열전도 대본…",
    "lastTs": 1796084958000,
    "lastKst": "12-01 09:29",
-   "agoMin": 160
+   "agoMin": 333
   },
   {
    "id": "cue",
@@ -98,21 +98,20 @@
    "short": "테스트 쇼츠 제목",
    "lastTs": 1796007107000,
    "lastKst": "11-30 11:51",
-   "agoMin": 1457
+   "agoMin": 1631
   },
   {
    "id": "gemini",
    "name": "제미나이",
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null,
-   "note": "Tasks 보고는 이 계정에서 확인되지 않습니다. Gmail [제미나이보고] 로 받아야 잡힙니다."
+   "state": "active",
+   "source": "gmail",
+   "title": "영문Gumroad목차·포스타입체크리스트·Q&A2건",
+   "short": "영문Gumroad목차·포스타입체크리스트·Q&A2건",
+   "lastTs": 1796104796000,
+   "lastKst": "12-01 14:59",
+   "agoMin": 3
   },
   {
    "id": "grok",
@@ -121,11 +120,11 @@
    "mission": "실시간 이슈 리서치 · 유입 초안",
    "state": "working",
    "source": "gmail",
-   "title": "보고 도착 (12-01 11:28)",
-   "short": "보고 도착 (12-01 11:28)",
-   "lastTs": 1796092141000,
-   "lastKst": "12-01 11:29",
-   "agoMin": 40
+   "title": "보고 도착 (12-01 13:20)",
+   "short": "보고 도착 (12-01 13:20)",
+   "lastTs": 1796099012000,
+   "lastKst": "12-01 13:23",
+   "agoMin": 99
   },
   {
    "id": "gpt",
@@ -138,7 +137,7 @@
    "short": "보고 도착 (12-01 08:20)",
    "lastTs": 1796080813000,
    "lastKst": "12-01 08:20",
-   "agoMin": 229
+   "agoMin": 402
   },
   {
    "id": "manus",
