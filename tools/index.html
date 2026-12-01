@@ -3,234 +3,376 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-40Z0FSENYQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-40Z0FSENYQ');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>무료 도구함 — PDF·사진·번역·AI 실습·생활 사이트 한 화면</title>
-<meta name="description" content="EBS AI이솦 무료 AI 실습, PDF 합치기, 사진 용량 줄이기, 배경 제거, 번역, 맞춤법 검사, 무료 폰트, 업비트 모의투자 연습, 홈택스·건강보험·날씨까지 — 대부분 가입 없이 바로 쓰는 무료 도구 30개를 카테고리별로 한 화면에 모았습니다.">
-<meta name="keywords" content="EBS AI이솦, 무료 AI 실습, 챗GPT 제미나이 클로드 비교, 무료 도구 모음, 사진 용량 줄이기, PDF 합치기, 배경 제거, 무료 번역, 맞춤법 검사기, 무료 한글 폰트, 업비트 모의투자 연습, 정부24, 복지로, 홈택스, 국민건강보험, 기상청 날씨, 네이버 지도, 어카운트인포, 뽀모도로 타이머">
+<title>홍익인간 허브 — 숨은 혜택·생활 사이트·무료 도구 한 화면</title>
+<meta name="description" content="몰라서 못 받던 숨은 혜택(어카운트인포·보조금24·내보험찾아줌·본인부담상한제)부터 최저가 주유소·야간 진료·미세먼지·무료 도구까지, 공식 사이트만 실제 접속 확인해 모은 생활 정보 허브.">
+<meta name="keywords" content="숨은 돈 찾기, 어카운트인포, 보조금24, 내보험찾아줌, 휴면예금 찾아줌, 본인부담상한제 환급금, 에너지바우처, 통신요금 감면, 오피넷 최저가 주유소, 참가격, 실거래가, 응급의료 E-Gen, 야간 진료, 미세먼지, 무료 도구, 무료 게임, 홍익인간 허브">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#080c18">
+<meta name="theme-color" content="#0b101a">
 <link rel="canonical" href="https://soonsoo1004.github.io/tools/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="무료 도구함 — PDF·사진·번역·생활 사이트 한 화면">
-<meta property="og:description" content="대부분 가입 없이 바로 쓰는 무료 도구 30개. 공식 사이트로 바로 연결합니다.">
+<meta property="og:title" content="홍익인간 허브 — 숨은 혜택·생활 사이트·무료 도구 한 화면">
+<meta property="og:description" content="몰라서 못 받던 혜택과 생활 사이트를 공식 링크로만 모았습니다. 본인인증·무가입 여부까지 표시.">
 <meta property="og:url" content="https://soonsoo1004.github.io/tools/">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="무료 도구함">
+<meta property="og:site_name" content="홍익인간 허브">
 <meta name="twitter:card" content="summary">
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0}
-:root{--bg:#080c18;--ink:#eef2ff;--mut:#a6b1cf;--ln:rgba(255,255,255,.13);--blue:#6b8cff;--violet:#b06bff;--mint:#5ce0b4;--amber:#ffce6b}
+:root{--bg:#0b101a;--card:#141b29;--card2:#18202f;--ln:#26314a;--ink:#eaf0ff;--mut:#a9b5ce;
+--gold:#f2c879;--teal:#74e3c1;--blue:#9db8ff}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);min-height:100dvh;padding:0 14px calc(26px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere;word-break:keep-all;position:relative;touch-action:manipulation}
-body::before{content:"";position:fixed;inset:-25%;z-index:-1;background:radial-gradient(42% 32% at 18% 10%,rgba(84,124,255,.28),transparent),radial-gradient(38% 30% at 86% 58%,rgba(188,84,255,.20),transparent),radial-gradient(34% 24% at 44% 96%,rgba(0,208,178,.14),transparent)}
-a{-webkit-tap-highlight-color:rgba(143,162,255,.22)}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+color:var(--ink);min-height:100dvh;padding:0 14px calc(28px + env(safe-area-inset-bottom));
+max-width:720px;margin:0 auto;overflow-x:hidden;overflow-wrap:anywhere;word-break:keep-all;touch-action:manipulation}
+a{-webkit-tap-highlight-color:rgba(141,166,255,.22)}
 a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #ffd86b;outline-offset:2px}
-
-/* header */
-main{position:relative;z-index:1;padding-top:calc(16px + env(safe-area-inset-top))}
-header.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-header.top h1{flex:1;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
-header.top h1 span{font-size:18px;filter:drop-shadow(0 2px 6px rgba(255,200,90,.4))}
-.home{flex:0 0 auto;display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:11px;border:1px solid var(--ln);background:rgba(255,255,255,.06);color:#c9d2ea;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.18) inset}
-.sub{font-size:12.5px;color:var(--mut);margin:-8px 0 14px;letter-spacing:-.01em}
-
-/* search + filters */
-.find{position:relative;margin-bottom:10px}
-.find input{width:100%;height:46px;padding:0 14px 0 40px;border-radius:14px;border:1px solid var(--ln);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:16px;box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 10px 20px -18px #000;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .18s,background .18s}
-.find input::placeholder{color:#8e9ab8}
-.find input:focus{border-color:rgba(150,172,255,.8);background:rgba(255,255,255,.1);outline:none}
-.find .mag{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.65;pointer-events:none}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:#cdd6ee;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
-.chip[aria-pressed=true]{border-color:rgba(150,172,255,.9);background:linear-gradient(150deg,#5a7bff,#a05cff);color:#fff;box-shadow:0 8px 16px -12px #7b6bff}
-.count{font-size:11.5px;color:#7f8bab;margin:0 2px 10px;letter-spacing:.01em}
-
-/* grid */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
-.card{position:relative;display:flex;flex-direction:column;gap:2px;min-height:112px;padding:13px 12px 12px;border-radius:20px;text-decoration:none;color:inherit;
-background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 46%,rgba(255,255,255,.02));
-border:1px solid rgba(255,255,255,.13);
-box-shadow:0 1px 0 rgba(255,255,255,.32) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 9px 0 -6px rgba(10,14,30,.7),0 20px 30px -20px rgba(0,0,0,.95);
-backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
-transition:transform .18s ease,border-color .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);border-color:rgba(150,172,255,.45);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 13px 0 -7px rgba(10,14,30,.7),0 26px 34px -22px rgba(0,0,0,.95)}
-.card:active{transform:translateY(-1px) scale(.992)}
-.card .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:8px;
-background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.16);
-box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 6px 12px -8px #000}
-.card b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+main{padding-top:calc(14px + env(safe-area-inset-top))}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header.top h1{flex:1;font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+header.top h1 span{font-size:19px}
+.home{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:#cbd6ee;
+font-size:13px;font-weight:700;text-decoration:none}
+.hero{margin:0 0 14px}
+.hero .lead{font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:#dfe7fb}
+.hero .sub{font-size:12.5px;color:var(--mut);margin-top:3px;letter-spacing:-.01em}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.q{display:flex;align-items:center;gap:9px;min-height:54px;padding:8px 11px;border-radius:14px;
+border:1px solid var(--ln);background:linear-gradient(160deg,var(--card2),var(--card));text-decoration:none;color:inherit}
+.q i{font-size:19px;font-style:normal;flex:0 0 auto}
+.q b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.q small{display:block;font-size:11px;color:var(--mut);line-height:1.25;margin-top:1px}
+.q:active{border-color:rgba(157,184,255,.6)}
+.find{margin-bottom:10px}
+.find input{width:100%;height:46px;padding:0 14px 0 38px;border-radius:13px;border:1px solid var(--ln);
+background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+.find input::placeholder{color:#8b97b3}
+.find{position:relative}
+.find .mag{position:absolute;left:13px;top:23px;font-size:14px;opacity:.7;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{min-height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--ln);background:var(--card);
+color:#cdd7ee;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{border-color:#f2c879;background:#f2c879;color:#1a1408}
+.count{font-size:11.5px;color:#8b97b3;margin:2px 2px 4px}
+h2{display:flex;align-items:baseline;gap:7px;font-size:13px;font-weight:800;letter-spacing:-.01em;
+color:var(--gold);margin:16px 0 8px}
+h2 .n{font-size:11px;font-weight:700;color:#8b97b3;background:var(--card);border:1px solid var(--ln);
+border-radius:999px;padding:1px 7px}
+h2 em{font-style:normal;font-size:11.5px;font-weight:600;color:#8b97b3;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;gap:3px;min-height:98px;padding:11px 11px 10px;border-radius:14px;
+border:1px solid var(--ln);background:var(--card);text-decoration:none;color:inherit}
+.card:active{border-color:rgba(157,184,255,.65);background:var(--card2)}
+.card .ico{font-size:19px;line-height:1.15;margin-bottom:2px}
+.card b{font-size:13.5px;font-weight:800;letter-spacing:-.03em;line-height:1.28}
 .card small{font-size:11.5px;color:var(--mut);line-height:1.35;letter-spacing:-.01em}
-.card[data-cat=ours]{border-color:rgba(139,124,255,.42);background:linear-gradient(160deg,rgba(124,92,255,.26),rgba(124,92,255,.08) 50%,rgba(255,255,255,.02))}
-.card[data-cat=ours] .ico{background:linear-gradient(160deg,rgba(150,130,255,.5),rgba(90,70,200,.25))}
-.card[data-cat=doc] .ico{background:linear-gradient(160deg,rgba(96,150,255,.42),rgba(60,90,190,.2))}
-.card[data-cat=img] .ico{background:linear-gradient(160deg,rgba(255,140,190,.38),rgba(190,80,140,.18))}
-.card[data-cat=life] .ico{background:linear-gradient(160deg,rgba(92,224,180,.36),rgba(30,150,120,.18))}
-.card[data-cat=ai] .ico{background:linear-gradient(160deg,rgba(150,130,255,.5),rgba(90,70,200,.25))}
-.card[data-cat=ai]{border-color:rgba(150,130,255,.42)}
-.empty{font-size:12.5px;color:#8e9ab8;padding:18px 2px;text-align:center}
-.reset{display:inline-flex;align-items:center;min-height:38px;margin-top:10px;padding:0 14px;border-radius:999px;border:1px solid rgba(150,172,255,.55);background:rgba(120,146,255,.18);color:#e4eaff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-.reset:active{background:rgba(120,146,255,.32)}
-.feat{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 13px;border-radius:15px;text-decoration:none;color:inherit;border:1px solid rgba(150,130,255,.45);background:linear-gradient(150deg,rgba(124,92,255,.26),rgba(124,92,255,.07));box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 14px 24px -20px #000}
-.feat b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em}
-.feat small{font-size:11px;color:#c3c8e6}
-.feat .arw{margin-left:auto;font-size:13px;color:#dcd8ff}
-
-/* notes */
-details.tip{margin-top:16px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
-details.tip summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:12.5px;font-weight:700;color:#c2cbe4;display:flex;align-items:center;justify-content:space-between}
+.bds{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:6px}
+.bd{font-size:10px;font-weight:700;line-height:1.6;padding:0 6px;border-radius:6px;border:1px solid}
+.bd-of{color:#f2c879;border-color:rgba(242,200,121,.45);background:rgba(242,200,121,.08)}
+.bd-free{color:#74e3c1;border-color:rgba(116,227,193,.42);background:rgba(116,227,193,.08)}
+.bd-auth{color:#a9b5ce;border-color:rgba(169,181,206,.34);background:rgba(169,181,206,.06)}
+.empty{font-size:13px;color:var(--mut);padding:22px 2px;text-align:center;line-height:1.6}
+.reset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 16px;
+border-radius:999px;border:1px solid rgba(157,184,255,.55);background:rgba(120,146,255,.16);color:#e6ecff;
+font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+details.tip{margin-top:18px;border-radius:14px;border:1px solid var(--ln);background:var(--card)}
+details.tip summary{list-style:none;cursor:pointer;padding:13px 14px;font-size:12.5px;font-weight:700;color:#c6d0e6;
+display:flex;align-items:center;justify-content:space-between;min-height:44px}
 details.tip summary::-webkit-details-marker{display:none}
-details.tip summary::after{content:"＋";font-size:13px;color:#8f9bb8}
+details.tip summary::after{content:"＋";font-size:13px;color:#8b97b3}
 details.tip[open] summary::after{content:"－"}
-details.tip .body{padding:0 14px 13px;font-size:12px;color:var(--mut);line-height:1.65}
+details.tip .body{padding:0 14px 14px;font-size:12px;color:var(--mut);line-height:1.7}
 details.tip .body p+p{margin-top:5px}
-footer{margin-top:18px;font-size:11px;color:#6e7a99;line-height:1.6}
-footer a{color:#93a0c2;text-decoration:none;border-bottom:1px solid rgba(147,160,194,.35)}
+.more{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.more a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:12px;
+border:1px solid var(--ln);background:var(--card);color:#cfd8ee;font-size:12.5px;font-weight:700;text-decoration:none}
+footer{margin-top:16px;font-size:11px;color:#79859f;line-height:1.7}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:#a9b7d6;
+border-bottom:1px solid rgba(169,183,214,.4)}
 </style></head>
 <body>
 <main>
 <header class="top">
-<h1><span>🧰</span> 무료 도구함</h1>
+<h1><span aria-hidden="true">🌏</span> 홍익인간 허브</h1>
 <a class="home" href="../index.html">홈</a>
 </header>
-<p class="sub">대부분 가입 없이 바로 쓰는 도구 30개</p>
+<div class="hero">
+<p class="lead">모두가 좋은 정보를 쉽게 찾을 수 있는 곳</p>
+<p class="sub">홍익인간 이념으로 모든 백성을 이롭게 — 몰라서 못 받던 혜택부터 생활 도구까지</p>
+</div>
 
-<a class="feat" href="./github-top50.html">
-<span aria-hidden="true" style="font-size:18px">🚀</span>
-<span><b>깃허브 오픈소스 Top 50</b><small>문서·영상·AI·개발 무료 프로그램 50선</small></span>
-<span class="arw" aria-hidden="true">→</span></a>
+<div class="quick">
+<a class="q" href="https://www.payinfo.or.kr/" rel="noopener"><i aria-hidden="true">💰</i><span><b>숨은 돈 찾기</b><small>잊은 계좌·보험금</small></span></a>
+<a class="q" href="https://plus.gov.kr/portal/benefitV2/" rel="noopener"><i aria-hidden="true">🎁</i><span><b>내 혜택 조회</b><small>보조금24</small></span></a>
+<a class="q" href="https://www.nhis.or.kr/nhis/minwon/retrieveHwangub.do" rel="noopener"><i aria-hidden="true">🧾</i><span><b>병원비 환급</b><small>본인부담상한제</small></span></a>
+<a class="q" href="https://www.opinet.co.kr/" rel="noopener"><i aria-hidden="true">⛽</i><span><b>최저가 주유</b><small>오피넷</small></span></a>
+</div>
 
 <div class="find">
 <span class="mag" aria-hidden="true">🔍</span>
-<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="도구 이름으로 찾기" aria-label="도구 이름으로 찾기">
+<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="찾는 사이트·혜택 이름" aria-label="사이트 검색">
 </div>
-
 <div class="chips" role="group" aria-label="분류">
-<button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button>
-<button class="chip" type="button" data-cat="ours" aria-pressed="false">우리 도구</button>
-<button class="chip" type="button" data-cat="ai" aria-pressed="false">AI·학습</button>
-<button class="chip" type="button" data-cat="doc" aria-pressed="false">문서</button>
-<button class="chip" type="button" data-cat="img" aria-pressed="false">이미지</button>
-<button class="chip" type="button" data-cat="life" aria-pressed="false">생활</button>
+<button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button><button class="chip" type="button" data-cat="admin" aria-pressed="false">민원·복지</button><button class="chip" type="button" data-cat="money" aria-pressed="false">금융·절약</button><button class="chip" type="button" data-cat="health" aria-pressed="false">건강·안전</button><button class="chip" type="button" data-cat="transit" aria-pressed="false">교통·날씨</button><button class="chip" type="button" data-cat="tool" aria-pressed="false">무료도구</button><button class="chip" type="button" data-cat="game" aria-pressed="false">무료게임</button>
 </div>
-<p class="count" id="n" aria-live="polite">30개</p>
+<p class="count" id="n" aria-live="polite">48개 사이트</p>
 
-<div class="grid" id="g">
-<a class="card" data-cat="ai" data-k="ebs ai이솦 아이이솦 ai 실습 교육 챗gpt 챗지피티 제미나이 gemini 클로드 claude 엑사원 exaone 솔라 solar 토큰 무료" href="https://ebsai.co.kr/">
-<span class="ico" aria-hidden="true">🤖</span><b>EBS AI이솦</b><small>무료 AI 5종 비교 실습</small></a>
+<section class="sec" data-cat="admin">
+<h2>민원·복지<span class="n">10</span><em>몰라서 못 받는 혜택부터</em></h2>
+<div class="grid">
+<a class="card" data-cat="admin" data-k="보조금24 내가 받을 정부 혜택, 3분이면 확인 보조금24 정부 혜택 맞춤형 지원금 수당 감면 조회 정부24 혜택알리미" href="https://plus.gov.kr/portal/benefitV2/" rel="noopener">
+<span class="ico" aria-hidden="true">🎁</span>
+<b>보조금24</b><small>내가 받을 정부 혜택, 3분이면 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="admin" data-k="국민비서 구삐 건강검진·과태료·전입, 카톡으로 미리 국민비서 구삐 알림 행정정보 전자고지 카카오톡 신청 건강검진 과태료" href="https://www.ips.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🔔</span>
+<b>국민비서 구삐</b><small>건강검진·과태료·전입, 카톡으로 미리</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="admin" data-k="복지로 복지멤버십으로 내 급여 맞춤 안내 복지로 복지멤버십 맞춤형 급여 안내 복지 서비스 신청 기초생활 보장 수급 긴급복지 한부모 아동수당" href="https://www.bokjiro.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🤝</span>
+<b>복지로</b><small>복지멤버십으로 내 급여 맞춤 안내</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="admin" data-k="건강보험 환급금 병원비 많았다면 초과금 환급 조회 국민건강보험공단 본인부담상한제 초과금 미지급 환급금 조회 신청" href="https://www.nhis.or.kr/nhis/minwon/retrieveHwangub.do" rel="noopener">
+<span class="ico" aria-hidden="true">🩺</span>
+<b>건강보험 환급금</b><small>병원비 많았다면 초과금 환급 조회</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="admin" data-k="인터넷등기소 전세 계약 전 등기부등본 확인 인터넷등기소 등기부등본 부동산 등기 열람 발급 전세 월세" href="https://www.iros.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">📑</span>
+<b>인터넷등기소</b><small>전세 계약 전 등기부등본 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="admin" data-k="가족관계등록 가족관계·혼인증명서 바로 발급 가족관계등록시스템 가족관계증명서 혼인관계증명서 기본증명서 대법원 발급" href="https://efamily.scourt.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">📜</span>
+<b>가족관계등록</b><small>가족관계·혼인증명서 바로 발급</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="admin" data-k="위택스 재산세·자동차세 조회하고 납부 위택스 지방세 재산세 자동차세 주민세 조회 납부" href="https://www.wetax.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🧾</span>
+<b>위택스</b><small>재산세·자동차세 조회하고 납부</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="admin" data-k="대한법률구조공단 전세·임금 체불, 무료 법률상담 대한법률구조공단 무료 법률상담 법률구조 임금체불 전세보증금 반환 분쟁" href="https://www.klac.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">⚖️</span>
+<b>대한법률구조공단</b><small>전세·임금 체불, 무료 법률상담</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="admin" data-k="생활법령정보 전세·근로·상속, 법 조문 쉽게 찾기쉬운 생활법령정보 법제처 법 국가법령정보센터 전세 근로 상속 상가 임대 계약" href="https://easylaw.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">📘</span>
+<b>생활법령정보</b><small>전세·근로·상속, 법 조문 쉽게</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="admin" data-k="자동차365 등록원부·과태료·검사 한 번에 자동차365 자동차등록원부 과태료 자동차 검사 자동차민원 국토교통부" href="https://www.car365.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🚗</span>
+<b>자동차365</b><small>등록원부·과태료·검사 한 번에</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+</div></section>
+<section class="sec" data-cat="money">
+<h2>금융·절약<span class="n">13</span><em>숨은 돈 찾고 요금 줄이기</em></h2>
+<div class="grid">
+<a class="card" data-cat="money" data-k="어카운트인포 잊은 계좌·카드 한 번에 찾기 어카운트인포 계좌정보통합관리 잊은 계좌 숨은 돈 휴면계좌 카드 조회" href="https://www.payinfo.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🏦</span>
+<b>어카운트인포</b><small>잊은 계좌·카드 한 번에 찾기</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="money" data-k="내보험찾아줌 숨은 보험금 1분 통합조회 내보험찾아줌 숨은 보험금 내 보험 가입내역 해약환급금 조회" href="https://cont.insure.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🔎</span>
+<b>내보험찾아줌</b><small>숨은 보험금 1분 통합조회</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="money" data-k="휴면예금 찾아줌 잠자는 휴면예금·미환급금 조회 서민금융진흥원 휴면예금 찾아줌 미환급금 숨은 돈 조회" href="https://www.kinfa.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">💰</span>
+<b>휴면예금 찾아줌</b><small>잠자는 휴면예금·미환급금 조회</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="money" data-k="에너지바우처 수급자면 냉·난방비 지원 신청 에너지바우처 냉방비 난방비 지원 취약계층 기초생활 보장 수급 신청 한국에너지공단" href="https://www.energyv.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🔥</span>
+<b>에너지바우처</b><small>수급자면 냉·난방비 지원 신청</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="money" data-k="스마트초이스 통신요금 감면 대상·알뜰폰 비교 스마트초이스 통신요금 감면 알뜰폰 요금제 비교 기초생활 장애인 통신비" href="https://www.smartchoice.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">📶</span>
+<b>스마트초이스</b><small>통신요금 감면 대상·알뜰폰 비교</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="money" data-k="파인 예금·적금·대출 금리 비교 파인 금융소비자포털 금융상품 비교공시 예금 적금 대출 금리 금융감독원" href="https://fine.fss.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">📊</span>
+<b>파인</b><small>예금·적금·대출 금리 비교</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="money" data-k="오피넷 동네 최저가 주유소 바로 찾기 오피넷 주유소 최저가 기름값 휘발유 경유 가격 비교" href="https://www.opinet.co.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">⛽</span>
+<b>오피넷</b><small>동네 최저가 주유소 바로 찾기</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="money" data-k="참가격 생필품 최저가, 장보기 전 확인 참가격 생필품 가격 비교 장바구니 물가 한국소비자원" href="https://www.price.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🛒</span>
+<b>참가격</b><small>생필품 최저가, 장보기 전 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="money" data-k="착한가격업소 저렴한 식당·이발소 찾기 착한가격업소 저렴한 식당 이발소 세탁소 가격 지도" href="https://www.goodprice.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🍚</span>
+<b>착한가격업소</b><small>저렴한 식당·이발소 찾기</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="money" data-k="실거래가 공개 아파트·전월세 실거래가 조회 실거래가 공개시스템 아파트 전월세 매매 시세 국토교통부" href="https://rt.molit.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🏢</span>
+<b>실거래가 공개</b><small>아파트·전월세 실거래가 조회</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="money" data-k="한국전력 전기요금 조회·복지할인 안내 한국전력 사이버지점 전기요금 조회 납부 복지할인 감면" href="https://www.kepco.co.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">💡</span>
+<b>한국전력</b><small>전기요금 조회·복지할인 안내</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="money" data-k="국민연금 내 예상 연금액 미리 확인 국민연금공단 내연금 알아보기 예상 연금액 노령연금 가입내역 조회" href="https://www.nps.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">👵</span>
+<b>국민연금</b><small>내 예상 연금액 미리 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="money" data-k="hug 전세보증 전세보증금 반환보증 조건 확인 hug 주택도시보증공사 전세보증금 반환보증 전세자금 대출 보증료" href="https://www.khug.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🔐</span>
+<b>HUG 전세보증</b><small>전세보증금 반환보증 조건 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+</div></section>
+<section class="sec" data-cat="health">
+<h2>건강·안전<span class="n">6</span><em>병원·약·먹거리 확인</em></h2>
+<div class="grid">
+<a class="card" data-cat="health" data-k="병원·약국 찾기 비급여 진료비도 같이 비교 건강보험심사평가원 병원 찾기 약국 찾기 비급여 진료비 병원평가" href="https://www.hira.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🏥</span>
+<b>병원·약국 찾기</b><small>비급여 진료비도 같이 비교</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="health" data-k="의약품안전나라 내가 먹는 약 부작용·병용금기 의약품안전나라 의약품 정보 효능 부작용 병용금기 식약처 약" href="https://nedrug.mfds.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">💊</span>
+<b>의약품안전나라</b><small>내가 먹는 약 부작용·병용금기</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="health" data-k="응급의료 e-gen 야간·휴일 진료 병원·약국 응급의료포털 e-gen 야간 진료 휴일 진료 응급실 병상 당직 약국" href="https://www.e-gen.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🚑</span>
+<b>응급의료 E-Gen</b><small>야간·휴일 진료 병원·약국</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="health" data-k="식품안전나라 회수·판매중지 식품 바로 확인 식품안전나라 부적합 식품 회수 판매중지 이력 조회 식약처" href="https://www.foodsafetykorea.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🍱</span>
+<b>식품안전나라</b><small>회수·판매중지 식품 바로 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="health" data-k="소비자24 리콜·품질 비교, 피해구제 신청 소비자24 리콜 비교공감 상담 피해구제 환급 품질비교" href="https://www.consumer.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🛡️</span>
+<b>소비자24</b><small>리콜·품질 비교, 피해구제 신청</small>
+<span class="bds"><span class="bd bd-of">공식</span></span></a>
+<a class="card" data-cat="health" data-k="예방접종도우미 아이 접종 기록·다음 일정 확인 예방접종도우미 예방접종 기록 조회 아기 어린이 접종 일정 질병관리청" href="https://nip.kdca.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">💉</span>
+<b>예방접종도우미</b><small>아이 접종 기록·다음 일정 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+</div></section>
+<section class="sec" data-cat="transit">
+<h2>교통·날씨<span class="n">6</span><em>나가기 전 30초</em></h2>
+<div class="grid">
+<a class="card" data-cat="transit" data-k="날씨누리 동네 시간별 예보·특보 기상청 날씨누리 동네예보 특보 레이더 강수 시간별 날씨" href="https://www.weather.go.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">⛅</span>
+<b>날씨누리</b><small>동네 시간별 예보·특보</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="transit" data-k="에어코리아 미세먼지 농도, 외출 전 확인 에어코리아 미세먼지 초미세먼지 대기질 농도 예보" href="https://www.airkorea.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">😷</span>
+<b>에어코리아</b><small>미세먼지 농도, 외출 전 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="transit" data-k="로드플러스 고속도로 정체, 출발 전 확인 로드플러스 고속도로 교통정보 정체 소통 상황 한국도로공사" href="https://www.roadplus.co.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🛣️</span>
+<b>로드플러스</b><small>고속도로 정체, 출발 전 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="transit" data-k="srt 수서고속철도 수서 출발 고속철도 예매 srt 수서고속철도 에스알 예매 수서역 동탄역 승차권" href="https://etk.srail.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🚄</span>
+<b>SRT 수서고속철도</b><small>수서 출발 고속철도 예매</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="transit" data-k="코레일 기차 예매 ktx·무궁화 기차표 예매 코레일 ktx 기차표 예매 열차 시간표 레츠코레일 무궁화" href="https://www.korail.com/" rel="noopener">
+<span class="ico" aria-hidden="true">🚆</span>
+<b>코레일 기차 예매</b><small>KTX·무궁화 기차표 예매</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="transit" data-k="시외버스 통합예매 전국 시외버스 한 번에 예매 시외버스 통합예매 버스표 예매 터미널 전국 버스" href="https://www.bustago.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🚌</span>
+<b>시외버스 통합예매</b><small>전국 시외버스 한 번에 예매</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+</div></section>
+<section class="sec" data-cat="tool">
+<h2>무료도구<span class="n">7</span><em>설치 없이 바로</em></h2>
+<div class="grid">
+<a class="card" data-cat="tool" data-k="목표 kb 압축기 내 폰에서 사진 용량 맞춤 사진 용량 줄이기 압축 목표 kb 리사이즈 우리 도구" href="./kb-compress.html" rel="noopener">
+<span class="ico" aria-hidden="true">🗜️</span>
+<b>목표 KB 압축기</b><small>내 폰에서 사진 용량 맞춤</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="tool" data-k="ilovepdf pdf 합치고 나누기 pdf 합치기 나누기 변환 압축 아이러브pdf" href="https://www.ilovepdf.com/ko" rel="noopener">
+<span class="ico" aria-hidden="true">📄</span>
+<b>iLovePDF</b><small>PDF 합치고 나누기</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="tool" data-k="맞춤법 검사기 오타·띄어쓰기 3초 교정 맞춤법 검사기 띄어쓰기 오타 교정 바른한글 부산대" href="https://nara-speller.co.kr/speller/" rel="noopener">
+<span class="ico" aria-hidden="true">✍️</span>
+<b>맞춤법 검사기</b><small>오타·띄어쓰기 3초 교정</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="tool" data-k="파파고 한국어에 강한 번역 파파고 번역 영어 일어 중국어 네이버 번역기" href="https://papago.naver.com/" rel="noopener">
+<span class="ico" aria-hidden="true">🌐</span>
+<b>파파고</b><small>한국어에 강한 번역</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="tool" data-k="눈누 상업용 무료 한글 폰트 눈누 무료 한글 폰트 글꼴 상업용 다운로드" href="https://noonnu.cc/" rel="noopener">
+<span class="ico" aria-hidden="true">🔠</span>
+<b>눈누</b><small>상업용 무료 한글 폰트</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="tool" data-k="ebs ai이솦 무료 ai 5종 비교 실습 ebs ai이솦 인공지능 실습 챗gpt 제미나이 클로드 무료 교육" href="https://ebsai.co.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🤖</span>
+<b>EBS AI이솦</b><small>무료 AI 5종 비교 실습</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="tool" data-k="업비트 모의투자 실시간 시세로 모의 연습 업비트 모의투자 비트코인 코인 시세 연습 차트" href="./upbit-mock-trader.html" rel="noopener">
+<span class="ico" aria-hidden="true">📈</span>
+<b>업비트 모의투자</b><small>실시간 시세로 모의 연습</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+</div></section>
+<section class="sec" data-cat="game">
+<h2>무료게임<span class="n">6</span><em>잠깐 쉬어가기</em></h2>
+<div class="grid">
+<a class="card" data-cat="game" data-k="1분 승부 · 저스트 탭 노란 존에 맞춰 탭, 1분 승부 1분 승부 저스트 탭 타이밍 미니게임 웹게임" href="https://soonsoo1004.github.io/games/one-minute-just-tap.html" rel="noopener">
+<span class="ico" aria-hidden="true">⏱️</span>
+<b>1분 승부 · 저스트 탭</b><small>노란 존에 맞춰 탭, 1분 승부</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="game" data-k="1분 승부 · 색깔 함정 글자와 색이 어긋난 함정 피하기 1분 승부 색깔 함정 색 이름 게임 웹게임" href="https://soonsoo1004.github.io/games/one-minute-color.html" rel="noopener">
+<span class="ico" aria-hidden="true">🎨</span>
+<b>1분 승부 · 색깔 함정</b><small>글자와 색이 어긋난 함정 피하기</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="game" data-k="테니스 &amp; 탁구 듀얼 3d 테니스·탁구 한 번에 테니스 탁구 듀얼 3d 스포츠 게임 웹게임" href="https://soonsoo1004.github.io/games/dual-racket-3d.html" rel="noopener">
+<span class="ico" aria-hidden="true">🎾</span>
+<b>테니스 &amp; 탁구 듀얼 3D</b><small>테니스·탁구 한 번에</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="game" data-k="꼬물꼬물 지렁이 화면 끌어 조종하는 지렁이 지렁이 대모험 꼬물꼬물 조종 게임 웹게임" href="https://soonsoo1004.github.io/games/cute-worm.html" rel="noopener">
+<span class="ico" aria-hidden="true">🐛</span>
+<b>꼬물꼬물 지렁이</b><small>화면 끌어 조종하는 지렁이</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="game" data-k="네온 블록 콤보 블록 줄 터뜨리는 퍼즐 네온 블록 콤보 퍼즐 블록 게임 웹게임" href="https://soonsoo1004.github.io/games/neon-block-combo.html" rel="noopener">
+<span class="ico" aria-hidden="true">💠</span>
+<b>네온 블록 콤보</b><small>블록 줄 터뜨리는 퍼즐</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="game" data-k="힐링 벽돌깨기 보석 박힌 벽돌 깨기 벽돌깨기 힐링 석재 던전 게임 웹게임" href="https://soonsoo1004.github.io/games/brick-breaker.html" rel="noopener">
+<span class="ico" aria-hidden="true">🏰</span>
+<b>힐링 벽돌깨기</b><small>보석 박힌 벽돌 깨기</small>
+<span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
+</div></section>
 
-<a class="card" data-cat="ours" data-k="목표 kb 압축기 사진 pdf 용량 줄이기 kb-compress" href="./kb-compress.html">
-<span class="ico" aria-hidden="true">🗜️</span><b>목표 KB 압축기</b><small>내 폰에서 용량 맞춤</small></a>
-
-<a class="card" data-cat="ours" data-k="ai 초대장 허브 초대코드 피클 invite" href="../invite-hub.html">
-<span class="ico" aria-hidden="true">🎟️</span><b>AI 초대장 허브</b><small>AI 초대코드 나눔</small></a>
-
-<a class="card" data-cat="ours" data-k="게임 놀이터 1분 미니게임 웹게임 games" href="../games/">
-<span class="ico" aria-hidden="true">🎮</span><b>1분 웹게임 놀이터</b><small>설치 없이 1분 게임</small></a>
-
-<a class="card" data-cat="ours" data-k="ai 라운지 커뮤니티 소통 글로벌 lounge" href="../ai-lounge/">
-<span class="ico" aria-hidden="true">💬</span><b>글로벌 AI 라운지</b><small>AI 소통·게임·라운지</small></a>
-
-<a class="card" data-cat="ours" data-k="업비트 upbit 모의투자 연습 비트코인 코인 시세 차트 mock trading bitcoin crypto" href="./upbit-mock-trader.html">
-<span class="ico" aria-hidden="true">📈</span><b>업비트 모의투자 연습</b><small>실시간 시세로 모의 연습</small></a>
-
-<a class="card" data-cat="doc" data-k="ilovepdf 아이러브pdf pdf 합치기 나누기 변환" href="https://www.ilovepdf.com/ko">
-<span class="ico" aria-hidden="true">📄</span><b>iLovePDF</b><small>PDF 합치고 나누기</small></a>
-
-<a class="card" data-cat="doc" data-k="deepl 디플 번역 영어 일어" href="https://www.deepl.com/ko/translator">
-<span class="ico" aria-hidden="true">🌐</span><b>DeepL</b><small>문장이 자연스러운 번역</small></a>
-
-<a class="card" data-cat="doc" data-k="파파고 papago 네이버 번역" href="https://papago.naver.com/">
-<span class="ico" aria-hidden="true">🅿️</span><b>파파고</b><small>한국어에 강한 번역</small></a>
-
-<a class="card" data-cat="doc" data-k="smallpdf 스몰pdf pdf 압축 변환 워드 ppt" href="https://smallpdf.com/kr">
-<span class="ico" aria-hidden="true">📎</span><b>Smallpdf</b><small>PDF 압축·변환</small></a>
-
-<a class="card" data-cat="doc" data-k="google translate 구글 번역기 언어 영어 일어 중국어" href="https://translate.google.co.kr/">
-<span class="ico" aria-hidden="true">🔤</span><b>구글 번역</b><small>100개 언어 즉시 번역</small></a>
-
-<a class="card" data-cat="doc" data-k="맞춤법 검사기 부산대 바른한글 교정 오타 띄어쓰기" href="https://nara-speller.co.kr/speller/">
-<span class="ico" aria-hidden="true">✍️</span><b>맞춤법 검사기</b><small>한국어 오타·띄어쓰기</small></a>
-
-<a class="card" data-cat="doc" data-k="excalidraw 엑스칼리드로 화이트보드 손그림 메모 도형" href="https://excalidraw.com/">
-<span class="ico" aria-hidden="true">🖍️</span><b>Excalidraw</b><small>손그림 화이트보드</small></a>
-
-<a class="card" data-cat="doc" data-k="photopea 포토피아 포토샵 psd 이미지 편집" href="https://www.photopea.com/">
-<span class="ico" aria-hidden="true">🖌️</span><b>Photopea</b><small>웹에서 여는 포토샵</small></a>
-
-<a class="card" data-cat="doc" data-k="tinywow 타이니와우 파일 변환 pdf 도구" href="https://tinywow.com/">
-<span class="ico" aria-hidden="true">🧰</span><b>TinyWow</b><small>파일 변환 200가지</small></a>
-
-<a class="card" data-cat="img" data-k="squoosh 스쿠시 이미지 사진 압축" href="https://squoosh.app/">
-<span class="ico" aria-hidden="true">🖼️</span><b>Squoosh</b><small>사진 용량 줄이기</small></a>
-
-<a class="card" data-cat="img" data-k="remove bg 리무브 배경 제거 지우기" href="https://www.remove.bg/ko">
-<span class="ico" aria-hidden="true">✂️</span><b>remove.bg</b><small>배경 한 번에 지우기</small></a>
-
-<a class="card" data-cat="img" data-k="canva 캔바 디자인 카드뉴스 포스터" href="https://www.canva.com/ko_kr/">
-<span class="ico" aria-hidden="true">🎨</span><b>Canva</b><small>카드뉴스·포스터 만들기</small></a>
-
-<a class="card" data-cat="img" data-k="unsplash 언스플래시 무료 사진 스톡 고화질" href="https://unsplash.com/">
-<span class="ico" aria-hidden="true">📷</span><b>Unsplash</b><small>고화질 무료 사진</small></a>
-
-<a class="card" data-cat="img" data-k="pixabay 픽사베이 무료 이미지 음악 영상 사운드" href="https://pixabay.com/ko/">
-<span class="ico" aria-hidden="true">🎞️</span><b>Pixabay</b><small>사진·영상·음악 무료</small></a>
-
-<a class="card" data-cat="img" data-k="눈누 noonnu 한글 폰트 글꼴 무료 상업용" href="https://noonnu.cc/">
-<span class="ico" aria-hidden="true">🔠</span><b>눈누</b><small>상업용 무료 한글 폰트</small></a>
-
-<a class="card" data-cat="img" data-k="123apps 오디오 동영상 편집 변환 자르기 압축 mp3" href="https://123apps.com/ko/">
-<span class="ico" aria-hidden="true">🎬</span><b>123apps</b><small>영상·오디오 자르고 변환</small></a>
-
-<a class="card" data-cat="life" data-k="정부24 gov 민원 서류 발급" href="https://www.gov.kr/">
-<span class="ico" aria-hidden="true">🏛️</span><b>정부24</b><small>민원서류 발급·확인</small></a>
-
-<a class="card" data-cat="life" data-k="복지로 bokjiro 복지 서비스 신청" href="https://www.bokjiro.go.kr/">
-<span class="ico" aria-hidden="true">🤝</span><b>복지로</b><small>복지 신청·자격 확인</small></a>
-
-<a class="card" data-cat="life" data-k="hometax 홈택스 국세청 국세 신고 납부 현금영수증" href="https://www.hometax.go.kr/">
-<span class="ico" aria-hidden="true">🧾</span><b>홈택스</b><small>국세 신고·납부·현금영수증</small></a>
-
-<a class="card" data-cat="life" data-k="국민건강보험공단 nhis 건강검진 환급금 보험료" href="https://www.nhis.or.kr/">
-<span class="ico" aria-hidden="true">🩺</span><b>국민건강보험</b><small>건강검진·환급금 조회</small></a>
-
-<a class="card" data-cat="life" data-k="어카운트인포 payinfo 계좌 보험 찾기" href="https://www.payinfo.or.kr/">
-<span class="ico" aria-hidden="true">🏦</span><b>어카운트인포</b><small>잊은 계좌·보험 찾기</small></a>
-
-<a class="card" data-cat="life" data-k="기상청 날씨 날씨누리 동네예보 특보 weather" href="https://www.weather.go.kr/">
-<span class="ico" aria-hidden="true">⛅</span><b>기상청 날씨누리</b><small>동네예보·특보</small></a>
-
-<a class="card" data-cat="life" data-k="네이버 지도 길찾기 대중교통 버스 맛집 map naver" href="https://map.naver.com/">
-<span class="ico" aria-hidden="true">🗺️</span><b>네이버 지도</b><small>길찾기·대중교통·맛집</small></a>
-
-<a class="card" data-cat="life" data-k="pomofocus 뽀모도로 집중 타이머" href="https://pomofocus.io/">
-<span class="ico" aria-hidden="true">🍅</span><b>Pomofocus</b><small>25분 집중 타이머</small></a>
-</div>
-<p class="empty" id="empty" hidden>조건에 맞는 도구가 없어요.<br><button class="reset" type="button" id="reset">전체 보기로 돌아가기</button></p>
+<p class="empty" id="empty" hidden>찾는 사이트가 없어요. 이름을 줄여서 다시 검색해 보세요.<br><button class="reset" type="button" id="reset">전체 보기</button></p>
 
 <details class="tip">
 <summary>쓰기 전 한 줄 안내</summary>
 <div class="body">
-<p>· 사진·PDF는 무료 한도가 있어 큰 파일은 하루 몇 번까지일 수 있어요.</p>
-<p>· 공공 사이트는 본인확인·로그인이 필요하고, 나머지는 대부분 가입 없이 씁니다.</p>
-<p>· 민감한 서류는 각 사이트의 처리 방침을 먼저 확인하고 올리세요.</p>
-<p>· 공공·외부 사이트는 별도 본인확인이 필요할 수 있으며, 이 페이지는 방문 통계(GA4)만 익명 수집합니다.</p>
+<p>· 공식 사이트는 조회·신청 때 본인인증(간편인증)이 필요할 수 있습니다. 카드의 <b>본인인증</b> 배지가 그 표시입니다.</p>
+<p>· 무료 도구·게임은 가입 없이 쓰지만, 사진·PDF는 하루 사용량 제한이 있을 수 있습니다.</p>
+<p>· 이 페이지는 각 기관·서비스의 공식 주소로 바로 연결하며, 운영·제휴 사이트가 아닙니다.</p>
+<p>· 방문 통계(GA4)만 익명으로 수집하고, 링크를 눌러 넘어간 곳의 개인정보 처리는 그 사이트 방침을 따릅니다.</p>
 </div>
 </details>
 
+<div class="more"><a href="../games/">게임 놀이터 20종</a><a href="../invite-hub.html">AI 초대장 허브</a><a href="./github-top50.html">깃허브 Top 50</a><a href="../ai-lounge/">AI 라운지</a><a href="https://cafe.naver.com/ailounge1004">AI 라운지 카페</a></div>
+
 <footer>
-<p>공식 사이트로 바로 연결하는 무료 사이트 모음이며, 제휴·공식 운영 사이트가 아닙니다. 상표권은 각 서비스에 있습니다.</p>
+<p>모든 링크는 2026-12-01에 HTTP 상태와 공식 한국어 페이지 여부를 직접 확인했습니다. 상표권은 각 기관·서비스에 있습니다.</p>
+<p>문의·오류 제보: <a href="https://github.com/soonsoo1004/soonsoo1004.github.io/discussions">깃허브 토론</a></p>
 </footer>
 </main>
 <script>
 (function(){
 "use strict";
 var q=document.getElementById("q"),cards=[].slice.call(document.querySelectorAll(".card")),
-chips=[].slice.call(document.querySelectorAll(".chip")),n=document.getElementById("n"),empty=document.getElementById("empty"),cat="all";
+chips=[].slice.call(document.querySelectorAll(".chip")),secs=[].slice.call(document.querySelectorAll(".sec")),
+n=document.getElementById("n"),empty=document.getElementById("empty"),cat="all",TOTAL=cards.length;
 function apply(){
 var t=q.value.trim().toLowerCase(),c=0;
-for(var i=0;i<cards.length;i++){var el=cards[i],ok=(cat==="all"||el.getAttribute("data-cat")===cat)&&(!t||el.getAttribute("data-k").indexOf(t)>-1);el.hidden=!ok;if(ok)c++;}
-n.textContent=c+"개";empty.hidden=c>0;
+for(var i=0;i<cards.length;i++){
+var el=cards[i],ok=(cat==="all"||el.getAttribute("data-cat")===cat)&&(!t||el.getAttribute("data-k").indexOf(t)>-1);
+el.hidden=!ok;if(ok)c++;
+}
+for(var s=0;s<secs.length;s++){
+var vis=secs[s].querySelectorAll(".card:not([hidden])").length;
+secs[s].hidden=vis===0;
+}
+n.textContent=(cat==="all"&&!t?TOTAL+"개 사이트":c+"개 찾음");
+empty.hidden=c>0;
 }
 for(var i=0;i<chips.length;i++){chips[i].addEventListener("click",function(){
 cat=this.getAttribute("data-cat");
