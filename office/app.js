@@ -36,6 +36,8 @@
     manus: 'linear-gradient(135deg,#d98b4a 0%,#8a3f14 100%)'
   };
   const STATE_LABEL = { active: '가동 중', working: '작업 중', idle: '휴식', error: '오류' };
+  /* 좁은 카드(390px 3열)에서는 두 글자로 */
+  const STATE_SHORT = { active: '가동', working: '작업', idle: '휴식', error: '오류', none: '없음' };
   const STATE_CLASS = { active: 's-active', working: 's-working', idle: 's-idle', error: 's-error' };
 
   const $ = (id) => document.getElementById(id);
@@ -65,6 +67,12 @@
     if (!t) return '';
     let s = String(t).replace(/\s+/g, ' ').trim();
     s = s.replace(/^(?:\[[^\]]{1,14}\]\s*)+/, '');   // 앞의 [태그] 제거
+    s = s.replace(/^\d{4}-\d{2}-\d{2}\s+/, '');      // 앞의 날짜 제거 (카드에 '몇 분 전'이 있음)
+    const dt = s.match(/^\d{2}-\d{2}\s+\d{2}:\d{2}\s*/);
+    if (dt) {
+      const rest = s.slice(dt[0].length).trim();
+      s = rest || dt[0].trim();
+    }
     if (!s) return String(t).trim();
     if (/^[\d\s\-:./()~]+$/.test(s)) return '보고 도착 (' + s + ')';
     const lim = n || 30;
@@ -372,7 +380,7 @@
     box.innerHTML = '';
     d.agents.forEach((a) => {
       const resting = a.resting && a.state === 'working';
-      const label = a.state === 'none' ? '보고 없음' : (resting ? '휴식' : STATE_LABEL[a.state]);
+      const label = a.state === 'none' ? STATE_SHORT.none : (resting ? STATE_SHORT.idle : STATE_SHORT[a.state]);
       const cls = a.state === 'none' ? STATE_CLASS.idle : (resting ? STATE_CLASS.idle : STATE_CLASS[a.state]);
       const b = document.createElement('button');
       b.className = 'card' + (el.openId === a.id ? ' sel' : '') + (String(a.name).length >= 4 ? ' tight' : '');
