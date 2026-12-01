@@ -73,6 +73,7 @@ border:1px solid var(--ln);background:var(--card);text-decoration:none;color:inh
 .bd-of{color:#f2c879;border-color:rgba(242,200,121,.45);background:rgba(242,200,121,.08)}
 .bd-free{color:#74e3c1;border-color:rgba(116,227,193,.42);background:rgba(116,227,193,.08)}
 .bd-auth{color:#a9b5ce;border-color:rgba(169,181,206,.34);background:rgba(169,181,206,.06)}
+.bd-app{color:#ffbda8;border-color:rgba(255,189,168,.46);background:rgba(255,189,168,.10)}
 .empty{font-size:13px;color:var(--mut);padding:22px 2px;text-align:center;line-height:1.6}
 .reset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 16px;
 border-radius:999px;border:1px solid rgba(157,184,255,.55);background:rgba(120,146,255,.16);color:#e6ecff;
@@ -104,10 +105,10 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 </div>
 
 <div class="quick">
-<a class="q" href="https://www.payinfo.or.kr/" rel="noopener"><i aria-hidden="true">💰</i><span><b>숨은 돈 찾기</b><small>잊은 계좌·보험금</small></span></a>
+<a class="q" href="https://www.kinfa.or.kr/cyber/pymntReqst/indvdlinfo.do" rel="noopener"><i aria-hidden="true">💰</i><span><b>숨은 돈 찾기</b><small>휴면예금 조회·신청</small></span></a>
 <a class="q" href="https://plus.gov.kr/portal/benefitV2/" rel="noopener"><i aria-hidden="true">🎁</i><span><b>내 혜택 조회</b><small>보조금24</small></span></a>
 <a class="q" href="https://www.nhis.or.kr/nhis/minwon/retrieveHwangub.do" rel="noopener"><i aria-hidden="true">🧾</i><span><b>병원비 환급</b><small>본인부담상한제</small></span></a>
-<a class="q" href="https://www.opinet.co.kr/" rel="noopener"><i aria-hidden="true">⛽</i><span><b>최저가 주유</b><small>오피넷</small></span></a>
+<a class="q" href="https://www.opinet.co.kr/user/main/mainView.do" rel="noopener"><i aria-hidden="true">⛽</i><span><b>최저가 주유</b><small>오피넷 · PC버전 1탭</small></span></a>
 </div>
 
 <div class="find">
@@ -115,9 +116,26 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="찾는 사이트·혜택 이름" aria-label="사이트 검색">
 </div>
 <div class="chips" role="group" aria-label="분류">
-<button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button><button class="chip" type="button" data-cat="admin" aria-pressed="false">민원·복지</button><button class="chip" type="button" data-cat="money" aria-pressed="false">금융·절약</button><button class="chip" type="button" data-cat="health" aria-pressed="false">건강·안전</button><button class="chip" type="button" data-cat="transit" aria-pressed="false">교통·날씨</button><button class="chip" type="button" data-cat="tool" aria-pressed="false">무료도구</button><button class="chip" type="button" data-cat="game" aria-pressed="false">무료게임</button>
+<button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button><button class="chip" type="button" data-cat="season" aria-pressed="false">겨울·연말</button><button class="chip" type="button" data-cat="admin" aria-pressed="false">민원·복지</button><button class="chip" type="button" data-cat="money" aria-pressed="false">금융·절약</button><button class="chip" type="button" data-cat="health" aria-pressed="false">건강·안전</button><button class="chip" type="button" data-cat="transit" aria-pressed="false">교통·날씨</button><button class="chip" type="button" data-cat="tool" aria-pressed="false">무료도구</button><button class="chip" type="button" data-cat="game" aria-pressed="false">무료게임</button>
 </div>
-<p class="count" id="n" aria-live="polite">48개 사이트</p>
+<p class="count" id="n" aria-live="polite">51개 사이트</p>
+
+<section class="sec" data-cat="season">
+<h2>겨울·연말<span class="n">3</span><em>12월에 바로 쓰는</em></h2>
+<div class="grid">
+<a class="card" data-cat="season" data-k="붕어빵 겨울 간식 지도 호떡 두쫀쿠 타코야끼 길거리 간식 가게 찾기 내 주변 간식" href="https://web.threedollars.co.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🥐</span>
+<b>붕어빵·겨울 간식 지도</b><small>내 주변 붕어빵·호떡 가게</small>
+<span class="bds"><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="season" data-k="해돋이 해넘이 일출 일몰 시각 계산 한국천문연구원 해맞이 새해 첫 해" href="https://astro.kasi.re.kr/life/pageView/9" rel="noopener">
+<span class="ico" aria-hidden="true">🌅</span>
+<b>해돋이·해넘이 시각</b><small>지역별 일출·일몰 시각 계산</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<a class="card" data-cat="season" data-k="대설 한파 폭설 겨울 특보 기상청 눈 도로 결빙 위험기상" href="https://www.weather.go.kr/w/hazard/heavysnow.do" rel="noopener">
+<span class="ico" aria-hidden="true">🌨️</span>
+<b>대설·한파 특보</b><small>기상청 겨울 위험기상 확인</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+</div></section>
 
 <section class="sec" data-cat="admin">
 <h2>민원·복지<span class="n">10</span><em>몰라서 못 받는 혜택부터</em></h2>
@@ -146,7 +164,7 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">📜</span>
 <b>가족관계등록</b><small>가족관계·혼인증명서 바로 발급</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
-<a class="card" data-cat="admin" data-k="위택스 재산세·자동차세 조회하고 납부 위택스 지방세 재산세 자동차세 주민세 조회 납부" href="https://www.wetax.go.kr/" rel="noopener">
+<a class="card" data-cat="admin" data-k="위택스 재산세·자동차세 조회하고 납부 위택스 지방세 재산세 자동차세 주민세 조회 납부" href="https://www.wetax.go.kr/main.do" rel="noopener">
 <span class="ico" aria-hidden="true">🧾</span>
 <b>위택스</b><small>재산세·자동차세 조회하고 납부</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
@@ -168,15 +186,15 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <div class="grid">
 <a class="card" data-cat="money" data-k="어카운트인포 잊은 계좌·카드 한 번에 찾기 어카운트인포 계좌정보통합관리 잊은 계좌 숨은 돈 휴면계좌 카드 조회" href="https://www.payinfo.or.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">🏦</span>
-<b>어카운트인포</b><small>잊은 계좌·카드 한 번에 찾기</small>
-<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<b>어카운트인포</b><small>휴대폰은 앱, PC는 홈페이지</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span><span class="bd bd-app">모바일 앱</span></span></a>
 <a class="card" data-cat="money" data-k="내보험찾아줌 숨은 보험금 1분 통합조회 내보험찾아줌 숨은 보험금 내 보험 가입내역 해약환급금 조회" href="https://cont.insure.or.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">🔎</span>
 <b>내보험찾아줌</b><small>숨은 보험금 1분 통합조회</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
-<a class="card" data-cat="money" data-k="휴면예금 찾아줌 잠자는 휴면예금·미환급금 조회 서민금융진흥원 휴면예금 찾아줌 미환급금 숨은 돈 조회" href="https://www.kinfa.or.kr/" rel="noopener">
+<a class="card" data-cat="money" data-k="휴면예금 찾아줌 잠자는 휴면예금·미환급금 조회 서민금융진흥원 휴면예금 찾아줌 미환급금 숨은 돈 조회" href="https://www.kinfa.or.kr/financialLife/sleepmoney.do" rel="noopener">
 <span class="ico" aria-hidden="true">💰</span>
-<b>휴면예금 찾아줌</b><small>잠자는 휴면예금·미환급금 조회</small>
+<b>휴면예금 찾아줌</b><small>잠자는 휴면예금 조회·신청</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
 <a class="card" data-cat="money" data-k="에너지바우처 수급자면 냉·난방비 지원 신청 에너지바우처 냉방비 난방비 지원 취약계층 기초생활 보장 수급 신청 한국에너지공단" href="https://www.energyv.or.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">🔥</span>
@@ -192,8 +210,8 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
 <a class="card" data-cat="money" data-k="오피넷 동네 최저가 주유소 바로 찾기 오피넷 주유소 최저가 기름값 휘발유 경유 가격 비교" href="https://www.opinet.co.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">⛽</span>
-<b>오피넷</b><small>동네 최저가 주유소 바로 찾기</small>
-<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+<b>오피넷</b><small>휴대폰은 'PC버전 접속' 1탭</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-app">모바일 앱</span></span></a>
 <a class="card" data-cat="money" data-k="참가격 생필품 최저가, 장보기 전 확인 참가격 생필품 가격 비교 장바구니 물가 한국소비자원" href="https://www.price.go.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">🛒</span>
 <b>참가격</b><small>생필품 최저가, 장보기 전 확인</small>
@@ -342,6 +360,7 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <summary>쓰기 전 한 줄 안내</summary>
 <div class="body">
 <p>· 공식 사이트는 조회·신청 때 본인인증(간편인증)이 필요할 수 있습니다. 카드의 <b>본인인증</b> 배지가 그 표시입니다.</p>
+<p>· 휴대폰에서 앱 설치 화면이 먼저 나오는 곳(어카운트인포·오피넷)은 <b>모바일 앱</b> 배지로 표시했습니다. 오피넷은 'PC버전 접속'을 한 번 누르면 앱 없이 최저가 지도가 열립니다.</p>
 <p>· 무료 도구·게임은 가입 없이 쓰지만, 사진·PDF는 하루 사용량 제한이 있을 수 있습니다.</p>
 <p>· 이 페이지는 각 기관·서비스의 공식 주소로 바로 연결하며, 운영·제휴 사이트가 아닙니다.</p>
 <p>· 방문 통계(GA4)만 익명으로 수집하고, 링크를 눌러 넘어간 곳의 개인정보 처리는 그 사이트 방침을 따릅니다.</p>
