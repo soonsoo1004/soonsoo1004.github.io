@@ -68,6 +68,7 @@
     let s = String(t).replace(/\s+/g, ' ').trim();
     s = s.replace(/^(?:\[[^\]]{1,14}\]\s*)+/, '');   // 앞의 [태그] 제거
     s = s.replace(/^\d{4}-\d{2}-\d{2}\s+/, '');      // 앞의 날짜 제거 (카드에 '몇 분 전'이 있음)
+    s = s.replace(/^\d{1,2}:\d{2}\s+/, '');           // 앞의 시각도 제거
     const dt = s.match(/^\d{2}-\d{2}\s+\d{2}:\d{2}\s*/);
     if (dt) {
       const rest = s.slice(dt[0].length).trim();
