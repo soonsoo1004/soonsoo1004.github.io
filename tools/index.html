@@ -50,11 +50,47 @@ background:var(--card);color:var(--ink);font:inherit;font-size:15px}
 .find input::placeholder{color:#8b97b3}
 .find{position:relative}
 .find .mag{position:absolute;left:13px;top:23px;font-size:14px;opacity:.7;pointer-events:none}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.chip{min-height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--ln);background:var(--card);
+.chips{display:flex;flex-wrap:nowrap;gap:6px;margin-bottom:6px;overflow-x:auto;overflow-y:hidden;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;
+-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);
+mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--ln);background:var(--card);
 color:#cdd7ee;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .chip[aria-pressed=true]{border-color:#f2c879;background:#f2c879;color:#1a1408}
 .count{font-size:11.5px;color:#8b97b3;margin:2px 2px 4px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:999px;
+border:1px solid var(--ln);background:var(--card);color:#cdd7ee;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.tbtn[aria-pressed=true]{border-color:rgba(157,184,255,.8);background:rgba(120,146,255,.18);color:#e6ecff}
+.find .clear{position:absolute;right:3px;top:1px;width:44px;height:44px;border:0;background:transparent;
+color:#a9b5ce;font:inherit;font-size:15px;cursor:pointer;border-radius:12px}
+.find .clear[hidden]{display:none}
+.find input{padding-right:48px}
+.acc{margin:0}
+.acc>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;
+padding:2px 26px 2px 0;position:relative;border-radius:10px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary h2{margin:12px 0 8px}
+.acc>summary::after{content:"";position:absolute;right:7px;top:calc(50% - 5px);width:7px;height:7px;
+border-right:2px solid #8b97b3;border-bottom:2px solid #8b97b3;transform:rotate(45deg);transition:transform .16s}
+.acc:not([open])>summary::after{transform:rotate(-45deg)}
+.acc>summary:active{background:rgba(157,184,255,.07)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html.dense .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html.dense .card{min-height:92px;padding:9px 7px 7px;border-radius:12px;gap:2px;align-items:center;text-align:center}
+html.dense .card .ico{font-size:18px;line-height:1.1;margin-bottom:0}
+html.dense .card b{font-size:12px;line-height:1.28;letter-spacing:-.04em}
+html.dense .card small{display:none}
+html.dense .bds{justify-content:center;gap:3px;padding-top:6px}
+html.dense .bd{font-size:9.5px;padding:0 4px;line-height:1.5}
+html.dense .sec.two .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html.dense .sec.two .card{min-height:104px;padding:10px 11px 9px;border-radius:13px;align-items:flex-start;text-align:left}
+html.dense .sec.two .card .ico{font-size:18px}
+html.dense .sec.two .card b{font-size:13px}
+html.dense .sec.two .card small{display:block;font-size:11px;color:var(--mut);line-height:1.3}
+html.dense .sec.two .bds{justify-content:flex-start;padding-top:5px}
+html.dense .sec.two .bd{font-size:9.5px}
 h2{display:flex;align-items:baseline;gap:7px;font-size:13px;font-weight:800;letter-spacing:-.01em;
 color:var(--gold);margin:16px 0 8px}
 h2 .n{font-size:11px;font-weight:700;color:#8b97b3;background:var(--card);border:1px solid var(--ln);
@@ -114,14 +150,20 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <div class="find">
 <span class="mag" aria-hidden="true">🔍</span>
 <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="찾는 사이트·혜택 이름" aria-label="사이트 검색">
+<button class="clear" id="clearQ" type="button" aria-label="검색어 지우기" hidden>✕</button>
 </div>
 <div class="chips" role="group" aria-label="분류">
-<button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button><button class="chip" type="button" data-cat="news" aria-pressed="false">이슈·뉴스</button><button class="chip" type="button" data-cat="help" aria-pressed="false">문제해결</button><button class="chip" type="button" data-cat="voice" aria-pressed="false">목소리·팩트</button><button class="chip" type="button" data-cat="season" aria-pressed="false">겨울·연말</button><button class="chip" type="button" data-cat="admin" aria-pressed="false">민원·복지</button><button class="chip" type="button" data-cat="money" aria-pressed="false">금융·절약</button><button class="chip" type="button" data-cat="health" aria-pressed="false">건강·안전</button><button class="chip" type="button" data-cat="transit" aria-pressed="false">교통·날씨</button><button class="chip" type="button" data-cat="tool" aria-pressed="false">무료도구</button><button class="chip" type="button" data-cat="game" aria-pressed="false">무료게임</button>
+<button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button><button class="chip" type="button" data-cat="news" aria-pressed="false">이슈·뉴스</button><button class="chip" type="button" data-cat="help" aria-pressed="false">문제해결</button><button class="chip" type="button" data-cat="voice" aria-pressed="false">목소리·팩트</button><button class="chip" type="button" data-cat="green" aria-pressed="false">환경·자원순환</button><button class="chip" type="button" data-cat="season" aria-pressed="false">겨울·연말</button><button class="chip" type="button" data-cat="admin" aria-pressed="false">민원·복지</button><button class="chip" type="button" data-cat="money" aria-pressed="false">금융·절약</button><button class="chip" type="button" data-cat="health" aria-pressed="false">건강·안전</button><button class="chip" type="button" data-cat="transit" aria-pressed="false">교통·날씨</button><button class="chip" type="button" data-cat="tool" aria-pressed="false">무료도구</button><button class="chip" type="button" data-cat="game" aria-pressed="false">무료게임</button>
 </div>
-<p class="count" id="n" aria-live="polite">64개 사이트</p>
+<p class="count" id="n" aria-live="polite">66개 사이트</p>
+<div class="tools" role="group" aria-label="보기 설정">
+<button class="tbtn" type="button" id="foldAll" aria-pressed="false">섹션 접기</button>
+<button class="tbtn" type="button" id="denseT" aria-pressed="true">3열 보기</button>
+</div>
 
 <section class="sec" data-cat="news">
-<h2>이슈·뉴스<span class="n">4</span><em>지금 뜨는 검색어·오늘 뉴스</em></h2>
+<details class="acc" open>
+<summary><h2>이슈·뉴스<span class="n">4</span><em>지금 뜨는 검색어·오늘 뉴스</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="news" data-k="구글 트렌드 인기 검색어 실시간 급상승 지금 뜨는 검색어 대한민국 구글트렌드" href="https://trends.google.co.kr/trending?geo=KR" rel="noopener">
 <span class="ico" aria-hidden="true">🧭</span>
@@ -139,10 +181,12 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">📰</span>
 <b>네이버 뉴스</b><small>언론사별 헤드라인·랭킹 뉴스</small>
 <span class="bds"><span class="bd bd-free">무가입</span></span></a>
-</div></section>
+</div>
+</details></section>
 
 <section class="sec" data-cat="help">
-<h2>문제해결<span class="n">4</span><em>막혔을 때 바로 신고·상담</em></h2>
+<details class="acc" open>
+<summary><h2>문제해결<span class="n">4</span><em>막혔을 때 바로 신고·상담</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="help" data-k="국민신문고 민원 신청 답변 행정 민원 상담 제안 국민권익위원회" href="https://www.epeople.go.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">📮</span>
@@ -160,10 +204,12 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">🚨</span>
 <b>사이버범죄 신고</b><small>보이스피싱·사이버 범죄 신고</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
-</div></section>
+</div>
+</details></section>
 
 <section class="sec" data-cat="voice">
-<h2>목소리·팩트<span class="n">5</span><em>내 목소리 내고, 원문으로 확인</em></h2>
+<details class="acc" open>
+<summary><h2>목소리·팩트<span class="n">5</span><em>내 목소리 내고, 원문으로 확인</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="voice" data-k="국회 국민동의청원 청원 입법 국민청원 국회전자청원 서명" href="https://petitions.assembly.go.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">🗣️</span>
@@ -185,10 +231,27 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">📖</span>
 <b>국가법령정보센터</b><small>법 조문 원문 그대로 확인</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
-</div></section>
+</div>
+</details></section>
+
+<section class="sec" data-cat="green">
+<details class="acc" open>
+<summary><h2>환경·자원순환<span class="n">2</span><em>아끼면 포인트, 버리면 무료 수거</em></h2></summary>
+<div class="grid">
+<a class="card" data-cat="green" data-k="탄소중립포인트 에너지 전기 가스 수도 절약 포인트 기후행동 녹색생활" href="https://www.cpoint.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">🌱</span>
+<b>탄소중립포인트</b><small>전기·가스·수도 아끼면 포인트</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
+<a class="card" data-cat="green" data-k="폐가전 무상방문수거 냉장고 세탁기 에어컨 배출 예약 수거" href="https://15990903.or.kr/" rel="noopener">
+<span class="ico" aria-hidden="true">♻️</span>
+<b>폐가전 무상수거</b><small>냉장고·세탁기 배출 예약</small>
+<span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
+</div>
+</details></section>
 
 <section class="sec" data-cat="season">
-<h2>겨울·연말<span class="n">3</span><em>12월에 바로 쓰는</em></h2>
+<details class="acc" open>
+<summary><h2>겨울·연말<span class="n">3</span><em>12월에 바로 쓰는</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="season" data-k="붕어빵 겨울 간식 지도 호떡 두쫀쿠 타코야끼 길거리 간식 가게 찾기 내 주변 간식" href="https://web.threedollars.co.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">🥐</span>
@@ -202,10 +265,12 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">🌨️</span>
 <b>대설·한파 특보</b><small>기상청 겨울 위험기상 확인</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
-</div></section>
+</div>
+</details></section>
 
 <section class="sec" data-cat="admin">
-<h2>민원·복지<span class="n">10</span><em>몰라서 못 받는 혜택부터</em></h2>
+<details class="acc" open>
+<summary><h2>민원·복지<span class="n">10</span><em>몰라서 못 받는 혜택부터</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="admin" data-k="보조금24 내가 받을 정부 혜택, 3분이면 확인 보조금24 정부 혜택 맞춤형 지원금 수당 감면 조회 정부24 혜택알리미" href="https://plus.gov.kr/portal/benefitV2/" rel="noopener">
 <span class="ico" aria-hidden="true">🎁</span>
@@ -247,9 +312,11 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">🚗</span>
 <b>자동차365</b><small>등록원부·과태료·검사 한 번에</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
-</div></section>
+</div>
+</details></section>
 <section class="sec" data-cat="money">
-<h2>금융·절약<span class="n">13</span><em>숨은 돈 찾고 요금 줄이기</em></h2>
+<details class="acc" open>
+<summary><h2>금융·절약<span class="n">13</span><em>숨은 돈 찾고 요금 줄이기</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="money" data-k="어카운트인포 잊은 계좌·카드 한 번에 찾기 어카운트인포 계좌정보통합관리 잊은 계좌 숨은 돈 휴면계좌 카드 조회" href="https://www.payinfo.or.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">🏦</span>
@@ -303,9 +370,11 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">🔐</span>
 <b>HUG 전세보증</b><small>전세보증금 반환보증 조건 확인</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
-</div></section>
+</div>
+</details></section>
 <section class="sec" data-cat="health">
-<h2>건강·안전<span class="n">6</span><em>병원·약·먹거리 확인</em></h2>
+<details class="acc" open>
+<summary><h2>건강·안전<span class="n">6</span><em>병원·약·먹거리 확인</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="health" data-k="병원·약국 찾기 비급여 진료비도 같이 비교 건강보험심사평가원 병원 찾기 약국 찾기 비급여 진료비 병원평가" href="https://www.hira.or.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">🏥</span>
@@ -331,9 +400,11 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">💉</span>
 <b>예방접종도우미</b><small>아이 접종 기록·다음 일정 확인</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-auth">본인인증</span></span></a>
-</div></section>
+</div>
+</details></section>
 <section class="sec" data-cat="transit">
-<h2>교통·날씨<span class="n">6</span><em>나가기 전 30초</em></h2>
+<details class="acc" open>
+<summary><h2>교통·날씨<span class="n">6</span><em>나가기 전 30초</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="transit" data-k="날씨누리 동네 시간별 예보·특보 기상청 날씨누리 동네예보 특보 레이더 강수 시간별 날씨" href="https://www.weather.go.kr/" rel="noopener">
 <span class="ico" aria-hidden="true">⛅</span>
@@ -359,9 +430,11 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">🚌</span>
 <b>시외버스 통합예매</b><small>전국 시외버스 한 번에 예매</small>
 <span class="bds"><span class="bd bd-of">공식</span><span class="bd bd-free">무가입</span></span></a>
-</div></section>
+</div>
+</details></section>
 <section class="sec" data-cat="tool">
-<h2>무료도구<span class="n">7</span><em>설치 없이 바로</em></h2>
+<details class="acc" open>
+<summary><h2>무료도구<span class="n">7</span><em>설치 없이 바로</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="tool" data-k="목표 kb 압축기 내 폰에서 사진 용량 맞춤 사진 용량 줄이기 압축 목표 kb 리사이즈 우리 도구" href="./kb-compress.html" rel="noopener">
 <span class="ico" aria-hidden="true">🗜️</span>
@@ -391,9 +464,11 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">📈</span>
 <b>업비트 모의투자</b><small>실시간 시세로 모의 연습</small>
 <span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
-</div></section>
+</div>
+</details></section>
 <section class="sec" data-cat="game">
-<h2>무료게임<span class="n">6</span><em>잠깐 쉬어가기</em></h2>
+<details class="acc" open>
+<summary><h2>무료게임<span class="n">6</span><em>잠깐 쉬어가기</em></h2></summary>
 <div class="grid">
 <a class="card" data-cat="game" data-k="1분 승부 · 저스트 탭 노란 존에 맞춰 탭, 1분 승부 1분 승부 저스트 탭 타이밍 미니게임 웹게임" href="https://soonsoo1004.github.io/games/one-minute-just-tap.html" rel="noopener">
 <span class="ico" aria-hidden="true">⏱️</span>
@@ -419,13 +494,15 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 <span class="ico" aria-hidden="true">🏰</span>
 <b>힐링 벽돌깨기</b><small>보석 박힌 벽돌 깨기</small>
 <span class="bds"><span class="bd bd-free">무료</span><span class="bd bd-free">무가입</span></span></a>
-</div></section>
+</div>
+</details></section>
 
 <p class="empty" id="empty" hidden>찾는 사이트가 없어요. 이름을 줄여서 다시 검색해 보세요.<br><button class="reset" type="button" id="reset">전체 보기</button></p>
 
 <details class="tip">
 <summary>쓰기 전 한 줄 안내</summary>
 <div class="body">
+<p>· 사이트가 많아졌습니다. <b>섬션 집기</b>를 누르면 11개 분류만 남은 한 화면 목차가 되고(기억됩니다), 분류 칩을 누르면 그 분류만 바로 펼쳐집니다. <b>3열 보기 / 2열 보기</b>로 카드 크기를 바꿀 수 있습니다.</p>
 <p>· 공식 사이트는 조회·신청 때 본인인증(간편인증)이 필요할 수 있습니다. 카드의 <b>본인인증</b> 배지가 그 표시입니다.</p>
 <p>· 휴대폰에서 앱 설치 화면이 먼저 나오는 곳(어카운트인포·오피넷)은 <b>모바일 앱</b> 배지로 표시했습니다. 오피넷은 'PC버전 접속'을 한 번 누르면 앱 없이 최저가 지도가 열립니다.</p>
 <p>· 무료 도구·게임은 가입 없이 쓰지만, 사진·PDF는 하루 사용량 제한이 있을 수 있습니다.</p>
@@ -448,7 +525,35 @@ border-bottom:1px solid rgba(169,183,214,.4)}
 "use strict";
 var q=document.getElementById("q"),cards=[].slice.call(document.querySelectorAll(".card")),
 chips=[].slice.call(document.querySelectorAll(".chip")),secs=[].slice.call(document.querySelectorAll(".sec")),
-n=document.getElementById("n"),empty=document.getElementById("empty"),cat="all",TOTAL=cards.length;
+n=document.getElementById("n"),empty=document.getElementById("empty"),cat="all",TOTAL=cards.length,
+clearQ=document.getElementById("clearQ"),denseT=document.getElementById("denseT"),
+foldAll=document.getElementById("foldAll"),
+accs=[].slice.call(document.querySelectorAll(".sec>details.acc")),
+DKEY="hub_dense_v1",FKEY="hub_fold_v1";
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function secOf(d){return d.parentNode;}
+function setDense(on){
+if(denseT){document.documentElement.classList.toggle("dense",on);
+denseT.setAttribute("aria-pressed",on?"true":"false");
+denseT.setAttribute("aria-label",on?"3열 보기 (누르면 2열)":"2열 보기 (누르면 3열)");
+denseT.textContent=on?"3열 보기":"2열 보기";store(DKEY,on?"3":"2");}
+}
+function saveFold(){
+var closed=[];
+for(var i=0;i<accs.length;i++){if(!accs[i].open)closed.push(secOf(accs[i]).getAttribute("data-cat"));}
+store(FKEY,JSON.stringify(closed));
+}
+function setFoldLabel(){
+var anyOpen=false;
+for(var i=0;i<accs.length;i++){if(accs[i].open&&!secOf(accs[i]).hidden){anyOpen=true;break;}}
+foldAll.setAttribute("aria-pressed",anyOpen?"false":"true");
+foldAll.textContent=anyOpen?"섹션 접기":"섹션 펼치기";
+}
+function openForQuery(){
+if(!q.value.trim())return;
+for(var i=0;i<accs.length;i++){if(!secOf(accs[i]).hidden&&!accs[i].open)accs[i].open=true;}
+}
 function apply(){
 var t=q.value.trim().toLowerCase(),c=0;
 for(var i=0;i<cards.length;i++){
@@ -461,18 +566,53 @@ secs[s].hidden=vis===0;
 }
 n.textContent=(cat==="all"&&!t?TOTAL+"개 사이트":c+"개 찾음");
 empty.hidden=c>0;
+clearQ.hidden=!q.value;
+openForQuery();
+setFoldLabel();
 }
 for(var i=0;i<chips.length;i++){chips[i].addEventListener("click",function(){
 cat=this.getAttribute("data-cat");
 for(var j=0;j<chips.length;j++)chips[j].setAttribute("aria-pressed",chips[j]===this?"true":"false");
-apply();});}
+apply();
+if(cat!=="all"){
+var sec=document.querySelector('.sec[data-cat="'+cat+'"]');
+if(sec){var d=sec.querySelector("details.acc");if(d)d.open=true;
+sec.scrollIntoView({block:"start",behavior:"smooth"});}
+}
+});}
 q.addEventListener("input",function(){
 if(q.value.trim()&&cat!=="all"){cat="all";for(var j=0;j<chips.length;j++)chips[j].setAttribute("aria-pressed",chips[j].getAttribute("data-cat")==="all"?"true":"false");}
 apply();});
+q.addEventListener("keydown",function(e){if(e.key==="Escape"){q.value="";apply();}});
+clearQ.addEventListener("click",function(){q.value="";cat="all";
+for(var j=0;j<chips.length;j++)chips[j].setAttribute("aria-pressed",chips[j].getAttribute("data-cat")==="all"?"true":"false");
+apply();q.focus();});
 document.getElementById("reset").addEventListener("click",function(){
 q.value="";cat="all";
 for(var j=0;j<chips.length;j++)chips[j].setAttribute("aria-pressed",chips[j].getAttribute("data-cat")==="all"?"true":"false");
 apply();q.focus();});
+foldAll.addEventListener("click",function(){
+var anyOpen=false;
+for(var i=0;i<accs.length;i++){if(accs[i].open&&!secOf(accs[i]).hidden){anyOpen=true;break;}}
+var wantOpen=!anyOpen;
+for(var k=0;k<accs.length;k++)accs[k].open=wantOpen;
+saveFold();setFoldLabel();
+});
+for(var a=0;a<accs.length;a++){
+	(function(d){d.querySelector("summary").addEventListener("click",function(){setTimeout(function(){saveFold();setFoldLabel();},0);});})(accs[a]);
+}
+denseT.addEventListener("click",function(){setDense(!document.documentElement.classList.contains("dense"));});
+(function(){
+var closed=[];try{closed=JSON.parse(load(FKEY)||"[]")||[]}catch(e){closed=[]}
+if(closed.length){for(var i=0;i<accs.length;i++){
+if(closed.indexOf(secOf(accs[i]).getAttribute("data-cat"))>-1)accs[i].open=false;}}
+for(var s=0;s<secs.length;s++){
+var cnt=secs[s].querySelectorAll(".card").length;
+secs[s].classList.toggle("two",cnt===2||cnt===4);
+}
+setDense(load(DKEY)!=="2");
+apply();
+})();
 })();
 </script>
 </body></html>
