@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40Z0FSENYQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-40Z0FSENYQ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8FAFC">
+<title>만 나이 계산기 · 연 나이·띠·살아온 날</title>
+<meta name="description" content="생년월일로 만 나이, 연 나이, 12간지 띠, 다음 생일 D-Day, 살아온 날·시간·주 수를 계산합니다. 2023년 6월 28일 시행 만 나이 통일법 기준을 쉽게 설명합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://soonsoo1004.github.io/tools/age-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="만 나이 계산기 · 연 나이·띠·살아온 날">
+<meta property="og:description" content="만 나이와 연 나이, 띠, 다음 생일까지 남은 날, 살아온 날을 한 번에 계산합니다.">
+<meta property="og:url" content="https://soonsoo1004.github.io/tools/age-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ccircle cx='32' cy='25' r='10' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M14 50c2-10 9-14 18-14s16 4 18 14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F8FAFC; --card:#FFFFFF; --ink:#0F172A; --ink2:#334155; --muted:#475569;
+  --line:#E2E8F0; --line2:#F1F5F9;
+  --brand:#2563EB; --brand-d:#1D4ED8; --brand-soft:#EFF6FF; --brand-line:#BFDBFE;
+  --ok:#065F46; --ok-bg:#D1FAE5; --ok-line:#6EE7B7;
+  --warn:#92400E; --warn-bg:#FEF3C7; --warn-line:#FCD34D;
+  --danger:#B91C1C; --danger-bg:#FEE2E2; --danger-line:#FCA5A5;
+  --r:20px; --shadow:0 1px 2px rgba(15,23,42,.05), 0 14px 30px -18px rgba(15,23,42,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:16px}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(90% 50% at 50% -8%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(70% 40% at 100% 0%, #EFF6FF 0%, rgba(239,246,255,0) 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  font-size:1rem; line-height:1.55;
+  word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+}
+svg{display:block}
+button{font-family:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 36px}
+
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 8px;min-height:56px}
+.hub{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 8px;border-radius:12px;color:var(--brand-d);font-weight:800;font-size:.88rem;text-decoration:none;flex:0 0 auto}
+.hub:active{background:var(--brand-soft)}
+.tb-title{flex:1 1 auto;min-width:0;text-align:center;font-weight:800;font-size:.98rem;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{flex:0 0 auto;background:var(--brand-soft);color:#1E40AF;font-size:.72rem;font-weight:800;padding:5px 9px;border-radius:999px;border:1px solid var(--brand-line)}
+
+.hero{padding:20px 0 4px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.42rem,5.6vw,1.95rem);line-height:1.25;letter-spacing:-.035em;font-weight:900}
+.hero p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.6}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hero-badges span{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;color:#1E3A8A;background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:999px;padding:4px 9px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card.pad{padding:14px}
+.card + .card{margin-top:12px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.sec-head h2{margin:0;font-size:1rem;font-weight:900;letter-spacing:-.02em}
+.sec-head .sub{font-size:.76rem;color:var(--muted);font-weight:700}
+
+label.field-label{display:block;font-size:.82rem;font-weight:800;color:var(--ink2);margin:0 0 6px}
+input[type="date"]{
+  width:100%;min-width:0;min-height:48px;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 14px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.04);
+}
+input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.field{margin-bottom:11px}
+.field:last-child{margin-bottom:0}
+.frow{display:flex;gap:7px;align-items:stretch}
+.frow input{flex:1 1 auto}
+.frow .btn{flex:0 0 auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:.9rem;cursor:pointer;text-decoration:none;line-height:1.2;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px -10px rgba(37,99,235,.85)}
+.btn.ghost{background:var(--bg)}
+.btn.sm{min-height:44px;padding:0 11px;font-size:.83rem;border-radius:12px}
+
+/* result */
+.result{margin-top:12px;background:linear-gradient(180deg,#FFFFFF 0%,#F7FAFF 100%);border:1px solid var(--brand-line);border-radius:22px;box-shadow:0 1px 2px rgba(15,23,42,.05), 0 18px 34px -22px rgba(37,99,235,.55);padding:16px 14px}
+.result .cap{font-size:.8rem;font-weight:800;color:var(--brand-d);letter-spacing:-.01em}
+.agebig{font-size:clamp(2.5rem,14vw,3.9rem);font-weight:900;letter-spacing:-.05em;line-height:1.06;margin:2px 0;font-variant-numeric:tabular-nums;color:var(--brand-d)}
+.agebig.small{font-size:clamp(1.5rem,7.4vw,2.1rem);letter-spacing:-.03em;line-height:1.25;color:var(--ink)}
+.agebig .unit{font-size:.42em;font-weight:900;margin-left:2px;letter-spacing:0}
+.agebig.past{color:var(--ink2)}
+.age-sub{font-size:.86rem;font-weight:800;color:var(--ink2)}
+.age-note{font-size:.76rem;color:var(--muted);font-weight:700;margin-top:4px;line-height:1.55}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cell{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px}
+.cell .k{font-size:.72rem;color:var(--muted);font-weight:800}
+.cell .v{font-size:1rem;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:1px;line-height:1.3}
+.cell .v.big{font-size:1.12rem}
+.cell .u{font-size:.68rem;color:var(--muted);font-weight:700}
+.cell.hi{background:var(--brand-soft);border-color:var(--brand-line)}
+.cell.hi .k{color:#1E40AF}
+
+.note{background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:12px;padding:10px 12px;font-size:.8rem;color:#1E3A8A;line-height:1.6;margin:10px 0 0}
+.note.warn{background:var(--warn-bg);border-color:var(--warn-line);color:#78350F}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
+.note strong{font-weight:900}
+
+.content{margin-top:26px}
+.content > h2{font-size:1.16rem;letter-spacing:-.03em;margin:0 0 4px;line-height:1.35}
+.content .lead{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+.prose h3{font-size:1rem;margin:22px 0 8px;padding-left:10px;border-left:4px solid var(--brand);line-height:1.4;letter-spacing:-.02em}
+.prose p,.prose li{font-size:.92rem;color:var(--ink2);line-height:1.74}
+.prose p{margin:0 0 9px}
+.prose ul,.prose ol{margin:0 0 10px;padding-left:20px}
+.prose li{margin:3px 0}
+.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--line2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:.86em;color:var(--ink)}
+.prose strong{color:var(--ink);font-weight:900}
+.example-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0 10px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.example-box .nums{display:flex;flex-wrap:wrap;gap:6px}
+.example-box .nums span{font-size:.76rem;font-weight:800;color:#1E3A8A;background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:999px;padding:4px 8px}
+.lawbox{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:11px 13px;margin:8px 0 10px}
+.lawbox p{margin:0 0 5px;font-size:.86rem;color:var(--ink2);line-height:1.65}
+.lawbox p:last-child{margin:0}
+.lawbox b{color:var(--ink)}
+
+details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+details.faq summary{min-height:48px;display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:800;font-size:.9rem;cursor:pointer;list-style:none;line-height:1.45}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"Q";flex:0 0 22px;width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:.76rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+details.faq summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:900;font-size:1.1rem;line-height:1}
+details.faq[open] summary::after{content:"–"}
+details.faq[open] summary{border-bottom:1px solid var(--line2);background:var(--bg)}
+.faq-a{padding:11px 14px 13px;font-size:.88rem;color:var(--ink2);line-height:1.72}
+.faq-a p{margin:0}
+
+.linkcards{display:grid;gap:9px;margin:10px 0 4px}
+.linkcard{display:flex;align-items:center;gap:11px;min-height:64px;padding:11px 13px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.linkcard:active{background:var(--bg)}
+.linkcard .ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand-d);display:flex;align-items:center;justify-content:center}
+.linkcard strong{display:block;font-size:.9rem;font-weight:900;letter-spacing:-.02em}
+.linkcard em{display:block;font-style:normal;font-size:.76rem;color:var(--muted);margin-top:2px;line-height:1.4}
+.linkcard .go{margin-left:auto;color:var(--brand-d);font-weight:900;font-size:1.05rem;flex:0 0 auto}
+
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;line-height:1.7}
+.foot p{margin:0 0 8px}
+.foot nav{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center}
+.foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--brand-d);font-weight:800;text-decoration:none;border-radius:8px}
+.foot .sep{color:#94A3B8}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0F172A;color:#fff;padding:12px 18px;border-radius:999px;font-size:.85rem;font-weight:800;box-shadow:0 14px 34px rgba(15,23,42,.4);z-index:80;max-width:calc(100% - 28px);text-align:center}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="hub" href="/tools/" aria-label="홍익인간 도구함으로 이동">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      도구함
+    </a>
+    <div class="tb-title">만 나이 계산기</div>
+    <span class="pill">무료</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>만 나이 · 띠 계산기</h1>
+    <p>생년월일 하나로 만 나이, 연 나이, 띠, 다음 생일, 살아온 날을 계산합니다.</p>
+    <div class="hero-badges">
+      <span>만 나이 통일법 기준</span>
+      <span>연 나이 함께 표시</span>
+      <span>살아온 날·시간</span>
+    </div>
+  </section>
+
+  <section class="card pad" aria-labelledby="h-in">
+    <div class="sec-head">
+      <h2 id="h-in">생년월일 입력</h2>
+      <button type="button" class="btn ghost sm" id="exampleBtn">예시로 보기</button>
+    </div>
+    <div class="field">
+      <label class="field-label" for="birthDate">생년월일 (양력)</label>
+      <input type="date" id="birthDate" min="1900-01-01" max="2100-12-31">
+    </div>
+    <div class="field">
+      <label class="field-label" for="refDate">기준일</label>
+      <div class="frow">
+        <input type="date" id="refDate" min="1900-01-01" max="2100-12-31">
+        <button type="button" class="btn sm ghost" id="todayBtn">오늘</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="result" aria-live="polite">
+    <div class="cap">만 나이</div>
+    <div class="agebig" id="ageBig">—</div>
+    <div class="age-sub" id="ageSub">생년월일을 선택하세요.</div>
+    <div class="age-note" id="ageNote">양력 생년월일을 넣으면 생일이 지났는지까지 반영해 계산합니다.</div>
+    <div class="grid2">
+      <div class="cell hi"><div class="k">연 나이</div><div class="v big" id="rYeon">—</div><div class="u">현재연도 − 출생연도</div></div>
+      <div class="cell"><div class="k">세는나이 (참고)</div><div class="v big" id="rSeum">—</div><div class="u">옛 방식, 법적 근거 없음</div></div>
+      <div class="cell"><div class="k">다음 생일</div><div class="v big" id="rNext">—</div><div class="u" id="rNextU">생일까지 남은 날</div></div>
+      <div class="cell"><div class="k">살아온 날</div><div class="v" id="rDays">—</div><div class="u">태어난 날부터</div></div>
+      <div class="cell"><div class="k">살아온 주</div><div class="v" id="rWeeks">—</div><div class="u" id="rWeeksU">7일 = 1주</div></div>
+      <div class="cell"><div class="k">살아온 시간</div><div class="v" id="rHours">—</div><div class="u">하루 24시간 기준</div></div>
+    </div>
+  </div>
+
+  <p class="note">2023년 6월 28일부터 법령·계약서·공문서에 적힌 나이는 특별한 규정이 없으면 <strong>만 나이</strong>로 읽습니다. 이 계산기는 양력 생일 기준이며, 음력 생일은 양력으로 바꿔 입력하세요.</p>
+
+  <!-- 광고 슬롯 예약: 계산 결과와 안내 콘텐츠 사이. 계산·복사 버튼에서 24px 이상 떨어뜨리고,
+       광고 삽입 시 컨테이너에 고정 높이를 지정해 CLS 0을 유지합니다. 현재는 광고를 넣지 않습니다. -->
+  <!-- ===== 콘텐츠 ===== -->
+  <section class="content" aria-labelledby="guide">
+    <h2 id="guide">만 나이, 정확히 어떻게 세나요</h2>
+    <p class="lead">2023년 만 나이 통일 이후 달라진 기준과 자주 헷갈리는 나이 계산을 정리했습니다.</p>
+
+    <div class="prose">
+      <h3>1. 이런 상황에서 씁니다</h3>
+      <p>계약서·지원서에 만 나이를 적어야 할 때, 병역·청소년보호 제도의 연 나이를 확인할 때, 띠를 알아보거나 1,000일처럼 살아온 날을 기념하고 싶을 때 씁니다. 생일이 지났는지에 따라 만 나이가 달라지므로, 기준일을 바꿔 미래의 나이도 미리 확인할 수 있습니다.</p>
+      <ul>
+        <li>지원서·계약서에 적을 만 나이 확인</li>
+        <li>병역판정검사·술·담배 구매 기준이 되는 연 나이 확인</li>
+        <li>12간지 띠와 태어난 해의 간지 확인</li>
+        <li>다음 생일까지 남은 날, 살아온 날·시간 계산</li>
+      </ul>
+
+      <h3>2. 계산 공식과 법적 기준</h3>
+      <p><strong>만 나이</strong>는 태어난 날을 0살로 시작해 생일이 지날 때마다 한 살을 더합니다. 기준일의 연도에서 출생 연도를 뺀 뒤, 기준일이 올해 생일보다 앞이면 1을 뺍니다.</p>
+      <ul>
+        <li><strong>생일이 지났으면</strong> 만 나이 = 기준 연도 − 출생 연도</li>
+        <li><strong>생일이 아직이면</strong> 만 나이 = 기준 연도 − 출생 연도 − 1</li>
+        <li><strong>연 나이</strong> = 기준 연도 − 출생 연도 (태어난 해를 1살로 보고 매년 1월 1일에 한 살이 됨)</li>
+        <li><strong>세는나이</strong> = 기준 연도 − 출생 연도 + 1 (법적 근거 없는 일상 관행)</li>
+        <li><strong>띠</strong> = 출생 연도의 12간지. 2020년 경자년 쥐띠부터 12년 주기로 반복됩니다.</li>
+      </ul>
+      <div class="lawbox">
+        <p><b>행정기본법 제7조의2</b> 행정에 관한 나이는 다른 법령 등에 특별한 규정이 있는 경우를 제외하고는 출생일을 산입하여 만 나이로 계산하고, 연수로 표시한다.</p>
+        <p><b>민법 제158조</b> 나이는 출생일을 산입하여 만 나이로 계산하고, 연수로 표시한다. 다만, 1세에 이르지 아니한 경우에는 월수로 표시할 수 있다.</p>
+        <p>두 조문은 2022년 12월 27일에 공포되어 2023년 6월 28일부터 시행됐습니다.</p>
+      </div>
+
+      <h3>3. 실제 숫자 예시</h3>
+      <div class="example-box">
+        <div class="nums">
+          <span>2008.12.20생</span><span>기준 2026.12.02</span><span>만 17세</span><span>연 나이 18세</span><span>세는나이 19세</span><span>다음 생일 D-18</span><span>살아온 날 6,556일</span>
+        </div>
+      </div>
+      <p>2026년 12월 2일에는 아직 생일(12월 20일)이 오지 않았으므로 2026 − 2008 − 1 = 만 17세입니다. 같은 사람의 연 나이는 2026 − 2008 = 18세이고, 세는나이로는 19세입니다. 이처럼 12월생은 1월 1일이 되면 연 나이가 먼저 한 살 올라가 만 나이와 차이가 생깁니다.</p>
+
+      <h3>4. 예외와 주의할 점</h3>
+      <ul>
+        <li><strong>연 나이를 쓰는 제도가 있습니다.</strong> 병역법은 병역의무 시기를 “그 나이가 되는 해”로 계산하고, 청소년보호법은 “19세가 되는 해의 1월 1일”을 맞이하면 청소년에서 제외합니다. 그래서 술·담배 구매 가능 시점은 만 나이 생일이 아니라 연 나이로 정해집니다.</li>
+        <li><strong>음력 생일</strong>은 해마다 양력 날짜가 달라지므로 그해 양력 날짜로 변환해 입력해야 합니다.</li>
+        <li><strong>2월 29일생</strong>은 평년에 2월 28일 또는 3월 1일을 생일로 보는 기준이 기관마다 다릅니다. 이 계산기는 평년에 2월 28일로 계산합니다.</li>
+        <li>출생신고 날짜가 아니라 <strong>실제 태어난 날</strong>이 기준입니다. 해외에서 태어났다면 한국 시간으로 날짜가 달라질 수 있습니다.</li>
+        <li>띠는 양력 연도 기준입니다. 음력 설을 기준으로 띠를 나누는 관습과는 한 해 차이가 날 수 있습니다.</li>
+      </ul>
+
+      <h3>5. 자주 묻는 질문</h3>
+      <details class="faq">
+        <summary>만 나이와 연 나이는 무엇이 다른가요?</summary>
+        <div class="faq-a"><p>만 나이는 생일이 지날 때마다 한 살이 오르고, 연 나이는 태어난 해를 기준으로 매년 1월 1일에 한 살이 오릅니다. 12월생은 1월 1일부터 연 나이가 먼저 오르기 때문에 생일 전까지 만 나이보다 한 살 많게 보입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>세는나이는 이제 안 쓰나요?</summary>
+        <div class="faq-a"><p>2023년 6월 28일부터 법령·계약·공문서에서는 특별한 규정이 없으면 만 나이를 씁니다. 세는나이는 법적 근거가 없는 일상 관행으로, 가족·친척 사이에서 관습적으로 쓰는 경우가 남아 있습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>2월 29일에 태어났으면 생일은 언제인가요?</summary>
+        <div class="faq-a"><p>평년에는 2월 28일을 생일로 보는 경우와 3월 1일로 보는 경우가 갈립니다. 이 계산기는 평년에 2월 28일로 계산합니다. 계약·행정 서류처럼 법적 효력이 필요한 경우에는 담당 기관의 기준을 확인하세요.</p></div>
+      </details>
+
+      <h3>6. 함께 쓰면 좋은 도구</h3>
+      <nav class="linkcards" aria-label="다른 무료 도구">
+        <a class="linkcard" href="/tools/char-counter.html">
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span>
+          <span><strong>글자수 세기</strong><em>공백·바이트·자소서 목표 글자수</em></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="linkcard" href="/tools/dday-calculator.html">
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+          <span><strong>디데이 계산기</strong><em>시험·기념일·전역일까지 남은 날</em></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="linkcard" href="/tools/">
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+          <span><strong>홍익인간 도구함</strong><em>생활 혜택과 무료 도구를 한 화면에</em></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>만 나이 · 띠 계산기</strong> · 생년월일은 서버로 전송되지 않고 계산에만 쓰입니다. 모든 기능은 무료입니다.</p>
+    <nav aria-label="도구함 링크">
+      <a href="/tools/">도구함</a><span class="sep" aria-hidden="true">·</span>
+      <a href="/tools/char-counter.html">글자수 세기</a><span class="sep" aria-hidden="true">·</span>
+      <a href="/tools/dday-calculator.html">디데이</a><span class="sep" aria-hidden="true">·</span>
+      <a href="/tools/age-calculator.html">만 나이</a>
+    </nav>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"만 나이 계산기 · 연 나이·띠·살아온 날","url":"https://soonsoo1004.github.io/tools/age-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"생년월일로 만 나이, 연 나이, 12간지 띠, 다음 생일, 살아온 날·시간을 계산하는 무료 도구입니다."}
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var DAY = 86400000;
+
+  function pad(n){ return String(n).padStart(2, '0'); }
+  function parseISO(s){
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    var o = { y: +m[1], m: +m[2], d: +m[3] };
+    var dt = new Date(Date.UTC(o.y, o.m - 1, o.d));
+    if (dt.getUTCFullYear() !== o.y || dt.getUTCMonth() + 1 !== o.m || dt.getUTCDate() !== o.d) return null;
+    return o;
+  }
+  function toUTC(o){ return Date.UTC(o.y, o.m - 1, o.d); }
+  function fromUTC(ms){ var d = new Date(ms); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; }
+  function iso(o){ return o.y + '-' + pad(o.m) + '-' + pad(o.d); }
+  function fmtDate(o){ return o.y + '.' + pad(o.m) + '.' + pad(o.d); }
+  function fmtLong(o){ return o.y + '년 ' + o.m + '월 ' + o.d + '일'; }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function wdIndex(o){ return new Date(toUTC(o)).getUTCDay(); }
+  function wd(o){ return WD[wdIndex(o)] + '요일'; }
+  function todayObj(){ var n = new Date(); return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() }; }
+  function diffDays(a, b){ return Math.round((toUTC(b) - toUTC(a)) / DAY); }
+  function isLeap(y){ return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+
+  var STEM = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+  var BRANCH = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+  var ANIMAL = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+
+  function zodiac(y){
+    var i = ((y - 4) % 12 + 12) % 12;
+    var s = ((y - 4) % 10 + 10) % 10;
+    return { animal: ANIMAL[i], ganji: STEM[s] + BRANCH[i] + '년' };
+  }
+
+  function birthdayIn(y, birth){
+    if (birth.m === 2 && birth.d === 29 && !isLeap(y)) return { y: y, m: 2, d: 28 };
+    return { y: y, m: birth.m, d: birth.d };
+  }
+
+  function nextBirthday(birth, ref){
+    var cand = birthdayIn(ref.y, birth);
+    if (toUTC(cand) < toUTC(ref)) cand = birthdayIn(ref.y + 1, birth);
+    return cand;
+  }
+
+  var birthEl = $('birthDate'), refEl = $('refDate');
+  var toastTimer = null;
+
+  function toast(text){
+    var el = $('toast');
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.hidden = true; }, 2200);
+  }
+
+  function clearOut(){
+    $('ageBig').textContent = '—';
+    $('ageBig').className = 'agebig';
+    $('ageSub').textContent = '생년월일을 선택하세요.';
+    $('ageNote').textContent = '양력 생년월일을 넣으면 생일이 지났는지까지 반영해 계산합니다.';
+    ['rYeon', 'rSeum', 'rNext', 'rDays', 'rWeeks', 'rHours'].forEach(function(id){ $(id).textContent = '—'; });
+    $('rNextU').textContent = '생일까지 남은 날';
+    $('rWeeksU').textContent = '7일 = 1주';
+  }
+
+  function render(){
+    var birth = parseISO(birthEl.value);
+    var ref = parseISO(refEl.value) || todayObj();
+    if (!birth){ clearOut(); return; }
+
+    if (toUTC(birth) > toUTC(ref)){
+      $('ageBig').textContent = '날짜 확인';
+      $('ageBig').className = 'agebig small past';
+      $('ageSub').textContent = '생년월일이 기준일보다 늦습니다.';
+      $('ageNote').textContent = '기준일을 생년월일 이후로 바꾸거나 생년월일을 다시 확인하세요.';
+      ['rYeon', 'rSeum', 'rNext', 'rDays', 'rWeeks', 'rHours'].forEach(function(id){ $(id).textContent = '—'; });
+      $('rNextU').textContent = '생일까지 남은 날';
+      $('rWeeksU').textContent = '7일 = 1주';
+      return;
+    }
+
+    var yearDiff = ref.y - birth.y;
+    var bday = birthdayIn(ref.y, birth);
+    var hadBirthday = toUTC(bday) <= toUTC(ref);
+    var full = hadBirthday ? yearDiff : yearDiff - 1;
+    var yeon = yearDiff;
+    var seum = yearDiff + 1;
+
+    $('ageBig').className = 'agebig';
+    $('ageBig').textContent = '만 ' + fmt(full);
+    var unit = document.createElement('span');
+    unit.className = 'unit';
+    unit.textContent = '세';
+    $('ageBig').appendChild(unit);
+
+    var z = zodiac(birth.y);
+    $('ageSub').textContent = fmtLong(birth) + '생 · ' + z.animal + '띠';
+
+    if (hadBirthday){
+      $('ageNote').textContent = fmtLong(ref) + ' 기준, ' + bday.y + '년 ' + bday.m + '월 ' + bday.d + '일에 생일이 지나 만 ' + full + '세입니다.';
+    } else {
+      $('ageNote').textContent = fmtLong(ref) + ' 기준, ' + bday.y + '년 ' + bday.m + '월 ' + bday.d + ' 생일이 아직 오지 않아 만 ' + full + '세입니다.';
+    }
+
+    $('rYeon').textContent = fmt(yeon) + '세';
+    $('rSeum').textContent = fmt(seum) + '세';
+
+    var nb = nextBirthday(birth, ref);
+    var dNext = diffDays(ref, nb);
+    $('rNext').textContent = dNext === 0 ? 'D-DAY' : 'D-' + fmt(dNext);
+    $('rNextU').textContent = dNext === 0 ? '오늘 생일입니다' : fmtDate(nb) + ' (' + WD[wdIndex(nb)] + ')';
+
+    var alive = diffDays(birth, ref);
+    $('rDays').textContent = fmt(alive) + '일';
+    $('rHours').textContent = fmt(alive * 24) + '시간';
+
+    var weeks = Math.floor(alive / 7);
+    var rest = alive % 7;
+    $('rWeeks').textContent = fmt(weeks) + '주';
+    $('rWeeksU').textContent = rest ? rest + '일 더' : '딱 맞음';
+  }
+
+  birthEl.addEventListener('change', render);
+  birthEl.addEventListener('input', render);
+  refEl.addEventListener('change', render);
+
+  $('todayBtn').addEventListener('click', function(){
+    refEl.value = iso(todayObj());
+    render();
+  });
+
+  $('exampleBtn').addEventListener('click', function(){
+    birthEl.value = '2008-12-20';
+    refEl.value = iso(todayObj());
+    render();
+    toast('예시(2008년 12월 20일생)를 넣었습니다');
+  });
+
+  /* 초기화: 오늘 기준, 생년월일 비움 */
+  refEl.value = iso(todayObj());
+  clearOut();
+})();
+</script>
+</body>
+</html>
