@@ -113,7 +113,7 @@
       return {
         id: id,
         name: a.name || def.name,
-        role: a.role || def.role,
+        role: def.role,
         color: COLOR[id],
         grad: GRAD[id] || null,
         state: state,
@@ -124,7 +124,7 @@
         title: title,
         short: title ? shortTitle(title, 30) : (a.short || ''),
         source: a.source || 'none',
-        mission: a.mission || def.mission,
+        mission: def.mission,
         note: a.note || ''
       };
     });
