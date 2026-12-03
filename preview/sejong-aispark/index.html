@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>세종사이버대 'AI 불씨' — 팩트체크 &amp; 트랙 기획</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="AI 불씨 공모전 원문 팩트체크와 출품 기획 3종">
+<meta name="theme-color" content="#FBF7F0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FBF7F0; --card:#FFFFFF; --tint:#F5EEE2; --line:#E8DFCE;
+  --ink:#2B2620; --ink2:#655C4F; --muted:#94897A;
+  --navy:#1E3A5F; --navy-soft:#EAF0F7;
+  --ember:#C2410C; --ember-soft:#FCEFE7;
+  --green:#1B6B45; --green-bg:#E8F5ED;
+  --warn:#A6560F; --warn-bg:#FDF2E3;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Gulim,"굴림",GulimChe,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.72;letter-spacing:-0.012em;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 72px}
+
+header.top{padding:24px 0 6px}
+.eyebrow{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+h1{font-size:25px;line-height:1.34;margin:8px 0 10px;letter-spacing:-0.035em}
+.lead{font-size:14.5px;color:var(--ink2);margin:0}
+.badge-row{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.badge{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--ember-soft);color:var(--ember);font-weight:bold}
+.badge.n{background:var(--navy-soft);color:var(--navy)}
+.badge.g{background:var(--green-bg);color:var(--green)}
+
+h2{font-size:19px;margin:34px 0 4px;letter-spacing:-0.03em;display:flex;align-items:center;gap:7px}
+h2 .n{font-size:12px;color:var(--ember);font-weight:bold;letter-spacing:0}
+.sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 15px;margin:10px 0}
+.card.tint{background:var(--tint);border-color:#DFD3BE}
+
+/* 3초 표 */
+table.fact{width:100%;border-collapse:collapse;font-size:13.5px;margin:0}
+table.fact th,table.fact td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.fact tr:last-child td{border-bottom:0}
+table.fact th{width:34%;font-size:12.5px;color:var(--muted);font-weight:normal;letter-spacing:-0.01em;padding-right:8px}
+table.fact td{font-weight:bold}
+table.fact td .s{display:block;font-weight:normal;font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.5}
+.key{color:var(--ember)}
+.ok{color:var(--green)}
+
+/* 경고 */
+.warnbox{background:var(--warn-bg);border:1px solid #EED6B4;border-radius:14px;padding:13px 14px;margin:10px 0;font-size:13.5px}
+.warnbox b{color:var(--warn)}
+.rows{border-top:1px solid #EED6B4}
+.row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #EED6B4;align-items:flex-start}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row .t{flex:0 0 82px;font-size:12px;color:var(--warn);font-weight:bold;line-height:1.45}
+.row .c{flex:1;font-size:13px;line-height:1.55}
+.row .c em{font-style:normal;background:#fff;border-radius:5px;padding:1px 5px;font-size:12px;font-weight:bold}
+
+/* 트랙 규격 */
+.track{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:9px 0;background:#fff}
+.track .hd{background:var(--navy-soft);color:var(--navy);font-weight:bold;font-size:13.5px;padding:9px 13px;display:flex;justify-content:space-between;align-items:center}
+.track .hd span{font-size:11.5px;font-weight:normal;color:#5C7592}
+.track ul{margin:0;padding:11px 13px 13px 27px;font-size:13.2px;line-height:1.65}
+.track li{margin:3px 0}
+
+/* 기획안 */
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:14px 0;position:relative}
+.plan .rank{display:inline-block;font-size:11px;font-weight:bold;padding:3px 9px;border-radius:999px;background:var(--ember);color:#fff;margin-bottom:9px}
+.plan .rank.b{background:var(--navy)}
+.plan .rank.c{background:#7A6A55}
+.plan h3{margin:0 0 4px;font-size:18.5px;letter-spacing:-0.03em;line-height:1.35}
+.plan .oneline{font-size:13px;color:var(--ink2);margin:0 0 12px}
+.plan .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.plan .meta i{font-style:normal;font-size:11.5px;background:var(--tint);border-radius:6px;padding:3px 8px;color:var(--ink2)}
+
+.tl{border-left:2px solid #E7D6C4;margin:4px 0 12px;padding-left:13px}
+.tl div{position:relative;font-size:13.2px;margin:0 0 9px;line-height:1.6}
+.tl div::before{content:"";position:absolute;left:-19px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ember);border:2px solid #fff;box-shadow:0 0 0 1px #E7D6C4}
+.tl b{display:block;font-size:12px;color:var(--ember);letter-spacing:0}
+
+.score{font-size:12.8px;color:var(--ink2);background:var(--tint);border-radius:10px;padding:10px 12px;margin:10px 0 0}
+.score b{color:var(--ink)}
+
+/* 9컷 */
+.cuts{width:100%;border-collapse:collapse;font-size:12.4px;margin-top:6px}
+.cuts th{font-size:11.5px;color:var(--muted);font-weight:normal;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.cuts td{padding:8px 4px;border-bottom:1px solid #F0E9DC;vertical-align:top;line-height:1.5}
+.cuts tr:last-child td{border-bottom:0}
+.cuts .no{width:30px;color:var(--ember);font-weight:bold}
+.cuts .cp{color:var(--ink);font-weight:bold;font-size:12.2px}
+.cuts .ds{color:var(--ink2);font-size:11.6px;display:block;margin-top:2px;font-weight:normal}
+
+/* 일정 */
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.3px}
+.sched li:last-child{border-bottom:0}
+.sched .d{flex:0 0 62px;font-weight:bold;color:var(--ember);font-size:12.5px}
+.sched .w{flex:1;line-height:1.55}
+
+/* 체크 */
+.check{list-style:none;padding:0;margin:0;font-size:13.4px}
+.check li{padding:8px 0 8px 26px;border-bottom:1px solid var(--line);position:relative;line-height:1.55}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"✓";position:absolute;left:2px;top:7px;color:var(--green);font-weight:bold}
+.check li b{color:var(--ember)}
+
+.pipe{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pipe div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:12.2px;line-height:1.5}
+.pipe div b{display:block;font-size:12.5px;margin-bottom:1px}
+.pipe div span{color:var(--muted);font-size:11.5px}
+
+.src{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0 0}
+.src a{color:var(--navy);text-decoration:none;border-bottom:1px solid #CBD8E6}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7}
+.note{font-size:12.5px;color:var(--ink2);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:11px 13px;margin-top:10px;line-height:1.65}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">세종사이버대학교 · 전 국민 AI 공모전</div>
+  <h1>「AI 불씨」 원문 팩트체크<br>&amp; 트랙별 기획 3종</h1>
+  <p class="lead">공식 홈페이지 + 실제 접수용지(구글폼)까지 직접 열어 확인한 내용만 담았습니다. <b>제출은 하지 않았습니다.</b></p>
+  <div class="badge-row">
+    <span class="badge">마감 D-17</span>
+    <span class="badge n">총 1,500만 원 표기</span>
+    <span class="badge g">출품 2작품 가능</span>
+  </div>
+</header>
+
+<h2><span class="n">01</span>3초 팩트체크</h2>
+<p class="sub">원문 그대로 · 2026-12-03 21:30 확인</p>
+
+<div class="card">
+<table class="fact">
+  <tr><th>접수 마감</th><td>2026. 12. 20.(일) 23:59:59<span class="s">홈은 "24:00", 접수 안내는 "23:59:59" → 20일 밤 안에 제출 완료</span></td></tr>
+  <tr><th>참가 자격</th><td>대한민국 누구나 · 개인 또는 3인 이내 팀<span class="s">해외 거주 불가, 팀은 전원 국내 거주</span></td></tr>
+  <tr><th>중복 출품</th><td class="key">트랙 안 1작품 · 트랙끼리는 각 1작품<span class="s">즉 최대 2작품(트랙1 + 트랙2). 트랙3은 상시 퀴즈 이벤트</span></td></tr>
+  <tr><th>미발표 조건</th><td class="key">완전 신규 + 2027. 1. 23.까지 비공개<span class="s">유튜브·SNS·음원 공개 이력이 있으면 탈락. 기존 쇼츠 재사용 불가</span></td></tr>
+  <tr><th>제출 방법</th><td>구글폼에 파일 직접 업로드<span class="s">구글 로그인 필요 · 트랙1/트랙2 폼이 따로 있음</span></td></tr>
+  <tr><th>본선·시상</th><td>트랙당 13편 → 13팀 시상<span class="s">대상 200 · 최우수 100 · 우수 50 · 장려 10팀 각 10 · 인기 30(중복 가능)</span></td></tr>
+  <tr><th>심사 비중</th><td>예선 전문가 90 + AI 10<br>본선 전문가 50 + 대중투표 40 + AI 10<span class="s">AI 심사는 ChatGPT·Gemini·Claude 3종 평균</span></td></tr>
+  <tr><th>우리 목표</th><td class="ok">2작품: 트랙2(주력) + 트랙1(보조)<span class="s">본선 13편에만 들어도 최소 10만 원 구간</span></td></tr>
+</table>
+</div>
+
+<h2><span class="n">02</span>원문이 서로 다른 곳 4군데</h2>
+<p class="sub">홈페이지 안내 ↔ 실제 접수용지가 다릅니다. 좁은 쪽을 기준으로 쓰면 둘 다 통과합니다.</p>
+
+<div class="warnbox">
+  <b>⚠ 이 4가지는 반드시 좁은 기준으로</b>
+  <div class="rows" style="margin-top:9px">
+    <div class="row"><div class="t">작품 설명</div><div class="c">홈 <em>300자</em> ↔ 접수폼 <em>500자</em><br>→ <b>300자 이내</b>로 작성</div></div>
+    <div class="row"><div class="t">파일 용량</div><div class="c">홈 <em>최대 2GB</em> ↔ 접수폼 <em>파일당 1GB</em><br>→ <b>1GB 이하</b>로 인코딩</div></div>
+    <div class="row"><div class="t">이미지 형식</div><div class="c">홈 "ZIP 1개, JPG·PNG만, PDF 불가" ↔ 접수폼 "이미지·PDF, 최대 10개"<br>→ <b>JPG 개별 10개</b>(표지 1 + 본편 9) 업로드</div></div>
+    <div class="row"><div class="t">문의 전화</div><div class="c">홈·폼 안내 <em>02-2204-8007</em> ↔ 폼 완료문구 <em>02-2204-8099</em><br>→ 8007로 걸고 안 되면 8099</div></div>
+  </div>
+</div>
+
+<div class="card tint">
+<b>계산해 보면 — 총상금 표기와 내역이 안 맞습니다</b>
+<div style="font-size:13.2px;margin-top:6px;line-height:1.65">
+시상표를 그대로 더하면 트랙 한 개 <b>480만 원</b>(200+100+50+100+30), 두 트랙 <b>960만 원</b>입니다. 홈에 큰 글씨로 걸린 <b class="key">1,500만 원</b>과 <b class="key">540만 원</b> 차이가 납니다. 트랙3 퀴즈 기프티콘으로는 메울 수 없는 금액이라, 상금 규모는 <b>문의로 확인</b>이 필요합니다. (접수 자체에는 영향 없음)
+</div>
+</div>
+
+<h2><span class="n">03</span>트랙별 규격 한눈에</h2>
+<p class="sub">접수용지에 실제로 있는 입력칸 기준</p>
+
+<div class="track">
+  <div class="hd">트랙1 · AI 창작 <span>주제 자유</span></div>
+  <ul>
+    <li><b>음악</b> 2~3분 · mp3/wav</li>
+    <li><b>영상</b> 3분 이내 · mp4</li>
+    <li><b>웹툰·이미지</b> 10컷 이내 · JPG/PNG · 가로 800px 이상 권장</li>
+    <li>필수 입력: 작품 유형 · 제목 · 설명(300자) · <b>사용한 AI 도구</b> · <b>사용한 프롬프트</b> · 파일</li>
+    <li>동의 4개 모두 체크해야 접수 완료</li>
+  </ul>
+</div>
+
+<div class="track">
+  <div class="hd">트랙2 · AI 활용 <span>3분 영상 1편</span></div>
+  <ul>
+    <li>순서 고정: <b>① Before → ② AI 활용(실제 작동 시연 포함) → ③ After</b></li>
+    <li>필수 입력: 제목 · Before(500자) · AI 활용(1,000자, <b>프롬프트 포함</b>) · After(500자) · 자랑 포인트 한 줄 · "다른 사람은 어떻게 따라 하나" · 영상 파일</li>
+    <li>확인 체크: <b>영상에 AI 사용 장면이 실제로 들어 있을 것</b> 외 3개</li>
+    <li>이미 쓰고 있는 앱이 소재면 제작 시기·사용 현황·수상 이력 별도 기재</li>
+  </ul>
+</div>
+
+<h2><span class="n">04</span>왜 이 두 개인가</h2>
+<div class="card">
+<div style="font-size:13.5px;line-height:1.7">
+<b>1. 트랙2가 우리에게 가장 넓습니다.</b> 배점이 <b>개선 효과 30 + 파급 범위 20</b>인데, 이건 "실제로 겪은 사람"만 쓸 수 있는 항목입니다. 남의 사례를 재현하는 참가자보다 유리합니다.<br><br>
+<b>2. 트랙1은 이미지가 영상보다 안전합니다.</b> 영상 완성도 20점에서 편집 실력자와 정면으로 붙습니다. 이미지·웹툰은 <b>9컷 + 카피</b>로 승부가 나고, 우리가 이미 매일 하는 일(이미지 생성·문안)입니다.<br><br>
+<b>3. 두 트랙을 같이 내도 규정 위반이 아닙니다.</b> "트랙 간 중복 출품 가능"이 원문에 있습니다. 단 <b>작품은 서로 다른 것이어야</b> 하고, 각각 새로 만들어야 합니다.
+</div>
+</div>
+
+<h2><span class="n">05</span>기획안 A — 트랙2 (주력)</h2>
+
+<div class="plan">
+  <span class="rank">1순위 · 트랙2</span>
+  <h3>새벽 배달 가방에<br>AI를 넣었다</h3>
+  <p class="oneline">콜이 끊긴 새벽, 서류 3시간을 40분으로 줄인 실화. 화면 시연 + 실측 스톱워치.</p>
+  <div class="meta"><i>3분 영상</i><i>0원 제작</i><i>실화·실측</i><i>얼굴 미노출 가능</i></div>
+
+  <div class="tl">
+    <div><b>0:00–0:35 · Before</b>새벽 4시 50분. 콜 0건. 핸드폰 메모장에 흩어진 마감들 — 복지 공고, 신청서, 지출 점검. "찾고 적는 데만 3시간." 실제 스톱워치가 도는 화면.</div>
+    <div><b>0:35–0:45 · 전환</b>"이 일은 내가 잘하는 게 아니다. 맡기자."</div>
+    <div><b>0:45–2:05 · AI 활용 (실제 화면 녹화)</b>① 아침 5시 40분 브리핑 알림이 도착 → 탭 ② 조건에 맞는 공고만 걸러지는 화면 ③ 신청서 초안 생성 → 사람이 고치는 장면 ④ 주행 중 음성으로 "오늘 마감 뭐야?" ⑤ 캘린더에 자동 등록</div>
+    <div><b>2:05–2:35 · After</b>스톱워치 3:02 → 0:41. 놓친 마감 0건. 되찾은 하루 2시간.</div>
+    <div><b>2:35–3:00 · 파급</b>"같은 방법, 3단계" — 무료 AI 계정 → 프롬프트 3개 복사 → 아침 자동화 1개. 라이더·1인 자영업·저소득 가구 누구나.</div>
+  </div>
+
+  <div class="score">
+  <b>배점 대응</b><br>
+  개선 효과 30 → 시간·건수 실측치를 화면에 띄움<br>
+  과정·AI 15 → 프롬프트 원문 + 막혔을 때 푼 방법 서술<br>
+  적용 가능성 15 → 3단계 안내를 영상 마지막에<br>
+  파급 범위 20 → "나 혼자"가 아니라 "같은 처지의 사람들"<br>
+  창의성 20 → 배달 라이더라는 직업 시점 자체
+  </div>
+</div>
+
+<div class="note">
+<b>정직하게 가는 선</b> — 개선 효과는 "사실" 체크 항목입니다. 숫자는 제작 기간에 <b>실제로 재서</b> 넣고, 추정치는 "대략"이라고 말합니다. 쓰고 있는 앱이 소재이므로 제작 시기·사용 현황·수상 이력을 접수폼에 그대로 적습니다.
+</div>
+
+<h2><span class="n">06</span>기획안 B — 트랙2 대안</h2>
+
+<div class="plan">
+  <span class="rank b">대안 · 트랙2</span>
+  <h3>마감을 놓치지 않는<br>아침 3분</h3>
+  <p class="oneline">A안에서 시연 촬영이 어려울 때. 자동화 <b>하나</b>만 깊게 파는 좁고 선명한 버전.</p>
+  <div class="meta"><i>3분 영상</i><i>촬영 난이도 낮음</i><i>숫자 1개</i></div>
+  <div style="font-size:13.3px;line-height:1.68">
+  Before: 마감일을 세 곳에서 따로 확인, 하루 40분. After: 원하는 조건만 알림으로, 하루 0분·놓침 0건.<br>
+  구성은 A안과 같지만 시연이 <b>한 화면</b>으로 끝나고, "따라 하는 법"이 가장 짧습니다.
+  </div>
+</div>
+
+<h2><span class="n">07</span>기획안 C — 트랙1 (보조)</h2>
+
+<div class="plan">
+  <span class="rank c">2순위 · 트랙1 이미지</span>
+  <h3>불씨를 나르는 사람</h3>
+  <p class="oneline">밤 도시를 달리는 라이더가 나르는 건 음식이 아니라 작은 불씨. 표지 1 + 본편 9컷.</p>
+  <div class="meta"><i>10컷 이내</i><i>JPG 1200×1500</i><i>카피는 코드로 얹기</i></div>
+
+  <table class="cuts">
+    <tr><th>컷</th><th>장면 · 카피</th></tr>
+    <tr><td class="no">표지</td><td><span class="cp">불씨를 나르는 사람</span><span class="ds">빗방울 맺힌 오토바이 손잡이, 가방 틈으로 새는 작은 빛</span></td></tr>
+    <tr><td class="no">01</td><td><span class="cp">"오늘도 나는, 불씨 하나를 받았다."</span><span class="ds">밤 11시 골목 입구, 가방 안의 빛 한 줌</span></td></tr>
+    <tr><td class="no">02</td><td><span class="cp">"불씨는 무겁지 않은데, 계단은 무겁다."</span><span class="ds">4층 계단, 한 손은 난간</span></td></tr>
+    <tr><td class="no">03</td><td><span class="cp">"문이 열리기 전 3초, 세상에서 제일 조용한 시간."</span><span class="ds">문 앞, 벨에 걸린 손가락</span></td></tr>
+    <tr><td class="no">04</td><td><span class="cp">"받는 사람은 몰랐다. 이 빛이 어디서 왔는지."</span><span class="ds">문틈으로 길게 새는 빛</span></td></tr>
+    <tr><td class="no">05</td><td><span class="cp">"스물여덟 자도 처음엔 작은 불씨였다."</span><span class="ds">빗길 신호등, 붉은 불빛이 물에 번짐</span></td></tr>
+    <tr><td class="no">06</td><td><span class="cp">"꺼지지 않으려면, 한 번씩 쉬어야 한다."</span><span class="ds">새벽 2시 편의점 앞, 김이 오르는 컵</span></td></tr>
+    <tr><td class="no">07</td><td><span class="cp">"도시의 창문은 다 불씨다."</span><span class="ds">아파트 창문 수십 개, 몇 개만 켜져 있음</span></td></tr>
+    <tr><td class="no">08</td><td><span class="cp">"누가 나를 기억하지 않아도, 불은 남는다."</span><span class="ds">멀어지는 뒷모습, 붉은 후미등</span></td></tr>
+    <tr><td class="no">09</td><td><span class="cp">"오늘 내가 나른 불씨가, 내일 누군가의 불길이 된다."</span><span class="ds">지도 위 오늘의 동선이 불꽃 모양으로 이어짐</span></td></tr>
+  </table>
+
+  <div class="score">
+  <b>배점 대응</b><br>
+  창의성 30 → "배달"을 "불씨 운반"으로 바꾸는 한 번의 발상<br>
+  AI 활용 30 → 9컷 스타일 고정 프롬프트, 프롬프트 원문 전부 기재<br>
+  완성도 20 → 같은 렌즈·같은 색보정·해상도 통일<br>
+  전달력 20 → 마지막 카피 한 줄
+  </div>
+</div>
+
+<div class="note">
+<b>트랙1에서 영상을 고르지 않는 이유</b> — 트랙1은 한 작품만 낼 수 있습니다. 영상은 완성도 20점에서 편집 경력자와 정면 비교되지만, 이미지·웹툰은 <b>이야기와 카피</b>로 승부가 나고 우리 손이 가장 빠릅니다.
+</div>
+
+<h2><span class="n">08</span>0원 제작 파이프라인</h2>
+<div class="pipe">
+  <div><b>이미지 9컷</b><span>생성 AI · 스타일 고정 프롬프트</span></div>
+  <div><b>카피·자막</b><span>HTML/CSS로 얹기 (글자 깨짐 0)</span></div>
+  <div><b>음성</b><span>TTS 1인 고정 · 무변조</span></div>
+  <div><b>화면 시연</b><span>실제 브라우저 화면 녹화</span></div>
+  <div><b>편집</b><span>ffmpeg · 컷·자막 자동 합성</span></div>
+  <div><b>검수</b><span>초상권·개인정보 마스킹 확인</span></div>
+</div>
+<div class="note">
+EBS AI이솦 무료 토큰은 <b>대본·프롬프트 다듬기</b>에, 이미지·음성·편집은 무료 도구로. 유료 결제 0원.
+</div>
+
+<h2><span class="n">09</span>17일 일정</h2>
+<div class="card">
+<ul class="sched">
+  <li><span class="d">12/4–12/6</span><span class="w">A안 대본 확정 + 실제 시연 화면 5장면 캡처 (여기서 막히면 B안으로)</span></li>
+  <li><span class="d">12/7–12/10</span><span class="w">A안 영상 1차 렌더 · 시간 실측 기록</span></li>
+  <li><span class="d">12/11–12/14</span><span class="w">C안 9컷 이미지 + 카피 확정</span></li>
+  <li><span class="d">12/15–12/17</span><span class="w">두 작품 최종 검수 (규격·용량·프롬프트 기재)</span></li>
+  <li><span class="d">12/18–12/19</span><span class="w">접수용지 입력 → <b>미리보기로 확인만</b></span></li>
+  <li><span class="d">12/20</span><span class="w">23:59 전 제출 (마감 후 수정·교체 불가)</span></li>
+</ul>
+</div>
+
+<h2><span class="n">10</span>제출 전 체크리스트</h2>
+<div class="card">
+<ul class="check">
+  <li><b>미발표</b> — 유튜브·SNS·음원 공개 이력 0건인 신작</li>
+  <li><b>2027-01-23까지 비공개</b> — 제작 과정도 공개 게시하지 않기</li>
+  <li><b>작품 설명 300자</b> (폼은 500자지만 좁은 쪽)</li>
+  <li><b>파일 1GB 이하</b> · JPG 10개(표지+9컷) 또는 mp4 1개</li>
+  <li><b>사용 AI 도구 + 프롬프트</b> — 트랙1은 프롬프트 칸이 따로 있음</li>
+  <li><b>닉네임</b>이 본선 공개·투표에 표기됨 → 실명 대신 활동명</li>
+  <li><b>얼굴·번호·주소·차량번호</b> 노출 0건 확인</li>
+  <li><b>동의 4개</b> 체크 (미발표·저작권 / AI 내역 사실 / 홍보 활용 / 개인정보)</li>
+  <li><b>제출 후 수정 불가</b> — 마지막 파일이 심사본</li>
+</ul>
+</div>
+
+<h2><span class="n">11</span>덤 — 눈뜸 퀴즈</h2>
+<div class="card tint" style="font-size:13.4px;line-height:1.68">
+만들 것 없이 1분. 매주 월요일 새 3문항, 정답자 중 기프티콘 추첨, 매주 재응모 가능. <b>12/20까지 3번 기회</b>입니다. 작품과 별개라 부담 0.
+</div>
+
+<h2><span class="n">12</span>원문 출처</h2>
+<div class="src">
+· 공식 홈페이지 — <a href="https://www.sjcu.ac.kr/aispark/main/index.asp">sjcu.ac.kr/aispark/main/index.asp</a><br>
+· 트랙1 접수용지 — <a href="https://docs.google.com/forms/d/e/1FAIpQLSeBSG94YV-UaS5uIijIwzYTQuH6gzaOYIYM-A9ZROXSVZM6ig/viewform">구글폼 (AI 창작)</a><br>
+· 트랙2 접수용지 — <a href="https://docs.google.com/forms/d/e/1FAIpQLScmjAnMwX7UprxuzMCGOA_pHMKGGaWB1-07w-btIuF4REonKQ/viewform">구글폼 (AI 활용)</a><br>
+· 문의 — 학생지원처 02-2204-8007 · student@sjcu.ac.kr
+</div>
+
+<footer>
+확인 시각 2026-12-03 21:30 (KST) · 홈페이지와 접수용지 원문 대조<br>
+이 페이지는 기획안이며 출품작이 아닙니다. 검색 비공개(noindex)로 두었습니다.
+</footer>
+
+</div>
+</body>
+</html>
