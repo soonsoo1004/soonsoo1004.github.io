@@ -241,9 +241,11 @@
         base.error = Object.assign({}, sx, { active: false });   // 6시간 안의 지난 오류만 회색으로
       } else base.error = { active: false };
       if (!statusJson || liveNewer) {
-        if (liveJson.counts) base.counts = liveJson.counts;
-        if (liveJson.kst) base.kst = liveJson.kst;
-        if (liveJson.generatedTs) base.generatedTs = liveJson.generatedTs;
+        /* 보고 수는 status.json(정확 집계)이 60분 안이면 그 값을 쓰고, 오래됐을 때만 웹앱 집계로 대체한다. */
+        const statusFresh = !!statusJson && (Date.now() - baseTs) <= 60 * 60000;
+        if (liveJson.counts && !statusFresh) base.counts = liveJson.counts;
+        if (liveJson.kst && !statusFresh) base.kst = liveJson.kst;
+        if (liveJson.generatedTs && !statusFresh) base.generatedTs = liveJson.generatedTs;
         if (liveJson.team) base.team = liveJson.team;
       }
     }
