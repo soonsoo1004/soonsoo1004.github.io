@@ -235,8 +235,8 @@
       /* 오류는 '지금 활성'만 뜻한다. 더 최신 소스가 활성 오류를 보지 못하면 옛 오류를 계속 붙이지 않는다. */
       const lx = (liveJson.error && typeof liveJson.error === 'object') ? liveJson.error : { active: false };
       const sx = (statusJson && statusJson.error) ? statusJson.error : { active: false };
-      if (lx.active) base.error = lx;
-      else if (!liveNewer && sx.active) base.error = sx;
+      if (lx.active && !isDirectiveTitle(lx.title)) base.error = lx;
+      else if (sx.active && typeof sx.agoMin === 'number' && sx.agoMin <= 120) base.error = sx;
       else if (sx.title && typeof sx.agoMin === 'number' && sx.agoMin <= 360) {
         base.error = Object.assign({}, sx, { active: false });   // 6시간 안의 지난 오류만 회색으로
       } else base.error = { active: false };
@@ -250,6 +250,11 @@
       }
     }
     return base;
+  }
+
+  /* [팀지시] 제목에 [팀오류] 가 인용된 메일을 오류로 오인하지 않는다. */
+  function isDirectiveTitle(t) {
+    return /^\[\s*팀지시/.test(String(t || '').trim());
   }
 
   function demoData() {
