@@ -16,9 +16,9 @@
     linda: { name: '린다', role: '과장 · 총괄', mission: '업무 분해 · 지시 · 검수 · 취합' },
     waffi: { name: '와피', role: '쇼츠 제작 · 납품', mission: '영상 실물 제작 · 08:50 정기 납품' },
     keyring: { name: '키링', role: '카피 · 제목', mission: '감성 카피 · 제목 · 태그' },
-    vooy: { name: '브이', role: '시장조사 · 기획', mission: '시장조사 · 1차 팩트체크 · 수익화 구조' },
+    vooy: { name: '브이', role: '시장조사 · 영상 제작', mission: '시장조사 · 1차 팩트체크 · 9:16 쇼츠 MP4' },
     hark: { name: '하크', role: '코딩 · 검수', mission: '웹게임·도구 코딩 · 교차 검수' },
-    cue: { name: '큐', role: '영상 · 대본', mission: '영문 대본 · 1분 게임 · SNS 후킹' },
+    cue: { name: '큐', role: '리서치 · 대본', mission: '키워드 리서치 · 대본 (영상 한도 소진 ~12/30)' },
     gemini: { name: '제미나이', role: '리서치 · 팩트체크', mission: '1차 원문 리서치 · 팩트체크 · 대본 초안' },
     grok: { name: '그록', role: '실시간 리서치 · 초안', mission: '실시간 이슈 리서치 · 유입 초안' },
     gpt: { name: 'GPT', role: '초안 · 카피 비교', mission: '초안·카피 비교 · 보완 문구' },
@@ -228,9 +228,24 @@
       return ax <= ay ? x : y;
     };
     if (liveJson) {
+      const liveTs = Number(liveJson.generatedTs) || 0;
+      const baseTs = statusJson ? (Number(statusJson.generatedTs) || 0) : 0;
+      const liveNewer = liveTs >= baseTs;
       base.directive = pickDir(statusJson && statusJson.directive, liveJson.directive);
-      base.error = pickDir(statusJson && statusJson.error, liveJson.error);
-      if (!statusJson) base.counts = liveJson.counts;
+      /* 오류는 '지금 활성'만 뜻한다. 더 최신 소스가 활성 오류를 보지 못하면 옛 오류를 계속 붙이지 않는다. */
+      const lx = (liveJson.error && typeof liveJson.error === 'object') ? liveJson.error : { active: false };
+      const sx = (statusJson && statusJson.error) ? statusJson.error : { active: false };
+      if (lx.active) base.error = lx;
+      else if (!liveNewer && sx.active) base.error = sx;
+      else if (sx.title && typeof sx.agoMin === 'number' && sx.agoMin <= 360) {
+        base.error = Object.assign({}, sx, { active: false });   // 6시간 안의 지난 오류만 회색으로
+      } else base.error = { active: false };
+      if (!statusJson || liveNewer) {
+        if (liveJson.counts) base.counts = liveJson.counts;
+        if (liveJson.kst) base.kst = liveJson.kst;
+        if (liveJson.generatedTs) base.generatedTs = liveJson.generatedTs;
+        if (liveJson.team) base.team = liveJson.team;
+      }
     }
     return base;
   }
@@ -272,7 +287,7 @@
 
     const jobs = [fetchStatus()];
     if (ENDPOINT && ENDPOINT.indexOf('script.google.com') > 0) {
-      jobs.push(jsonp(ENDPOINT, 16000).catch(() => null));
+      jobs.push(jsonp(ENDPOINT, 26000).catch(() => null));
     } else {
       jobs.push(Promise.resolve(null));
     }
