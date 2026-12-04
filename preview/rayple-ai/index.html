@@ -68,9 +68,16 @@ table thead th{background:var(--tint);font-size:12px;color:var(--ink2);border-to
 table tbody th{background:#FBF8F0;width:70px;font-size:12px;color:var(--ink2);font-weight:normal;letter-spacing:-0.03em}
 table.t3 tbody th{width:56px}
 /* 0원 파이프라인 표 — 430px에서 도구명 깨짐 방지 */
-table.pt tbody th{width:72px;font-size:11.5px;letter-spacing:-0.04em}
-table.pt thead th{font-size:11px;line-height:1.35}
-table.pt td{font-size:11.5px;line-height:1.5;padding:8px 7px}
+table.pipe1,table.pipe2{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5}
+table.pipe1 th,table.pipe1 td,table.pipe2 th,table.pipe2 td{padding:8px 7px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+table.pipe1 thead th,table.pipe2 thead th{background:var(--tint);border-top:none;font-size:11px;color:var(--ink2);text-align:left;letter-spacing:-0.03em}
+table.pipe1 tbody th{background:#FBF8F0;width:96px;font-size:12px;font-weight:bold;letter-spacing:-0.04em}
+table.pipe2 tbody th{background:#FBF8F0;width:64px;font-size:12px;font-weight:normal;color:var(--ink2);letter-spacing:-0.04em}
+table.pipe2 td:last-child{white-space:nowrap;width:34px;font-size:12px}
+table.pipe1 .bg{display:block;margin-top:3px;font-size:10.5px;border-radius:4px;padding:1px 5px;width:fit-content}
+table.pipe1 .bg.ok{background:var(--green-bg)}
+table.pipe1 .bg.no{background:var(--red-bg)}
+table.pipe1 .small{display:block;margin-top:2px}
 td.c{text-align:center;font-weight:bold}
 .ok{color:var(--green);font-weight:bold}
 .no{color:var(--red);font-weight:bold}
@@ -358,29 +365,29 @@ footer a{color:var(--ink0)}
   <div class="note p"><b>먼저 이 표를 봐야 합니다</b>요강은 <b>상업적 이용(유료 상영 포함)이 허용되는 요금제</b>로 만들라고 합니다. 무료 요금제는 대개 상업 이용을 금지합니다. 아래는 각사 공식 약관·요금 페이지에서 확인한 값입니다(2026-12-04).</div>
 
   <div class="card" style="padding:10px 8px">
-    <table class="t3 pt">
-      <thead><tr><th>도구</th><th>무료<br>상업</th><th>근거</th></tr></thead>
+    <table class="pipe1">
+      <thead><tr><th>도구 · 무료로 상업 이용</th><th>근거</th></tr></thead>
       <tbody>
-        <tr><th>Adobe<br>Firefly</th><td class="ok">가능</td><td>공식 FAQ "Can I use AI-generated videos commercially? <b>Yes</b>" · 일일 무료 생성 · MP4 최대 4K. <span class="small">단 무료 계정은 입력·출력에 Adobe 공개 라이선스가 붙음(약관 4.1)</span></td></tr>
-        <tr><th>Runway</th><td class="ok">가능</td><td>공식 FAQ "you own your work on every plan, <b>including the Free plan</b>" <span class="small">단 무료는 워터마크 + 125크레딧 1회뿐 → 주력 불가</span></td></tr>
-        <tr><th>Wan 2.2<br><span class="small">오픈웨이트</span></th><td class="ok">가능</td><td>Apache 2.0 — 상업 이용 허용. <span class="no">단 GPU 필요(우리 환경 없음)</span></td></tr>
-        <tr><th>Kling</th><td class="no">불가</td><td>약관 4.6 "상업적 목적 사용 금지(서면 허용 없이는)" · 유료 구독자만 허용 → <b>무료로 만든 컷은 이 공모에 쓰면 안 됩니다</b></td></tr>
-        <tr><th>Hailuo</th><td class="no">불가</td><td>이용 목적을 개인·비상업으로 한정 · 유료 플랜만 상업 허용</td></tr>
-        <tr><th>Vidu</th><td class="no">불가</td><td>무료는 개인·비상업 라이선스 · 구독자만 상업</td></tr>
-        <tr><th>PixVerse</th><td class="no">불가</td><td>약관 "Outputs is limited to non-commercial purposes" · 무료 540p</td></tr>
-        <tr><th>Krea</th><td class="no">불가</td><td>요금 페이지 — 무료 플랜에 Commercial license 미포함</td></tr>
-        <tr><th>Suno<br>ElevenLabs</th><td class="no">불가</td><td>무료는 비상업 <span class="small">(둘 다)</span> → 음악·음성은 아래 대안으로</td></tr>
+        <tr><th>Adobe Firefly<span class="bg ok">가능</span></th><td>공식 FAQ "Can I use AI-generated videos commercially? <b>Yes</b>" · 일일 무료 생성 · MP4 최대 4K. <span class="small">단 무료 계정은 입력·출력에 Adobe 공개 라이선스가 붙음(약관 4.1)</span></td></tr>
+        <tr><th>Runway<span class="bg ok">가능</span></th><td>공식 FAQ "you own your work on every plan, <b>including the Free plan</b>" <span class="small">단 무료는 워터마크 + 125크레딧 1회뿐 → 주력 불가</span></td></tr>
+        <tr><th>Wan 2.2<span class="bg ok">가능</span><span class="small">오픈웨이트</span></th><td>Apache 2.0 — 상업 이용 허용. <span class="no">단 GPU 필요(우리 환경 없음)</span></td></tr>
+        <tr><th>Kling<span class="bg no">불가</span></th><td>약관 4.6 "상업적 목적 사용 금지(서면 허용 없이는)" · 유료 구독자만 허용 → <b>무료로 만든 컷은 이 공모에 쓰면 안 됩니다</b></td></tr>
+        <tr><th>Hailuo<span class="bg no">불가</span></th><td>이용 목적을 개인·비상업으로 한정 · 유료 플랜만 상업 허용</td></tr>
+        <tr><th>Vidu<span class="bg no">불가</span></th><td>무료는 개인·비상업 라이선스 · 구독자만 상업</td></tr>
+        <tr><th>PixVerse<span class="bg no">불가</span></th><td>약관 "Outputs is limited to non-commercial purposes" · 무료 540p</td></tr>
+        <tr><th>Krea<span class="bg no">불가</span></th><td>요금 페이지 — 무료 플랜에 Commercial license 미포함</td></tr>
+        <tr><th>Suno<span class="bg no">불가</span><span class="small">ElevenLabs 동일</span></th><td>무료는 비상업 → 음악·음성은 아래 대안으로</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="card">
     <h4>그래서 0원으로 짜면 이렇게 됩니다</h4>
-    <table class="t3" style="margin-top:6px">
+    <table class="pipe2" style="margin-top:6px">
       <thead><tr><th>단계</th><th>도구</th><th>비용</th></tr></thead>
       <tbody>
-        <tr><th>키프레임<br>(16~20장)</th><td>Adobe Firefly 이미지 (무료 일일 생성) · 색·구도 고정용 프롬프트 표</td><td class="c ok">0원</td></tr>
-        <tr><th>영상<br>(13~16컷)</th><td>Firefly Video — <b>Image to Video</b>. 540~720p로 뽑고 1080p 업스케일</td><td class="c ok">0원</td></tr>
+        <tr><th>키프레임<span class="small">16~20장</span></th><td>Adobe Firefly 이미지 (무료 일일 생성) · 색·구도 고정용 프롬프트 표</td><td class="c ok">0원</td></tr>
+        <tr><th>영상<span class="small">13~16컷</span></th><td>Firefly Video — <b>Image to Video</b>. 540~720p로 뽑고 1080p 업스케일</td><td class="c ok">0원</td></tr>
         <tr><th>업스케일</th><td>Real-ESRGAN 등 오픈소스(무료) · 후보정으로 신고</td><td class="c ok">0원</td></tr>
         <tr><th>내레이션</th><td><b>1순위 직접 녹음</b>(휴대폰, 새벽 집) / 2순위 Supertonic 3 — 코드 MIT·모델 OpenRAIL-M, 한국어 지원, CPU로 동작</td><td class="c ok">0원</td></tr>
         <tr><th>음악</th><td>YouTube Audio Library(상업 이용 허용) · CC0 소재. <span class="no">Suno 무료 금지</span></td><td class="c ok">0원</td></tr>
