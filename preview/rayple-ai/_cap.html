@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>cap</title>
+<style>html,body{margin:0;padding:0;background:#CFC8B8}iframe{display:block;width:430px;border:0;margin:0}</style>
+</head>
+<body>
+<iframe id="f" src="index.html" scrolling="no"></iframe>
+<script>
+const f = document.getElementById('f');
+f.addEventListener('load', () => {
+  const d = f.contentDocument;
+  const h = Math.max(d.body.scrollHeight, d.documentElement.scrollHeight);
+  f.style.height = h + 'px';
+  window.__sections = {};
+  d.querySelectorAll('section[id]').forEach(s => { window.__sections[s.id] = s.getBoundingClientRect().top + window.scrollY; });
+  window.__ready = true;
+});
+</script>
+</body>
+</html>
