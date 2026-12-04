@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 HAI 헥토 월렛 AI 공모전 · 원문 팩트체크 &amp; 기획 3안</title>
+<meta name="description" content="2026 HAI(하이)! Hecto AI × Wallet Service Challenge — 공식 페이지 직접 확인 + 초대 코드 게이트 확인 + 옥텟 API 매핑 + 0원 제작 기획 3안.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{
+    --ink:#16181d; --sub:#5b616e; --line:#e6e8ee; --bg:#f6f7f9;
+    --brand:#0f4c81; --brand2:#e7eff8; --warn:#a8410f; --warnbg:#fdf1e9;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.62;letter-spacing:-0.2px}
+  .wrap{max-width:480px;margin:0 auto;padding:0 0 56px;background:#fff;min-height:100vh}
+  header{padding:20px 18px 14px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:11.5px;font-weight:700;color:var(--brand);letter-spacing:0.06em;margin:0 0 6px}
+  h1{font-size:19.5px;line-height:1.36;margin:0 0 8px;letter-spacing:-0.6px}
+  .meta{font-size:12px;color:var(--sub);margin:0}
+  .dday{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:#fff;background:var(--brand);
+    padding:3px 9px;border-radius:999px}
+  .dday.red{background:var(--warn)}
+  section{padding:20px 18px;border-bottom:1px solid var(--line)}
+  h2{font-size:15.5px;margin:0 0 10px;letter-spacing:-0.3px;display:flex;align-items:center;gap:7px;line-height:1.4}
+  h2 .n{display:inline-flex;width:21px;height:21px;border-radius:7px;background:var(--brand);color:#fff;
+    font-size:11.5px;align-items:center;justify-content:center;flex:0 0 auto;font-weight:700}
+  h3{font-size:14.5px;margin:16px 0 6px}
+  p{margin:0 0 10px}
+  .small{font-size:12.5px;color:var(--sub)}
+  .table{width:100%;border-collapse:collapse;font-size:12.6px;margin:4px 0 8px;table-layout:fixed}
+  .table th,.table td{border:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left;word-break:keep-all}
+  .table th{background:#f2f4f7;font-weight:700;width:31%;white-space:nowrap}
+  .table td b{color:var(--brand)}
+  .badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;
+    background:var(--brand2);color:var(--brand);border:1px solid #cadcee;white-space:nowrap}
+  .badge.warn{background:var(--warnbg);color:var(--warn);border-color:#f2d6c4}
+  .badge.gray{background:#f2f4f7;color:#4a5160;border-color:#e2e5ec}
+  .pick{border:2px solid var(--brand);border-radius:14px;padding:14px;margin:14px 0;background:#fbfcfe}
+  .pick h3{margin-top:0;font-size:16.5px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 8px;line-height:1.35}
+  .plain{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;background:#fff}
+  .plain h3{margin-top:0;font-size:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 8px;line-height:1.35}
+  .beat{background:var(--bg);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.7;margin:8px 0 10px}
+  .beat div{margin:0 0 5px;display:flex;gap:8px}
+  .beat b{flex:0 0 54px;color:var(--brand);font-variant-numeric:tabular-nums}
+  .flow{font-size:13px;border-left:3px solid var(--brand2);padding-left:12px;margin:8px 0}
+  .flow div{margin:0 0 6px}
+  .flow b{color:var(--brand)}
+  .note{background:var(--warnbg);border:1px solid #f2d6c4;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6b3415;margin:10px 0}
+  .ok{background:var(--brand2);border:1px solid #cadcee;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#123a63;margin:10px 0}
+  .src{font-size:11.3px;color:var(--sub);word-break:break-all;line-height:1.75}
+  .src a{color:#1d5b96;text-decoration:none}
+  footer{padding:18px;font-size:11.5px;color:var(--sub)}
+  .cmp td{font-size:12.2px}
+  ul,ol{margin:0 0 10px;padding-left:19px}
+  li{margin:0 0 5px}
+  .sticky{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--brand);padding:9px 18px;font-size:12px;color:var(--brand);font-weight:800;z-index:5}
+  .chk li{list-style:none;margin:0 0 7px;padding-left:20px;position:relative;font-size:13px}
+  .chk li:before{content:"□";position:absolute;left:0;color:var(--brand);font-weight:700}
+  .msg{font-weight:700;color:var(--brand)}
+  .api{width:100%;border-collapse:collapse;font-size:12.2px;margin:6px 0 10px;table-layout:fixed}
+  .api th,.api td{border:1px solid var(--line);padding:6px 7px;vertical-align:top;text-align:left;word-break:keep-all}
+  .api th{background:#f2f4f7;font-size:11.6px}
+  .api td code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.2px;color:#123a63;word-break:break-all}
+  .ask{border:2px dashed #c9a227;background:#fffdf3;border-radius:12px;padding:13px;margin:12px 0;font-size:13px}
+  .ask h3{margin:0 0 8px;font-size:14.5px;color:#7a5c00}
+  .ask ol{padding-left:18px;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">1차 원문 확인 · 2026.12.04 (금) 18:55</p>
+  <h1>「2026 HAI(하이)!」<br>Hecto AI × Wallet Service Challenge<br><span style="font-size:16px;color:#5b616e">원문 팩트체크 &amp; 기획 3안</span></h1>
+  <p class="meta">주최·주관 <b>헥토</b> · 운영 <b>데이콘(DAKER)</b> · 예선 마감 <b>2026.12.21(월) 10:00</b> · 총상금 <b>2,600만 원</b></p>
+  <span class="dday red">마감까지 16일 · 참가 경로에 '초대 코드' 벽 확인</span>
+</header>
+
+<div class="sticky">3초 팩트체크 — 공식 페이지를 직접 열었습니다. 결론부터: <u>참가 자체가 초대 코드 게이트</u>입니다.</div>
+
+<section>
+  <h2><span class="n">1</span>3초 팩트체크 표</h2>
+  <table class="table">
+    <tr><th>마감</th><td><b>2026.12.21(월) 오전 10:00</b> — <b>참가 신청과 예선 기획서 제출이 같은 시각에 닫힘</b></td></tr>
+    <tr><th>자격</th><td>일반인·학생 등 <b>누구나</b> · <b>개인 또는 3인 이하 팀</b> · 동일인 중복 등록 불가<br><span class="small">(공고 문구 기준. 단, 플랫폼은 <b>초대 코드</b> 요구 — 2번 항목)</span></td></tr>
+    <tr><th>주제</th><td>옥텟(Octet) API와 <b>오하이월렛</b>을 활용한 새 월렛 기반 <b>AI 웹서비스·비즈니스 모델</b> 개발</td></tr>
+    <tr><th>예선 산출물</th><td><b>AI 웹서비스 MVP 기획서</b> — 해결할 문제·대상 사용자·핵심 기능·<b>Octet API 활용 방안</b> 포함</td></tr>
+    <tr><th>API 권한</th><td><b>본선 진출 20팀에만 제공.</b> 예선은 소개 자료·활용 가능 기능 안내 범위 안에서 기획</td></tr>
+    <tr><th>일정</th><td>예선 평가 <b>12.21~12.25</b> → 본선 20팀 <b>12.28(월) 17:00</b> → <b>2027.1.8 집체 교육(오프라인 필수)</b> → 개발 <b>1.11~1.29</b> → 발표평가 10팀 <b>2.12</b> → 발표·시상 <b>2.15~19</b> 중 1일(헥토 사옥)</td></tr>
+    <tr><th>상금</th><td>대상 1팀 <b>1,000만</b> · 최우수 1팀 700만 · 우수 1팀 500만 · 장려 2팀 각 200만 = <b>2,600만 원(제세공과금 포함)</b></td></tr>
+    <tr><th>특전</th><td>입상자 헥토그룹 채용 <b>1차 면접 패스</b> · 본선 20팀 인재풀 등록</td></tr>
+    <tr><th>미확인</th><td><b>평가 배점·AI 사용 조건·저작권/상업 라이선스·제출 형식(분량·PDF 여부)·참가비</b> → 규칙 탭이 초대 코드 뒤에 있어 <b>열람 불가</b></td></tr>
+  </table>
+  <p class="note"><b>결론 한 줄:</b> 상금·일정은 확인됐지만, <b>심사 배점과 저작권 조항은 열지 못했습니다.</b> 포털에 도는 요약본으로 메우지 않았습니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>이 건의 진짜 문 — 초대 코드</h2>
+  <table class="table">
+    <tr><th>공식 페이지</th><td>제목 옆에 <b>‘비공개’</b> 라벨 · 본문 <b>“이 해커톤은 초대받은 사용자만 참여할 수 있습니다. 받으신 초대 코드를 입력하거나, 초대 링크로 접속해 주세요.”</b> · <b>[참가하기] 버튼 비활성</b></td></tr>
+    <tr><th>공개 목록</th><td>DAKER 해커톤 전체 <b>25개</b> 목록에 <b>HAI가 없음</b> → 비공개 대회로 운영 중</td></tr>
+    <tr><th>공고·대학</th><td>포스텍·중앙대 공지, 더팀스·공모전헌터·지콘테스트 모두 <b>“누구나 참가”</b>라고 안내 → 링크를 눌러도 <b>초대 코드 화면</b></td></tr>
+    <tr><th>같은 혼란</th><td>PyTorchKR 게시판 댓글(2026.11.18) <b>“비공개로 초대 코드를 입력하라고 되어있는데 응모자격이 따로 있는건가요? 초대 코드나 링크를 받고 싶습니다.”</b> — 답글 없음</td></tr>
+  </table>
+  <p class="ok"><b>그래서:</b> 코드가 없으면 <b>참가 신청도, 규칙·배점 열람도 불가능</b>합니다. 0원이어도 문이 안 열리면 끝이라, <b>이 건은 '문의'가 첫 단계</b>입니다. 문의처는 공식 푸터의 데이콘 <b>070-4102-0545 / dacon@dacon.io</b>, 포털 표기 운영사무국 <b>1800-0653</b>.</p>
+  <p class="small">추정(확인 아님): 헥토가 협력 대학·기관에 코드를 뿌리는 방식이면 개인 자격으론 못 들어갑니다. 이건 <b>문의로만 확정</b>됩니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>포털 요약이 틀린 것 4가지</h2>
+  <table class="table cmp">
+    <tr><th>더팀스</th><td>접수기간 <s>~2026.12.22</s> → 공식·대학 공지 모두 <b>12.21(월) 10:00</b>. 하루 차이로 통째로 날아감</td></tr>
+    <tr><th>코워커</th><td>“평가항목 <s>아이디어 활용성</s>” + “<s>채택 아이디어 활용 권한은 기관 귀속</s>” → <b>같은 두 문장이 KIC AI 에이전트 공모전 페이지에 그대로</b> 있습니다. 포털 템플릿 문구로 보이며 <b>HAI 원문 조항으로 확인되지 않음</b></td></tr>
+    <tr><th>코워커</th><td>“결과발표 <s>0월 예정</s>” → 실제 <b>12.28(20팀) · 2.12(10팀) · 2.15~19(시상)</b></td></tr>
+    <tr><th>공모전헌터</th><td>팀 1–3인·상금·마감은 <b>일치</b>. 다만 “17일 남음” 표기는 사이트 자체 계산값</td></tr>
+  </table>
+  <p class="small">포털 4곳 중 2곳이 마감·평가항목에서 어긋납니다. 마감은 <b>12.21 10:00</b> 하나만 믿으세요.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>이 대회가 실제로 원하는 것</h2>
+  <p><b>헥토는 B2B 월렛 인프라 회사</b>입니다. 옥텟은 고객사 100여 곳·하루 1,000만 건 요청을 처리하는 블록체인 개발 도구이고, 오하이월렛은 신한은행·시럽월렛에 <b>웹뷰로 박혀 있는</b> 지갑입니다. 즉 이 대회의 숨은 목적은 <b>“옥텟 API를 쓰는 새 고객사가 늘어나는 서비스”</b>를 찾는 것입니다. 아이디어가 예쁜 것보다 <b>헥토 매출로 이어지는 구조</b>가 점수가 됩니다.</p>
+  <table class="table">
+    <tr><th>형식 변화</th><td>이전 HAI 2회는 <b>모델 성능 대회</b>(중고차 차종 분류 / 딥페이크 탐지). 이번은 <b>처음 열리는 '서비스 빌드' 형식</b> → <b>직접 참고할 수상작 선례가 없음</b>. DAKER 서비스개발 해커톤 패턴으로 접근해야 합니다</td></tr>
+    <tr><th>심사 구조</th><td>DAKER는 <b>LLM 항목별 자동 채점 + 참가자 1:1 ELO 비교 + 전문가 심사</b>를 결합(2026.8 머니투데이). 기획서는 <b>기계와 사람 모두에게</b> 읽혀야 합니다</td></tr>
+    <tr><th>배점 감각</th><td>같은 플랫폼 월간 해커톤 배점표 예: 문제 정의 20 · 근거 신뢰성 15 · <b>논리적 연결성 25</b> · 독창성 20 · 실현 가능성 10 · 안전성 10. HAI 배점은 <b>미공개</b>지만 소제목을 이 언어로 맞추면 손해가 없습니다</td></tr>
+    <tr><th>제외 조건</th><td>암호화(비밀번호) PDF · 20MB 초과 · 100쪽 초과 · 개인정보 포함 · <b>AI 심사 유도 지시문·숨은 문구</b> → 심사 제외. 기획서에 프롬프트 인젝션 흉내 넣으면 <b>0점</b></td></tr>
+    <tr><th>수상작 심사평</th><td>“<b>접근 전략·기술 선택·실험 설계·논리 전개</b> 등 전반적 완성도” · “<b>기술 구현력과 처리 속도 간 균형</b>” — 화려함이 아니라 <b>왜 그 선택인지</b>를 봅니다</td></tr>
+  </table>
+  <p class="ok"><b>전략:</b> ①좁은 사용자 하나 ②이미 존재하는 불편 ③옥텟 API 함수 이름까지 적은 <b>매핑 표</b> ④헥토 매출 한 줄 ⑤규제·보안 대응 표. 이 다섯이 한 문서에 있으면 20팀 안은 무난합니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>역대 수상작 — 뽑히는 공통점</h2>
+  <table class="table cmp">
+    <tr><th>HAI 2025<br>상반기</th><td>주제 <b>중고차 이미지 차종 분류</b> · 1,400여 명 · 대상 <b>고려대 김민섭</b>(1,000만 원) · 상금 2,600만 원 · 입상자 서류·1차 면접 면제</td></tr>
+    <tr><th>HAI 2025<br>하반기</th><td>주제 <b>딥페이크 탐지</b> · 사전 2025.12.15~2026.2.2 · 결선 3.11 · 대상 <b>국민대·광운대 연합</b>(1,000만) · 2위 이화여대·서강대 · 3위 한양대 단독 · 상위 30팀 인재풀</td></tr>
+    <tr><th>DAKER<br>서비스개발</th><td>2025 새싹 해커톤(예선 921명) <b>대상</b> = AI 분리배출 안내(실용성·구현 완성도) · <b>우수상</b> = ‘이코에코’ — 촬영 한 번으로 분리배출 안내 + 캐릭터 게이미피케이션</td></tr>
+  </table>
+  <p class="ok"><b>4가지 공통점:</b> ①사용자가 <b>한 문장으로 특정</b>됨 ②불편이 <b>이미 매일 발생</b> ③심사장에서 <b>실제로 눌러지는 데모</b> ④개선을 <b>숫자</b>로 말함. 반대로 “모두를 위한 AI 플랫폼”류는 상위에 없습니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>기획 3안</h2>
+  <p class="small">셋 다 <b>가상자산을 '투자'가 아니라 '대금·지급 도구'로</b> 다룹니다. 수익률·투자 권유가 없어 규제 리스크가 낮고, 헥토의 B2B 성격과 맞습니다. 예선은 <b>기획서만</b> 내므로 셋 다 0원입니다.</p>
+
+  <div class="pick">
+    <h3>1안 「정산 데스크」 <span class="badge">추천 1순위</span></h3>
+    <p class="small">해외 대금을 코인으로 받는 프리랜서·소규모 팀 · B2B2C</p>
+    <p><b>한 줄:</b> <span class="msg">“인보이스 한 장이면, 받은 코인이 팀원 지갑까지 도착합니다.”</span></p>
+    <p><b>문제:</b> 해외 클라이언트에게 USDT·USDC로 대금을 받는 3~10인 팀은 ①누가 얼마 보냈는지 ②누구에게 얼마를 나눌지 ③입금이 실제로 들어왔는지를 <b>지갑 앱·엑셀·카톡 세 개</b>를 오가며 손으로 맞춥니다. 입금 매칭 실패, 중복 지급, 환율 착오가 매달 반복됩니다.</p>
+    <div class="beat">
+      <div><b>1단계</b>인보이스·계약서를 붙여넣으면 <b>지급 목록</b>이 자동으로 만들어짐(대상·금액·통화·마감일)</div>
+      <div><b>2단계</b>실제 입금과 <b>자동 매칭</b>(금액·시각·메모). 애매한 건만 사람에게 질문</div>
+      <div><b>3단계</b>대표가 <b>한 번 승인</b>하면 팀원 지갑으로 분배 지급, 완료는 웹훅으로 도착</div>
+      <div><b>4단계</b>월말 <b>정산 리포트</b>(원화 환산 병기)를 PDF로</div>
+    </div>
+    <table class="api">
+      <tr><th style="width:38%">기능</th><th>옥텟 API (문서에 있는 함수)</th></tr>
+      <tr><td>입금 내역·매칭</td><td><code>get-transactions</code> <code>get-transactions-count</code></td></tr>
+      <tr><td>잔고·환산</td><td><code>get-balance</code> <code>get-coin-price</code></td></tr>
+      <tr><td>팀원 수취 주소</td><td><code>create-child-addresses</code> <code>is-valid-address</code></td></tr>
+      <tr><td>분배 지급·상태</td><td><code>withdrawal</code> <code>get-withdrawals</code></td></tr>
+      <tr><td>도착 알림</td><td><code>create-webhook</code></td></tr>
+      <tr><td>수취인 지갑 연결</td><td>오하이월렛 <b>웹뷰</b></td></tr>
+    </table>
+    <div class="flow">
+      <div><b>AI가 하는 일</b> 문서→구조화(지급 목록), 애매한 매칭의 판단 근거 제시, 중복 인보이스·주소 변경 같은 <b>이상 신호 경고</b></div>
+      <div><b>AI가 하지 않는 일</b> 승인 없는 송금, 세금 계산(과세는 2029년 시행 예정이라 <b>기록만</b> 남기고 계산은 제외)</div>
+      <div><b>헥토 수익</b> 옥텟 API 호출 과금 + 정산 건당 수수료(예: 건당 300원) + 오하이월렛 노출. 고객사는 송금 수수료·수작업 시간 절감</div>
+      <div><b>KPI</b> 정산 리드타임 3일 → 30분 · 미매칭 건수 0 · 월 정산 건수</div>
+    </div>
+    <p class="note"><b>리스크:</b> ①자금 '보관'이 아니라 <b>고객 지갑에서 직접 출금</b>이라 특금법상 별도 인가 불필요(헥토월렛원 FIU 신고 범위 안) ②세무 계산 제외 ③주소 오류는 승인 전 <code>is-valid-address</code>로 차단.</p>
+  </div>
+
+  <div class="plain">
+    <h3>2안 「출금 3중 점검」 <span class="badge">헥토 정합 최고</span></h3>
+    <p class="small">오하이월렛 개인 사용자 · B2C(웹뷰 삽입)</p>
+    <p><b>한 줄:</b> <span class="msg">“보내기 전 30초, 세 번 확인하고 한 번 보냅니다.”</span></p>
+    <p><b>문제:</b> 초보가 출금할 때 <b>체인 선택 오류·주소 오타·수수료 폭탄·처음 보는 주소</b>로 자산을 잃습니다. 헥토가 내세우는 <b>‘출금 전 8가지 안전장치’</b>는 고객사 콘솔에 있고, 개인 화면에는 없습니다.</p>
+    <div class="beat">
+      <div><b>입력</b>“이 주소로 12 USDT 보내줘” — 자연어 한 줄</div>
+      <div><b>점검</b>①주소·체인 일치 ②수수료와 도착 예상액 ③이 주소에 처음 보내는지</div>
+      <div><b>결과</b>위험하면 <b>한 문장</b>으로 이유를 말하고 확인 카드에서 멈춤</div>
+    </div>
+    <table class="api">
+      <tr><th style="width:38%">기능</th><th>옥텟 API</th></tr>
+      <tr><td>주소·체인 검증</td><td><code>is-valid-address</code></td></tr>
+      <tr><td>수수료·환산</td><td><code>get-wallet-coin-fee</code> <code>get-coin-price</code></td></tr>
+      <tr><td>거래 이력</td><td><code>get-transactions</code></td></tr>
+      <tr><td>실행·정지</td><td><code>withdrawal</code> <code>cancel-withdrawal</code> <code>suspend-withdrawal</code></td></tr>
+    </table>
+    <div class="flow">
+      <div><b>강점</b> 헥토의 정체성(보안·신뢰)과 정확히 붙고, B2B 고객사 CS 문의를 줄이는 효과를 숫자로 약속할 수 있음</div>
+      <div><b>약점</b> ‘서비스’보다 <b>기능 하나</b>로 읽힐 위험. “보안을 보장한다”로 읽히면 안 되고, <b>확인을 돕는 도구</b>라고 문장을 고정해야 함</div>
+    </div>
+  </div>
+
+  <div class="plain">
+    <h3>3안 「월렛 운영 콘솔」 <span class="badge gray">실현성 최고 · 화제성 낮음</span></h3>
+    <p class="small">헥토·고객사 운영 담당자 · B2B</p>
+    <p><b>한 줄:</b> <span class="msg">“‘어제 입금이 안 들어왔어요’ CS를 30초로.”</span></p>
+    <p><b>문제:</b> 옥텟 고객사 100여 곳·하루 1,000만 건 요청 규모에서, 운영 담당자가 “이 주소 출금 왜 안 됐나”를 확인하려면 콘솔을 여러 탭 뒤져야 합니다. <b>같은 문의가 반복</b>됩니다.</p>
+    <table class="api">
+      <tr><th style="width:38%">기능</th><th>옥텟 API</th></tr>
+      <tr><td>자연어 조회</td><td><code>get-transactions</code> <code>get-withdrawals</code> <code>get-withdrawal</code></td></tr>
+      <tr><td>상태·재시도</td><td><code>get-wallet-withdrawal-status</code> <code>retry-transaction</code></td></tr>
+      <tr><td>웹훅 장애</td><td><code>get-webhooks</code> <code>retry-webhook-target</code></td></tr>
+    </table>
+    <div class="flow">
+      <div><b>강점</b> 3안 중 <b>가장 빨리 만들 수 있고</b> 심사위원(헥토)이 즉시 가치를 체감</div>
+      <div><b>약점</b> 외부 사용자에게 보이는 ‘새 서비스’가 아니라 <b>내부 도구</b> → “새로운 웹서비스” 요건에서 감점 위험</div>
+    </div>
+  </div>
+
+  <p class="ok"><b>결론:</b> <b>1안으로 갑니다.</b> 외부 사용자가 있고, 헥토 매출선이 한 줄로 그려지고, 데모가 ‘눌러서 작동’합니다. 2안은 <b>1안의 한 화면</b>으로 흡수(분배 지급 전 주소·수수료 점검)하면 두 안의 장점이 합쳐집니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">7</span>0원 제작·실행, 어디까지 되나</h2>
+  <table class="table">
+    <tr><th>참가비</th><td>공고 요약은 <b>무료</b>. 다만 원문 확인은 <b>못 했습니다</b>(초대 코드 뒤)</td></tr>
+    <tr><th>예선 기획서</th><td>구글 문서·한글 → PDF. <b>0원</b>. 표·다이어그램은 무료 도구로 충분</td></tr>
+    <tr><th>본선 MVP</th><td>HTML/CSS/JS + <b>GitHub Pages·Vercel 무료</b> 배포. <b>0원</b></td></tr>
+    <tr><th>AI</th><td>무료 티어(제미나이·그록·GPT 무료 한도)로 충분. 문서 파싱·요약 중심이라 대량 호출 없음</td></tr>
+    <tr><th>옥텟 API</th><td><b>본선 진출팀에 제공</b> — 별도 결제 없음</td></tr>
+    <tr><th>오하이월렛</th><td>웹뷰 연동. 별도 개발 없이 붙이는 구조(공식 소개 기준)</td></tr>
+    <tr><th>실제 현금</th><td><b>2027.1.8 집체 교육 참석 교통비</b> 뿐(인천 주안 → 서울 강남 테헤란로 223). <b>팀 대표 최소 1인 필수</b></td></tr>
+  </table>
+  <p class="ok"><b>답: 0원 제작·제출 가능합니다.</b> 막는 건 돈이 아니라 <b>초대 코드</b>입니다.</p>
+  <p class="note"><b>미리 알아야 할 조건:</b> 본선 20팀은 <b>1월 8일 오프라인 집체 교육 필수</b>(불참 시 진출이 무의미해짐), 발표·시상은 <b>2월 중 헥토 사옥</b>. 1월 11일~29일 3주 개발이 실제 승부처입니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">8</span>16일 실행 순서</h2>
+  <table class="table">
+    <tr><th>12.05(토)</th><td><b>데이콘에 초대 코드 문의</b>(전화 또는 메일) → 답 오면 즉시 신청. 안 되면 대안 대회로 전환</td></tr>
+    <tr><th>12.06~08</th><td>1안 확정 → 문제·대상 사용자 1장 정리 → <b>옥텟 API 매핑표</b> 완성(문서로 함수명 검증)</td></tr>
+    <tr><th>12.09~13</th><td>기획서 초안(10개 소제목) → 화면 3장 스케치 → KPI·수익 구조 숫자 채우기</td></tr>
+    <tr><th>12.14~17</th><td>데모 목업(HTML 1장, 더미 데이터) 제작 → 기획서에 캡처 삽입</td></tr>
+    <tr><th>12.18~19</th><td>교차 검수(와피·부하 AI): 근거·논리·오탈자·금지 문구 → PDF 변환·용량 확인</td></tr>
+    <tr><th>12.20</th><td>제출 리허설. <b>12.21 10:00 마감이므로 20일에 끝냄</b></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">9</span>제출 체크리스트</h2>
+  <ul class="chk">
+    <li><b>초대 코드 확보</b> → 대회 참가 신청 완료(개인 1인, 중복 등록 금지)</li>
+    <li>기획서에 <b>해결할 문제·대상 사용자·핵심 기능·옥텟 API 활용 방안</b> 4개 항목이 소제목으로 보이게</li>
+    <li>API는 <b>함수 이름</b>으로 적기(<code>get-transactions</code> 등) — “API를 활용한다”만 쓰면 근거 0점</li>
+    <li>검증 못 한 시장 수치는 <b>쓰지 않기</b> (근거 신뢰성 항목에서 역효과)</li>
+    <li>규제·보안 대응 표 1개: FIU 신고 사업자 범위, 트래블룰, 출금 한도·허용 주소</li>
+    <li>PDF <b>암호화 금지 · 20MB 이하 · 100쪽 이하</b></li>
+    <li>개인정보(주민번호·계좌) 넣지 않기</li>
+    <li><b>숨은 문구·AI 심사 유도 문장 넣지 않기</b> — 발견되면 심사 제외</li>
+    <li>마감 <b>12.21(월) 10:00</b> — 신청과 제출이 동시에 닫힘</li>
+  </ul>
+  <p class="note"><b>하면 안 되는 것:</b> ①초대 코드 없이 ‘일단 가입’ 시도 ②최종 제출·결제를 대표 승인 없이 진행 ③포털 요약을 원문으로 착각해 배점·저작권 조항 인용.</p>
+</section>
+
+<section>
+  <h2><span class="n">10</span>오빠가 정할 것 (2개)</h2>
+  <div class="ask">
+    <h3>1. 초대 코드 문의 — 승인 필요</h3>
+    <p class="small" style="margin-bottom:8px">전화·메일은 오빠 이름으로 나가는 일이라 승인 없이는 안 합니다. 문안은 준비돼 있습니다.</p>
+    <ol>
+      <li><b>전화</b> 데이콘 070-4102-0545 (또는 운영사무국 1800-0653)</li>
+      <li><b>메일</b> dacon@dacon.io — “2026 HAI 일반 개인 참가 가능 여부와 초대 코드 발급 방법” 문의</li>
+    </ol>
+  </div>
+  <div class="ask">
+    <h3>2. 기획서 방향</h3>
+    <ol>
+      <li><b>1안 정산 데스크</b>(추천)</li>
+      <li>2안 출금 3중 점검</li>
+      <li>3안 월렛 운영 콘솔</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">11</span>출처</h2>
+  <p class="src">
+    ① 공식 대회 페이지 daker.ai/public/hackathons/2026-hai-hecto-ai-challenge (2026-12-04 18:55 직접 확인: 제목·주최 헥토·‘비공개’·초대 코드 안내·참가하기 비활성)<br>
+    ② DAKER 공개 해커톤 목록 daker.ai/public/hackathons — 전체 25개, HAI 없음<br>
+    ③ DAKER 커뮤니티(운영 계정 u/도비콘, 공식 페이지 인용): /community/hecto-hai-preliminary-proposal-submission-nov-9 · /hecto-hai-team-3-member-limit · /hecto-hai-prelim-octet-api-no-access<br>
+    ④ 공고 요약: theteams.kr/activities/page/359518/lc · app.gonghunt.com/contests/…d0ca2ba6d7cc · devevent.app/event/detail/3517 · gcontest.co.kr/front/m/comp/view/38003 · co-worker.co.kr/Contest/contest_view?idx=16062<br>
+    ⑤ 대학 공지: cse.postech.ac.kr articleNo=50230 · stat.cau.ac.kr seq=265 (2026-10-26·27)<br>
+    ⑥ 헥토 회차 보도: mt.co.kr/tech/2025/07/09/2025070909390012327 · etnews.com/20260312000233 · zdnet.co.kr/view/?no=20260312103218<br>
+    ⑦ DAKER 심사 구조: mt.co.kr/industry/2026/08/04/2026080412140740440 · daker.ai/community/ai-qualitative-evaluation-100-points-final-submiss<br>
+    ⑧ 옥텟: docs.octet.im (API 목록) · octet.im/ko/int · rails.octet.im/ko/compliance · hectowalletone.co.kr/ko/ohi<br>
+    ⑨ 포털 문구 대조: co-worker idx=16062 vs idx=15829(KIC) — 동일 문장 확인<br>
+    ⑩ 과세: nts.go.kr 가상자산소득 과세제도 · 이택스뉴스 2026-12-03(2026-12-02 본회의, 2029년 시행)
+  </p>
+  <p class="small">①~③이 이 페이지의 기준입니다. ④~⑤는 일정·자격 교차 확인용, ⑥~⑦은 수상작·심사 성향 분석, ⑧은 기획의 근거, ⑨~⑩은 오류·리스크 표시용입니다. <b>평가 배점·저작권 조항·참가비는 원문을 열지 못해 ‘미확인’으로 남겼습니다.</b></p>
+</section>
+
+<footer>
+  2026-12-04 18:55 작성 · 공식 페이지 직접 확인 후 정리 · 참가 신청·최종 제출·결제는 대표 승인 후
+</footer>
+
+</div>
+</body>
+</html>
