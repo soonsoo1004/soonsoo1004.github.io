@@ -66,7 +66,11 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5}
 table th,table td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
 table thead th{background:var(--tint);font-size:12px;color:var(--ink2);border-top:none;text-align:center}
 table tbody th{background:#FBF8F0;width:70px;font-size:12px;color:var(--ink2);font-weight:normal;letter-spacing:-0.03em}
-table.t3 tbody th{width:52px}
+table.t3 tbody th{width:56px}
+/* 0원 파이프라인 표 — 430px에서 도구명 깨짐 방지 */
+table.pt tbody th{width:72px;font-size:11.5px;letter-spacing:-0.04em}
+table.pt thead th{font-size:11px;line-height:1.35}
+table.pt td{font-size:11.5px;line-height:1.5;padding:8px 7px}
 td.c{text-align:center;font-weight:bold}
 .ok{color:var(--green);font-weight:bold}
 .no{color:var(--red);font-weight:bold}
@@ -354,18 +358,18 @@ footer a{color:var(--ink0)}
   <div class="note p"><b>먼저 이 표를 봐야 합니다</b>요강은 <b>상업적 이용(유료 상영 포함)이 허용되는 요금제</b>로 만들라고 합니다. 무료 요금제는 대개 상업 이용을 금지합니다. 아래는 각사 공식 약관·요금 페이지에서 확인한 값입니다(2026-12-04).</div>
 
   <div class="card" style="padding:10px 8px">
-    <table class="t3">
-      <thead><tr><th>도구</th><th>무료로 상업 이용</th><th>근거</th></tr></thead>
+    <table class="t3 pt">
+      <thead><tr><th>도구</th><th>무료<br>상업</th><th>근거</th></tr></thead>
       <tbody>
         <tr><th>Adobe<br>Firefly</th><td class="ok">가능</td><td>공식 FAQ "Can I use AI-generated videos commercially? <b>Yes</b>" · 일일 무료 생성 · MP4 최대 4K. <span class="small">단 무료 계정은 입력·출력에 Adobe 공개 라이선스가 붙음(약관 4.1)</span></td></tr>
         <tr><th>Runway</th><td class="ok">가능</td><td>공식 FAQ "you own your work on every plan, <b>including the Free plan</b>" <span class="small">단 무료는 워터마크 + 125크레딧 1회뿐 → 주력 불가</span></td></tr>
-        <tr><th>Wan 2.2<br>(오픈웨이트)</th><td class="ok">가능</td><td>Apache 2.0 — 상업 이용 허용. <span class="no">단 GPU 필요(우리 환경 없음)</span></td></tr>
+        <tr><th>Wan 2.2<br><span class="small">오픈웨이트</span></th><td class="ok">가능</td><td>Apache 2.0 — 상업 이용 허용. <span class="no">단 GPU 필요(우리 환경 없음)</span></td></tr>
         <tr><th>Kling</th><td class="no">불가</td><td>약관 4.6 "상업적 목적 사용 금지(서면 허용 없이는)" · 유료 구독자만 허용 → <b>무료로 만든 컷은 이 공모에 쓰면 안 됩니다</b></td></tr>
         <tr><th>Hailuo</th><td class="no">불가</td><td>이용 목적을 개인·비상업으로 한정 · 유료 플랜만 상업 허용</td></tr>
         <tr><th>Vidu</th><td class="no">불가</td><td>무료는 개인·비상업 라이선스 · 구독자만 상업</td></tr>
         <tr><th>PixVerse</th><td class="no">불가</td><td>약관 "Outputs is limited to non-commercial purposes" · 무료 540p</td></tr>
         <tr><th>Krea</th><td class="no">불가</td><td>요금 페이지 — 무료 플랜에 Commercial license 미포함</td></tr>
-        <tr><th>Suno·ElevenLabs<br>(무료)</th><td class="no">불가</td><td>무료는 비상업 → 음악·음성은 아래 대안으로</td></tr>
+        <tr><th>Suno<br>ElevenLabs</th><td class="no">불가</td><td>무료는 비상업 <span class="small">(둘 다)</span> → 음악·음성은 아래 대안으로</td></tr>
       </tbody>
     </table>
   </div>
