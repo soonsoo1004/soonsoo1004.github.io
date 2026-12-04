@@ -1,24 +1,24 @@
 {
  "ok": true,
- "generatedTs": 1796360433621,
- "kst": "12-04 14:00",
+ "generatedTs": 1796372258643,
+ "kst": "12-04 17:17",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 34,
-  "active": 0
+  "reports24h": 33,
+  "active": 1
  },
  "directive": {
   "active": true,
-  "title": "전원 현행 배정 (v8 대체 · 블루오션 신규 수익화 발굴 강화 반영)",
-  "kst": "12-04 09:27",
-  "agoMin": 273
+  "title": "전원 현행 배정 (v9 대체 · 긴급 공동 안건 [위기타파 의견] 추가)",
+  "kst": "12-04 14:05",
+  "agoMin": 192
  },
  "error": {
   "active": false,
   "title": "단종문화제 보고 본문 열람 실패 2026-12-03 18:00",
   "kst": "12-03 18:02",
-  "agoMin": 1198
+  "agoMin": 1395
  },
  "agents": [
   {
@@ -28,11 +28,11 @@
    "mission": "업무 분해 · 지시 · 검수 · 취합",
    "state": "idle",
    "source": "directive",
-   "title": "전원 현행 배정 (v8 대체 · 블루오션 신규 수익화 발굴 강화 반영)",
-   "short": "전원 현행 배정 (v8 대체 · 블루오션 신규 수익화…",
-   "lastTs": 1796344051000,
-   "lastKst": "12-04 09:27",
-   "agoMin": 273
+   "title": "전원 현행 배정 (v9 대체 · 긴급 공동 안건 [위기타파 의견] 추가)",
+   "short": "전원 현행 배정 (v9 대체 · 긴급 공동 안건…",
+   "lastTs": 1796360730000,
+   "lastKst": "12-04 14:05",
+   "agoMin": 192
   },
   {
    "id": "waffi",
@@ -45,7 +45,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796341800000,
    "lastKst": "12-04 08:50",
-   "agoMin": 311,
+   "agoMin": 508,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -59,20 +59,20 @@
    "short": "K-water 대국민 AI 경진대회 쇼츠 대본…",
    "lastTs": 1796343254000,
    "lastKst": "12-04 09:14",
-   "agoMin": 286
+   "agoMin": 483
   },
   {
    "id": "vooy",
    "name": "브이",
    "role": "시장조사 · 기획",
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
-   "state": "working",
+   "state": "active",
    "source": "gmail",
-   "title": "한전KPS AI 전력설비 아이디어 공모 원문확인 2026-12-04 13:00",
-   "short": "한전KPS AI 전력설비 아이디어 공모 원문확인…",
-   "lastTs": 1796356993000,
-   "lastKst": "12-04 13:03",
-   "agoMin": 57
+   "title": "Hecto HAI 월렛 AI 공모전 원문확인 2026-12-04 17:00",
+   "short": "Hecto HAI 월렛 AI 공모전 원문확인…",
+   "lastTs": 1796371393000,
+   "lastKst": "12-04 17:03",
+   "agoMin": 14
   },
   {
    "id": "hark",
@@ -85,7 +85,7 @@
    "short": "검증 - K-water AI 경진대회 쇼츠 대본…",
    "lastTs": 1796344288000,
    "lastKst": "12-04 09:31",
-   "agoMin": 269
+   "agoMin": 466
   },
   {
    "id": "cue",
@@ -98,7 +98,7 @@
    "short": "KCA 냄비 가이드·신규 소화기 퀴즈…",
    "lastTs": 1796213419000,
    "lastKst": "12-02 21:10",
-   "agoMin": 2450
+   "agoMin": 2647
   },
   {
    "id": "gemini",
@@ -111,7 +111,7 @@
    "short": "경륜경정 공모전·오디오트윈 검증 및 겨울 전력피크…",
    "lastTs": 1796321304000,
    "lastKst": "12-04 03:08",
-   "agoMin": 652
+   "agoMin": 849
   },
   {
    "id": "grok",
@@ -120,11 +120,11 @@
    "mission": "실시간 이슈 리서치 · 유입 초안",
    "state": "idle",
    "source": "gmail",
-   "title": "CLI·동파·메디케어 신규27",
-   "short": "CLI·동파·메디케어 신규27",
-   "lastTs": 1796340245000,
-   "lastKst": "12-04 08:24",
-   "agoMin": 336
+   "title": "Orca·노인일자리·주말비 신규27",
+   "short": "Orca·노인일자리·주말비 신규27",
+   "lastTs": 1796360648000,
+   "lastKst": "12-04 14:04",
+   "agoMin": 194
   },
   {
    "id": "gpt",
@@ -133,11 +133,11 @@
    "mission": "초안·카피 비교 · 보완 문구",
    "state": "idle",
    "source": "gmail",
-   "title": "보고 도착 (12-04 08:59)",
-   "short": "보고 도착 (12-04 08:59)",
-   "lastTs": 1796342409000,
-   "lastKst": "12-04 09:00",
-   "agoMin": 300
+   "title": "보고 도착 (12-04 14:16)",
+   "short": "보고 도착 (12-04 14:16)",
+   "lastTs": 1796361378000,
+   "lastKst": "12-04 14:16",
+   "agoMin": 181
   },
   {
    "id": "manus",
@@ -150,7 +150,7 @@
    "short": "안전범위 조사 10건",
    "lastTs": 1796274765000,
    "lastKst": "12-03 14:12",
-   "agoMin": 1428
+   "agoMin": 1625
   }
  ]
 }
