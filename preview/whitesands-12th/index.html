@@ -63,6 +63,8 @@ table th,table td{padding:9px 8px;border-top:1px solid var(--line);vertical-alig
 table thead th{background:var(--tint);font-size:12px;color:var(--ink2);border-top:none;text-align:center}
 table tbody th{background:#FAF7F0;width:74px;font-size:12px;color:var(--ink2);font-weight:normal}
 td.c{text-align:center}
+table.t2 td:first-child,table.t2 th:first-child{width:48px;text-align:left}
+table.t2 td:nth-child(2),table.t2 th:nth-child(2){width:38%}
 .ok{color:var(--green);font-weight:bold}
 .no{color:var(--warn);font-weight:bold}
 .dim{color:var(--muted)}
@@ -70,7 +72,7 @@ td.c{text-align:center}
 
 .kv{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
 .kv:first-child{border-top:none;padding-top:0}
-.kv .k{flex:0 0 76px;color:var(--muted);font-size:13px}
+.kv .k{flex:0 0 86px;color:var(--muted);font-size:13px;white-space:nowrap}
 .kv .v{flex:1}
 .money{color:var(--sky);font-weight:bold}
 
@@ -186,7 +188,7 @@ footer a{color:var(--sky)}
     <div class="kv"><div class="k">제작</div><div class="v">AI 이미지 8~10장 + 무료 실사 4컷 · 약 3~4시간</div></div>
 
     <h3>15초 단위 구성</h3>
-    <table>
+    <table class="t2">
       <thead><tr><th>초</th><th>화면</th><th>자막·소리</th></tr></thead>
       <tbody>
         <tr><td class="tm">0–3</td><td>빗방울 맺힌 유리창</td><td>“12년 동안, 비를 몇 번 맞았을까”</td></tr>
@@ -242,7 +244,7 @@ footer a{color:var(--sky)}
     <div class="kv"><div class="k">제작</div><div class="v">AI 이미지 5컷 + 무료 실사 4컷 · 약 2~3시간 (세 안 중 최단)</div></div>
 
     <h3>구성</h3>
-    <table>
+    <table class="t2">
       <thead><tr><th>초</th><th>화면</th><th>자막·소리</th></tr></thead>
       <tbody>
         <tr><td class="tm">0–2</td><td>챙을 내리치는 손</td><td>“오늘 하루, 어디까지 가볼까”</td></tr>
@@ -287,7 +289,7 @@ footer a{color:var(--sky)}
     <div class="kv"><div class="k">제작</div><div class="v">AI 매크로 6컷 + 무료 실사 2컷 · 약 3시간</div></div>
 
     <h3>구성</h3>
-    <table>
+    <table class="t2">
       <thead><tr><th>초</th><th>화면</th><th>자막·소리</th></tr></thead>
       <tbody>
         <tr><td class="tm">0–3</td><td>마모된 챙 매크로</td><td>“이 모자, 열두 살입니다”</td></tr>
