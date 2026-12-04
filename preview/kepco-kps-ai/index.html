@@ -76,11 +76,12 @@ td.c{text-align:center;font-weight:bold}
 .note.w{background:var(--warn-bg)}
 .note.n{background:var(--navy-soft)}
 .note.p{background:var(--plum-bg)}
-.note b{display:block;margin-bottom:4px;font-size:13.5px}
-.note.g b{color:var(--green)}
-.note.w b{color:var(--warn)}
-.note.n b{color:var(--navy)}
-.note.p b{color:var(--plum)}
+.note b{font-weight:bold}
+.note > b:first-child{display:block;margin-bottom:4px;font-size:13.5px}
+.note.g > b:first-child{color:var(--green)}
+.note.w > b:first-child{color:var(--warn)}
+.note.n > b:first-child{color:var(--navy)}
+.note.p > b:first-child{color:var(--plum)}
 
 ul.tick{list-style:none;margin:6px 0 0;padding:0;font-size:14.5px}
 ul.tick li{position:relative;padding-left:22px;margin-top:8px}
