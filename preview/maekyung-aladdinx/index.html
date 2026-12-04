@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매경 AladdinX — 원문 확인 + 기획 3안</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="매경 AladdinX AI 창업경진대회 1차 원문 확인과 기획 3안">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FBF8F2; --card:#fff; --tint:#F3EEE3; --line:#E7DFCF;
+  --ink:#2E2A24; --ink2:#6B6255; --muted:#93897A;
+  --navy:#1F3A5F; --navy-soft:#E9EEF6;
+  --green:#1C7A4C; --green-bg:#E9F6EE;
+  --warn:#A85B12; --warn-bg:#FDF1E2;
+  --plum:#6B2E5B; --plum-bg:#F7EAF3;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Gulim,"굴림",GulimChe,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:-0.01em;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 64px}
+
+header.top{padding:26px 0 10px}
+.eyebrow{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+h1{font-size:25px;line-height:1.35;margin:8px 0 8px;letter-spacing:-0.03em}
+.lead{font-size:15px;color:var(--ink2);margin:0}
+.lead b{color:var(--ink)}
+.badge-row{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.badge{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--navy-soft);color:var(--navy);font-weight:bold}
+.badge.g{background:var(--green-bg);color:var(--green)}
+.badge.w{background:var(--warn-bg);color:var(--warn)}
+
+nav.chips{position:sticky;top:0;z-index:20;display:flex;gap:7px;overflow-x:auto;padding:10px 16px;
+  margin:18px -16px 0;background:rgba(251,248,242,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;font-size:13px;text-decoration:none;color:var(--ink2);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:bold;white-space:nowrap}
+nav.chips a:active{background:var(--tint)}
+
+section{margin-top:26px}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-0.02em;line-height:1.45}
+h2 .num{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;
+  font-size:13px;background:var(--navy);color:#fff;border-radius:7px;margin-right:7px;vertical-align:2px}
+h2 .sub{display:block;font-size:13px;color:var(--muted);font-weight:normal;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px}
+.card.plain{background:transparent;border:none;padding:0}
+
+.fact{background:#fff;border:2px solid var(--navy);border-radius:var(--radius);overflow:hidden;margin-top:12px}
+.fact-h{background:var(--navy);color:#fff;padding:10px 13px;font-weight:bold;font-size:14.5px;display:flex;
+  justify-content:space-between;align-items:center;gap:8px}
+.fact-h span{font-size:11.5px;font-weight:normal;opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5}
+table th,table td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+table thead th{background:var(--tint);font-size:12px;color:var(--ink2);border-top:none;text-align:center}
+table tbody th{background:#FAF7F0;width:66px;font-size:12px;color:var(--ink2);font-weight:normal}
+table.t3 tbody th{width:52px}
+td.c{text-align:center;font-weight:bold}
+.ok{color:var(--green);font-weight:bold}
+.no{color:var(--warn);font-weight:bold}
+.money{color:var(--navy);font-weight:bold}
+.small{font-size:11.5px;color:var(--muted);font-weight:normal}
+
+.kv{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+.kv:first-child{border-top:none;padding-top:0}
+.kv .k{flex:0 0 62px;color:var(--muted);font-size:13px}
+.kv .v{flex:1}
+.kv .v b{font-weight:bold}
+
+.note{border-radius:12px;padding:13px 14px;font-size:14px;line-height:1.65;margin-top:12px}
+.note.g{background:var(--green-bg)}
+.note.w{background:var(--warn-bg)}
+.note.n{background:var(--navy-soft)}
+.note.p{background:var(--plum-bg)}
+.note b{display:block;margin-bottom:4px;font-size:13.5px}
+.note.g b{color:var(--green)}
+.note.w b{color:var(--warn)}
+.note.n b{color:var(--navy)}
+.note.p b{color:var(--plum)}
+
+ol.steps{counter-reset:s;list-style:none;margin:6px 0 0;padding:0}
+ol.steps li{position:relative;padding-left:30px;margin-top:12px;font-size:14.5px}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:21px;height:21px;
+  border-radius:50%;background:var(--navy-soft);color:var(--navy);font-size:12px;font-weight:bold;text-align:center;line-height:21px}
+ul.tick{list-style:none;margin:6px 0 0;padding:0;font-size:14.5px}
+ul.tick li{position:relative;padding-left:22px;margin-top:8px}
+ul.tick li::before{content:"·";position:absolute;left:8px;top:0;color:var(--muted);font-weight:bold}
+ul.box{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+ul.box li{position:relative;padding-left:26px;margin-top:10px}
+ul.box li::before{content:"□";position:absolute;left:2px;top:-1px;color:var(--navy);font-size:15px}
+
+/* 기획안 */
+.idea{border:2px solid var(--plum);border-radius:var(--radius);overflow:hidden;margin-top:16px;background:#fff}
+.idea-h{background:var(--plum);color:#fff;padding:11px 14px}
+.idea-h .rk{font-size:11.5px;opacity:.9}
+.idea-h .nm{font-size:18px;font-weight:bold;letter-spacing:-0.02em;margin-top:1px}
+.idea-h .ct{font-size:11.5px;opacity:.9;margin-top:3px}
+.idea-b{padding:14px}
+.idea-b .oneline{font-size:14.5px;background:var(--plum-bg);border-radius:10px;padding:11px 12px;margin:0 0 12px}
+.score{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.score span{font-size:11.5px;background:var(--tint);color:var(--ink2);border-radius:6px;padding:3px 7px}
+.score span b{color:var(--navy)}
+h4{font-size:13.5px;margin:14px 0 4px;color:var(--navy)}
+h4:first-child{margin-top:0}
+
+/* 타임라인 */
+.tl{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px}
+.tl li{position:relative;padding:8px 0 8px 16px;border-left:2px solid var(--line);margin-left:4px}
+.tl li::before{content:"";position:absolute;left:-5px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--navy)}
+.tl li.now::before{background:var(--green)}
+.tl .d{font-weight:bold;font-size:12.5px;color:var(--navy)}
+.tl .t{display:block;color:var(--ink2);font-size:12.5px}
+
+a.lk{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+details summary{cursor:pointer;font-size:14px;font-weight:bold;color:var(--navy);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" ▾"}
+details[open] summary::after{content:" ▴"}
+details .inner{margin-top:10px}
+
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted);line-height:1.75}
+footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">2026년 12월 4일 금요일 · 1차 원문 확인판</div>
+  <h1>매경 AladdinX,<br>알고 보니 '앱 만드는' 대회였습니다</h1>
+  <p class="lead">12월 20일은 작품 마감이 아니라 <b>참가 신청 마감</b>입니다. 앱은 1월 8일까지 내면 되고, 참가비는 <b>0원</b>. 유료 요금제도 필요 없습니다. 다만 반드시 AladdinX로 만들어야 합니다.</p>
+  <div class="badge-row">
+    <span class="badge g">참가비 0원 ✓</span>
+    <span class="badge g">유료 결제 없음 ✓</span>
+    <span class="badge">총상금 1,700만</span>
+    <span class="badge w">파이널은 서울 현장</span>
+  </div>
+</header>
+
+<nav class="chips">
+  <a href="#fact">3초 팩트체크</a>
+  <a href="#cal">일정</a>
+  <a href="#sep">11-18 건과 관계</a>
+  <a href="#pat">수상작 패턴</a>
+  <a href="#idea">기획 3안</a>
+  <a href="#todo">할 일</a>
+</nav>
+
+<!-- 팩트체크 -->
+<section id="fact">
+  <div class="fact">
+    <div class="fact-h">🔍 3초 팩트체크 <span>12-04 11:5x 확인</span></div>
+    <table>
+      <tbody>
+        <tr><th>정식 명칭</th><td><b>매경 AladdinX AI 창업경진대회</b><br>주최 매일경제 · 주관 고투엑스(GotoX)</td></tr>
+        <tr><th>지금 마감</th><td class="c"><span class="ok">2026-12-20 참가 신청</span><br><span class="small">선착순 1,000명 · 확인 시 522명 신청, 남은 478명</span></td></tr>
+        <tr><th>작품 마감</th><td>1차 <b>2027-01-08</b> 게시 URL 제출<br><span class="small">1차 경연 01-04 시작, 시작일 포함 5일</span></td></tr>
+        <tr><th>참가비</th><td><span class="ok">0원</span> — 원문 "참가비 없음"</td></tr>
+        <tr><th>유료 도구</th><td><span class="ok">필요 없음</span> — AladdinX 크레딧 무상<br><span class="small">1차 700X · 2차 1,000X · 파이널 3,000X</span></td></tr>
+        <tr><th>만드는 도구</th><td><b>AladdinX만</b><br><span class="no">다른 도구로 만든 앱은 출품 불가</span></td></tr>
+        <tr><th>내는 것</th><td>AladdinX로 만든 <b>앱 게시 URL</b> + 앱 설명·주요 기능</td></tr>
+        <tr><th>분야</th><td>1차 자유 주제 · <b>모바일앱·게임·플랫폼 중 1개</b><br><span class="small">제출 마감 전까지 변경 가능</span></td></tr>
+        <tr><th>심사</th><td>완성도 <b>40</b> · 실활용 <b>25</b> · 독창성 <b>20</b> · 사용성 <b>15</b></td></tr>
+        <tr><th>상금</th><td>1위 <span class="money">1,000만</span> · 2위 500만 · 3위 200만</td></tr>
+        <tr><th>권리</th><td>앱 저작권은 <span class="ok">참가자에게</span> · 주최측은 대회 목적만 이용</td></tr>
+        <tr><th>파이널</th><td>2027-03-12 14~17시 매일경제 대강당<br><span class="no">본인 현장 참석 필수</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note g"><b>결론 세 줄</b>돈은 0원입니다. 도구는 AladdinX 하나입니다. 그러니 '무엇을 만들까'보다 <b>'700X 안에서 100% 동작하는 하나'</b>를 고르는 게 이 대회의 전부입니다.</div>
+</section>
+
+<!-- 일정 -->
+<section id="cal">
+  <h2>일정 <span class="sub">단계마다 새 앱을 만듭니다</span></h2>
+  <ul class="tl">
+    <li class="now"><span class="d">12.01 ~ 12.20 · 참가 신청</span><span class="t">AladdinX 가입 → 신청 폼. 선착순 1,000명, 차면 조기 마감</span></li>
+    <li><span class="d">01.04 · 1차 시작 · 700X 지급</span><span class="t">자유 주제, 새 앱 제작</span></li>
+    <li><span class="d">01.08 · 게시 URL 제출</span><span class="t">5일 안에. 못 내면 탈락 + 지급된 X 회수</span></li>
+    <li><span class="d">01.12 · 01.15 · 01.16 · AI 점수 랭킹 3회</span><span class="t">닉네임으로 순위 없이 공개. 마감 전까지 앱을 고쳐 다시 게시 가능</span></li>
+    <li><span class="d">01.17 · 1차 마감 → 01.27 발표</span><span class="t">100명 진출 (10명 중 1명)</span></li>
+    <li><span class="d">02.01 ~ 02.14 · 2차 · 1,000X</span><span class="t">1차와 별개 새 앱. 주제는 추후 발표. 02.05 URL 제출</span></li>
+    <li><span class="d">02.24 · 2차 발표 → 10명</span><span class="t">파이널 진출</span></li>
+    <li><span class="d">03.12 · 파이널 · 3,000X</span><span class="t">매일경제 대강당에서 3시간 안에 새 앱 개발·출시</span></li>
+  </ul>
+  <div class="note n"><b>구조가 주는 힌트</b>5일 안에 내고, 그다음 9일 동안 AI 점수를 보며 고치는 대회입니다. 처음부터 완벽할 필요가 없고, <b>01.12 랭킹을 보고 고칠 여지</b>를 남겨 두는 게 유리합니다.</div>
+</section>
+
+<!-- 별개 행사 -->
+<section id="sep">
+  <h2>11-18에 낸 것과 <span class="sub">완전히 다른 행사입니다</span></h2>
+  <div class="card" style="padding:10px 8px">
+    <table class="t3">
+      <thead><tr><th></th><th>11-18 접수 (발표 대기)</th><th>이번 것</th></tr></thead>
+      <tbody>
+        <tr><th>행사</th><td>제3회 매경 AI 광고 공모전<br><span class="small">= 대한민국 AI 광고대상</span></td><td>매경 AladdinX AI 창업경진대회</td></tr>
+        <tr><th>주최</th><td>매경미디어 · 운영 마인드스파크</td><td>매일경제 · 주관 고투엑스</td></tr>
+        <tr><th>내는 것</th><td>30초 AI 영상 (가로·세로)</td><td>AladdinX로 만든 앱</td></tr>
+        <tr><th>상금</th><td>총 5,300만</td><td>총 1,700만</td></tr>
+        <tr><th>발표</th><td>2026-12-16</td><td>2027-01-27 (1차)</td></tr>
+        <tr><th>저작권</th><td>수상작은 매경미디어·기업에 <span class="no">양도</span></td><td>참가자에게 <span class="ok">그대로</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note g"><b>중복 출품 문제 없음</b>형식도 주최사도 일정도 다릅니다. 12-16 광고대상 발표는 그대로 따로 기다리시면 됩니다.</div>
+</section>
+
+<!-- 수상작 패턴 -->
+<section id="pat">
+  <h2>수상작 패턴 <span class="sub">이 대회는 1회차 — 같은 형식 대회로 역산</span></h2>
+  <div class="card plain">
+    <p style="font-size:14px;color:var(--ink2);margin:0 0 4px">AladdinX 대회는 2026년이 처음이라 역대 수상작이 없습니다. 그래서 ① 바이브코딩 대회 실제 수상작 ② 이 대회 공개 배점 ③ 매경이 상을 나누는 방식으로 뽑았습니다.</p>
+  </div>
+
+  <div class="card">
+    <h4>1. 좁고 매일 쓰는 소도구가 1등을 한다</h4>
+    <p style="font-size:14px;margin:0">앱인토스 6월 바이브코딩 챌린지 '일상이 편해지는 순간' 수상작 8편이 전부 생활 소도구였습니다. 1등 찰칵시루(300만), 2등 택배 가격비교·지금환전하개?(각 150만), 3등 밤마실·근처쿠폰·혈압·혈당 건강수첩·내일 주가 미리보기·할인 정보(각 50만). 거대한 서비스가 아니라 <b>'한 번 열면 바로 되는 것'</b>이 뽑혔습니다.</p>
+
+    <h4>2. 완성도는 '안 되는 기능을 지우는 것'에서 나온다</h4>
+    <p style="font-size:14px;margin:0">리트머스 바이브코딩 콘테스트 2등 수상자는 "구현이 안 된 기능은 아예 UI에서 제외했다. 되는 것과 안 되는 게 섞이면 신뢰를 잃는다"고 말했습니다. 이 대회 완성도 배점이 <b>40점</b>입니다.</p>
+
+    <h4>3. 심사위원은 기술보다 '문제 정의'를 먼저 본다</h4>
+    <p style="font-size:14px;margin:0">2025 로우코드 개발 공모전 대상은 길고양이 TNR 현장 데이터 앱, 최우수는 민원 자동화 앱이었습니다. 심사평은 "창의적인 문제 해결 방식과 사용자 경험". 화려한 기능이 아니라 <b>누구의 어떤 불편인지</b>가 먼저였습니다.</p>
+
+    <h4>4. 바이브코딩 대회 배점은 어디나 실용성·완성도에 몰려 있다</h4>
+    <p style="font-size:14px;margin:0">OKKY 바이브코딩 공모전은 실용성 25·기술 완성도 25·AI 활용 25·UX 20·차별성 5점. 이 대회와 사실상 같은 무게입니다. <b>차별성은 5~20점짜리, 완성도는 40점짜리</b>입니다.</p>
+
+    <h4>5. 매경은 '서사'에 따로 상을 준다</h4>
+    <p style="font-size:14px;margin:0">11-18에 낸 광고대상도 기술상(Film Craft)과 스토리상(Best Story)을 따로 줬습니다. 앱 설명에 <b>"누가, 왜, 하루에 몇 번 쓰는지"</b>를 세 문장으로 넣으면 그 자리를 노릴 수 있습니다.</p>
+
+    <h4>6. AI 점수가 중간에 공개된다</h4>
+    <p style="font-size:14px;margin:0">01.12·15·16 세 번 랭킹이 나옵니다. 내 점수를 보고 고칠 수 있게 설계된 대회라, <b>첫 제출은 일찍, 개선은 랭킹 뒤에</b>가 정석입니다.</p>
+  </div>
+</section>
+
+<!-- 기획 3안 -->
+<section id="idea">
+  <h2>기획 3안 <span class="sub">추천 순 · 700X 안에서 100% 동작하는 것만</span></h2>
+
+  <!-- 1안 -->
+  <div class="idea">
+    <div class="idea-h">
+      <div class="rk">1안 · 추천</div>
+      <div class="nm">콜값 계산기</div>
+      <div class="ct">모바일앱 · 업무·생활 자동화</div>
+    </div>
+    <div class="idea-b">
+      <p class="oneline">"이 콜, 지금 잡으면 남는 장사인가?" 배달료·거리·예상 시간을 넣으면 <b>실질 시급</b>과 <b>손익분기</b>를 3초에 계산합니다.</p>
+      <div class="score"><span>완성도 <b>40</b> → 계산 로직, 100% 동작</span><span>실활용 <b>25</b> → 매일 씀</span><span>독창성 <b>20</b> → '거절할 근거'</span></div>
+
+      <h4>왜 이게 이기나</h4>
+      <ul class="tick">
+        <li>배달앱은 건당 금액만 보여 줍니다. 왕복 거리·유류비·대기 시간을 넣은 <b>실질 시급</b>은 안 보여 줍니다. 그 빈칸을 채우는 앱입니다.</li>
+        <li>기능이 계산이라 AI 심사가 눌러 보면 <b>되는지 안 되는지가 즉시</b> 판정됩니다. 완성도 40점을 확보하기 가장 쉬운 형태입니다.</li>
+        <li>본인이 매일 쓰는 앱이라 설명에 서사가 진짜가 됩니다(콜이 줄어 힘들다는 그 문제).</li>
+      </ul>
+
+      <h4>화면 3장이면 끝</h4>
+      <ul class="tick">
+        <li>① 입력 — 배달료, 거리(km), 예상 시간(분), 유류비는 프리셋 값에서 한 번만 설정</li>
+        <li>② 결과 — 실질 시급(원/시간), 1km당 수익, 손익분기 시간. 큰 숫자 하나 + 작은 숫자 둘</li>
+        <li>③ 오늘 기록 — 건수·합계·평균 시급. 어제와 비교 한 줄</li>
+      </ul>
+
+      <h4>700X 쓰는 순서</h4>
+      <ul class="tick">
+        <li>1차 생성 250X — 화면 3장과 계산식 뼈대</li>
+        <li>단위·계산 오류 수정 200X — 0으로 나누기, 분→시간 환산</li>
+        <li>큰 글씨·야간 화면 150X — 주행 중 한 손</li>
+        <li>빈 화면·첫 사용 안내 100X — 데이터 없이도 결과가 보이게</li>
+      </ul>
+
+      <div class="note p"><b>주의</b>수수료율·유류비를 '사실'로 단정하면 틀릴 수 있습니다. 전부 <b>내가 설정한 값</b>으로 계산하고, 화면에 "내 설정 기준"이라고 밝히면 안전합니다.</div>
+
+      <details>
+        <summary>제출용 앱 설명 초안 (3문장)</summary>
+        <div class="inner">
+          <p style="font-size:14px;margin:0">배달 콜을 받을 때 화면에 보이는 건 건당 금액뿐입니다. 왕복 거리와 대기 시간, 유류비를 넣으면 그 콜이 시간당 얼마짜리인지 3초에 나옵니다. 오늘 잡은 콜을 모아 평균 시급까지 한 화면에서 보여 줍니다.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 2안 -->
+  <div class="idea">
+    <div class="idea-h">
+      <div class="rk">2안</div>
+      <div class="nm">콜 지도</div>
+      <div class="ct">모바일앱 · 데이터 분석·리포트</div>
+    </div>
+    <div class="idea-b">
+      <p class="oneline">콜 받은 자리와 시간을 <b>한 번 탭</b>하면, 요일×시간 격자에 콜이 몰리는 칸이 색으로 쌓입니다. "어디서 기다려야 잡히나"를 감이 아니라 기록으로.</p>
+      <div class="score"><span>독창성 <b>20</b> → 아무도 안 만든 각도</span><span>실활용 <b>25</b> → 콜이 없다는 문제에 직격</span><span>완성도 <b>40</b> → 탭 + 색칠</span></div>
+
+      <h4>왜 이게 이기나</h4>
+      <ul class="tick">
+        <li>"콜이 별로 없어서 힘들다"는 문제에 <b>데이터로 답하는</b> 앱입니다. 라이더 커뮤니티도 이건 아직 감으로만 말합니다.</li>
+        <li>지도 API를 쓰지 않고 <b>동네 칸 격자</b>로 만들면 실패 지점이 없습니다. 700X로 충분합니다.</li>
+        <li>쓸수록 좋아지는 앱이라 설명에서 '성장'을 말할 수 있습니다.</li>
+      </ul>
+
+      <h4>화면 3장</h4>
+      <ul class="tick">
+        <li>① 지금 콜 — 동네 고르고 저장(시간은 자동)</li>
+        <li>② 히트맵 — 요일 7 × 시간 12 격자, 진한 칸이 콜 많은 칸</li>
+        <li>③ 내 자리 TOP3 — 요일·시간대별 추천 한 줄</li>
+      </ul>
+
+      <h4>700X 쓰는 순서</h4>
+      <ul class="tick">
+        <li>뼈대와 저장 300X — 앱을 닫아도 남아야 함</li>
+        <li>격자 집계·색 단계 250X</li>
+        <li>첫 실행 샘플 3일치 + 지우기 100X</li>
+      </ul>
+
+      <div class="note w"><b>약점</b>첫날은 화면이 비어 보입니다. 샘플 데이터를 넣고 '내 기록 지우기' 버튼을 두면 AI 심사도 첫 화면에서 기능을 볼 수 있습니다.</div>
+    </div>
+  </div>
+
+  <!-- 3안 -->
+  <div class="idea">
+    <div class="idea-h">
+      <div class="rk">3안</div>
+      <div class="nm">한 손 일지</div>
+      <div class="ct">모바일앱 · 이용자 서비스</div>
+    </div>
+    <div class="idea-b">
+      <p class="oneline">운행 시작 · 배달 1건 · 쉼. <b>버튼 3개</b>만 누르면 하루 끝에 '일한 시간·번 돈·쉰 시간'이 한 장으로 나옵니다. 손이 아픈 사람 기준으로 만든 배달 일지.</p>
+      <div class="score"><span>사용성 <b>15</b> → 큰 버튼·한 손</span><span>독창성 <b>20</b> → 접근성 기준</span><span>완성도 <b>40</b> → 가장 단순</span></div>
+
+      <h4>왜 이게 이기나</h4>
+      <ul class="tick">
+        <li>배달 일지 앱은 많지만 <b>지체·통증이 있는 사람 기준</b>으로 만든 것은 없습니다. 셋 중 서사가 가장 셉니다.</li>
+        <li>버튼 3개라 완성도 리스크가 거의 없습니다.</li>
+      </ul>
+
+      <h4>화면 3장</h4>
+      <ul class="tick">
+        <li>① 큰 버튼 3개 — 엄지 반경 안, 오조작 방지 확인 한 번</li>
+        <li>② 오늘 요약 — 일한 시간, 번 돈, 쉰 시간</li>
+        <li>③ 주간 3줄 — 지난주보다 늘었나 줄었나</li>
+      </ul>
+
+      <div class="note w"><b>약점</b>1·2안과 대상이 겹칩니다. 셋 중 하나만 내야 하니, 1안이 계산에서 막히면 이 안으로 갈아타는 카드로 두는 게 좋습니다.</div>
+    </div>
+  </div>
+
+  <div class="note n" style="margin-top:16px"><b>고르는 기준 세 줄</b>① 5일 안에 100% 동작하나 ② 내가 매일 쓰나 ③ AI 점수 세 번 동안 고칠 여지가 있나. 셋 다 통과하는 건 1안입니다.</div>
+</section>
+
+<!-- 할 일 -->
+<section id="todo">
+  <h2>지금 할 일 <span class="sub">신청은 제가 대신 못 합니다</span></h2>
+
+  <div class="card">
+    <h4 style="margin-top:0">결정 1 · 신청할까요</h4>
+    <p style="font-size:14px;margin:0">신청은 <b>AladdinX 가입(이메일 인증) + 문자 인증</b>이 필요해서 제가 대신 누를 수 없습니다. 폼에 들어가는 것은 이 정도입니다.</p>
+    <ul class="tick">
+      <li>이름 · 직업/소속(선택)</li>
+      <li>AladdinX 이메일 아이디 (가입 후 인증 버튼)</li>
+      <li>닉네임 (6바이트 이상) — <span class="no">제출작에 공개됩니다. 실명·연락처는 쓰지 마세요</span></li>
+      <li>연락처 + 문자 인증번호</li>
+      <li>공모 부문 4개 중 1개 — 업무·생활 자동화 앱 / 데이터 분석·리포트 / 이용자·커뮤니티 서비스 / 자유 아이디어</li>
+      <li>신청내용·아이디어 30자 이상 + 개인정보 동의</li>
+    </ul>
+
+    <h4>결정 2 · 3안 중 무엇</h4>
+    <p style="font-size:14px;margin:0">1안 「콜값 계산기」 추천. 신청서 아이디어 칸에는 1안 문장을 그대로 넣으면 됩니다.</p>
+
+    <h4>결정 3 · 파이널</h4>
+    <p style="font-size:14px;margin:0">2027-03-12, 서울 매일경제 대강당에서 <b>3시간 현장 개발</b>입니다. 2차까지 가야 생기는 일이라 지금은 미리 알아만 두시면 됩니다.</p>
+  </div>
+
+  <div class="note w"><b>미리 알아 둘 것</b>기본 크레딧 외에 대회가 추가로 더 주지는 않습니다. 700X로 끝내는 설계가 기본값입니다. 크레딧을 다 쓴 뒤 추가 구매가 되는지는 운영팀(support@aladdinx.app)에 물어야 확인됩니다 — 아직 확인 못 했습니다.</div>
+
+  <div class="card">
+    <h4 style="margin-top:0">제가 이어서 할 수 있는 것</h4>
+    <ul class="box">
+      <li>1안 화면 3장 설계도 + 계산식 정의서(단위·예외 포함)</li>
+      <li>AladdinX에 넣을 프롬프트 3단 초안</li>
+      <li>제출용 앱 설명·주요 기능 문구(배점 4항목 언어로)</li>
+      <li>01.12 랭킹 뒤 개선 체크리스트</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><b>확인한 원문</b><br>
+  · <a href="https://challenge.aladdinx.app/" target="_blank" rel="noopener">대회 공식 페이지</a><br>
+  · <a href="https://www.mk.co.kr/news/it/12221176" target="_blank" rel="noopener">매일경제 2026-11-29 보도</a><br>
+  · <a href="https://aimk.ai/" target="_blank" rel="noopener">11-18 접수 건(매경 AI 광고 공모전)</a></p>
+  <p>확인 시각 2026-12-04 11:52 · 참가 신청과 작품 제출은 하지 않았습니다. 이 페이지는 검색에 안 잡히게 막아 뒀고(noindex), 이름·연락처 같은 개인정보는 넣지 않았습니다.</p>
+</footer>
+</div>
+</body>
+</html>
