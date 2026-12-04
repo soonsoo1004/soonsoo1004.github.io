@@ -67,13 +67,16 @@ table th,table td{padding:9px 8px;border-top:1px solid var(--line);vertical-alig
 table thead th{background:var(--tint);font-size:12px;color:var(--ink2);border-top:none;text-align:center}
 table tbody th{background:#FBF8F0;width:70px;font-size:12px;color:var(--ink2);font-weight:normal;letter-spacing:-0.03em}
 table.t3 tbody th{width:56px}
+table.risk tbody th{width:68px;font-size:11.5px;line-height:1.45}
 /* 0원 파이프라인 표 — 430px에서 도구명 깨짐 방지 */
 table.pipe1,table.pipe2{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5;table-layout:fixed}
 table.pipe1 th,table.pipe1 td,table.pipe2 th,table.pipe2 td{padding:8px 7px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
 table.pipe1 thead th,table.pipe2 thead th{background:var(--tint);border-top:none;font-size:11px;color:var(--ink2);text-align:left;letter-spacing:-0.03em}
 table.pipe1 tbody th{background:#FBF8F0;width:96px;font-size:11.5px;font-weight:bold;letter-spacing:-0.04em;word-break:keep-all;overflow-wrap:normal}
 table.pipe2 tbody th{background:#FBF8F0;width:64px;font-size:12px;font-weight:normal;color:var(--ink2);letter-spacing:-0.04em}
-table.pipe2 td:last-child{white-space:nowrap;width:34px;font-size:12px}
+table.pipe2 td:last-child{white-space:nowrap;width:40px;font-size:12px}
+table.pipe2 thead th:first-child{width:68px}
+table.pipe2 thead th:last-child{width:40px}
 table.pipe1 thead th:first-child{width:96px}
 table.pipe1 .bg{display:block;margin-top:3px;font-size:10.5px;border-radius:4px;padding:1px 5px;width:fit-content}
 table.pipe1 .bg.ok{background:var(--green-bg)}
@@ -431,7 +434,7 @@ footer a{color:var(--ink0)}
   <h2><span class="num">5</span>리스크 &amp; 확인사항</h2>
 
   <div class="card" style="padding:10px 8px">
-    <table class="t3">
+    <table class="t3 risk">
       <thead><tr><th>항목</th><th>내용 · 대응</th></tr></thead>
       <tbody>
         <tr><th>도구<br>요금제</th><td><b>가장 큰 관문.</b> 클링·하이루오·비듀·픽스버스·크레아 <span class="no">무료 컷 사용 금지</span>. Firefly 무료(상업 가능) 또는 유료 1개월로 통일 <span class="small">→ 12-05 실측 후 결정</span></td></tr>
