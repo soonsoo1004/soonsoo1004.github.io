@@ -8,9 +8,10 @@
 <style>html,body{margin:0;padding:0;background:#CFC8B8}iframe{display:block;width:430px;border:0;margin:0}</style>
 </head>
 <body>
-<iframe id="f" src="index.html?" + Date.now() scrolling="no"></iframe>
+<iframe id="f" scrolling="no"></iframe>
 <script>
 const f = document.getElementById('f');
+f.src = 'index.html?v=' + Date.now();
 f.addEventListener('load', () => {
   const d = f.contentDocument;
   const h = Math.max(d.body.scrollHeight, d.documentElement.scrollHeight);
