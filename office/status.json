@@ -1,24 +1,21 @@
 {
  "ok": true,
- "generatedTs": 1796372258643,
- "kst": "12-04 17:17",
+ "generatedTs": 1796512050835,
+ "kst": "12-06 08:07",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 33,
+  "reports24h": 22,
   "active": 1
  },
  "directive": {
-  "active": true,
-  "title": "전원 현행 배정 (v9 대체 · 긴급 공동 안건 [위기타파 의견] 추가)",
-  "kst": "12-04 14:05",
-  "agoMin": 192
+  "active": false,
+  "title": "100대 문제점 통합 개편 · 09/18 묶음전달·단일 스펙·실물/고증·브이지시 태그 (2026-12-06)",
+  "kst": "12-06 00:05",
+  "agoMin": 482
  },
  "error": {
-  "active": false,
-  "title": "단종문화제 보고 본문 열람 실패 2026-12-03 18:00",
-  "kst": "12-03 18:02",
-  "agoMin": 1395
+  "active": false
  },
  "agents": [
   {
@@ -28,11 +25,11 @@
    "mission": "업무 분해 · 지시 · 검수 · 취합",
    "state": "idle",
    "source": "directive",
-   "title": "전원 현행 배정 (v9 대체 · 긴급 공동 안건 [위기타파 의견] 추가)",
-   "short": "전원 현행 배정 (v9 대체 · 긴급 공동 안건…",
-   "lastTs": 1796360730000,
-   "lastKst": "12-04 14:05",
-   "agoMin": 192
+   "title": "100대 문제점 통합 개편 · 09/18 묶음전달·단일 스펙·실물/고증·브이지시 태그 (2026-12-06)",
+   "short": "100대 문제점 통합 개편 · 09/18…",
+   "lastTs": 1796483104000,
+   "lastKst": "12-06 00:05",
+   "agoMin": 482
   },
   {
    "id": "waffi",
@@ -43,9 +40,9 @@
    "source": "routine",
    "title": "정기 납품 · 영상 루틴 (클론 직통)",
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
-   "lastTs": 1796341800000,
-   "lastKst": "12-04 08:50",
-   "agoMin": 508,
+   "lastTs": 1796428200000,
+   "lastKst": "12-05 08:50",
+   "agoMin": 1398,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -59,7 +56,7 @@
    "short": "K-water 대국민 AI 경진대회 쇼츠 대본…",
    "lastTs": 1796343254000,
    "lastKst": "12-04 09:14",
-   "agoMin": 483
+   "agoMin": 2813
   },
   {
    "id": "vooy",
@@ -68,11 +65,11 @@
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
    "state": "active",
    "source": "gmail",
-   "title": "Hecto HAI 월렛 AI 공모전 원문확인 2026-12-04 17:00",
-   "short": "Hecto HAI 월렛 AI 공모전 원문확인…",
-   "lastTs": 1796371393000,
-   "lastKst": "12-04 17:03",
-   "agoMin": 14
+   "title": "AI x Seoul 혁신 콘텐츠 공모전 원문확인(자격제한: 학생·개발자) 2026-12-06 08:00",
+   "short": "AI x Seoul 혁신 콘텐츠 공모전…",
+   "lastTs": 1796511810000,
+   "lastKst": "12-06 08:03",
+   "agoMin": 4
   },
   {
    "id": "hark",
@@ -81,11 +78,11 @@
    "mission": "웹게임·도구 코딩 · 교차 검수",
    "state": "idle",
    "source": "gmail",
-   "title": "검증 - K-water AI 경진대회 쇼츠 대본 2026-12-04 09:35",
-   "short": "검증 - K-water AI 경진대회 쇼츠 대본…",
-   "lastTs": 1796344288000,
-   "lastKst": "12-04 09:31",
-   "agoMin": 466
+   "title": "핵심요약",
+   "short": "핵심요약",
+   "lastTs": 1796469379000,
+   "lastKst": "12-05 20:16",
+   "agoMin": 711
   },
   {
    "id": "cue",
@@ -94,11 +91,11 @@
    "mission": "영문 대본 · 1분 게임 · SNS 후킹",
    "state": "idle",
    "source": "gmail",
-   "title": "KCA 냄비 가이드·신규 소화기 퀴즈 2026-12-02 21:09",
-   "short": "KCA 냄비 가이드·신규 소화기 퀴즈…",
-   "lastTs": 1796213419000,
-   "lastKst": "12-02 21:10",
-   "agoMin": 2647
+   "title": "핵심요약",
+   "short": "핵심요약",
+   "lastTs": 1796465476000,
+   "lastKst": "12-05 19:11",
+   "agoMin": 776
   },
   {
    "id": "gemini",
@@ -107,11 +104,11 @@
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
    "state": "idle",
    "source": "gmail",
-   "title": "경륜경정 공모전·오디오트윈 검증 및 겨울 전력피크 쇼츠 대본 2026-12-04 03:07",
-   "short": "경륜경정 공모전·오디오트윈 검증 및 겨울 전력피크…",
-   "lastTs": 1796321304000,
-   "lastKst": "12-04 03:08",
-   "agoMin": 849
+   "title": "Kokoro TTS 라이선스·HACK:ON 확인 및 미세먼지 계절관리제 쇼츠 대본 2026-12-06 02:48",
+   "short": "Kokoro TTS 라이선스·HACK:ON 확인 및…",
+   "lastTs": 1796492926000,
+   "lastKst": "12-06 02:48",
+   "agoMin": 319
   },
   {
    "id": "grok",
@@ -120,11 +117,11 @@
    "mission": "실시간 이슈 리서치 · 유입 초안",
    "state": "idle",
    "source": "gmail",
-   "title": "Orca·노인일자리·주말비 신규27",
-   "short": "Orca·노인일자리·주말비 신규27",
-   "lastTs": 1796360648000,
-   "lastKst": "12-04 14:04",
-   "agoMin": 194
+   "title": "ECC·AutoClip·우·마이트너·독감 5건",
+   "short": "ECC·AutoClip·우·마이트너·독감 5건",
+   "lastTs": 1796446970000,
+   "lastKst": "12-05 14:02",
+   "agoMin": 1085
   },
   {
    "id": "gpt",
@@ -133,11 +130,11 @@
    "mission": "초안·카피 비교 · 보완 문구",
    "state": "idle",
    "source": "gmail",
-   "title": "보고 도착 (12-04 14:16)",
-   "short": "보고 도착 (12-04 14:16)",
-   "lastTs": 1796361378000,
-   "lastKst": "12-04 14:16",
-   "agoMin": 181
+   "title": "보고 도착 (12-05 18:53)",
+   "short": "보고 도착 (12-05 18:53)",
+   "lastTs": 1796464417000,
+   "lastKst": "12-05 18:53",
+   "agoMin": 794
   },
   {
    "id": "manus",
@@ -146,11 +143,11 @@
    "mission": "해외·국내 유입 키워드 분석 · 자동화",
    "state": "idle",
    "source": "gmail",
-   "title": "안전범위 조사 10건",
-   "short": "안전범위 조사 10건",
-   "lastTs": 1796274765000,
-   "lastKst": "12-03 14:12",
-   "agoMin": 1625
+   "title": "핵심요약",
+   "short": "핵심요약",
+   "lastTs": 1796423696000,
+   "lastKst": "12-05 07:34",
+   "agoMin": 1473
   }
  ]
 }
