@@ -1,18 +1,18 @@
 {
  "ok": true,
- "generatedTs": 1796512050835,
- "kst": "12-06 08:07",
+ "generatedTs": 1796512779348,
+ "kst": "12-06 08:19",
  "source": "status.json",
  "team": 10,
  "counts": {
   "reports24h": 22,
-  "active": 1
+  "active": 3
  },
  "directive": {
   "active": false,
   "title": "100대 문제점 통합 개편 · 09/18 묶음전달·단일 스펙·실물/고증·브이지시 태그 (2026-12-06)",
   "kst": "12-06 00:05",
-  "agoMin": 482
+  "agoMin": 495
  },
  "error": {
   "active": false
@@ -29,7 +29,7 @@
    "short": "100대 문제점 통합 개편 · 09/18…",
    "lastTs": 1796483104000,
    "lastKst": "12-06 00:05",
-   "agoMin": 482
+   "agoMin": 495
   },
   {
    "id": "waffi",
@@ -42,7 +42,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796428200000,
    "lastKst": "12-05 08:50",
-   "agoMin": 1398,
+   "agoMin": 1410,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -56,7 +56,7 @@
    "short": "K-water 대국민 AI 경진대회 쇼츠 대본…",
    "lastTs": 1796343254000,
    "lastKst": "12-04 09:14",
-   "agoMin": 2813
+   "agoMin": 2825
   },
   {
    "id": "vooy",
@@ -69,7 +69,7 @@
    "short": "AI x Seoul 혁신 콘텐츠 공모전…",
    "lastTs": 1796511810000,
    "lastKst": "12-06 08:03",
-   "agoMin": 4
+   "agoMin": 16
   },
   {
    "id": "hark",
@@ -82,20 +82,20 @@
    "short": "핵심요약",
    "lastTs": 1796469379000,
    "lastKst": "12-05 20:16",
-   "agoMin": 711
+   "agoMin": 723
   },
   {
    "id": "cue",
    "name": "큐",
    "role": "영상 · 대본",
    "mission": "영문 대본 · 1분 게임 · SNS 후킹",
-   "state": "idle",
+   "state": "active",
    "source": "gmail",
    "title": "핵심요약",
    "short": "핵심요약",
-   "lastTs": 1796465476000,
-   "lastKst": "12-05 19:11",
-   "agoMin": 776
+   "lastTs": 1796512308000,
+   "lastKst": "12-06 08:11",
+   "agoMin": 8
   },
   {
    "id": "gemini",
@@ -108,7 +108,7 @@
    "short": "Kokoro TTS 라이선스·HACK:ON 확인 및…",
    "lastTs": 1796492926000,
    "lastKst": "12-06 02:48",
-   "agoMin": 319
+   "agoMin": 331
   },
   {
    "id": "grok",
@@ -121,20 +121,20 @@
    "short": "ECC·AutoClip·우·마이트너·독감 5건",
    "lastTs": 1796446970000,
    "lastKst": "12-05 14:02",
-   "agoMin": 1085
+   "agoMin": 1097
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "idle",
+   "state": "active",
    "source": "gmail",
-   "title": "보고 도착 (12-05 18:53)",
-   "short": "보고 도착 (12-05 18:53)",
-   "lastTs": 1796464417000,
-   "lastKst": "12-05 18:53",
-   "agoMin": 794
+   "title": "보고 도착 (12-06 08:18)",
+   "short": "보고 도착 (12-06 08:18)",
+   "lastTs": 1796512750000,
+   "lastKst": "12-06 08:19",
+   "agoMin": 0
   },
   {
    "id": "manus",
@@ -147,7 +147,7 @@
    "short": "핵심요약",
    "lastTs": 1796423696000,
    "lastKst": "12-05 07:34",
-   "agoMin": 1473
+   "agoMin": 1485
   }
  ]
 }
