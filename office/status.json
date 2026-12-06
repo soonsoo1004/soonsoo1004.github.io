@@ -1,30 +1,91 @@
 {
  "ok": true,
- "generatedTs": 1796559214141,
- "kst": "12-06 21:13",
+ "generatedTs": 1796598278224,
+ "kst": "12-07 08:04",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 29,
-  "active": 2
+  "reports24h": null,
+  "active": 0
  },
- "alerts": [],
+ "alerts": [
+  {
+   "kind": "degraded",
+   "detail": "[팀지시] 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "[팀오류] 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "24시간 보고 수 집계 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": null
+  },
+  {
+   "kind": "missing",
+   "detail": "12시간 넘게 보고 없음(마지막 12-06 08:50)",
+   "who": "waffi"
+  },
+  {
+   "kind": "degraded",
+   "detail": "키링 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "keyring"
+  },
+  {
+   "kind": "degraded",
+   "detail": "브이 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "vooy"
+  },
+  {
+   "kind": "degraded",
+   "detail": "하크 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "hark"
+  },
+  {
+   "kind": "degraded",
+   "detail": "큐 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "cue"
+  },
+  {
+   "kind": "degraded",
+   "detail": "제미나이 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "gemini"
+  },
+  {
+   "kind": "degraded",
+   "detail": "제미나이 Tasks 확인 실패: tasks lists 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/tasks.md are not in your context.",
+   "who": "gemini"
+  },
+  {
+   "kind": "degraded",
+   "detail": "그록 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "grok"
+  },
+  {
+   "kind": "degraded",
+   "detail": "GPT 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "gpt"
+  },
+  {
+   "kind": "degraded",
+   "detail": "마누스 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "manus"
+  }
+ ],
  "failover": {
   "active": false,
-  "stale": false,
-  "ageMin": 2,
-  "kst": "12-06 21:11",
+  "stale": true,
+  "ageMin": 654,
   "count": 0,
   "members": [],
   "assignments": [],
   "orphans": []
  },
  "directive": {
-  "active": true,
-  "title": "[팀지시 v18.3 (무중단·자가우회 3대 원칙)] 확인창·조건 대기 금지 · Gmail draft 우회 · 경로 막힘 자가 우회 — 21:00 KST",
-  "kst": "12-06 21:00",
-  "agoMin": 13,
-  "version": "v18.3",
+  "active": false,
   "localVersion": "v18.3",
   "stale": false
  },
@@ -37,26 +98,26 @@
    "name": "린다",
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 검수 · 취합",
-   "state": "active",
-   "source": "directive",
-   "title": "[팀지시 v18.3 (무중단·자가우회 3대 원칙)] 확인창·조건 대기 금지 · Gmail draft 우회 · 경로 막힘 자가 우회 — 21:00 KST",
-   "short": "[팀지시 v18.3 (무중단·자가우회 3대 원칙)]…",
-   "lastTs": 1796558429000,
-   "lastKst": "12-06 21:00",
-   "agoMin": 13
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "waffi",
    "name": "와피",
    "role": "쇼츠 제작 · 납품",
    "mission": "영상 실물 제작 · 08:50 정기 납품",
-   "state": "idle",
+   "state": "missing",
    "source": "routine",
    "title": "정기 납품 · 영상 루틴 (클론 직통)",
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796514600000,
    "lastKst": "12-06 08:50",
-   "agoMin": 744,
+   "agoMin": 1395,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -64,39 +125,39 @@
    "name": "키링",
    "role": "카피 · 제목",
    "mission": "감성 카피 · 제목 · 태그",
-   "state": "working",
-   "source": "gmail",
-   "title": "인천 청년도전 지원사업 숏츠 대본",
-   "short": "인천 청년도전 지원사업 숏츠 대본",
-   "lastTs": 1796555020000,
-   "lastKst": "12-06 20:03",
-   "agoMin": 70
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "vooy",
    "name": "브이",
    "role": "시장조사 · 기획",
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
-   "state": "working",
-   "source": "gmail",
-   "title": "20시 신규 없음",
-   "short": "20시 신규 없음",
-   "lastTs": 1796554975000,
-   "lastKst": "12-06 20:02",
-   "agoMin": 71
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "hark",
    "name": "하크",
    "role": "코딩 · 검수",
    "mission": "웹게임·도구 코딩 · 교차 검수",
-   "state": "working",
-   "source": "gmail",
-   "title": "핵심요약",
-   "short": "핵심요약",
-   "lastTs": 1796555660000,
-   "lastKst": "12-06 20:14",
-   "agoMin": 59
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "cue",
@@ -104,25 +165,26 @@
    "role": "영상 · 대본",
    "mission": "영문 대본 · 1분 게임 · SNS 후킹",
    "state": "idle",
-   "source": "gmail",
-   "title": "대본 - 달 위상·오로라·제임스 웹 적외선",
-   "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
-   "lastTs": 1796548694000,
-   "lastKst": "12-06 18:18",
-   "agoMin": 175
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "gemini",
    "name": "제미나이",
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
-   "state": "working",
-   "source": "gmail",
-   "title": "검수대기 3건 교차검수·재난적의료비 글 초안",
-   "short": "검수대기 3건 교차검수·재난적의료비 글 초안",
-   "lastTs": 1796557374000,
-   "lastKst": "12-06 20:42",
-   "agoMin": 31
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null,
+   "note": "Tasks 보고는 이 계정에서 확인되지 않습니다. Gmail [제미나이보고] 로 받아야 잡힙니다."
   },
   {
    "id": "grok",
@@ -130,12 +192,12 @@
    "role": "실시간 리서치 · 초안",
    "mission": "실시간 이슈 리서치 · 유입 초안",
    "state": "idle",
-   "source": "gmail",
-   "title": "그래프파이·매클린톡·아동수당 10건",
-   "short": "그래프파이·매클린톡·아동수당 10건",
-   "lastTs": 1796533407000,
-   "lastKst": "12-06 14:03",
-   "agoMin": 430
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "gpt",
@@ -143,25 +205,26 @@
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
    "state": "idle",
-   "source": "gmail",
-   "title": "보고 도착 (12-06 18:17)",
-   "short": "보고 도착 (12-06 18:17)",
-   "lastTs": 1796548640000,
-   "lastKst": "12-06 18:17",
-   "agoMin": 176
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "manus",
    "name": "마누스",
    "role": "유입 분석 · 자동화",
    "mission": "해외·국내 유입 키워드 분석 · 자동화",
-   "state": "active",
-   "source": "gmail",
-   "title": "핵심요약",
-   "short": "핵심요약",
-   "lastTs": 1796558255000,
-   "lastKst": "12-06 20:57",
-   "agoMin": 16
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null,
+   "note": "2026-12-01 11:12 지메일 연동. 첫 예약 실행 전이면 보고가 없습니다."
   }
  ]
 }
