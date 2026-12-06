@@ -127,7 +127,8 @@
         short: title ? shortTitle(title, 30) : (a.short || ''),
         source: a.source || 'none',
         mission: def.mission,
-        note: a.note || ''
+        note: a.note || '',
+        failover: a.failover || null
       };
     });
 
@@ -143,6 +144,7 @@
       kst: base.kst || kstClock(),
       generatedTs: base.generatedTs || now,
       demo: !!base.demo,
+      failover: base.failover || null,
       jsonAge: info.jsonAge == null ? null : info.jsonAge,
       live: !!info.live
     };
@@ -332,6 +334,12 @@
     $('nActive').textContent = d.counts.active;
     if ($('nTotal')) $('nTotal').textContent = d.team;
     $('nReports').textContent = d.counts.reports24h;
+    if ($('foChip')) {
+      const fo = d.failover;
+      const on = !!(fo && fo.active);
+      $('foChip').hidden = !on;
+      if (on && $('nFailover')) $('nFailover').textContent = fo.count;
+    }
     $('updated').textContent = '갱신 ' + d.kst;
 
     const mode = $('mode');
@@ -422,7 +430,8 @@
         '<span class="tit">' + esc(a.state === 'none' ? '아직 보고 없음'
           : (a.state === 'idle' ? (a.agoMin != null ? shortTitle(a.title, 34) || ('마지막 보고 ' + agoText(a.agoMin)) : '보고 없음')
             : (a.short || '보고 대기'))) + '</span>' +
-        '<span class="ago">' + (a.agoMin != null ? agoText(a.agoMin) : '기록 없음') + (resting ? ' · 자리 비움' : '') + '</span>';
+        '<span class="ago">' + (a.agoMin != null ? agoText(a.agoMin) : '기록 없음') + (resting ? ' · 자리 비움' : '')
+        + (a.failover && a.failover.active ? ' · ⇄ 대타 ' + esc(a.failover.to) : '') + '</span>';
       b.addEventListener('click', () => openSheet(a.id));
       box.appendChild(b);
     });
