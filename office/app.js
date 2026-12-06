@@ -35,10 +35,10 @@
     gpt: 'linear-gradient(135deg,#19c37d 0%,#0b7a5b 100%)',
     manus: 'linear-gradient(135deg,#d98b4a 0%,#8a3f14 100%)'
   };
-  const STATE_LABEL = { active: '가동 중', working: '작업 중', idle: '휴식', error: '오류' };
+  const STATE_LABEL = { active: '가동 중', working: '작업 중', idle: '휴식', error: '오류', limit: '한도 소진', missing: '무보고' };
   /* 좁은 카드(390px 3열)에서는 두 글자로 */
-  const STATE_SHORT = { active: '가동', working: '작업', idle: '휴식', error: '오류', none: '없음' };
-  const STATE_CLASS = { active: 's-active', working: 's-working', idle: 's-idle', error: 's-error' };
+  const STATE_SHORT = { active: '가동', working: '작업', idle: '휴식', error: '오류', none: '없음', limit: '한도', missing: '무보고' };
+  const STATE_CLASS = { active: 's-active', working: 's-working', idle: 's-idle', error: 's-error', limit: 's-error', missing: 's-error' };
 
   const $ = (id) => document.getElementById(id);
   const el = {};
@@ -108,6 +108,8 @@
       const ago = lastTs ? Math.max(0, (now - lastTs) / 60000) : null;
       const title = a.title || null;
       let state = ago == null ? (a.source && a.source !== 'none' ? (a.state || 'idle') : 'none') : calcState(ago);
+      // 서버가 잡은 한도 소진·무보고는 시간 계산보다 우선한다(조용히 '휴식'으로 덮지 않는다)
+      if (a.state === 'limit' || a.state === 'missing') state = a.state;
       if (errOn && id === 'hark') state = 'error';
       const resting = ago != null && ago >= 60 && state !== 'error' && state !== 'none';
       return {
