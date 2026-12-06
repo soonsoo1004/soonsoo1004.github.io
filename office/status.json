@@ -1,18 +1,33 @@
 {
  "ok": true,
- "generatedTs": 1796555972094,
- "kst": "12-06 20:19",
+ "generatedTs": 1796556902393,
+ "kst": "12-06 20:35",
  "source": "status.json",
  "team": 10,
  "counts": {
   "reports24h": 28,
-  "active": 3
+  "active": 2
  },
+ "alerts": [
+  {
+   "kind": "missing",
+   "detail": "12시간 넘게 보고 없음(마지막 12-06 02:48)",
+   "who": "gemini"
+  },
+  {
+   "kind": "missing",
+   "detail": "12시간 넘게 보고 없음(마지막 12-05 07:34)",
+   "who": "manus"
+  }
+ ],
  "directive": {
-  "active": false,
-  "title": "[팀지시 v18.1 (긴급 보강 2026-12-06)] 숫자 읽기 사전·강제게이트 수치·편성 7/6/2 — 09:50 KST",
-  "kst": "12-06 09:55",
-  "agoMin": 624
+  "active": true,
+  "title": "[팀지시 v18.2 (정리·잠금 2026-12-06)] 게이트 v2.1·음질 6항·썸네일 TH·보고 판정 — 20:35 KST",
+  "kst": "12-06 20:34",
+  "agoMin": 0,
+  "version": "v18.2",
+  "localVersion": "v18.2",
+  "stale": false
  },
  "error": {
   "active": false
@@ -23,13 +38,13 @@
    "name": "린다",
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 검수 · 취합",
-   "state": "idle",
+   "state": "active",
    "source": "directive",
-   "title": "[팀지시 v18.1 (긴급 보강 2026-12-06)] 숫자 읽기 사전·강제게이트 수치·편성 7/6/2 — 09:50 KST",
-   "short": "[팀지시 v18.1 (긴급 보강 2026-12-06)]…",
-   "lastTs": 1796518523000,
-   "lastKst": "12-06 09:55",
-   "agoMin": 624
+   "title": "[팀지시 v18.2 (정리·잠금 2026-12-06)] 게이트 v2.1·음질 6항·썸네일 TH·보고 판정 — 20:35 KST",
+   "short": "[팀지시 v18.2 (정리·잠금 2026-12-06)]…",
+   "lastTs": 1796556878000,
+   "lastKst": "12-06 20:34",
+   "agoMin": 0
   },
   {
    "id": "waffi",
@@ -42,7 +57,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796514600000,
    "lastKst": "12-06 08:50",
-   "agoMin": 690,
+   "agoMin": 705,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -50,26 +65,26 @@
    "name": "키링",
    "role": "카피 · 제목",
    "mission": "감성 카피 · 제목 · 태그",
-   "state": "active",
+   "state": "working",
    "source": "gmail",
    "title": "인천 청년도전 지원사업 숏츠 대본",
    "short": "인천 청년도전 지원사업 숏츠 대본",
    "lastTs": 1796555020000,
    "lastKst": "12-06 20:03",
-   "agoMin": 16
+   "agoMin": 31
   },
   {
    "id": "vooy",
    "name": "브이",
    "role": "시장조사 · 기획",
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
-   "state": "active",
+   "state": "working",
    "source": "gmail",
    "title": "20시 신규 없음",
    "short": "20시 신규 없음",
    "lastTs": 1796554975000,
    "lastKst": "12-06 20:02",
-   "agoMin": 17
+   "agoMin": 32
   },
   {
    "id": "hark",
@@ -82,7 +97,7 @@
    "short": "핵심요약",
    "lastTs": 1796555660000,
    "lastKst": "12-06 20:14",
-   "agoMin": 5
+   "agoMin": 21
   },
   {
    "id": "cue",
@@ -95,20 +110,20 @@
    "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
    "lastTs": 1796548694000,
    "lastKst": "12-06 18:18",
-   "agoMin": 121
+   "agoMin": 137
   },
   {
    "id": "gemini",
    "name": "제미나이",
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
-   "state": "idle",
+   "state": "missing",
    "source": "gmail",
    "title": "Kokoro TTS 라이선스·HACK:ON 확인 및 미세먼지 계절관리제 쇼츠 대본 2026-12-06 02:48",
    "short": "Kokoro TTS 라이선스·HACK:ON 확인 및…",
    "lastTs": 1796492926000,
    "lastKst": "12-06 02:48",
-   "agoMin": 1051
+   "agoMin": 1066
   },
   {
    "id": "grok",
@@ -121,7 +136,7 @@
    "short": "그래프파이·매클린톡·아동수당 10건",
    "lastTs": 1796533407000,
    "lastKst": "12-06 14:03",
-   "agoMin": 376
+   "agoMin": 392
   },
   {
    "id": "gpt",
@@ -134,20 +149,20 @@
    "short": "보고 도착 (12-06 18:17)",
    "lastTs": 1796548640000,
    "lastKst": "12-06 18:17",
-   "agoMin": 122
+   "agoMin": 138
   },
   {
    "id": "manus",
    "name": "마누스",
    "role": "유입 분석 · 자동화",
    "mission": "해외·국내 유입 키워드 분석 · 자동화",
-   "state": "idle",
+   "state": "missing",
    "source": "gmail",
    "title": "핵심요약",
    "short": "핵심요약",
    "lastTs": 1796423696000,
    "lastKst": "12-05 07:34",
-   "agoMin": 2205
+   "agoMin": 2220
   }
  ]
 }
