@@ -1,18 +1,18 @@
 {
  "ok": true,
- "generatedTs": 1796519178643,
- "kst": "12-06 10:06",
+ "generatedTs": 1796526306621,
+ "kst": "12-06 12:05",
  "source": "status.json",
  "team": 10,
  "counts": {
   "reports24h": 22,
-  "active": 2
+  "active": 1
  },
  "directive": {
   "active": true,
   "title": "[팀지시 v18.1 (긴급 보강 2026-12-06)] 숫자 읽기 사전·강제게이트 수치·편성 7/6/2 — 09:50 KST",
   "kst": "12-06 09:55",
-  "agoMin": 11
+  "agoMin": 130
  },
  "error": {
   "active": false
@@ -23,26 +23,26 @@
    "name": "린다",
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 검수 · 취합",
-   "state": "active",
+   "state": "idle",
    "source": "directive",
    "title": "[팀지시 v18.1 (긴급 보강 2026-12-06)] 숫자 읽기 사전·강제게이트 수치·편성 7/6/2 — 09:50 KST",
    "short": "[팀지시 v18.1 (긴급 보강 2026-12-06)]…",
    "lastTs": 1796518523000,
    "lastKst": "12-06 09:55",
-   "agoMin": 11
+   "agoMin": 130
   },
   {
    "id": "waffi",
    "name": "와피",
    "role": "쇼츠 제작 · 납품",
    "mission": "영상 실물 제작 · 08:50 정기 납품",
-   "state": "working",
+   "state": "idle",
    "source": "routine",
    "title": "정기 납품 · 영상 루틴 (클론 직통)",
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796514600000,
    "lastKst": "12-06 08:50",
-   "agoMin": 76,
+   "agoMin": 195,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -65,10 +65,10 @@
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
    "state": "active",
    "source": "gmail",
-   "title": "saaskr AI 웹게임 어워드 원문확인 2026-12-06 10:05",
-   "short": "saaskr AI 웹게임 어워드 원문확인…",
-   "lastTs": 1796519047000,
-   "lastKst": "12-06 10:04",
+   "title": "국가시범도시 AI 아이디어·기술 공모전 원문확인 2026-12-06 12:01",
+   "short": "국가시범도시 AI 아이디어·기술 공모전 원문확인…",
+   "lastTs": 1796526212000,
+   "lastKst": "12-06 12:03",
    "agoMin": 2
   },
   {
@@ -82,20 +82,20 @@
    "short": "핵심요약",
    "lastTs": 1796469379000,
    "lastKst": "12-05 20:16",
-   "agoMin": 830
+   "agoMin": 949
   },
   {
    "id": "cue",
    "name": "큐",
    "role": "영상 · 대본",
    "mission": "영문 대본 · 1분 게임 · SNS 후킹",
-   "state": "working",
+   "state": "idle",
    "source": "gmail",
    "title": "핵심요약",
    "short": "핵심요약",
    "lastTs": 1796512308000,
    "lastKst": "12-06 08:11",
-   "agoMin": 115
+   "agoMin": 233
   },
   {
    "id": "gemini",
@@ -108,33 +108,33 @@
    "short": "Kokoro TTS 라이선스·HACK:ON 확인 및…",
    "lastTs": 1796492926000,
    "lastKst": "12-06 02:48",
-   "agoMin": 438
+   "agoMin": 556
   },
   {
    "id": "grok",
    "name": "그록",
    "role": "실시간 리서치 · 초안",
    "mission": "실시간 이슈 리서치 · 유입 초안",
-   "state": "working",
+   "state": "idle",
    "source": "gmail",
    "title": "온동네돌봄·OpenWorker·투유유 10건",
    "short": "온동네돌봄·OpenWorker·투유유 10건",
    "lastTs": 1796512986000,
    "lastKst": "12-06 08:23",
-   "agoMin": 103
+   "agoMin": 222
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "working",
+   "state": "idle",
    "source": "gmail",
    "title": "보고 도착 (12-06 08:18)",
    "short": "보고 도착 (12-06 08:18)",
    "lastTs": 1796512750000,
    "lastKst": "12-06 08:19",
-   "agoMin": 107
+   "agoMin": 226
   },
   {
    "id": "manus",
@@ -147,7 +147,7 @@
    "short": "핵심요약",
    "lastTs": 1796423696000,
    "lastKst": "12-05 07:34",
-   "agoMin": 1591
+   "agoMin": 1710
   }
  ]
 }
