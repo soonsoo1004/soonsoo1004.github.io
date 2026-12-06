@@ -1099,21 +1099,15 @@ function renderTable(){
 }
 
 /* ---------- CTA ---------- */
-function mineBox(sv){
- if(!sv||!sv.invite)return "";
- return '<a class="cta ext second" href="'+esc(sv.invite)+'" rel="noopener">'+esc(t("cta.mine"))+' →</a>'
-  +(sv.invite2?'<a class="cta ext second" href="'+esc(sv.invite2)+'" rel="noopener">'+esc(t("cta.mine2"))+' →</a>':'')
-  +'<p class="note">'+esc(t("mine.note"))+'</p>';
-}
 function renderCTA(){
  var box=$("ctabox"),sv=sel?byId(sel):null;
  if(!sv){box.innerHTML='<button class="cta" type="button" disabled>'+esc(t("choose"))+'</button>';return}
  var clabel=sv.direct?t("claim.direct",{n:nm(sv)}):t("claim.ext",{n:nm(sv)});
- if(!sv.api){box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>'+mineBox(sv);return}
+ if(!sv.api){box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>';return}
  if(stock&&(stock[sv.id]||0)===0){
-  box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>'+mineBox(sv);return;
+  box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>';return;
  }
- box.innerHTML='<button class="cta" type="button" id="cta">'+esc(t("claim.btn",{n:nm(sv)}))+'</button>'+mineBox(sv);
+ box.innerHTML='<button class="cta" type="button" id="cta">'+esc(t("claim.btn",{n:nm(sv)}))+'</button>';
  $("cta").onclick=claim;
 }
 function select(id,scroll){
