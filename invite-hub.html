@@ -989,7 +989,6 @@ function copyText(txt,btn){
 
 /* ---------- stock text ---------- */
 function stockText(sv){
- if(sv.invite)return t("stk.direct");
  if(sv.direct)return t("stk.direct");
  if(!sv.api)return t("stk.na");
  if(!stock)return "";
@@ -997,14 +996,12 @@ function stockText(sv){
  return n>0?t("stk.in",{n:n}):t("stk.out");
 }
 function stockClass(sv){
- if(sv.invite)return "";
  if(sv.direct)return "";
  if(!sv.api)return " zero";
  if(!stock)return " zero";
  return (stock[sv.id]||0)>0?"":" zero";
 }
 function stockShort(sv){
- if(sv.invite)return t("stk.direct");
  if(sv.direct)return t("stk.direct");
  if(!sv.api)return t("stk.na");
  if(!stock)return "…";
@@ -1031,10 +1028,10 @@ function applyStatic(){
 function renderChips(){
  var h="";
  cards().forEach(function(s){
-  var n=(s.api&&!s.invite)?(stock?(stock[s.id]||0):""):"";
-  var cls=(s.api&&!s.invite)?((stock&&(stock[s.id]||0)>0)?" has":" zero"):" zero";
+  var n=s.api?(stock?(stock[s.id]||0):""):"";
+  var cls=s.api?((stock&&(stock[s.id]||0)>0)?" has":" zero"):" zero";
   h+='<button type="button" class="chip" data-id="'+s.id+'" aria-pressed="'+(sel===s.id)+'">'+esc(nm(s))
-   +((s.api&&!s.invite)?'<span class="n'+cls+'">'+esc(String(n===""?"…":n))+'</span>':'')+'</button>';
+   +(s.api?'<span class="n'+cls+'">'+esc(String(n===""?"…":n))+'</span>':'')+'</button>';
  });
  $("chips").innerHTML=h;
 }
