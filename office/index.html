@@ -56,6 +56,9 @@ body{
   padding:4px 9px;color:var(--ink2);white-space:nowrap
 }
 .chip b{color:var(--ink);font-size:14.5px}
+.statusline .chip[hidden]{display:none}
+.chip-fo{background:rgba(255,240,214,.95);border-color:#e6b86a}
+.chip-fo b{color:#a06012}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,158,111,.18)}
 .badge{
   margin-left:auto;font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 11px;
@@ -181,7 +184,7 @@ footer b{color:#6b4c2c}
   <div class="statusline">
     <span class="chip"><span class="dot" id="liveDot"></span><b id="nActive">–</b>/<span id="nTotal">10</span> 가동</span>
     <span class="chip">오늘 보고 <b id="nReports">–</b></span>
-    <span class="chip" id="foChip" hidden>⇄ 대타 <b id="nFailover">0</b>건</span>
+    <span class="chip chip-fo" id="foChip" hidden>⇄ 대타 <b id="nFailover">0</b>건</span>
     <span class="chip" id="updated">갱신 –</span>
     <span class="badge demo" id="mode">불러오는 중</span>
   </div>
