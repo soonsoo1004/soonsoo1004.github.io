@@ -1,18 +1,18 @@
 {
  "ok": true,
- "generatedTs": 1796526306621,
- "kst": "12-06 12:05",
+ "generatedTs": 1796529866695,
+ "kst": "12-06 13:04",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 22,
+  "reports24h": 23,
   "active": 1
  },
  "directive": {
   "active": true,
   "title": "[팀지시 v18.1 (긴급 보강 2026-12-06)] 숫자 읽기 사전·강제게이트 수치·편성 7/6/2 — 09:50 KST",
   "kst": "12-06 09:55",
-  "agoMin": 130
+  "agoMin": 189
  },
  "error": {
   "active": false
@@ -29,7 +29,7 @@
    "short": "[팀지시 v18.1 (긴급 보강 2026-12-06)]…",
    "lastTs": 1796518523000,
    "lastKst": "12-06 09:55",
-   "agoMin": 130
+   "agoMin": 189
   },
   {
    "id": "waffi",
@@ -42,7 +42,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796514600000,
    "lastKst": "12-06 08:50",
-   "agoMin": 195,
+   "agoMin": 254,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -65,11 +65,11 @@
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
    "state": "active",
    "source": "gmail",
-   "title": "국가시범도시 AI 아이디어·기술 공모전 원문확인 2026-12-06 12:01",
-   "short": "국가시범도시 AI 아이디어·기술 공모전 원문확인…",
-   "lastTs": 1796526212000,
-   "lastKst": "12-06 12:03",
-   "agoMin": 2
+   "title": "2026–27 스토리리그 AI 영상 예고편 공모전 원문확인 2026-12-06 13:05",
+   "short": "2026–27 스토리리그 AI 영상 예고편 공모전…",
+   "lastTs": 1796529812000,
+   "lastKst": "12-06 13:03",
+   "agoMin": 1
   },
   {
    "id": "hark",
@@ -82,7 +82,7 @@
    "short": "핵심요약",
    "lastTs": 1796469379000,
    "lastKst": "12-05 20:16",
-   "agoMin": 949
+   "agoMin": 1008
   },
   {
    "id": "cue",
@@ -95,7 +95,7 @@
    "short": "핵심요약",
    "lastTs": 1796512308000,
    "lastKst": "12-06 08:11",
-   "agoMin": 233
+   "agoMin": 293
   },
   {
    "id": "gemini",
@@ -108,7 +108,7 @@
    "short": "Kokoro TTS 라이선스·HACK:ON 확인 및…",
    "lastTs": 1796492926000,
    "lastKst": "12-06 02:48",
-   "agoMin": 556
+   "agoMin": 616
   },
   {
    "id": "grok",
@@ -121,7 +121,7 @@
    "short": "온동네돌봄·OpenWorker·투유유 10건",
    "lastTs": 1796512986000,
    "lastKst": "12-06 08:23",
-   "agoMin": 222
+   "agoMin": 281
   },
   {
    "id": "gpt",
@@ -134,7 +134,7 @@
    "short": "보고 도착 (12-06 08:18)",
    "lastTs": 1796512750000,
    "lastKst": "12-06 08:19",
-   "agoMin": 226
+   "agoMin": 285
   },
   {
    "id": "manus",
@@ -147,7 +147,7 @@
    "short": "핵심요약",
    "lastTs": 1796423696000,
    "lastKst": "12-05 07:34",
-   "agoMin": 1710
+   "agoMin": 1770
   }
  ]
 }
