@@ -1,84 +1,44 @@
 {
  "ok": true,
- "generatedTs": 1796598278224,
- "kst": "12-07 08:04",
+ "generatedTs": 1796599080334,
+ "kst": "12-07 08:18",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": null,
-  "active": 0
+  "reports24h": 29,
+  "active": 2
  },
  "alerts": [
-  {
-   "kind": "degraded",
-   "detail": "[팀지시] 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
-   "who": null
-  },
-  {
-   "kind": "degraded",
-   "detail": "[팀오류] 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
-   "who": null
-  },
-  {
-   "kind": "degraded",
-   "detail": "24시간 보고 수 집계 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
-   "who": null
-  },
   {
    "kind": "missing",
    "detail": "12시간 넘게 보고 없음(마지막 12-06 08:50)",
    "who": "waffi"
   },
   {
-   "kind": "degraded",
-   "detail": "키링 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
-   "who": "keyring"
-  },
-  {
-   "kind": "degraded",
-   "detail": "브이 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
-   "who": "vooy"
-  },
-  {
-   "kind": "degraded",
-   "detail": "하크 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "kind": "missing",
+   "detail": "12시간 넘게 보고 없음(마지막 12-06 20:14)",
    "who": "hark"
   },
   {
-   "kind": "degraded",
-   "detail": "큐 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "kind": "missing",
+   "detail": "12시간 넘게 보고 없음(마지막 12-06 18:18)",
    "who": "cue"
   },
   {
-   "kind": "degraded",
-   "detail": "제미나이 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
-   "who": "gemini"
-  },
-  {
-   "kind": "degraded",
-   "detail": "제미나이 Tasks 확인 실패: tasks lists 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/tasks.md are not in your context.",
-   "who": "gemini"
-  },
-  {
-   "kind": "degraded",
-   "detail": "그록 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "kind": "missing",
+   "detail": "12시간 넘게 보고 없음(마지막 12-06 14:03)",
    "who": "grok"
   },
   {
-   "kind": "degraded",
-   "detail": "GPT 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "kind": "missing",
+   "detail": "12시간 넘게 보고 없음(마지막 12-06 18:17)",
    "who": "gpt"
-  },
-  {
-   "kind": "degraded",
-   "detail": "마누스 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
-   "who": "manus"
   }
  ],
  "failover": {
   "active": false,
   "stale": true,
-  "ageMin": 654,
+  "ageMin": 667,
   "count": 0,
   "members": [],
   "assignments": [],
@@ -86,6 +46,10 @@
  },
  "directive": {
   "active": false,
+  "title": "[팀지시 v18.3 (무중단·자가우회 3대 원칙)] 확인창·조건 대기 금지 · Gmail draft 우회 · 경로 막힘 자가 우회 — 21:00 KST",
+  "kst": "12-06 21:00",
+  "agoMin": 678,
+  "version": "v18.3",
   "localVersion": "v18.3",
   "stale": false
  },
@@ -99,12 +63,12 @@
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 검수 · 취합",
    "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "source": "directive",
+   "title": "[팀지시 v18.3 (무중단·자가우회 3대 원칙)] 확인창·조건 대기 금지 · Gmail draft 우회 · 경로 막힘 자가 우회 — 21:00 KST",
+   "short": "[팀지시 v18.3 (무중단·자가우회 3대 원칙)]…",
+   "lastTs": 1796558429000,
+   "lastKst": "12-06 21:00",
+   "agoMin": 678
   },
   {
    "id": "waffi",
@@ -117,7 +81,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796514600000,
    "lastKst": "12-06 08:50",
-   "agoMin": 1395,
+   "agoMin": 1408,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -125,52 +89,52 @@
    "name": "키링",
    "role": "카피 · 제목",
    "mission": "감성 카피 · 제목 · 태그",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "state": "active",
+   "source": "gmail",
+   "title": "인천 청소년 교통비 환급 숏츠",
+   "short": "인천 청소년 교통비 환급 숏츠",
+   "lastTs": 1796598164000,
+   "lastKst": "12-07 08:02",
+   "agoMin": 15
   },
   {
    "id": "vooy",
    "name": "브이",
    "role": "시장조사 · 기획",
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "state": "active",
+   "source": "gmail",
+   "title": "광산구 SNS 만족도 1만원 경품 후보 2026-12-07 08:00",
+   "short": "광산구 SNS 만족도 1만원 경품 후보…",
+   "lastTs": 1796598213000,
+   "lastKst": "12-07 08:03",
+   "agoMin": 14
   },
   {
    "id": "hark",
    "name": "하크",
    "role": "코딩 · 검수",
    "mission": "웹게임·도구 코딩 · 교차 검수",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "state": "missing",
+   "source": "gmail",
+   "title": "핵심요약",
+   "short": "핵심요약",
+   "lastTs": 1796555660000,
+   "lastKst": "12-06 20:14",
+   "agoMin": 724
   },
   {
    "id": "cue",
    "name": "큐",
    "role": "영상 · 대본",
    "mission": "영문 대본 · 1분 게임 · SNS 후킹",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "state": "missing",
+   "source": "gmail",
+   "title": "대본 - 달 위상·오로라·제임스 웹 적외선",
+   "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
+   "lastTs": 1796548694000,
+   "lastKst": "12-06 18:18",
+   "agoMin": 840
   },
   {
    "id": "gemini",
@@ -178,39 +142,38 @@
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
    "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null,
-   "note": "Tasks 보고는 이 계정에서 확인되지 않습니다. Gmail [제미나이보고] 로 받아야 잡힙니다."
+   "source": "gmail",
+   "title": "일자리센터·국가시범도시·스토리리그 검증 및 아동기본수당 쇼츠 대본",
+   "short": "일자리센터·국가시범도시·스토리리그 검증 및…",
+   "lastTs": 1796581216000,
+   "lastKst": "12-07 03:20",
+   "agoMin": 298
   },
   {
    "id": "grok",
    "name": "그록",
    "role": "실시간 리서치 · 초안",
    "mission": "실시간 이슈 리서치 · 유입 초안",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "state": "missing",
+   "source": "gmail",
+   "title": "그래프파이·매클린톡·아동수당 10건",
+   "short": "그래프파이·매클린톡·아동수당 10건",
+   "lastTs": 1796533407000,
+   "lastKst": "12-06 14:03",
+   "agoMin": 1095
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "state": "missing",
+   "source": "gmail",
+   "title": "보고 도착 (12-06 18:17)",
+   "short": "보고 도착 (12-06 18:17)",
+   "lastTs": 1796548640000,
+   "lastKst": "12-06 18:17",
+   "agoMin": 841
   },
   {
    "id": "manus",
@@ -218,13 +181,12 @@
    "role": "유입 분석 · 자동화",
    "mission": "해외·국내 유입 키워드 분석 · 자동화",
    "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null,
-   "note": "2026-12-01 11:12 지메일 연동. 첫 예약 실행 전이면 보고가 없습니다."
+   "source": "gmail",
+   "title": "핵심요약",
+   "short": "핵심요약",
+   "lastTs": 1796558255000,
+   "lastKst": "12-06 20:57",
+   "agoMin": 680
   }
  ]
 }
