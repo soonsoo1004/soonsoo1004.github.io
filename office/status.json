@@ -1,18 +1,18 @@
 {
  "ok": true,
- "generatedTs": 1796555104321,
- "kst": "12-06 20:05",
+ "generatedTs": 1796555972094,
+ "kst": "12-06 20:19",
  "source": "status.json",
  "team": 10,
  "counts": {
   "reports24h": 28,
-  "active": 2
+  "active": 3
  },
  "directive": {
   "active": false,
   "title": "[팀지시 v18.1 (긴급 보강 2026-12-06)] 숫자 읽기 사전·강제게이트 수치·편성 7/6/2 — 09:50 KST",
   "kst": "12-06 09:55",
-  "agoMin": 610
+  "agoMin": 624
  },
  "error": {
   "active": false
@@ -29,7 +29,7 @@
    "short": "[팀지시 v18.1 (긴급 보강 2026-12-06)]…",
    "lastTs": 1796518523000,
    "lastKst": "12-06 09:55",
-   "agoMin": 610
+   "agoMin": 624
   },
   {
    "id": "waffi",
@@ -42,7 +42,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796514600000,
    "lastKst": "12-06 08:50",
-   "agoMin": 675,
+   "agoMin": 690,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -56,7 +56,7 @@
    "short": "인천 청년도전 지원사업 숏츠 대본",
    "lastTs": 1796555020000,
    "lastKst": "12-06 20:03",
-   "agoMin": 1
+   "agoMin": 16
   },
   {
    "id": "vooy",
@@ -69,33 +69,33 @@
    "short": "20시 신규 없음",
    "lastTs": 1796554975000,
    "lastKst": "12-06 20:02",
-   "agoMin": 2
+   "agoMin": 17
   },
   {
    "id": "hark",
    "name": "하크",
    "role": "코딩 · 검수",
    "mission": "웹게임·도구 코딩 · 교차 검수",
-   "state": "idle",
+   "state": "active",
    "source": "gmail",
    "title": "핵심요약",
    "short": "핵심요약",
-   "lastTs": 1796469379000,
-   "lastKst": "12-05 20:16",
-   "agoMin": 1429
+   "lastTs": 1796555660000,
+   "lastKst": "12-06 20:14",
+   "agoMin": 5
   },
   {
    "id": "cue",
    "name": "큐",
    "role": "영상 · 대본",
    "mission": "영문 대본 · 1분 게임 · SNS 후킹",
-   "state": "working",
+   "state": "idle",
    "source": "gmail",
    "title": "대본 - 달 위상·오로라·제임스 웹 적외선",
    "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
    "lastTs": 1796548694000,
    "lastKst": "12-06 18:18",
-   "agoMin": 107
+   "agoMin": 121
   },
   {
    "id": "gemini",
@@ -108,7 +108,7 @@
    "short": "Kokoro TTS 라이선스·HACK:ON 확인 및…",
    "lastTs": 1796492926000,
    "lastKst": "12-06 02:48",
-   "agoMin": 1036
+   "agoMin": 1051
   },
   {
    "id": "grok",
@@ -121,20 +121,20 @@
    "short": "그래프파이·매클린톡·아동수당 10건",
    "lastTs": 1796533407000,
    "lastKst": "12-06 14:03",
-   "agoMin": 362
+   "agoMin": 376
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "working",
+   "state": "idle",
    "source": "gmail",
    "title": "보고 도착 (12-06 18:17)",
    "short": "보고 도착 (12-06 18:17)",
    "lastTs": 1796548640000,
    "lastKst": "12-06 18:17",
-   "agoMin": 108
+   "agoMin": 122
   },
   {
    "id": "manus",
@@ -147,7 +147,7 @@
    "short": "핵심요약",
    "lastTs": 1796423696000,
    "lastKst": "12-05 07:34",
-   "agoMin": 2190
+   "agoMin": 2205
   }
  ]
 }
