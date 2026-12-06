@@ -1,18 +1,18 @@
 {
  "ok": true,
- "generatedTs": 1796552392516,
- "kst": "12-06 19:19",
+ "generatedTs": 1796555104321,
+ "kst": "12-06 20:05",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 27,
-  "active": 1
+  "reports24h": 28,
+  "active": 2
  },
  "directive": {
   "active": false,
   "title": "[팀지시 v18.1 (긴급 보강 2026-12-06)] 숫자 읽기 사전·강제게이트 수치·편성 7/6/2 — 09:50 KST",
   "kst": "12-06 09:55",
-  "agoMin": 564
+  "agoMin": 610
  },
  "error": {
   "active": false
@@ -29,7 +29,7 @@
    "short": "[팀지시 v18.1 (긴급 보강 2026-12-06)]…",
    "lastTs": 1796518523000,
    "lastKst": "12-06 09:55",
-   "agoMin": 564
+   "agoMin": 610
   },
   {
    "id": "waffi",
@@ -42,7 +42,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796514600000,
    "lastKst": "12-06 08:50",
-   "agoMin": 630,
+   "agoMin": 675,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -50,13 +50,13 @@
    "name": "키링",
    "role": "카피 · 제목",
    "mission": "감성 카피 · 제목 · 태그",
-   "state": "working",
+   "state": "active",
    "source": "gmail",
-   "title": "대본 - 인천 일자리센터 취업상담",
-   "short": "대본 - 인천 일자리센터 취업상담",
-   "lastTs": 1796547808000,
-   "lastKst": "12-06 18:03",
-   "agoMin": 76
+   "title": "인천 청년도전 지원사업 숏츠 대본",
+   "short": "인천 청년도전 지원사업 숏츠 대본",
+   "lastTs": 1796555020000,
+   "lastKst": "12-06 20:03",
+   "agoMin": 1
   },
   {
    "id": "vooy",
@@ -65,11 +65,11 @@
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
    "state": "active",
    "source": "gmail",
-   "title": "19시 신규 없음",
-   "short": "19시 신규 없음",
-   "lastTs": 1796551512000,
-   "lastKst": "12-06 19:05",
-   "agoMin": 15
+   "title": "20시 신규 없음",
+   "short": "20시 신규 없음",
+   "lastTs": 1796554975000,
+   "lastKst": "12-06 20:02",
+   "agoMin": 2
   },
   {
    "id": "hark",
@@ -82,7 +82,7 @@
    "short": "핵심요약",
    "lastTs": 1796469379000,
    "lastKst": "12-05 20:16",
-   "agoMin": 1384
+   "agoMin": 1429
   },
   {
    "id": "cue",
@@ -95,7 +95,7 @@
    "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
    "lastTs": 1796548694000,
    "lastKst": "12-06 18:18",
-   "agoMin": 62
+   "agoMin": 107
   },
   {
    "id": "gemini",
@@ -108,7 +108,7 @@
    "short": "Kokoro TTS 라이선스·HACK:ON 확인 및…",
    "lastTs": 1796492926000,
    "lastKst": "12-06 02:48",
-   "agoMin": 991
+   "agoMin": 1036
   },
   {
    "id": "grok",
@@ -121,7 +121,7 @@
    "short": "그래프파이·매클린톡·아동수당 10건",
    "lastTs": 1796533407000,
    "lastKst": "12-06 14:03",
-   "agoMin": 316
+   "agoMin": 362
   },
   {
    "id": "gpt",
@@ -134,7 +134,7 @@
    "short": "보고 도착 (12-06 18:17)",
    "lastTs": 1796548640000,
    "lastKst": "12-06 18:17",
-   "agoMin": 63
+   "agoMin": 108
   },
   {
    "id": "manus",
@@ -147,7 +147,7 @@
    "short": "핵심요약",
    "lastTs": 1796423696000,
    "lastKst": "12-05 07:34",
-   "agoMin": 2145
+   "agoMin": 2190
   }
  ]
 }
