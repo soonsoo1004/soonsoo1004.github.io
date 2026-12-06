@@ -1,32 +1,31 @@
 {
  "ok": true,
- "generatedTs": 1796557049179,
- "kst": "12-06 20:37",
+ "generatedTs": 1796559214141,
+ "kst": "12-06 21:13",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 27,
+  "reports24h": 29,
   "active": 2
  },
- "alerts": [
-  {
-   "kind": "missing",
-   "detail": "12시간 넘게 보고 없음(마지막 12-06 02:48)",
-   "who": "gemini"
-  },
-  {
-   "kind": "missing",
-   "detail": "12시간 넘게 보고 없음(마지막 12-05 07:34)",
-   "who": "manus"
-  }
- ],
+ "alerts": [],
+ "failover": {
+  "active": false,
+  "stale": false,
+  "ageMin": 2,
+  "kst": "12-06 21:11",
+  "count": 0,
+  "members": [],
+  "assignments": [],
+  "orphans": []
+ },
  "directive": {
   "active": true,
-  "title": "[팀지시 v18.2 (정리·잠금 2026-12-06)] 게이트 v2.1·음질 6항·썸네일 TH·보고 판정 — 20:30 KST",
-  "kst": "12-06 20:37",
-  "agoMin": 0,
-  "version": "v18.2",
-  "localVersion": "v18.2",
+  "title": "[팀지시 v18.3 (무중단·자가우회 3대 원칙)] 확인창·조건 대기 금지 · Gmail draft 우회 · 경로 막힘 자가 우회 — 21:00 KST",
+  "kst": "12-06 21:00",
+  "agoMin": 13,
+  "version": "v18.3",
+  "localVersion": "v18.3",
   "stale": false
  },
  "error": {
@@ -40,11 +39,11 @@
    "mission": "업무 분해 · 지시 · 검수 · 취합",
    "state": "active",
    "source": "directive",
-   "title": "[팀지시 v18.2 (정리·잠금 2026-12-06)] 게이트 v2.1·음질 6항·썸네일 TH·보고 판정 — 20:30 KST",
-   "short": "[팀지시 v18.2 (정리·잠금 2026-12-06)]…",
-   "lastTs": 1796557021000,
-   "lastKst": "12-06 20:37",
-   "agoMin": 0
+   "title": "[팀지시 v18.3 (무중단·자가우회 3대 원칙)] 확인창·조건 대기 금지 · Gmail draft 우회 · 경로 막힘 자가 우회 — 21:00 KST",
+   "short": "[팀지시 v18.3 (무중단·자가우회 3대 원칙)]…",
+   "lastTs": 1796558429000,
+   "lastKst": "12-06 21:00",
+   "agoMin": 13
   },
   {
    "id": "waffi",
@@ -57,7 +56,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796514600000,
    "lastKst": "12-06 08:50",
-   "agoMin": 707,
+   "agoMin": 744,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -71,7 +70,7 @@
    "short": "인천 청년도전 지원사업 숏츠 대본",
    "lastTs": 1796555020000,
    "lastKst": "12-06 20:03",
-   "agoMin": 34
+   "agoMin": 70
   },
   {
    "id": "vooy",
@@ -84,20 +83,20 @@
    "short": "20시 신규 없음",
    "lastTs": 1796554975000,
    "lastKst": "12-06 20:02",
-   "agoMin": 35
+   "agoMin": 71
   },
   {
    "id": "hark",
    "name": "하크",
    "role": "코딩 · 검수",
    "mission": "웹게임·도구 코딩 · 교차 검수",
-   "state": "active",
+   "state": "working",
    "source": "gmail",
    "title": "핵심요약",
    "short": "핵심요약",
    "lastTs": 1796555660000,
    "lastKst": "12-06 20:14",
-   "agoMin": 23
+   "agoMin": 59
   },
   {
    "id": "cue",
@@ -110,20 +109,20 @@
    "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
    "lastTs": 1796548694000,
    "lastKst": "12-06 18:18",
-   "agoMin": 139
+   "agoMin": 175
   },
   {
    "id": "gemini",
    "name": "제미나이",
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
-   "state": "missing",
+   "state": "working",
    "source": "gmail",
-   "title": "Kokoro TTS 라이선스·HACK:ON 확인 및 미세먼지 계절관리제 쇼츠 대본 2026-12-06 02:48",
-   "short": "Kokoro TTS 라이선스·HACK:ON 확인 및…",
-   "lastTs": 1796492926000,
-   "lastKst": "12-06 02:48",
-   "agoMin": 1069
+   "title": "검수대기 3건 교차검수·재난적의료비 글 초안",
+   "short": "검수대기 3건 교차검수·재난적의료비 글 초안",
+   "lastTs": 1796557374000,
+   "lastKst": "12-06 20:42",
+   "agoMin": 31
   },
   {
    "id": "grok",
@@ -136,7 +135,7 @@
    "short": "그래프파이·매클린톡·아동수당 10건",
    "lastTs": 1796533407000,
    "lastKst": "12-06 14:03",
-   "agoMin": 394
+   "agoMin": 430
   },
   {
    "id": "gpt",
@@ -149,20 +148,20 @@
    "short": "보고 도착 (12-06 18:17)",
    "lastTs": 1796548640000,
    "lastKst": "12-06 18:17",
-   "agoMin": 140
+   "agoMin": 176
   },
   {
    "id": "manus",
    "name": "마누스",
    "role": "유입 분석 · 자동화",
    "mission": "해외·국내 유입 키워드 분석 · 자동화",
-   "state": "missing",
+   "state": "active",
    "source": "gmail",
    "title": "핵심요약",
    "short": "핵심요약",
-   "lastTs": 1796423696000,
-   "lastKst": "12-05 07:34",
-   "agoMin": 2223
+   "lastTs": 1796558255000,
+   "lastKst": "12-06 20:57",
+   "agoMin": 16
   }
  ]
 }
