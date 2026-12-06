@@ -1,18 +1,18 @@
 {
  "ok": true,
- "generatedTs": 1796533502437,
- "kst": "12-06 14:05",
+ "generatedTs": 1796550595194,
+ "kst": "12-06 18:49",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 23,
-  "active": 2
+  "reports24h": 29,
+  "active": 0
  },
  "directive": {
-  "active": true,
+  "active": false,
   "title": "[팀지시 v18.1 (긴급 보강 2026-12-06)] 숫자 읽기 사전·강제게이트 수치·편성 7/6/2 — 09:50 KST",
   "kst": "12-06 09:55",
-  "agoMin": 250
+  "agoMin": 535
  },
  "error": {
   "active": false
@@ -29,7 +29,7 @@
    "short": "[팀지시 v18.1 (긴급 보강 2026-12-06)]…",
    "lastTs": 1796518523000,
    "lastKst": "12-06 09:55",
-   "agoMin": 250
+   "agoMin": 535
   },
   {
    "id": "waffi",
@@ -42,7 +42,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796514600000,
    "lastKst": "12-06 08:50",
-   "agoMin": 315,
+   "agoMin": 600,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -50,26 +50,26 @@
    "name": "키링",
    "role": "카피 · 제목",
    "mission": "감성 카피 · 제목 · 태그",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "state": "working",
+   "source": "gmail",
+   "title": "대본 - 인천 일자리센터 취업상담",
+   "short": "대본 - 인천 일자리센터 취업상담",
+   "lastTs": 1796547808000,
+   "lastKst": "12-06 18:03",
+   "agoMin": 46
   },
   {
    "id": "vooy",
    "name": "브이",
    "role": "시장조사 · 기획",
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
-   "state": "active",
+   "state": "working",
    "source": "gmail",
-   "title": "2026 비 마이 에이전트 공모전 원문확인(자격제한: 만 19세 이상) 2026-12-06 14:00",
-   "short": "2026 비 마이 에이전트 공모전 원문확인(자격제한…",
-   "lastTs": 1796533474000,
-   "lastKst": "12-06 14:04",
-   "agoMin": 0
+   "title": "18시 신규 없음",
+   "short": "18시 신규 없음",
+   "lastTs": 1796547801000,
+   "lastKst": "12-06 18:03",
+   "agoMin": 47
   },
   {
    "id": "hark",
@@ -82,20 +82,20 @@
    "short": "핵심요약",
    "lastTs": 1796469379000,
    "lastKst": "12-05 20:16",
-   "agoMin": 1069
+   "agoMin": 1354
   },
   {
    "id": "cue",
    "name": "큐",
    "role": "영상 · 대본",
    "mission": "영문 대본 · 1분 게임 · SNS 후킹",
-   "state": "idle",
+   "state": "working",
    "source": "gmail",
-   "title": "핵심요약",
-   "short": "핵심요약",
-   "lastTs": 1796512308000,
-   "lastKst": "12-06 08:11",
-   "agoMin": 353
+   "title": "대본 - 달 위상·오로라·제임스 웹 적외선",
+   "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
+   "lastTs": 1796548694000,
+   "lastKst": "12-06 18:18",
+   "agoMin": 32
   },
   {
    "id": "gemini",
@@ -108,33 +108,33 @@
    "short": "Kokoro TTS 라이선스·HACK:ON 확인 및…",
    "lastTs": 1796492926000,
    "lastKst": "12-06 02:48",
-   "agoMin": 676
+   "agoMin": 961
   },
   {
    "id": "grok",
    "name": "그록",
    "role": "실시간 리서치 · 초안",
    "mission": "실시간 이슈 리서치 · 유입 초안",
-   "state": "active",
+   "state": "idle",
    "source": "gmail",
    "title": "그래프파이·매클린톡·아동수당 10건",
    "short": "그래프파이·매클린톡·아동수당 10건",
    "lastTs": 1796533407000,
    "lastKst": "12-06 14:03",
-   "agoMin": 2
+   "agoMin": 286
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "idle",
+   "state": "working",
    "source": "gmail",
-   "title": "보고 도착 (12-06 08:18)",
-   "short": "보고 도착 (12-06 08:18)",
-   "lastTs": 1796512750000,
-   "lastKst": "12-06 08:19",
-   "agoMin": 346
+   "title": "보고 도착 (12-06 18:17)",
+   "short": "보고 도착 (12-06 18:17)",
+   "lastTs": 1796548640000,
+   "lastKst": "12-06 18:17",
+   "agoMin": 33
   },
   {
    "id": "manus",
@@ -147,7 +147,7 @@
    "short": "핵심요약",
    "lastTs": 1796423696000,
    "lastKst": "12-05 07:34",
-   "agoMin": 1830
+   "agoMin": 2115
   }
  ]
 }
