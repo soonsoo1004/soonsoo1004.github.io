@@ -113,6 +113,8 @@ h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 .cact .b:active{opacity:.9}
 .cact .b.main{border-color:var(--brand);color:var(--brand)}
 .cact .b.site{background:var(--surface);color:var(--muted)}
+.cact .b.wide{grid-column:1/-1;border-color:var(--brand);color:var(--brand);background:var(--surface)}
+.cta.second{margin-top:var(--s2);border:1px solid var(--brand);background:var(--surface);color:var(--brand)}
 
 /* folds */
 details.fold{margin-top:var(--s6);border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);overflow:hidden}
@@ -199,6 +201,7 @@ ul.chk li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--ok)
 .mf{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .mf a,.mf button{min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:var(--r1);font:inherit;font-size:var(--t2);font-weight:800;text-decoration:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:0 var(--s2);text-align:center}
 .mf .main{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.mf .wide{grid-column:1/-1;border-color:var(--brand);color:var(--brand)}
 /* modal faq accordion */
 .mbody details{border-top:1px solid var(--line)}
 .mbody details:last-of-type{border-bottom:1px solid var(--line)}
@@ -323,7 +326,8 @@ ko:{ "doc.title":"AI 초대장 허브 — AI 11종 초대코드 재고·가이�
  h1:"AI 초대장 허브", xmas:"12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요",
  "claim.t":"초대장 바로 받기", "claim.sub":"서비스를 고르면 실시간 재고를 확인하고 링크나 코드를 바로 받아요.",
  "tab.get":"초대장 받기", "tab.give":"내 초대장 나누기", "lang.aria":"언어 선택", "chips.aria":"서비스 선택",
- choose:"서비스를 고르세요", "claim.btn":"{n} 초대장 받기", "claim.ext":"교환소에서 {n} 받기", "claim.direct":"{n} 초대 링크 열기", "claim.loading":"초대장을 찾는 중…",
+ choose:"서비스를 고르세요", "claim.btn":"{n} 초대장 받기", "claim.ext":"교환소에서 {n} 받기", "claim.direct":"{n} 초대 링크 열기", "claim.loading":"초대장을 찾는 중…", "cta.mine":"초대 링크 바로 열기",
+ "mine.note":"이 허브에 걸린 피클 초대 링크로 바로 가입할 수 있어요. 초대 혜택은 가입 화면 안내를 보세요.",
  "stk.in":"재고 {n}장", "stk.out":"품절", "stk.na":"교환소", "stk.direct":"초대 링크", "live.n":"지금 재고 {c}/11",
  "badge.official":"공식 확인", "badge.unk":"확인 중",
  "card.guide":"가이드", "card.site":"공식 바로가기",
@@ -345,20 +349,21 @@ ko:{ "doc.title":"AI 초대장 허브 — AI 11종 초대코드 재고·가이�
  "read.guide":"가이드 읽기", "m.guide":"가이드", "m.spec":"초대장 기본 사양", "m.steps":"4단계 가입 안내",
  "m.checks":"가입 전 체크리스트", "m.faq":"자주 묻는 질문", "m.close":"닫기", "m.cta":"이 서비스 초대장 받기",
  "m.site":"공식 사이트", "l.dev":"개발사", "l.form":"초대 형태", "l.when":"등록·입력 시점", "l.region":"계정·지역 조건",
- "l.benefit":"초대 혜택", "l.domain":"공식 도메인", "l.stock":"지금 재고",
+ "l.benefit":"초대 혜택", "l.domain":"공식 도메인", "l.stock":"지금 재고", "l.mine":"허브 초대 링크",
  "foot.t":"이용 안내", "hero.cafe":"카페 초대권 게시판", "hero.ex":"실시간 교환소",
  "foot.q1":"정말 무료인가요?", "foot.a1":"네. 받기·나누기·재고 확인 모두 무료입니다. 돈을 받고 초대를 파는 글은 운영 원칙상 받지 않습니다.",
  "foot.q2":"링크형과 코드형은 무엇이 다른가요?", "foot.a2":"링크형은 주소를 열면 초대가 바로 붙습니다. 코드형은 가입 화면이나 설정의 코드 칸에 직접 넣어야 하니, 카드의 가이드에서 서비스별 위치를 확인하세요.",
  "foot.q3":"만료된 초대를 받으면 어떻게 하나요?", "foot.a3":"결과 화면의 만료 신고를 누르면 목록에서 내려갑니다. 재고가 남아 있으면 다른 초대를 이어서 받을 수 있습니다.",
  "foot.q4":"개발사와 제휴한 사이트인가요?", "foot.a4":"아닙니다. 사용자가 남는 초대를 자발적으로 나누는 독립 공간이며, 각 서비스의 상표권과 운영 권한은 해당 개발사에 있습니다.",
  "foot.legend":"표시 기준 — 공식 확인: 공식 도메인과 초대 방식이 확인된 서비스 · 확인 중: 미국 계정·결제 정보처럼 조건이 붙어 국내에서 바로 쓸 수 없는지 확인이 더 필요한 서비스.",
- "foot.src":"조건 확인일 2026-11-30(Hark 2026-12-06) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요."},
+ "foot.src":"조건 확인일 2026-11-30(Hark·Pickle 2026-12-06) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요."},
 en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
  "doc.desc":"Invite methods and live stock for 11 AI services — Pickle, Muse, vooy, Keyring, Claude, Manus, Pally and more — on one page. Read the four-step guide, checklist and FAQ in a modal, then claim right away.",
  h1:"AI Invite Hub", xmas:"December — pass on the invites you don't need, Santa style",
  "claim.t":"Get an invite now", "claim.sub":"Pick a service to see live stock, then take its link or code.",
  "tab.get":"Get an invite", "tab.give":"Share my invite", "lang.aria":"Language", "chips.aria":"Choose a service",
- choose:"Choose a service", "claim.btn":"Get a {n} invite", "claim.ext":"Get {n} at the exchange", "claim.direct":"Open the {n} invite link", "claim.loading":"Looking for an invite…",
+ choose:"Choose a service", "claim.btn":"Get a {n} invite", "claim.ext":"Get {n} at the exchange", "claim.direct":"Open the {n} invite link", "claim.loading":"Looking for an invite…", "cta.mine":"Open the invite link",
+ "mine.note":"You can sign up straight from the Pickle invite link on this hub. What the invite adds follows the sign-up screen.",
  "stk.in":"{n} left", "stk.out":"None left", "stk.na":"Exchange", "stk.direct":"Invite link", "live.n":"In stock {c}/11",
  "badge.official":"Verified", "badge.unk":"Checking",
  "card.guide":"Guide", "card.site":"Official site",
@@ -380,20 +385,21 @@ en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
  "read.guide":"Read guide", "m.guide":"guide", "m.spec":"Invite specs", "m.steps":"Four steps to join",
  "m.checks":"Before you start", "m.faq":"Questions", "m.close":"Close", "m.cta":"Get this invite",
  "m.site":"Official site", "l.dev":"Maker", "l.form":"Invite type", "l.when":"When to enter", "l.region":"Account / region",
- "l.benefit":"Benefit", "l.domain":"Official domain", "l.stock":"In stock",
+ "l.benefit":"Benefit", "l.domain":"Official domain", "l.stock":"In stock", "l.mine":"Hub invite link",
  "foot.t":"How this works", "hero.cafe":"Cafe invite board", "hero.ex":"Live exchange",
  "foot.q1":"Is it really free?", "foot.a1":"Yes — claiming, sharing and stock checks are free. Posts selling invites are not accepted.",
  "foot.q2":"Link invites versus code invites?", "foot.a2":"A link applies the invite as soon as it opens. A code must be typed into the sign-up screen or settings, so check the card's guide for the exact spot.",
  "foot.q3":"The invite I received has expired.", "foot.a3":"Tap report on the result panel and it drops out of the pool. If stock remains you can claim another one.",
  "foot.q4":"Are you partnered with the makers?", "foot.a4":"No. This is an independent space where people pass on spare invites. Trademarks and service rights belong to each maker.",
  "foot.legend":"Labels — Verified: official domain and invite type confirmed · Checking: limited by a US account or payment details, so usability may vary.",
- "foot.src":"Conditions checked 2026-11-30 (Hark 2026-12-06). Policies change — trust the sign-up screen first."},
+ "foot.src":"Conditions checked 2026-11-30 (Hark and Pickle 2026-12-06). Policies change — trust the sign-up screen first."},
 ja:{ "doc.title":"AI招待状ハブ — AI 11種の在庫とガイドを1画面で",
  "doc.desc":"Pickle・Hark・Muse・vooy・Keyring・Claude・Manus・Pally などAI 11種の招待方式と在庫を1ページに。4ステップの案内・チェックリスト・FAQをモーダルで確認して、そのまま受け取れます。",
  h1:"AI招待状ハブ", xmas:"12月シーズン — 余った招待状はサンタのように分け合いましょう",
  "claim.t":"招待状をすぐ受け取る", "claim.sub":"サービスを選ぶと在庫が出ます。リンクかコードをその場で受け取れます。",
  "tab.get":"招待状を受け取る", "tab.give":"自分の招待状を分ける", "lang.aria":"言語", "chips.aria":"サービスの選択",
- choose:"サービスを選んでください", "claim.btn":"{n} の招待状を受け取る", "claim.ext":"交換所で {n} を受け取る", "claim.direct":"{n} の招待リンクを開く", "claim.loading":"招待状を探しています…",
+ choose:"サービスを選んでください", "claim.btn":"{n} の招待状を受け取る", "claim.ext":"交換所で {n} を受け取る", "claim.direct":"{n} の招待リンクを開く", "claim.loading":"招待状を探しています…", "cta.mine":"招待リンクを開く",
+ "mine.note":"このハブのPickle招待リンクからそのまま登録できます。特典は登録画面の案内をご確認ください。",
  "stk.in":"残り{n}", "stk.out":"品切れ", "stk.na":"交換所", "stk.direct":"招待リンク", "live.n":"在庫あり {c}/11",
  "badge.official":"公式確認", "badge.unk":"確認中",
  "card.guide":"ガイド", "card.site":"公式サイト",
@@ -415,14 +421,14 @@ ja:{ "doc.title":"AI招待状ハブ — AI 11種の在庫とガイドを1画面�
  "read.guide":"ガイドを読む", "m.guide":"ガイド", "m.spec":"招待状の基本仕様", "m.steps":"4ステップの参加案内",
  "m.checks":"始める前のチェック", "m.faq":"よくある質問", "m.close":"閉じる", "m.cta":"この招待状を受け取る",
  "m.site":"公式サイト", "l.dev":"開発元", "l.form":"招待の形", "l.when":"入力のタイミング", "l.region":"アカウント・地域",
- "l.benefit":"特典", "l.domain":"公式ドメイン", "l.stock":"現在の在庫",
+ "l.benefit":"特典", "l.domain":"公式ドメイン", "l.stock":"現在の在庫", "l.mine":"ハブの招待リンク",
  "foot.t":"ご利用案内", "hero.cafe":"カフェ招待掲示板", "hero.ex":"リアルタイム交換所",
  "foot.q1":"本当に無料ですか？", "foot.a1":"はい。受け取り・共有・在庫確認はすべて無料です。招待状の売買投稿は受け付けていません。",
  "foot.q2":"リンク型とコード型の違いは？", "foot.a2":"リンク型は開いた時点で適用されます。コード型は登録画面や設定のコード欄に入れる必要があるので、カードのガイドで場所を確認してください。",
  "foot.q3":"期限切れの招待状が届きました。", "foot.a3":"結果画面の報告を押すと一覧から外れます。在庫があれば別の招待状を受け取れます。",
  "foot.q4":"開発元と提携していますか？", "foot.a4":"いいえ。余った招待状を利用者が自発的に分け合う独立の場です。商標と運営権は各開発元にあります。",
  "foot.legend":"表示の基準 — 公式確認：公式ドメインと招待方式を確認済み · 確認中：米国アカウントや支払い情報などの条件があり、国内での利用可否をさらに確認する必要があるサービス。",
- "foot.src":"条件の確認日 2026-11-30（Hark 2026-12-06）· 各サービスの方針は変わるため、登録画面の案内を優先してください。"}
+ "foot.src":"条件の確認日 2026-11-30（Hark・Pickle 2026-12-06）· 各サービスの方針は変わるため、登録画面の案内を優先してください。"}
 };
 
 function m(ko,en,ja){return {ko:ko,en:en,ja:ja}}
@@ -473,7 +479,7 @@ var SV=[
            "That's expected. If the invite line shows with it, the link is live — finish signing up right there.",
            "正常です。招待の案内が一緒に出ればリンクは有効で、その画面で登録を終えれば大丈夫です。")}]},
 
-{id:"pickle",slug:"pickle",hue:210,letter:"P",status:"official",ko:1,api:1,code:0,d:["pickle.com"],
+{id:"pickle",slug:"pickle",hue:210,letter:"P",status:"official",ko:1,api:1,code:0,d:["pickle.com"],invite:"https://pickle.com/i/D36JNVZQ29MW",
  site:"https://pickle.com",dev:"Pickle, Inc.",
  name:m("피클","Pickle","Pickle"),
  what:m("말로 맡긴 일을 기억해 두고, 자료 찾기·일정 정리·후속 확인까지 이어서 챙기는 개인 비서.",
@@ -983,6 +989,7 @@ function copyText(txt,btn){
 
 /* ---------- stock text ---------- */
 function stockText(sv){
+ if(sv.invite)return t("stk.direct");
  if(sv.direct)return t("stk.direct");
  if(!sv.api)return t("stk.na");
  if(!stock)return "";
@@ -990,12 +997,14 @@ function stockText(sv){
  return n>0?t("stk.in",{n:n}):t("stk.out");
 }
 function stockClass(sv){
+ if(sv.invite)return "";
  if(sv.direct)return "";
  if(!sv.api)return " zero";
  if(!stock)return " zero";
  return (stock[sv.id]||0)>0?"":" zero";
 }
 function stockShort(sv){
+ if(sv.invite)return t("stk.direct");
  if(sv.direct)return t("stk.direct");
  if(!sv.api)return t("stk.na");
  if(!stock)return "…";
@@ -1022,10 +1031,10 @@ function applyStatic(){
 function renderChips(){
  var h="";
  cards().forEach(function(s){
-  var n=s.api?(stock?(stock[s.id]||0):""):"";
-  var cls=s.api?((stock&&(stock[s.id]||0)>0)?" has":" zero"):" zero";
+  var n=(s.api&&!s.invite)?(stock?(stock[s.id]||0):""):"";
+  var cls=(s.api&&!s.invite)?((stock&&(stock[s.id]||0)>0)?" has":" zero"):" zero";
   h+='<button type="button" class="chip" data-id="'+s.id+'" aria-pressed="'+(sel===s.id)+'">'+esc(nm(s))
-   +(s.api?'<span class="n'+cls+'">'+esc(String(n===""?"…":n))+'</span>':'')+'</button>';
+   +((s.api&&!s.invite)?'<span class="n'+cls+'">'+esc(String(n===""?"…":n))+'</span>':'')+'</button>';
  });
  $("chips").innerHTML=h;
 }
@@ -1047,6 +1056,7 @@ function renderCards(){
    +'<div class="cact">'
    +'<button class="b main" type="button" data-guide="'+s.id+'">'+esc(t("card.guide"))+'</button>'
    +'<a class="b site" href="'+esc(s.site)+'" rel="noopener">'+esc(t("card.site"))+'</a>'
+   +(s.invite?'<a class="b wide" href="'+esc(s.invite)+'" rel="noopener">'+esc(t("cta.mine"))+'</a>':'')
    +'</div></article>';
  });
  $("g").innerHTML=h;painted=true;
@@ -1077,15 +1087,20 @@ function renderTable(){
 }
 
 /* ---------- CTA ---------- */
+function mineBox(sv){
+ if(!sv||!sv.invite)return "";
+ return '<a class="cta ext second" href="'+esc(sv.invite)+'" rel="noopener">'+esc(t("cta.mine"))+' →</a>'
+  +'<p class="note">'+esc(t("mine.note"))+'</p>';
+}
 function renderCTA(){
  var box=$("ctabox"),sv=sel?byId(sel):null;
  if(!sv){box.innerHTML='<button class="cta" type="button" disabled>'+esc(t("choose"))+'</button>';return}
  var clabel=sv.direct?t("claim.direct",{n:nm(sv)}):t("claim.ext",{n:nm(sv)});
- if(!sv.api){box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>';return}
+ if(!sv.api){box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>'+mineBox(sv);return}
  if(stock&&(stock[sv.id]||0)===0){
-  box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>';return;
+  box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>'+mineBox(sv);return;
  }
- box.innerHTML='<button class="cta" type="button" id="cta">'+esc(t("claim.btn",{n:nm(sv)}))+'</button>';
+ box.innerHTML='<button class="cta" type="button" id="cta">'+esc(t("claim.btn",{n:nm(sv)}))+'</button>'+mineBox(sv);
  $("cta").onclick=claim;
 }
 function select(id,scroll){
@@ -1165,6 +1180,7 @@ function fillModal(){
   +'<tr><th>'+esc(t("l.region"))+'</th><td>'+esc(L(s.region))+'</td></tr>'
   +'<tr><th>'+esc(t("l.benefit"))+'</th><td>'+esc(L(s.benefit))+'</td></tr>'
   +'<tr><th>'+esc(t("l.domain"))+'</th><td><a href="'+esc(s.site)+'" rel="noopener">'+esc(s.d&&s.d.length?s.d[0]:"-")+'</a></td></tr>'
+  +(s.invite?'<tr><th>'+esc(t("l.mine"))+'</th><td><a href="'+esc(s.invite)+'" rel="noopener">'+esc(s.invite.replace(/^https:\/\//,""))+'</a></td></tr>':'')
   +'</table>'
   +'<h3>'+esc(t("m.steps"))+'</h3><ol class="stp">';
  s.steps.forEach(function(x){h+="<li>"+esc(L(x))+"</li>"});
@@ -1177,17 +1193,19 @@ function fillModal(){
  }
  h+='<div style="height:8px"></div>';
  $("mbody").innerHTML=h;
- var mf=$("mf");
+ var mf=$("mf"),foot="";
  if(s.api&&stock&&(stock[s.id]||0)===0){
-  mf.innerHTML='<a class="main" href="'+esc(ext(s))+'" rel="noopener">'+esc(t("claim.ext",{n:nm(s)}))+' →</a>'
+  foot='<a class="main" href="'+esc(ext(s))+'" rel="noopener">'+esc(t("claim.ext",{n:nm(s)}))+' →</a>'
    +'<a href="'+esc(s.site)+'" rel="noopener">'+esc(t("m.site"))+'</a>';
  }else if(s.api){
-  mf.innerHTML='<button class="main" type="button" data-mcta="'+s.id+'">'+esc(t("m.cta"))+'</button>'
+  foot='<button class="main" type="button" data-mcta="'+s.id+'">'+esc(t("m.cta"))+'</button>'
    +'<a href="'+esc(s.site)+'" rel="noopener">'+esc(t("m.site"))+'</a>';
  }else{
-  mf.innerHTML='<a class="main" href="'+esc(ext(s))+'">'+esc(t(s.direct?"claim.direct":"claim.ext",{n:nm(s)}))+'</a>'
+  foot='<a class="main" href="'+esc(ext(s))+'">'+esc(t(s.direct?"claim.direct":"claim.ext",{n:nm(s)}))+'</a>'
    +'<a href="'+esc(s.site)+'" rel="noopener">'+esc(t("m.site"))+'</a>';
  }
+ if(s.invite)foot+='<a class="wide" href="'+esc(s.invite)+'" rel="noopener">'+esc(t("cta.mine"))+'</a>';
+ mf.innerHTML=foot;
  $("mbody").scrollTop=0;
 }
 function openGuide(id){
