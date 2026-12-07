@@ -729,7 +729,15 @@ $("#clearNames").addEventListener("click",function(){
   });
 });
 [].slice.call(document.querySelectorAll(".tab")).forEach(function(t){
-  t.addEventListener("click",function(){ syncMode(t.getAttribute("data-mode")); });
+  t.addEventListener("click",function(){
+    var m=t.getAttribute("data-mode");
+    if(m!==mode&&!resultEl.hidden){
+      resultEl.hidden=true; sharedNote.hidden=true;
+      boardWrap.innerHTML=""; rowsEl.innerHTML=""; teamsEl.innerHTML="";
+      toastEl.hidden=true;
+    }
+    syncMode(m);
+  });
 });
 form.addEventListener("submit",function(e){
   e.preventDefault();
@@ -758,6 +766,17 @@ $("#copyLink").addEventListener("click",function(){
 });
 
 /* ── 저장된 이름·공유 링크 복원 ────────────────────── */
+function applyShared(st){
+  if(!st||!st.n||st.n.length<2) return false;
+  namesEl.value=st.n.join("\n");
+  if(st.m==="pick"){ pickInput.value=st.k||1; teamSelect.value="2"; }
+  else if(st.m==="team"){ teamSelect.value=st.t||2; }
+  else { itemsEl.value=(st.r||[]).join("\n"); }
+  syncMode(st.m==="pick"?"pick":(st.m==="team"?"team":"ladder"));
+  updateCounts();
+  submit(st.seed||1,false,true);
+  return true;
+}
 (function init(){
   try{
     var saved=JSON.parse(localStorage.getItem("sadari_names_v1")||"null");
@@ -766,22 +785,16 @@ $("#copyLink").addEventListener("click",function(){
   var h=location.hash||"";
   var m=h.match(/[#&]s=([^&]+)/);
   if(m){
-    var st=decodeState(decodeURIComponent(m[1]));
-    if(st&&st.n&&st.n.length>=2){
-      namesEl.value=st.n.join("\n");
-      if(st.m==="pick"){ mode="pick"; pickInput.value=st.k||1; teamSelect.value="2"; }
-      else if(st.m==="team"){ mode="team"; teamSelect.value=st.t||2; }
-      else { mode="ladder"; itemsEl.value=(st.r||[]).join("\n"); }
-      syncMode(mode);
-      updateCounts();
-      submit(st.seed||1,false,true);
-      return;
-    }
+    if(applyShared(decodeState(decodeURIComponent(m[1])))) return;
     setToast("공유 링크를 읽지 못했어요. 이름을 다시 넣어 주세요.",true);
   }
   syncMode("ladder");
   updateCounts();
 })();
+window.addEventListener("hashchange",function(){
+  var m=(location.hash||"").match(/[#&]s=([^&]+)/);
+  if(m) applyShared(decodeState(decodeURIComponent(m[1])));
+});
 
 /* 테스트용 노출 */
 window.__sadari={
