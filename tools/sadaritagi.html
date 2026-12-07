@@ -115,7 +115,7 @@ select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;ba
 .primary[disabled]{background:#B9C6DE;box-shadow:none}
 .privacy{margin:10px 0 0;text-align:center;font-size:.76rem;color:var(--mut)}
 
-.result{margin-top:14px}
+.result{margin-top:14px;scroll-margin-top:64px}
 .rcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .rhead b{font-size:1rem;font-weight:900;letter-spacing:-.03em}
@@ -779,7 +779,9 @@ function applyShared(st){
   else { itemsEl.value=(st.r||[]).join("\n"); }
   syncMode(st.m==="pick"?"pick":(st.m==="team"?"team":"ladder"));
   updateCounts();
-  submit(st.seed||1,false,true);
+  if(!submit(st.seed||1,false,true)) return false;
+  /* 공유 링크로 들어온 사람은 결과를 바로 보게 합니다. */
+  requestAnimationFrame(function(){ resultEl.scrollIntoView({block:"start"}); });
   return true;
 }
 (function init(){
