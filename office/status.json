@@ -1,12 +1,12 @@
 {
  "ok": true,
- "generatedTs": 1796601831647,
- "kst": "12-07 09:03",
+ "generatedTs": 1796602725755,
+ "kst": "12-07 09:18",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 30,
-  "active": 5
+  "reports24h": 29,
+  "active": 4
  },
  "alerts": [
   {
@@ -20,11 +20,6 @@
    "who": "cue"
   },
   {
-   "kind": "degraded",
-   "detail": "제미나이 Tasks 확인 실패: tasks lists 실패: gog failed: This gog call was not executed because the current version of skills/gog/references/tasks.md is not in your context.",
-   "who": "gemini"
-  },
-  {
    "kind": "missing",
    "detail": "12시간 넘게 보고 없음(마지막 12-06 20:57)",
    "who": "manus"
@@ -33,7 +28,7 @@
  "failover": {
   "active": false,
   "stale": true,
-  "ageMin": 713,
+  "ageMin": 728,
   "count": 0,
   "members": [],
   "assignments": [],
@@ -41,9 +36,9 @@
  },
  "directive": {
   "active": true,
-  "title": "팀지시 v18.3 과제 보고",
-  "kst": "12-07 08:55",
-  "agoMin": 9,
+  "title": "문수님 09:00 Gmail 원문 열람 오류(UPSTREAM_ERROR/NOT_FOUND) / 필요한 것: Gmail에서 최신 [팀지시 v18.3] 원문을 열…",
+  "kst": "12-07 09:08",
+  "agoMin": 11,
   "version": "v18.3",
   "localVersion": "v18.3",
   "stale": false
@@ -59,11 +54,11 @@
    "mission": "업무 분해 · 지시 · 검수 · 취합",
    "state": "active",
    "source": "directive",
-   "title": "팀지시 v18.3 과제 보고",
-   "short": "팀지시 v18.3 과제 보고",
-   "lastTs": 1796601304000,
-   "lastKst": "12-07 08:55",
-   "agoMin": 9
+   "title": "문수님 09:00 Gmail 원문 열람 오류(UPSTREAM_ERROR/NOT_FOUND) / 필요한 것: Gmail에서 최신 [팀지시 v18.3] 원문을 열…",
+   "short": "문수님 09:00 Gmail 원문 열람…",
+   "lastTs": 1796602090000,
+   "lastKst": "12-07 09:08",
+   "agoMin": 11
   },
   {
    "id": "waffi",
@@ -76,7 +71,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796601000000,
    "lastKst": "12-07 08:50",
-   "agoMin": 14,
+   "agoMin": 29,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -90,7 +85,7 @@
    "short": "인천 청소년 교통비 환급 숏츠",
    "lastTs": 1796598164000,
    "lastKst": "12-07 08:02",
-   "agoMin": 61
+   "agoMin": 76
   },
   {
    "id": "vooy",
@@ -103,7 +98,7 @@
    "short": "전국민 AI 불씨 공모전 원문확인 2026-12-07…",
    "lastTs": 1796601774000,
    "lastKst": "12-07 09:02",
-   "agoMin": 1
+   "agoMin": 16
   },
   {
    "id": "hark",
@@ -116,7 +111,7 @@
    "short": "핵심요약",
    "lastTs": 1796555660000,
    "lastKst": "12-06 20:14",
-   "agoMin": 770
+   "agoMin": 784
   },
   {
    "id": "cue",
@@ -129,7 +124,7 @@
    "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
    "lastTs": 1796548694000,
    "lastKst": "12-06 18:18",
-   "agoMin": 886
+   "agoMin": 901
   },
   {
    "id": "gemini",
@@ -142,7 +137,7 @@
    "short": "일자리센터·국가시범도시·스토리리그 검증 및…",
    "lastTs": 1796581216000,
    "lastKst": "12-07 03:20",
-   "agoMin": 344
+   "agoMin": 358
   },
   {
    "id": "grok",
@@ -155,20 +150,20 @@
    "short": "팀지시 v18.3 확인 및 10건 과제 보고…",
    "lastTs": 1796601298000,
    "lastKst": "12-07 08:54",
-   "agoMin": 9
+   "agoMin": 24
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "active",
+   "state": "working",
    "source": "gmail",
    "title": "보고 도착 (12-07 08:47)",
    "short": "보고 도착 (12-07 08:47)",
    "lastTs": 1796600850000,
    "lastKst": "12-07 08:47",
-   "agoMin": 16
+   "agoMin": 31
   },
   {
    "id": "manus",
@@ -181,7 +176,7 @@
    "short": "핵심요약",
    "lastTs": 1796558255000,
    "lastKst": "12-06 20:57",
-   "agoMin": 726
+   "agoMin": 741
   }
  ]
 }
