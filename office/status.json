@@ -1,6 +1,6 @@
 {
  "ok": true,
- "generatedTs": 1796634246677,
+ "generatedTs": 1796634265842,
  "kst": "12-07 18:04",
  "source": "status.json",
  "team": 10,
@@ -9,11 +9,6 @@
   "active": 4
  },
  "alerts": [
-  {
-   "kind": "degraded",
-   "detail": "제미나이 Tasks 확인 실패: tasks lists 실패: gog failed: This gog call was not executed because the current version of skills/gog/references/tasks.md is not in your context.",
-   "who": "gemini"
-  },
   {
    "kind": "missing",
    "detail": "12시간 넘게 보고 없음(마지막 12-06 20:57)",
@@ -93,7 +88,7 @@
    "short": "인천 청년 전세대출 이자지원 연장 숏츠",
    "lastTs": 1796630688000,
    "lastKst": "12-07 17:04",
-   "agoMin": 59
+   "agoMin": 60
   },
   {
    "id": "vooy",
