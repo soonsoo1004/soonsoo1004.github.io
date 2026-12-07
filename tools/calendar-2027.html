@@ -565,9 +565,10 @@ details p{margin:0 0 12px;font-size:.875rem}
     }
     $("calgrid").innerHTML = html;
 
-    // chips 위치
-    var sel = $("monthchips").querySelector("[aria-pressed='true']");
-    if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({inline:"center", block:"nearest"}); } catch(e){} }
+    // 칩 줄만 가로로 맞춘다 (페이지가 자동으로 스크롤되지 않게)
+    var box = $("monthchips");
+    var sel = box.querySelector("[aria-pressed='true']");
+    if (sel) box.scrollLeft = Math.max(0, sel.offsetLeft - (box.clientWidth - sel.offsetWidth)/2);
   }
 
   function renderDow(){
