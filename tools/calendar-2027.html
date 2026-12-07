@@ -48,7 +48,7 @@ button{font-family:inherit}
 /* top bar */
 .topbar{position:sticky;top:0;z-index:30;background:rgba(248,250,252,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:52px}
-.hub{display:inline-flex;align-items:center;gap:4px;color:var(--ink2);text-decoration:none;font-size:.875rem;font-weight:700;padding:8px 10px 8px 6px;border-radius:10px}
+.hub{display:inline-flex;align-items:center;gap:4px;color:var(--ink2);text-decoration:none;font-size:.875rem;font-weight:700;padding:8px 10px 8px 6px;border-radius:10px;min-height:44px}
 .hub:active{background:var(--line2)}
 .tb-title{font-weight:800;font-size:1rem;letter-spacing:-.02em}
 .pill{margin-left:auto;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line);font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px}
@@ -84,7 +84,7 @@ p.note{font-size:.8125rem;color:var(--muted)}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:700;font-size:.875rem;cursor:pointer;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
-.chip.sm{min-height:38px;font-size:.8125rem;padding:0 12px}
+.chip.sm{min-height:44px;font-size:.8125rem;padding:0 12px}
 
 /* leave planner */
 .planner-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
@@ -707,17 +707,18 @@ details p{margin:0 0 12px;font-size:.875rem}
   function init(){
     renderDow();
     renderNumChips();
+
+    // 기본 달: 오늘이 2026-12~2027-12 사이라면 그 달, 아니면 2027-01
+    var now0 = new Date();
+    var y0=now0.getFullYear(), m0=now0.getMonth()+1;
+    var defIdx0 = idxOf(2027,1);
+    if ((y0===2026 && m0===12) || (y0===2027)) defIdx0 = idxOf(y0,m0);
+    cur = defIdx0;
+
     renderMonthChips();
     renderSonTable();
     renderLong();
     renderPrint();
-
-    // 기본 달: 오늘이 2026-12~2027-12 사이라면 그 달, 아니면 2027-01
-    var now = new Date();
-    var y=now.getFullYear(), m=now.getMonth()+1;
-    var defIdx = idxOf(2027,1);
-    if ((y===2026 && m===12) || (y===2027)) defIdx = idxOf(y,m);
-    cur = defIdx;
 
     applyHighlight();
     renderPlanner();
