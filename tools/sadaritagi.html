@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40Z0FSENYQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-40Z0FSENYQ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F8FA">
+<title>사다리타기 게임 · 제비뽑기·팀 나누기 — 이름 넣고 바로 (무료)</title>
+<meta name="description" content="이름 여러 개를 한 줄에 하나씩 넣고 버튼 한 번이면 사다리타기 결과가 나옵니다. 회식 벌칙·선물 뽑기·팀 나누기까지 무료, 가입·설치 없이. 결과는 이미지로 저장하거나 링크로 카톡에 공유하고, 입력한 이름은 서버로 보내지 않습니다.">
+<meta name="keywords" content="사다리타기, 사다리타기 게임, 온라인 사다리타기, 사다리 타기 프로그램, 제비뽑기, 랜덤 뽑기, 팀 나누기, 팀 뽑기, 회식 벌칙, 벌칙 정하기, 선물 뽑기, 마니또, 자리 뽑기, 무료 사다리">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://soonsoo1004.github.io/tools/sadaritagi.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사다리타기 게임 · 제비뽑기·팀 나누기 — 이름 넣고 바로">
+<meta property="og:description" content="이름만 넣으면 사다리타기 한 판. 회식 벌칙·선물 뽑기·팀 나누기까지 무료, 가입 없이, 결과는 이미지로 저장.">
+<meta property="og:url" content="https://soonsoo1004.github.io/tools/sadaritagi.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="홍익인간 허브">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Cpath d='M20 12v40M32 12v40M44 12v40M20 24h12M32 34h12M20 44h12' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"사다리타기 게임 · 제비뽑기·팀 나누기","url":"https://soonsoo1004.github.io/tools/sadaritagi.html","applicationCategory":"UtilitiesApplication","operatingSystem":"모든 웹 브라우저","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"이름을 넣으면 사다리타기로 결과를 정하고, 제비뽑기와 팀 나누기도 같은 화면에서 하는 무료 도구. 결과 이미지 저장과 링크 공유를 지원하며 입력값은 서버로 전송하지 않습니다."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"사다리타기 게임은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"참가자 이름을 한 줄에 하나씩 넣고, 아래 결과 칸에 당첨·꽝·벌칙 같은 항목을 적은 뒤 '사다리 타기 시작'을 누르면 됩니다. 참가자 수보다 결과가 적으면 남는 자리는 자동으로 '꽝'이 들어갑니다."}},
+{"@type":"Question","name":"결과를 카카오톡 단체방에 공유할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"결과 화면의 '이미지 저장'으로 사진을 만들어 단톡방에 보내거나, '링크 복사'로 같은 사다리 결과 주소를 붙여 넣을 수 있습니다. 링크를 받은 사람은 같은 결과를 그대로 봅니다."}},
+{"@type":"Question","name":"이름이 서버로 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 계산과 그림은 보는 사람의 브라우저 안에서만 이루어지고 이름은 전송되지 않습니다. 마지막에 넣은 이름은 이 브라우저에만 남아 다음에 다시 채워집니다."}},
+{"@type":"Question","name":"몇 명까지 넣을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"사다리타기는 2명부터 12명까지, 제비뽑기는 12명 중 원하는 인원을, 팀 나누기는 2팀부터 6팀까지 나눌 수 있습니다."}}]}
+</script>
+<style>
+:root{
+  --bg:#F7F8FA; --card:#FFFFFF; --ink:#0F172A; --ink2:#334155; --mut:#526077;
+  --line:#E3E7EE; --line2:#F0F2F6;
+  --brand:#2563EB; --brand-d:#1D4ED8; --brand-soft:#EEF4FF; --brand-line:#C9DCFF;
+  --ok:#047857; --ok-bg:#ECFDF5; --ok-line:#A7F3D0;
+  --warn:#B45309; --warn-bg:#FFFBEB; --warn-line:#FDE68A;
+  --r:18px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+}
+svg{display:block}
+button,textarea,select,input{font-family:inherit}
+button{cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tb{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 8px;min-height:54px}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:11px;
+  color:var(--brand-d);font-weight:800;font-size:.86rem;text-decoration:none;flex:0 0 auto}
+.hub:active{background:var(--brand-soft)}
+.tt{flex:1 1 auto;min-width:0;text-align:center;font-weight:800;font-size:.98rem;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{flex:0 0 auto;background:var(--brand-soft);color:#1E40AF;font-size:.7rem;font-weight:800;
+  padding:5px 9px;border-radius:999px;border:1px solid var(--brand-line)}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+.hero{padding:18px 0 8px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.42rem,5.8vw,1.9rem);line-height:1.25;letter-spacing:-.035em;font-weight:900}
+.hero p{margin:0;color:var(--mut);font-size:.93rem}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badges span{font-size:.72rem;font-weight:800;color:var(--ink2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 10px}
+
+.tabs{display:flex;gap:6px;margin:14px 0 10px;background:#EFF1F5;padding:5px;border-radius:14px}
+.tab{flex:1 1 0;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink2);
+  font-size:.87rem;font-weight:800;letter-spacing:-.02em}
+.tab[aria-selected=true]{background:#fff;color:var(--brand-d);box-shadow:0 1px 2px rgba(15,23,42,.10)}
+.tab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.field+.field{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
+.flabel{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.flabel label{font-size:.9rem;font-weight:800;letter-spacing:-.02em}
+.cnt{font-size:.76rem;font-weight:800;color:var(--mut)}
+.cnt.over{color:#B91C1C}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#FBFCFE;color:var(--ink);
+  padding:10px 12px;font-size:1rem;line-height:1.55;resize:vertical;min-height:52px}
+textarea::placeholder{color:#94A0B4}
+textarea:focus,select:focus,input:focus{outline:none;border-color:#93B4F8;box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.mini{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  color:var(--ink2);font-size:.8rem;font-weight:800}
+.mini:active{background:var(--line2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:38px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink2);font-size:.8rem;font-weight:700}
+.chip:active{border-color:var(--brand-line);background:var(--brand-soft)}
+.hint{margin:8px 0 0;font-size:.78rem;color:var(--mut);line-height:1.5}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  font-size:1.2rem;font-weight:800;color:var(--ink2)}
+.stepper input{width:70px;height:46px;text-align:center;border:1px solid var(--line);border-radius:12px;
+  font-size:1.05rem;font-weight:800;background:#FBFCFE;color:var(--ink)}
+select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:#FBFCFE;
+  padding:0 12px;font-size:1rem;color:var(--ink);font-weight:700}
+
+.primary{width:100%;margin-top:16px;min-height:54px;border:0;border-radius:14px;
+  background:var(--brand);color:#fff;font-size:1.02rem;font-weight:900;letter-spacing:-.02em;
+  box-shadow:0 8px 18px -10px rgba(37,99,235,.9)}
+.primary:active{background:var(--brand-d)}
+.primary[disabled]{background:#B9C6DE;box-shadow:none}
+.privacy{margin:10px 0 0;text-align:center;font-size:.76rem;color:var(--mut)}
+
+.result{margin-top:14px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rhead b{font-size:1rem;font-weight:900;letter-spacing:-.03em}
+.rhead button{min-height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  color:var(--ink2);font-size:.78rem;font-weight:800}
+.board{width:100%;max-width:400px;margin:0 auto}
+.board svg{width:100%;height:auto;overflow:visible}
+.rows{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.rows li{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;background:#F8FAFD;
+  border:1px solid var(--line2);font-size:.94rem;opacity:0;transform:translateY(4px);
+  transition:opacity .22s ease,transform .22s ease}
+.rows li.on{opacity:1;transform:none}
+.rows li i{flex:0 0 auto;width:9px;height:9px;border-radius:50%}
+.rows li b{font-weight:800;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows li .arw{color:#9AA6B9;font-weight:700}
+.rows li em{font-style:normal;font-weight:800;color:var(--brand-d);min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.teams{display:grid;gap:8px;margin-top:12px}
+.team{border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.team h3{margin:0;padding:8px 11px;font-size:.82rem;font-weight:900;background:#F3F6FC;color:var(--ink2);
+  display:flex;justify-content:space-between}
+.team ul{list-style:none;margin:0;padding:6px 11px 10px;display:flex;flex-wrap:wrap;gap:6px}
+.team li{font-size:.92rem;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.acts button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  color:var(--ink2);font-size:.82rem;font-weight:800;padding:0 4px}
+.acts button:first-child{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand-d)}
+.acts button:active{background:var(--line2)}
+.toast{margin:10px 0 0;text-align:center;font-size:.8rem;font-weight:800;color:var(--ok);
+  background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:10px;padding:8px 10px}
+.toast.err{color:#B91C1C;background:#FEF2F2;border-color:#FECACA}
+.shared{margin:0 0 10px;font-size:.8rem;font-weight:800;color:#1E40AF;background:var(--brand-soft);
+  border:1px solid var(--brand-line);border-radius:10px;padding:8px 11px}
+
+.ad{margin:16px 0 0;min-height:0}
+.how{margin-top:22px}
+.how h2,details.faq h2{font-size:1.02rem;font-weight:900;letter-spacing:-.03em;margin:0 0 8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+.steps .num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);
+  color:var(--brand-d);font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps p{margin:0;font-size:.88rem;color:var(--ink2)}
+.steps b{font-weight:800;color:var(--ink)}
+details.faq{margin-top:20px}
+details.faq details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:6px}
+details.faq summary{list-style:none;cursor:pointer;padding:12px 13px;font-size:.88rem;font-weight:800;
+  min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:#8B97AB;font-weight:700}
+details.faq details[open] summary::after{content:"－"}
+details.faq .a{padding:0 13px 12px;font-size:.86rem;color:var(--mut);line-height:1.65}
+.more{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.more a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:11px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:.82rem;font-weight:800;text-decoration:none}
+footer{margin-top:18px;font-size:.74rem;color:#7C889C;line-height:1.7}
+footer a{color:#51607A}
+@media (prefers-reduced-motion:reduce){
+  .rows li{transition:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb">
+    <a class="hub" href="./">← 허브</a>
+    <div class="tt">사다리타기 · 제비뽑기</div>
+    <span class="pill">무료</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>사다리타기 · 제비뽑기</h1>
+    <p>이름만 넣으면 끝. 회식 벌칙, 선물 뽑기, 팀 나누기까지 한 화면에서 정합니다.</p>
+    <div class="badges"><span>가입 없음</span><span>설치 없음</span><span>이름은 서버로 안 감</span></div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="놀이 방식">
+    <button class="tab" role="tab" id="tab-ladder" aria-selected="true" aria-controls="form" data-mode="ladder">사다리타기</button>
+    <button class="tab" role="tab" id="tab-pick" aria-selected="false" aria-controls="form" data-mode="pick">제비뽑기</button>
+    <button class="tab" role="tab" id="tab-team" aria-selected="false" aria-controls="form" data-mode="team">팀 나누기</button>
+  </div>
+
+  <form class="card" id="form" autocomplete="off">
+    <div class="field">
+      <div class="flabel">
+        <label for="names">참가자 이름</label>
+        <span class="cnt" id="nCount">0명</span>
+      </div>
+      <textarea id="names" rows="4" placeholder="한 줄에 한 명씩&#10;예) 지수&#10;민호&#10;서연&#10;도현"></textarea>
+      <div class="row">
+        <button type="button" class="mini" id="fillExample">예시 채우기</button>
+        <button type="button" class="mini" id="clearNames">비우기</button>
+      </div>
+    </div>
+
+    <div class="field" id="itemsField">
+      <div class="flabel">
+        <label for="items">결과 항목 (당첨·꽝·벌칙)</label>
+        <span class="cnt" id="iCount">0개</span>
+      </div>
+      <textarea id="items" rows="3" placeholder="한 줄에 하나씩&#10;예) 커피 사기&#10;꽝&#10;꽝&#10;설거지"></textarea>
+      <div class="chips" id="presets" aria-label="자주 쓰는 항목">
+        <button type="button" class="chip" data-v="커피 사기">커피 사기</button>
+        <button type="button" class="chip" data-v="당첨">당첨</button>
+        <button type="button" class="chip" data-v="꽝">꽝</button>
+        <button type="button" class="chip" data-v="청소">청소</button>
+        <button type="button" class="chip" data-v="설거지">설거지</button>
+        <button type="button" class="chip" data-v="1등">1등</button>
+      </div>
+      <p class="hint" id="itemsHint">비워 두어도 됩니다. 참가자보다 적으면 남는 자리는 ‘꽝’으로 채웁니다.</p>
+    </div>
+
+    <div class="field" id="pickField" hidden>
+      <div class="flabel">
+        <label for="pickCount">뽑을 인원</label>
+        <span class="cnt" id="kCount">1명</span>
+      </div>
+      <div class="stepper">
+        <button type="button" id="kMinus" aria-label="한 명 줄이기">−</button>
+        <input id="pickCount" type="number" inputmode="numeric" min="1" max="12" value="1" aria-label="뽑을 인원">
+        <button type="button" id="kPlus" aria-label="한 명 늘리기">＋</button>
+      </div>
+      <p class="hint">참가자 중에서 무작위로 뽑습니다. 같은 사람이 두 번 나오지 않습니다.</p>
+    </div>
+
+    <div class="field" id="teamField" hidden>
+      <div class="flabel">
+        <label for="teamCount">팀 수</label>
+        <span class="cnt">2~6팀</span>
+      </div>
+      <select id="teamCount" aria-label="팀 수">
+        <option value="2">2팀</option>
+        <option value="3">3팀</option>
+        <option value="4">4팀</option>
+        <option value="5">5팀</option>
+        <option value="6">6팀</option>
+      </select>
+      <p class="hint">인원이 고르게 나뉩니다. 팀 인원 차이는 최대 1명입니다.</p>
+    </div>
+
+    <button type="submit" class="primary" id="run">사다리 타기 시작</button>
+    <p class="privacy">입력한 이름은 전송·저장되지 않고 이 브라우저 안에서만 쓰입니다.</p>
+  </form>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <div class="rcard">
+      <p class="shared" id="sharedNote" hidden>공유받은 결과입니다. 같은 사다리·같은 결과예요.</p>
+      <div class="rhead"><b id="rTitle">결과</b><button type="button" id="again">한 번 더</button></div>
+      <div class="board" id="boardWrap"></div>
+      <ul class="rows" id="rows"></ul>
+      <div class="teams" id="teams" hidden></div>
+      <div class="acts">
+        <button type="button" id="saveImg">이미지 저장</button>
+        <button type="button" id="copyText">문구 복사</button>
+        <button type="button" id="copyLink">링크 복사</button>
+      </div>
+      <p class="toast" id="toast" role="status" hidden></p>
+    </div>
+  </section>
+
+  <!-- 광고 자리: 애드센스 승인 뒤 아래 div 안에 광고 단위 스크립트를 넣으면 됩니다. 지금은 숨김 상태라 깨지지 않습니다. -->
+  <aside class="ad" id="adSlot" hidden aria-hidden="true"></aside>
+
+  <section class="how">
+    <h2>3단계면 끝</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><p><b>이름 넣기</b> — 한 줄에 한 명씩, 2~12명.</p></li>
+      <li><span class="num">2</span><p><b>결과 넣기</b> — 당첨·꽝·벌칙을 적고, 모자라면 자동으로 ‘꽝’.</p></li>
+      <li><span class="num">3</span><p><b>버튼 한 번</b> — 사다리가 내려가고 결과가 나옵니다. 이미지·링크로 바로 공유.</p></li>
+    </ol>
+  </section>
+
+  <details class="faq">
+    <summary><h2 style="display:inline">자주 묻는 질문</h2></summary>
+    <details><summary>결과가 정말 무작위인가요?</summary><div class="a">사다리의 가로줄을 브라우저의 난수로 매번 새로 만들고, 참가자 순서가 그대로 나오는 판은 다시 만듭니다. 미리 정해 둔 값이 아니라 실행할 때마다 달라집니다.</div></details>
+    <details><summary>카카오톡 단톡방에 결과를 보내려면?</summary><div class="a">결과 아래 <b>이미지 저장</b>을 누르면 결과 그림이 저장되고, 사진첩에서 단톡방에 보내면 됩니다. <b>링크 복사</b>는 같은 결과 화면 주소를 복사하므로 받은 사람도 동일한 결과를 봅니다.</div></details>
+    <details><summary>이름이 저장되나요?</summary><div class="a">서버로 보내지 않습니다. 마지막에 넣은 이름만 이 브라우저에 남아 다음 방문 때 채워지고, ‘비우기’로 지울 수 있습니다.</div></details>
+    <details><summary>회식 벌칙 말고 다른 데도 쓰나요?</summary><div class="a">선물 교환(마니또), 청소 당번, 발표 순서, 자리 정하기, 팀 운동 편 가르기처럼 사람과 항목만 있으면 다 쓸 수 있습니다.</div></details>
+  </details>
+
+  <div class="more">
+    <a href="./calendar-2027.html">2027년 달력·연차</a>
+    <a href="./dday-calculator.html">디데이 계산기</a>
+    <a href="./age-calculator.html">만 나이 계산기</a>
+    <a href="../pick-for-me/">대신 골라주는 44</a>
+    <a href="./">무료 도구 전체</a>
+  </div>
+
+  <footer>
+    <p>계산과 그림은 모두 이 브라우저에서 처리하며 입력값을 서버로 보내지 않습니다. 방문 통계(GA4)만 익명으로 수집합니다.</p>
+    <p>© 2026 soonsoo1004 · <a href="./">홍익인간 허브</a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var namesEl=$("#names"), itemsEl=$("#items"), form=$("#form");
+var nCount=$("#nCount"), iCount=$("#iCount"), kCount=$("#kCount");
+var itemsField=$("#itemsField"), pickField=$("#pickField"), teamField=$("#teamField");
+var pickInput=$("#pickCount"), teamSelect=$("#teamCount");
+var resultEl=$("#result"), boardWrap=$("#boardWrap"), rowsEl=$("#rows"), teamsEl=$("#teams");
+var rTitle=$("#rTitle"), sharedNote=$("#sharedNote"), toastEl=$("#toast");
+var runBtn=$("#run");
+var MAX=12;
+var COLORS=["#2563EB","#DB2777","#059669","#D97706","#7C3AED","#0891B2","#DC2626","#4D7C0F","#9333EA","#0F766E","#C2410C","#4338CA"];
+var mode="ladder", last={}, toastTimer=null;
+
+function parseList(v){
+  var out=[], parts=String(v).split(/[\n,，、;；]+/);
+  for(var i=0;i<parts.length;i++){
+    var s=parts[i].replace(/\s+/g," ").trim();
+    if(s) out.push(s);
+  }
+  return out;
+}
+function pad(n){return (n<10?"0":"")+n}
+function today(){
+  var d=new Date();
+  return d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate());
+}
+function setToast(msg,err){
+  toastEl.textContent=msg;
+  toastEl.className="toast"+(err?" err":"");
+  toastEl.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.hidden=true;},3200);
+}
+function updateCounts(){
+  var n=parseList(namesEl.value).length, it=parseList(itemsEl.value).length;
+  nCount.textContent=n+"명"+(n>MAX?" (최대 "+MAX+"명)":"");
+  nCount.className="cnt"+(n>MAX?" over":"");
+  iCount.textContent=it+"개";
+  var k=parseInt(pickInput.value,10)||1;
+  kCount.textContent=Math.max(1,Math.min(k,n||1))+"명";
+}
+function syncMode(m){
+  mode=m;
+  var tabs=[].slice.call(document.querySelectorAll(".tab"));
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].setAttribute("aria-selected",tabs[i].getAttribute("data-mode")===m?"true":"false");
+  }
+  itemsField.hidden=(m!=="ladder");
+  pickField.hidden=(m!=="pick");
+  teamField.hidden=(m!=="team");
+  runBtn.textContent=(m==="ladder")?"사다리 타기 시작":(m==="pick"?"제비뽑기 시작":"팀 나누기");
+  updateCounts();
+}
+
+/* ── 난수(시드 고정) ───────────────────────────────── */
+function mulberry32(a){
+  return function(){
+    a|=0; a=a+0x6D2B79F5|0;
+    var t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+function shuffle(arr,rng){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j=Math.floor(rng()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+
+/* ── 사다리 만들기 ────────────────────────────────── */
+var VW=340, VTOP=30, VH=300, VBOT=VTOP+VH, TOTALH=VBOT+32;
+function makeLadder(n,seed){
+  var L=Math.max(7,Math.min(12,n+5));
+  for(var attempt=0;attempt<40;attempt++){
+    var rng=mulberry32(seed+attempt*7919);
+    var levels=[], any=false;
+    for(var lv=0;lv<L;lv++){
+      var cols=[], c=0;
+      while(c<n-1){
+        if(rng()<0.42){ cols.push(c); any=true; c+=2; } else { c+=1; }
+      }
+      levels.push(cols);
+    }
+    if(!any) continue;
+    var map=[];
+    for(var s=0;s<n;s++){
+      var col=s;
+      for(var l=0;l<L;l++){
+        if(levels[l].indexOf(col)>-1) col=col+1;
+        else if(levels[l].indexOf(col-1)>-1) col=col-1;
+      }
+      map.push(col);
+    }
+    var identity=true;
+    for(var k=0;k<n;k++){ if(map[k]!==k){ identity=false; break; } }
+    if(identity) continue;
+    return {levels:levels,L:L,map:map,seed:seed+attempt*7919};
+  }
+  /* 안전망: 한 줄짜리 사다리 */
+  return {levels:[[0]],L:L,map:(function(){var m=[],i;for(i=0;i<n;i++)m.push(i===0?1:(i===1?0:i));return m;})(),seed:seed};
+}
+function xAt(i,n){
+  var gap=(VW-28)/(n-1);
+  return 14+i*gap;
+}
+function yAt(lv,L){ return VTOP+(lv+0.5)*(VH/Math.max(1,L)); }
+function trunc(s,max){
+  s=String(s);
+  return s.length>max?s.slice(0,max-1)+"…":s;
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function pathFor(start,n,ladder){
+  var pts=[[xAt(start,n),VTOP]], col=start;
+  for(var lv=0;lv<ladder.L;lv++){
+    var y=yAt(lv,ladder.L), cols=ladder.levels[lv];
+    if(cols.indexOf(col)>-1){ col=col+1; pts.push([xAt(col,n),y]); }
+    else if(cols.indexOf(col-1)>-1){ col=col-1; pts.push([xAt(col,n),y]); }
+  }
+  pts.push([xAt(col,n),VBOT]);
+  var d="M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L");
+  return {d:d,end:col};
+}
+
+/* ── 화면 그리기 ─────────────────────────────────── */
+function drawBoard(ladder,names,results){
+  var n=names.length, i, lv;
+  var svg=['<svg viewBox="0 0 '+VW+' '+TOTALH+'" role="img" aria-label="사다리타기 판">'];
+  for(i=0;i<n;i++){
+    svg.push('<line x1="'+xAt(i,n).toFixed(1)+'" y1="'+VTOP+'" x2="'+xAt(i,n).toFixed(1)+'" y2="'+VBOT+'" stroke="#DFE5EF" stroke-width="2" stroke-linecap="round"/>');
+  }
+  for(lv=0;lv<ladder.L;lv++){
+    var cols=ladder.levels[lv];
+    for(i=0;i<cols.length;i++){
+      var c=cols[i];
+      svg.push('<line x1="'+xAt(c,n).toFixed(1)+'" y1="'+yAt(lv,ladder.L).toFixed(1)+'" x2="'+xAt(c+1,n).toFixed(1)+'" y2="'+yAt(lv,ladder.L).toFixed(1)+'" stroke="#DFE5EF" stroke-width="2"/>');
+    }
+  }
+  for(i=0;i<n;i++){
+    svg.push('<text x="'+xAt(i,n).toFixed(1)+'" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">'+esc(trunc(names[i],5))+'</text>');
+    svg.push('<text x="'+xAt(i,n).toFixed(1)+'" y="'+(VBOT+20)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#526077">'+esc(trunc(results[i],5))+'</text>');
+  }
+  var paths=[], dots=[];
+  for(i=0;i<n;i++){
+    var p=pathFor(i,n,ladder);
+    var col=COLORS[i%COLORS.length];
+    svg.push('<path class="race" d="'+p.d+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>');
+    svg.push('<circle class="dot" r="4.5" fill="'+col+'" cx="'+xAt(i,n).toFixed(1)+'" cy="'+VTOP+'" opacity="0"/>');
+    paths.push(p);
+  }
+  svg.push('</svg>');
+  boardWrap.innerHTML=svg.join("");
+  var pathEls=[].slice.call(boardWrap.querySelectorAll("path.race"));
+  var dotEls=[].slice.call(boardWrap.querySelectorAll("circle.dot"));
+  for(i=0;i<pathEls.length;i++){
+    var len=pathEls[i].getTotalLength();
+    pathEls[i].setAttribute("data-len",len);
+    pathEls[i].style.strokeDasharray=len+" "+len;
+    pathEls[i].style.strokeDashoffset=len;
+  }
+  return {paths:paths,pathEls:pathEls,dotEls:dotEls};
+}
+
+function race(draw,done){
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){
+    for(var i=0;i<draw.pathEls.length;i++){
+      draw.pathEls[i].style.strokeDashoffset=0;
+      var L=+draw.pathEls[i].getAttribute("data-len"), pt=draw.pathEls[i].getPointAtLength(L);
+      draw.dotEls[i].setAttribute("cx",pt.x); draw.dotEls[i].setAttribute("cy",pt.y);
+      draw.dotEls[i].setAttribute("opacity","1");
+    }
+    done(); return;
+  }
+  var t0=null, DUR=1500;
+  function step(ts){
+    if(t0===null) t0=ts;
+    var t=Math.min(1,(ts-t0)/DUR);
+    for(var i=0;i<draw.pathEls.length;i++){
+      var el=draw.pathEls[i], len=+el.getAttribute("data-len");
+      el.style.strokeDashoffset=(len*(1-t)).toFixed(1);
+      var pt=el.getPointAtLength(len*t);
+      draw.dotEls[i].setAttribute("cx",pt.x.toFixed(1));
+      draw.dotEls[i].setAttribute("cy",pt.y.toFixed(1));
+      draw.dotEls[i].setAttribute("opacity",t>0?"1":"0");
+    }
+    if(t<1) requestAnimationFrame(step);
+    else done();
+  }
+  requestAnimationFrame(step);
+}
+
+function renderRows(pairs){
+  rowsEl.innerHTML="";
+  pairs.forEach(function(p,i){
+    var li=document.createElement("li");
+    li.innerHTML='<i style="background:'+COLORS[i%COLORS.length]+'"></i><b></b><span class="arw">→</span><em></em>';
+    li.querySelector("b").textContent=p[0];
+    li.querySelector("em").textContent=p[1];
+    rowsEl.appendChild(li);
+    setTimeout(function(){li.classList.add("on");},i*70);
+  });
+}
+
+function renderTeams(teamNames){
+  teamsEl.innerHTML="";
+  teamNames.forEach(function(members,i){
+    var d=document.createElement("div");
+    d.className="team";
+    var h=document.createElement("h3");
+    h.innerHTML='<span>'+(i+1)+'팀</span><span>'+members.length+'명</span>';
+    var ul=document.createElement("ul");
+    members.forEach(function(m){var li=document.createElement("li");li.textContent=m;ul.appendChild(li)});
+    d.appendChild(h);d.appendChild(ul);teamsEl.appendChild(d);
+  });
+}
+
+/* ── 실행 ────────────────────────────────────────── */
+function runLadder(names,items,seed,animate){
+  var n=names.length, res=[];
+  for(var i=0;i<n;i++) res.push(items[i]||"꽝");
+  var ladder=makeLadder(n,seed);
+  var pairs=[];
+  for(var j=0;j<n;j++) pairs.push([names[j],res[ladder.map[j]]]);
+  boardWrap.hidden=false; teamsEl.hidden=true; rowsEl.innerHTML="";
+  var draw=drawBoard(ladder,names,res);
+  rTitle.textContent="사다리타기 결과 · "+n+"명";
+  var finish=function(){ renderRows(pairs); };
+  if(animate) race(draw,finish); else {
+    for(var k=0;k<draw.pathEls.length;k++){
+      draw.pathEls[k].style.strokeDashoffset=0;
+      draw.dotEls[k].setAttribute("opacity","0");
+    }
+    finish();
+  }
+  last={mode:"ladder",names:names,items:items,results:res,seed:ladder.seed,pairs:pairs};
+}
+
+function runPick(names,k,seed,animate){
+  var rng=mulberry32(seed);
+  var picked=shuffle(names,rng).slice(0,k);
+  boardWrap.hidden=true; teamsEl.hidden=true;
+  rTitle.textContent="제비뽑기 결과 · "+names.length+"명 중 "+k+"명";
+  var pairs=picked.map(function(nm){return [nm,"뽑힘"];});
+  var show=function(){renderRows(pairs);};
+  if(animate){
+    rowsEl.innerHTML="";
+    var ticks=0;
+    var timer=setInterval(function(){
+      ticks++;
+      var tmp=shuffle(names,mulberry32(seed+ticks)).slice(0,k).map(function(nm,i){return [nm,String(i+1)+"번째"];});
+      renderRows(tmp);
+      if(ticks>=9){ clearInterval(timer); show(); }
+    },110);
+  } else show();
+  last={mode:"pick",names:names,k:k,seed:seed,picked:picked,pairs:pairs};
+}
+
+function runTeam(names,t,seed,animate){
+  var rng=mulberry32(seed);
+  var order=shuffle(names,rng);
+  var teams=[];
+  for(var i=0;i<t;i++) teams.push([]);
+  order.forEach(function(nm,i){ teams[i%t].push(nm); });
+  boardWrap.hidden=true; rowsEl.hidden=true; teamsEl.hidden=false;
+  rTitle.textContent="팀 나누기 결과 · "+t+"팀";
+  renderTeams(teams);
+  last={mode:"team",names:names,teams:t,seed:seed,teamList:teams,pairs:[]};
+  if(animate){ /* 결과가 바로 보이는 편이 낫다 */ }
+}
+
+function submit(seed,animate,shared){
+  var names=parseList(namesEl.value);
+  if(names.length<2){ setToast("이름을 두 명 이상 넣어 주세요.",true); namesEl.focus(); return false; }
+  if(names.length>MAX){ setToast("이름은 "+MAX+"명까지 넣을 수 있어요.",true); return false; }
+  var s=seed||Math.floor(Math.random()*2147483000);
+  resultEl.hidden=false;
+  rowsEl.hidden=false;
+  sharedNote.hidden=!shared;
+  if(mode==="ladder"){
+    var items=parseList(itemsEl.value).slice(0,names.length);
+    runLadder(names,items,s,animate);
+  } else if(mode==="pick"){
+    var k=Math.max(1,Math.min(parseInt(pickInput.value,10)||1,names.length));
+    pickInput.value=k;
+    runPick(names,k,s,animate);
+  } else {
+    var t=Math.max(2,Math.min(parseInt(teamSelect.value,10)||2,names.length));
+    runTeam(names,t,s,animate);
+  }
+  try{ localStorage.setItem("sadari_names_v1",JSON.stringify(names)); }catch(e){}
+  if(!shared) resultEl.scrollIntoView({behavior:(animate?"smooth":"auto"),block:"start"});
+  return true;
+}
+
+/* ── 공유 ─────────────────────────────────────────── */
+function encodeState(o){
+  try{
+    return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }catch(e){ return ""; }
+}
+function decodeState(str){
+  try{
+    var b=str.replace(/-/g,"+").replace(/_/g,"/");
+    while(b.length%4) b+="=";
+    return JSON.parse(decodeURIComponent(escape(atob(b))));
+  }catch(e){ return null; }
+}
+function buildShareUrl(){
+  var st={v:1,m:last.mode,seed:last.seed};
+  if(last.mode==="ladder"){ st.n=last.names; st.r=last.results; }
+  else if(last.mode==="pick"){ st.n=last.names; st.k=last.k; }
+  else { st.n=last.names; st.t=last.teams; }
+  return location.origin+location.pathname+"#s="+encodeState(st);
+}
+function copyText(txt,okMsg){
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=txt; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); setToast(okMsg); }
+    catch(e){ setToast("복사가 안 되면 길게 눌러 직접 복사해 주세요.",true); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(function(){setToast(okMsg)},fallback);
+  } else fallback();
+}
+
+/* ── 결과 이미지 저장 ─────────────────────────────── */
+function saveImage(){
+  if(!last.mode) return;
+  var rows=[];
+  var title="사다리타기 결과";
+  if(last.mode==="ladder"){
+    last.pairs.forEach(function(p){rows.push({a:p[0],b:p[1]})});
+  } else if(last.mode==="pick"){
+    title="제비뽑기 결과";
+    last.picked.forEach(function(nm,i){rows.push({a:nm,b:(i+1)+"번째"})});
+  } else {
+    title="팀 나누기 결과";
+    last.teamList.forEach(function(tm,i){
+      rows.push({a:(i+1)+"팀",b:tm.join(", ")});
+    });
+  }
+  var W=720, pad=44, rowH=62, headH=150, footH=92;
+  var H=headH+rows.length*rowH+footH;
+  var cv=document.createElement("canvas");
+  cv.width=W; cv.height=H;
+  var g=cv.getContext("2d");
+  g.fillStyle="#F7F8FA"; g.fillRect(0,0,W,H);
+  g.fillStyle="#FFFFFF"; g.fillRect(20,20,W-40,H-40);
+  g.fillStyle="#2563EB"; g.fillRect(20,20,W-40,10);
+  g.fillStyle="#0F172A"; g.font="800 38px -apple-system,'Malgun Gothic',sans-serif";
+  g.fillText(title,pad,105);
+  g.fillStyle="#526077"; g.font="500 21px -apple-system,'Malgun Gothic',sans-serif";
+  g.fillText(today()+" · "+last.names.length+"명",pad,140);
+  rows.forEach(function(r,i){
+    var y=headH+i*rowH;
+    g.fillStyle="#F5F7FB"; g.fillRect(pad-8,y-4,W-pad*2+16,rowH-12);
+    g.fillStyle=COLORS[i%COLORS.length];
+    g.beginPath(); g.arc(pad+8,y+19,7,0,Math.PI*2); g.fill();
+    g.fillStyle="#0F172A"; g.font="700 25px -apple-system,'Malgun Gothic',sans-serif";
+    var a=String(r.a), b=String(r.b);
+    var aw=g.measureText(a).width;
+    if(aw>300) a=trunc(a,9);
+    g.fillText(a,pad+26,y+28);
+    g.fillStyle="#94A0B4"; g.font="700 22px -apple-system,sans-serif";
+    g.fillText("→",pad+26+g.measureText(a).width+14,y+28);
+    g.fillStyle="#1D4ED8"; g.font="800 25px -apple-system,'Malgun Gothic',sans-serif";
+    var bw=g.measureText(b).width;
+    if(bw>250) b=trunc(b,9);
+    g.fillText(b,pad+26+g.measureText(a).width+44,y+28);
+  });
+  g.fillStyle="#8B97AB"; g.font="500 18px -apple-system,'Malgun Gothic',sans-serif";
+  g.fillText("soonsoo1004.github.io/tools/sadaritagi.html",pad,H-56);
+  try{
+    var url=cv.toDataURL("image/png");
+    var a=document.createElement("a");
+    a.href=url; a.download="사다리타기-결과-"+today().replace(/\./g,"")+".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setToast("결과 이미지를 저장했어요. 사진첩에서 확인하세요.");
+  }catch(e){ setToast("이 브라우저에서는 이미지 저장이 막혀 있어요. 문구 복사를 써 주세요.",true); }
+}
+
+/* ── 이벤트 ──────────────────────────────────────── */
+namesEl.addEventListener("input",updateCounts);
+itemsEl.addEventListener("input",updateCounts);
+pickInput.addEventListener("input",updateCounts);
+$("#kMinus").addEventListener("click",function(){
+  pickInput.value=Math.max(1,(parseInt(pickInput.value,10)||1)-1); updateCounts();
+});
+$("#kPlus").addEventListener("click",function(){
+  var n=parseList(namesEl.value).length||MAX;
+  pickInput.value=Math.min(n,(parseInt(pickInput.value,10)||1)+1); updateCounts();
+});
+$("#fillExample").addEventListener("click",function(){
+  namesEl.value="지수\n민호\n서연\n도현\n하늘\n유진";
+  if(mode==="ladder"&&!itemsEl.value.trim()) itemsEl.value="커피 사기\n꽝\n꽝\n꽝\n꽝\n꽝";
+  updateCounts(); namesEl.focus();
+});
+$("#clearNames").addEventListener("click",function(){
+  namesEl.value=""; itemsEl.value=""; updateCounts(); namesEl.focus();
+});
+[].slice.call(document.querySelectorAll("#presets .chip")).forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.getAttribute("data-v");
+    var cur=itemsEl.value.replace(/\s+$/,"");
+    itemsEl.value=(cur?cur+"\n":"")+v;
+    updateCounts();
+  });
+});
+[].slice.call(document.querySelectorAll(".tab")).forEach(function(t){
+  t.addEventListener("click",function(){ syncMode(t.getAttribute("data-mode")); });
+});
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(submit(null,true,false)){ runBtn.disabled=false; }
+});
+$("#again").addEventListener("click",function(){ submit(null,true,false); });
+$("#saveImg").addEventListener("click",saveImage);
+$("#copyText").addEventListener("click",function(){
+  if(!last.mode) return;
+  var lines=[],title;
+  if(last.mode==="ladder"){
+    title="[사다리타기 결과]";
+    last.pairs.forEach(function(p){lines.push(p[0]+" → "+p[1])});
+  } else if(last.mode==="pick"){
+    title="[제비뽑기 결과]";
+    last.picked.forEach(function(nm,i){lines.push((i+1)+". "+nm)});
+  } else {
+    title="[팀 나누기 결과]";
+    last.teamList.forEach(function(tm,i){lines.push((i+1)+"팀: "+tm.join(", "))});
+  }
+  copyText(title+"\n"+lines.join("\n")+"\n\n"+location.origin+location.pathname,"결과 문구를 복사했어요.\n단톡방에 붙여 넣으세요.");
+});
+$("#copyLink").addEventListener("click",function(){
+  if(!last.mode) return;
+  copyText(buildShareUrl(),"결과 링크를 복사했어요.\n받은 사람도 같은 결과를 봅니다.");
+});
+
+/* ── 저장된 이름·공유 링크 복원 ────────────────────── */
+(function init(){
+  try{
+    var saved=JSON.parse(localStorage.getItem("sadari_names_v1")||"null");
+    if(saved&&saved.length){ namesEl.value=saved.join("\n"); }
+  }catch(e){}
+  var h=location.hash||"";
+  var m=h.match(/[#&]s=([^&]+)/);
+  if(m){
+    var st=decodeState(decodeURIComponent(m[1]));
+    if(st&&st.n&&st.n.length>=2){
+      namesEl.value=st.n.join("\n");
+      if(st.m==="pick"){ mode="pick"; pickInput.value=st.k||1; teamSelect.value="2"; }
+      else if(st.m==="team"){ mode="team"; teamSelect.value=st.t||2; }
+      else { mode="ladder"; itemsEl.value=(st.r||[]).join("\n"); }
+      syncMode(mode);
+      updateCounts();
+      submit(st.seed||1,false,true);
+      return;
+    }
+    setToast("공유 링크를 읽지 못했어요. 이름을 다시 넣어 주세요.",true);
+  }
+  syncMode("ladder");
+  updateCounts();
+})();
+
+/* 테스트용 노출 */
+window.__sadari={
+  mode:function(){return mode},
+  submit:function(){return submit(null,false,false)},
+  last:function(){return last}
+};
+})();
+</script>
+</body>
+</html>
