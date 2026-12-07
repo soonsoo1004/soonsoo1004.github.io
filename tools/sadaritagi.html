@@ -86,7 +86,9 @@ button{cursor:pointer}
 .cnt{font-size:.76rem;font-weight:800;color:var(--mut)}
 .cnt.over{color:#B91C1C}
 textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#FBFCFE;color:var(--ink);
-  padding:10px 12px;font-size:1rem;line-height:1.55;resize:vertical;min-height:52px}
+  padding:10px 12px;font-size:1rem;line-height:1.55;resize:vertical;min-height:90px}
+#names{min-height:122px}
+#items{min-height:100px}
 textarea::placeholder{color:#94A0B4}
 textarea:focus,select:focus,input:focus{outline:none;border-color:#93B4F8;box-shadow:0 0 0 3px rgba(37,99,235,.14)}
 .row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -151,21 +153,21 @@ select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;ba
 
 .ad{margin:16px 0 0;min-height:0}
 .how{margin-top:22px}
-.how h2,details.faq h2{font-size:1.02rem;font-weight:900;letter-spacing:-.03em;margin:0 0 8px}
+.how h2,.faq h2{font-size:1.02rem;font-weight:900;letter-spacing:-.03em;margin:0 0 8px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .steps li{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px}
 .steps .num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);
   color:var(--brand-d);font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center}
 .steps p{margin:0;font-size:.88rem;color:var(--ink2)}
 .steps b{font-weight:800;color:var(--ink)}
-details.faq{margin-top:20px}
-details.faq details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:6px}
-details.faq summary{list-style:none;cursor:pointer;padding:12px 13px;font-size:.88rem;font-weight:800;
+.faq{margin-top:22px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:6px}
+.faq summary{list-style:none;cursor:pointer;padding:12px 13px;font-size:.88rem;font-weight:800;
   min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:"＋";color:#8B97AB;font-weight:700}
-details.faq details[open] summary::after{content:"－"}
-details.faq .a{padding:0 13px 12px;font-size:.86rem;color:var(--mut);line-height:1.65}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:#8B97AB;font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq .a{padding:0 13px 12px;font-size:.86rem;color:var(--mut);line-height:1.65}
 .more{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
 .more a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:11px;
   border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:.82rem;font-weight:800;text-decoration:none}
@@ -204,7 +206,7 @@ footer a{color:#51607A}
         <label for="names">참가자 이름</label>
         <span class="cnt" id="nCount">0명</span>
       </div>
-      <textarea id="names" rows="4" placeholder="한 줄에 한 명씩&#10;예) 지수&#10;민호&#10;서연&#10;도현"></textarea>
+      <textarea id="names" rows="4" placeholder="한 줄에 한 명씩&#10;예) 지수&#10;민호"></textarea>
       <div class="row">
         <button type="button" class="mini" id="fillExample">예시 채우기</button>
         <button type="button" class="mini" id="clearNames">비우기</button>
@@ -216,7 +218,7 @@ footer a{color:#51607A}
         <label for="items">결과 항목 (당첨·꽝·벌칙)</label>
         <span class="cnt" id="iCount">0개</span>
       </div>
-      <textarea id="items" rows="3" placeholder="한 줄에 하나씩&#10;예) 커피 사기&#10;꽝&#10;꽝&#10;설거지"></textarea>
+      <textarea id="items" rows="3" placeholder="한 줄에 하나씩&#10;예) 커피 사기&#10;꽝"></textarea>
       <div class="chips" id="presets" aria-label="자주 쓰는 항목">
         <button type="button" class="chip" data-v="커피 사기">커피 사기</button>
         <button type="button" class="chip" data-v="당첨">당첨</button>
@@ -288,13 +290,13 @@ footer a{color:#51607A}
     </ol>
   </section>
 
-  <details class="faq">
-    <summary><h2 style="display:inline">자주 묻는 질문</h2></summary>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
     <details><summary>결과가 정말 무작위인가요?</summary><div class="a">사다리의 가로줄을 브라우저의 난수로 매번 새로 만들고, 참가자 순서가 그대로 나오는 판은 다시 만듭니다. 미리 정해 둔 값이 아니라 실행할 때마다 달라집니다.</div></details>
     <details><summary>카카오톡 단톡방에 결과를 보내려면?</summary><div class="a">결과 아래 <b>이미지 저장</b>을 누르면 결과 그림이 저장되고, 사진첩에서 단톡방에 보내면 됩니다. <b>링크 복사</b>는 같은 결과 화면 주소를 복사하므로 받은 사람도 동일한 결과를 봅니다.</div></details>
     <details><summary>이름이 저장되나요?</summary><div class="a">서버로 보내지 않습니다. 마지막에 넣은 이름만 이 브라우저에 남아 다음 방문 때 채워지고, ‘비우기’로 지울 수 있습니다.</div></details>
     <details><summary>회식 벌칙 말고 다른 데도 쓰나요?</summary><div class="a">선물 교환(마니또), 청소 당번, 발표 순서, 자리 정하기, 팀 운동 편 가르기처럼 사람과 항목만 있으면 다 쓸 수 있습니다.</div></details>
-  </details>
+  </section>
 
   <div class="more">
     <a href="./calendar-2027.html">2027년 달력·연차</a>
