@@ -73,7 +73,7 @@ h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 .chip[aria-pressed=true] .n{color:var(--brand-ink);opacity:.7}
 .cta{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;min-height:52px;padding:0 var(--s3);border:0;border-radius:var(--r2);font:inherit;font-size:var(--t4);font-weight:800;color:var(--brand-ink);background:var(--brand);text-decoration:none;text-align:center;cursor:pointer}
 .cta:active{opacity:.9}
-.cta[disabled]{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line);font-size:var(--t3);font-weight:700}
+.cta[disabled],.cta.closed{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line);font-size:var(--t3);font-weight:700;cursor:default}
 .cta.ext{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
 .cres{margin-top:var(--s3);padding:var(--s4);border-radius:var(--r2);background:var(--surface-2);border:1px solid var(--line);font-size:var(--t3)}
 .cres .rl{font-size:var(--t1);color:var(--muted);font-weight:700}
@@ -253,10 +253,11 @@ details.fold{scroll-margin-top:76px}
 </section>
 
 <section class="dir" aria-labelledby="dl">
-<h2 id="dl" data-i18n="dir.t">피클 초대 링크 바로 열기</h2>
-<p class="csub" data-i18n="dir.sub">지금 열려 있는 피클 초대장을 바로 열 수 있어요.</p>
-<a class="cta" href="https://pickle.com/i/K5KN6PYQX9XM" rel="noopener"><span data-i18n="dir.main">초대 링크 열기 (5장 남음)</span> →</a>
-<p class="note" data-i18n="dir.note">12월 6일 기준 — 기존 기본 초대 링크 3장은 모두 사용돼 마감됐어요. 지금은 위 링크에 5장이 남아 있고, 링크는 여는 사람에게 한 장씩 나갑니다.</p>
+<h2 id="dl" data-i18n="dir.t">피클 초대 링크 상태</h2>
+<p class="csub" data-i18n="dir.sub">지금 열려 있는 초대장이 있는지 한눈에 확인해요.</p>
+<span class="cta closed" role="status"><span data-i18n="dir.main">초대 링크 마감 (남은 장 없음)</span></span>
+<a class="cta ext" href="#ct"><span data-i18n="dir.ex">교환함에서 남은 초대장 받기</span> →</a>
+<p class="note" data-i18n="dir.note">12월 7일 기준 — 피클 초대 링크는 3장과 5장 모두 사용돼 마감됐어요. 새 초대장이 생기면 이 자리에 다시 열어 둡니다. 지금은 위 교환함에서 다른 분들이 나눈 초대장을 받을 수 있어요.</p>
 </section>
 
 <section class="cards" aria-labelledby="cs">
@@ -338,7 +339,7 @@ ko:{ "doc.title":"AI 초대장 허브 — AI 11종 초대코드 재고·가이�
  "claim.t":"초대장 바로 받기", "claim.sub":"서비스를 고르면 실시간 재고를 확인하고 링크나 코드를 바로 받아요.",
  "tab.get":"초대장 받기", "tab.give":"내 초대장 나누기", "lang.aria":"언어 선택", "chips.aria":"서비스 선택",
  choose:"서비스를 고르세요", "claim.btn":"{n} 초대장 받기", "claim.ext":"교환소에서 {n} 받기", "claim.direct":"{n} 초대 링크 열기", "claim.loading":"초대장을 찾는 중…", "cta.mine":"초대 링크 바로 열기", "cta.mine2":"예비 초대 링크 열기",
- "dir.t":"피클 초대 링크 바로 열기", "dir.sub":"지금 열려 있는 피클 초대장을 바로 열 수 있어요.", "dir.main":"초대 링크 열기 (5장 남음)", "dir.spare":"예비 초대 링크 열기", "dir.note":"12월 6일 기준 — 기존 기본 초대 링크 3장은 모두 사용돼 마감됐어요. 지금은 위 링크에 5장이 남아 있고, 링크는 여는 사람에게 한 장씩 나갑니다.",
+ "dir.t":"피클 초대 링크 상태", "dir.sub":"지금 열려 있는 초대장이 있는지 한눈에 확인해요.", "dir.main":"초대 링크 마감 (남은 장 없음)", "dir.spare":"예비 초대 링크 열기", "dir.ex":"교환함에서 남은 초대장 받기", "dir.note":"12월 7일 기준 — 피클 초대 링크는 3장과 5장 모두 사용돼 마감됐어요. 새 초대장이 생기면 이 자리에 다시 열어 둡니다. 지금은 위 교환함에서 다른 분들이 나눈 초대장을 받을 수 있어요.",
  "mine.note":"이 허브에 걸린 피클 초대 링크로 바로 가입할 수 있어요. 초대 혜택은 가입 화면 안내를 보세요.",
  "stk.in":"재고 {n}장", "stk.out":"품절", "stk.na":"교환소", "stk.direct":"초대 링크", "live.n":"지금 재고 {c}/11",
  "badge.official":"공식 확인", "badge.unk":"확인 중",
@@ -375,7 +376,7 @@ en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
  "claim.t":"Get an invite now", "claim.sub":"Pick a service to see live stock, then take its link or code.",
  "tab.get":"Get an invite", "tab.give":"Share my invite", "lang.aria":"Language", "chips.aria":"Choose a service",
  choose:"Choose a service", "claim.btn":"Get a {n} invite", "claim.ext":"Get {n} at the exchange", "claim.direct":"Open the {n} invite link", "claim.loading":"Looking for an invite…", "cta.mine":"Open the invite link", "cta.mine2":"Open the backup invite link",
- "dir.t":"Open a Pickle invite right now", "dir.sub":"This opens the Pickle invite that is live today, without waiting on the exchange.", "dir.main":"Open the invite link (5 left)", "dir.spare":"Open the backup invite link", "dir.note":"As of Dec 6 — the older main link is full: all 3 invites were used. Five invites remain on the link above, one seat per person.",
+ "dir.t":"Pickle invite link status", "dir.sub":"Check at a glance whether any invite is open right now.", "dir.main":"Invite link full (none left)", "dir.spare":"Open the backup invite link", "dir.ex":"Get a remaining invite at the exchange", "dir.note":"As of Dec 7 — both our Pickle links are full: the 3 and the 5 invites were all used. If new invites come in, this space opens again. For now the exchange above still hands out invites shared by other people.",
  "mine.note":"You can sign up straight from the Pickle invite link on this hub. What the invite adds follows the sign-up screen.",
  "stk.in":"{n} left", "stk.out":"None left", "stk.na":"Exchange", "stk.direct":"Invite link", "live.n":"In stock {c}/11",
  "badge.official":"Verified", "badge.unk":"Checking",
@@ -412,7 +413,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI 11種の在庫とガイドを1画面�
  "claim.t":"招待状をすぐ受け取る", "claim.sub":"サービスを選ぶと在庫が出ます。リンクかコードをその場で受け取れます。",
  "tab.get":"招待状を受け取る", "tab.give":"自分の招待状を分ける", "lang.aria":"言語", "chips.aria":"サービスの選択",
  choose:"サービスを選んでください", "claim.btn":"{n} の招待状を受け取る", "claim.ext":"交換所で {n} を受け取る", "claim.direct":"{n} の招待リンクを開く", "claim.loading":"招待状を探しています…", "cta.mine":"招待リンクを開く", "cta.mine2":"予備の招待リンクを開く",
- "dir.t":"Pickleの招待リンクをすぐ開く", "dir.sub":"交換ボックスを待たずに、いま有効な招待状をそのまま開けます。", "dir.main":"招待リンクを開く（残り5枚）", "dir.spare":"予備の招待リンクを開く", "dir.note":"12月6日時点 — 以前のメインリンクは3枚とも使用済みで終了しました。いまは上のリンクに5枚残っており、1人が1枚ずつ使えます。",
+ "dir.t":"Pickle招待リンクの状況", "dir.sub":"いま有効な招待状があるかをひと目で確認できます。", "dir.main":"招待リンク終了（残りなし）", "dir.spare":"予備の招待リンクを開く", "dir.ex":"交換ボックスで残りの招待状を受け取る", "dir.note":"12月7日時点 — Pickleの招待リンクは3枚・5枚とも使用済みで終了しました。新しい招待状ができたら、この場所にまた掲載します。いまは上の交換ボックスで、ほかの方が分けた招待状を受け取れます。",
  "mine.note":"このハブのPickle招待リンクからそのまま登録できます。特典は登録画面の案内をご確認ください。",
  "stk.in":"残り{n}", "stk.out":"品切れ", "stk.na":"交換所", "stk.direct":"招待リンク", "live.n":"在庫あり {c}/11",
  "badge.official":"公式確認", "badge.unk":"確認中",
@@ -493,7 +494,7 @@ var SV=[
            "That's expected. If the invite line shows with it, the link is live — finish signing up right there.",
            "正常です。招待の案内が一緒に出ればリンクは有効で、その画面で登録を終えれば大丈夫です。")}]},
 
-{id:"pickle",slug:"pickle",hue:210,letter:"P",status:"official",ko:1,api:1,code:0,d:["pickle.com"],invite:"https://pickle.com/i/K5KN6PYQX9XM",
+{id:"pickle",slug:"pickle",hue:210,letter:"P",status:"official",ko:1,api:1,code:0,d:["pickle.com"],
  site:"https://pickle.com",dev:"Pickle, Inc.",
  name:m("피클","Pickle","Pickle"),
  what:m("말로 맡긴 일을 기억해 두고, 자료 찾기·일정 정리·후속 확인까지 이어서 챙기는 개인 비서.",
