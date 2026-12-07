@@ -433,8 +433,11 @@ function pathFor(start,n,ladder){
   var pts=[[xAt(start,n),VTOP]], col=start;
   for(var lv=0;lv<ladder.L;lv++){
     var y=yAt(lv,ladder.L), cols=ladder.levels[lv];
-    if(cols.indexOf(col)>-1){ col=col+1; pts.push([xAt(col,n),y]); }
-    else if(cols.indexOf(col-1)>-1){ col=col-1; pts.push([xAt(col,n),y]); }
+    if(cols.indexOf(col)>-1){
+      pts.push([xAt(col,n),y]); col=col+1; pts.push([xAt(col,n),y]);
+    } else if(cols.indexOf(col-1)>-1){
+      pts.push([xAt(col,n),y]); col=col-1; pts.push([xAt(col,n),y]);
+    }
   }
   pts.push([xAt(col,n),VBOT]);
   var d="M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L");
