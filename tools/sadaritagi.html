@@ -458,9 +458,13 @@ function drawBoard(ladder,names,results){
       svg.push('<line x1="'+xAt(c,n).toFixed(1)+'" y1="'+yAt(lv,ladder.L).toFixed(1)+'" x2="'+xAt(c+1,n).toFixed(1)+'" y2="'+yAt(lv,ladder.L).toFixed(1)+'" stroke="#DFE5EF" stroke-width="2"/>');
     }
   }
+  var nfSize=(n<=8)?12:((n<=10)?10:8.6);
+  var nT=(n<=8)?5:((n<=10)?4:3);
+  var rfSize=(n<=8)?11:((n<=10)?9.4:8.4);
+  var rT=(n<=8)?5:((n<=10)?4:3);
   for(i=0;i<n;i++){
-    svg.push('<text x="'+xAt(i,n).toFixed(1)+'" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">'+esc(trunc(names[i],5))+'</text>');
-    svg.push('<text x="'+xAt(i,n).toFixed(1)+'" y="'+(VBOT+20)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#526077">'+esc(trunc(results[i],5))+'</text>');
+    svg.push('<text x="'+xAt(i,n).toFixed(1)+'" y="'+(VTOP-12)+'" text-anchor="middle" font-size="'+nfSize+'" font-weight="700" fill="#0F172A">'+esc(trunc(names[i],nT))+'</text>');
+    svg.push('<text x="'+xAt(i,n).toFixed(1)+'" y="'+(VBOT+20)+'" text-anchor="middle" font-size="'+rfSize+'" font-weight="600" fill="#526077">'+esc(trunc(results[i],rT))+'</text>');
   }
   var paths=[], dots=[];
   for(i=0;i<n;i++){
