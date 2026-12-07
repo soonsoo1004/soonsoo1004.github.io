@@ -1,18 +1,18 @@
 {
  "ok": true,
- "generatedTs": 1796631411187,
- "kst": "12-07 17:16",
+ "generatedTs": 1796634246677,
+ "kst": "12-07 18:04",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 28,
-  "active": 2
+  "reports24h": 29,
+  "active": 4
  },
  "alerts": [
   {
-   "kind": "missing",
-   "detail": "12시간 넘게 보고 없음(마지막 12-06 18:18)",
-   "who": "cue"
+   "kind": "degraded",
+   "detail": "제미나이 Tasks 확인 실패: tasks lists 실패: gog failed: This gog call was not executed because the current version of skills/gog/references/tasks.md is not in your context.",
+   "who": "gemini"
   },
   {
    "kind": "missing",
@@ -24,22 +24,12 @@
   "active": true,
   "stale": false,
   "ageMin": 0,
-  "kst": "12-07 17:16",
-  "count": 2,
+  "kst": "12-07 18:04",
+  "count": 1,
   "members": [
-   "큐",
    "마누스"
   ],
   "assignments": [
-   {
-    "from": "cue",
-    "fromName": "큐",
-    "to": "keyring",
-    "toName": "키링",
-    "role": "shorts-script",
-    "label": "쇼츠 대본·리서치",
-    "reason": "23.0시간 무보고(기대 12h·마지막 12-06 18:18)"
-   },
    {
     "from": "manus",
     "fromName": "마누스",
@@ -47,7 +37,7 @@
     "toName": "하크",
     "role": "automation",
     "label": "유입 분석·자동화",
-    "reason": "20.3시간 무보고(기대 12h·마지막 12-06 20:57)"
+    "reason": "21.1시간 무보고(기대 12h·마지막 12-06 20:57)"
    }
   ],
   "orphans": []
@@ -56,7 +46,7 @@
   "active": false,
   "title": "문수님 09:00 Gmail 원문 열람 오류(UPSTREAM_ERROR/NOT_FOUND) / 필요한 것: Gmail에서 최신 [팀지시 v18.3] 원문을 열…",
   "kst": "12-07 09:08",
-  "agoMin": 489,
+  "agoMin": 536,
   "version": "v18.3",
   "localVersion": "v18.3",
   "stale": false
@@ -76,7 +66,7 @@
    "short": "문수님 09:00 Gmail 원문 열람…",
    "lastTs": 1796602090000,
    "lastKst": "12-07 09:08",
-   "agoMin": 489
+   "agoMin": 536
   },
   {
    "id": "waffi",
@@ -89,7 +79,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796601000000,
    "lastKst": "12-07 08:50",
-   "agoMin": 507,
+   "agoMin": 554,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -97,13 +87,13 @@
    "name": "키링",
    "role": "카피 · 제목",
    "mission": "감성 카피 · 제목 · 태그",
-   "state": "active",
+   "state": "working",
    "source": "gmail",
    "title": "인천 청년 전세대출 이자지원 연장 숏츠",
    "short": "인천 청년 전세대출 이자지원 연장 숏츠",
    "lastTs": 1796630688000,
    "lastKst": "12-07 17:04",
-   "agoMin": 12
+   "agoMin": 59
   },
   {
    "id": "vooy",
@@ -112,11 +102,11 @@
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
    "state": "active",
    "source": "gmail",
-   "title": "17시 신규 없음",
-   "short": "17시 신규 없음",
-   "lastTs": 1796630567000,
-   "lastKst": "12-07 17:02",
-   "agoMin": 14
+   "title": "뉴테이크 AI 영상 공모전 원문확인 2026-12-07 18:00",
+   "short": "뉴테이크 AI 영상 공모전 원문확인…",
+   "lastTs": 1796634176000,
+   "lastKst": "12-07 18:02",
+   "agoMin": 1
   },
   {
    "id": "hark",
@@ -129,43 +119,35 @@
    "short": "핵심요약",
    "lastTs": 1796555660000,
    "lastKst": "12-06 20:14",
-   "agoMin": 1263
+   "agoMin": 1310
   },
   {
    "id": "cue",
    "name": "큐",
    "role": "영상 · 대본",
    "mission": "영문 대본 · 1분 게임 · SNS 후킹",
-   "state": "missing",
-   "source": "gmail",
-   "title": "대본 - 달 위상·오로라·제임스 웹 적외선",
-   "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
-   "lastTs": 1796548694000,
-   "lastKst": "12-06 18:18",
-   "agoMin": 1379,
-   "failover": {
-    "active": true,
-    "to": "키링",
-    "toId": "keyring",
-    "roles": [
-     "쇼츠 대본·리서치"
-    ],
-    "reason": "23.0시간 무보고(기대 12h·마지막 12-06 18:18)"
-   },
-   "note": "대타 가동 중 → 키링"
+   "state": "active",
+   "source": "drive",
+   "title": ".md",
+   "short": ".md",
+   "lastTs": 1796633911754,
+   "lastKst": "12-07 17:58",
+   "agoMin": 6,
+   "note": "Drive `키브_작업보고함` 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
   },
   {
    "id": "gemini",
    "name": "제미나이",
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
-   "state": "idle",
-   "source": "gmail",
-   "title": "검수대기 3건 교차검수 및 국민내일배움카드 글 초안",
-   "short": "검수대기 3건 교차검수 및 국민내일배움카드 글 초안",
-   "lastTs": 1796610384000,
-   "lastKst": "12-07 11:26",
-   "agoMin": 350
+   "state": "active",
+   "source": "drive",
+   "title": "교차검수 완료.md",
+   "short": "교차검수 완료.md",
+   "lastTs": 1796633400629,
+   "lastKst": "12-07 17:50",
+   "agoMin": 14,
+   "note": "Drive `키브_작업보고함` 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
   },
   {
    "id": "grok",
@@ -178,20 +160,20 @@
    "short": "팀지시 v18.3 확인 및 10건 과제 보고…",
    "lastTs": 1796601298000,
    "lastKst": "12-07 08:54",
-   "agoMin": 502
+   "agoMin": 549
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "idle",
+   "state": "active",
    "source": "gmail",
-   "title": "보고 도착 (12-07 14:06)",
-   "short": "보고 도착 (12-07 14:06)",
-   "lastTs": 1796619992000,
-   "lastKst": "12-07 14:06",
-   "agoMin": 190
+   "title": "핵심요약",
+   "short": "핵심요약",
+   "lastTs": 1796633533000,
+   "lastKst": "12-07 17:52",
+   "agoMin": 12
   },
   {
    "id": "manus",
@@ -204,7 +186,7 @@
    "short": "핵심요약",
    "lastTs": 1796558255000,
    "lastKst": "12-06 20:57",
-   "agoMin": 1219,
+   "agoMin": 1267,
    "failover": {
     "active": true,
     "to": "하크",
@@ -212,7 +194,7 @@
     "roles": [
      "유입 분석·자동화"
     ],
-    "reason": "20.3시간 무보고(기대 12h·마지막 12-06 20:57)"
+    "reason": "21.1시간 무보고(기대 12h·마지막 12-06 20:57)"
    },
    "note": "대타 가동 중 → 하크"
   }
