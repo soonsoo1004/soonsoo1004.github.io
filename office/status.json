@@ -1,7 +1,7 @@
 {
  "ok": true,
- "generatedTs": 1796606255222,
- "kst": "12-07 10:17",
+ "generatedTs": 1796609834107,
+ "kst": "12-07 11:17",
  "source": "status.json",
  "team": 10,
  "counts": {
@@ -28,7 +28,7 @@
  "failover": {
   "active": false,
   "stale": true,
-  "ageMin": 786,
+  "ageMin": 846,
   "count": 0,
   "members": [],
   "assignments": [],
@@ -38,7 +38,7 @@
   "active": true,
   "title": "문수님 09:00 Gmail 원문 열람 오류(UPSTREAM_ERROR/NOT_FOUND) / 필요한 것: Gmail에서 최신 [팀지시 v18.3] 원문을 열…",
   "kst": "12-07 09:08",
-  "agoMin": 69,
+  "agoMin": 129,
   "version": "v18.3",
   "localVersion": "v18.3",
   "stale": false
@@ -52,26 +52,26 @@
    "name": "린다",
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 검수 · 취합",
-   "state": "working",
+   "state": "idle",
    "source": "directive",
    "title": "문수님 09:00 Gmail 원문 열람 오류(UPSTREAM_ERROR/NOT_FOUND) / 필요한 것: Gmail에서 최신 [팀지시 v18.3] 원문을 열…",
    "short": "문수님 09:00 Gmail 원문 열람…",
    "lastTs": 1796602090000,
    "lastKst": "12-07 09:08",
-   "agoMin": 69
+   "agoMin": 129
   },
   {
    "id": "waffi",
    "name": "와피",
    "role": "쇼츠 제작 · 납품",
    "mission": "영상 실물 제작 · 08:50 정기 납품",
-   "state": "working",
+   "state": "idle",
    "source": "routine",
    "title": "정기 납품 · 영상 루틴 (클론 직통)",
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796601000000,
    "lastKst": "12-07 08:50",
-   "agoMin": 88,
+   "agoMin": 147,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -85,7 +85,7 @@
    "short": "인천 청소년 교통비 환급 숏츠",
    "lastTs": 1796598164000,
    "lastKst": "12-07 08:02",
-   "agoMin": 135
+   "agoMin": 195
   },
   {
    "id": "vooy",
@@ -94,10 +94,10 @@
    "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
    "state": "active",
    "source": "gmail",
-   "title": "국무총리실 소통채널 만족도 1만원 경품 후보 2026-12-07 10:00",
-   "short": "국무총리실 소통채널 만족도 1만원 경품 후보…",
-   "lastTs": 1796605399000,
-   "lastKst": "12-07 10:03",
+   "title": "11시 신규 없음",
+   "short": "11시 신규 없음",
+   "lastTs": 1796608997000,
+   "lastKst": "12-07 11:03",
    "agoMin": 14
   },
   {
@@ -111,7 +111,7 @@
    "short": "핵심요약",
    "lastTs": 1796555660000,
    "lastKst": "12-06 20:14",
-   "agoMin": 843
+   "agoMin": 903
   },
   {
    "id": "cue",
@@ -124,7 +124,7 @@
    "short": "대본 - 달 위상·오로라·제임스 웹 적외선",
    "lastTs": 1796548694000,
    "lastKst": "12-06 18:18",
-   "agoMin": 959
+   "agoMin": 1019
   },
   {
    "id": "gemini",
@@ -137,33 +137,33 @@
    "short": "일자리센터·국가시범도시·스토리리그 검증 및…",
    "lastTs": 1796581216000,
    "lastKst": "12-07 03:20",
-   "agoMin": 417
+   "agoMin": 477
   },
   {
    "id": "grok",
    "name": "그록",
    "role": "실시간 리서치 · 초안",
    "mission": "실시간 이슈 리서치 · 유입 초안",
-   "state": "working",
+   "state": "idle",
    "source": "gmail",
    "title": "팀지시 v18.3 확인 및 10건 과제 보고 (2026-12-07 07:00 KST)",
    "short": "팀지시 v18.3 확인 및 10건 과제 보고…",
    "lastTs": 1796601298000,
    "lastKst": "12-07 08:54",
-   "agoMin": 83
+   "agoMin": 142
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "working",
+   "state": "idle",
    "source": "gmail",
    "title": "보고 도착 (12-07 08:47)",
    "short": "보고 도착 (12-07 08:47)",
    "lastTs": 1796600850000,
    "lastKst": "12-07 08:47",
-   "agoMin": 90
+   "agoMin": 150
   },
   {
    "id": "manus",
@@ -176,7 +176,7 @@
    "short": "핵심요약",
    "lastTs": 1796558255000,
    "lastKst": "12-06 20:57",
-   "agoMin": 800
+   "agoMin": 860
   }
  ]
 }
