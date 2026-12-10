@@ -1,25 +1,19 @@
 {
  "ok": true,
- "generatedTs": 1796638638641,
- "kst": "12-07 19:17",
+ "generatedTs": 1796861119846,
+ "kst": "12-10 09:05",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 27,
+  "reports24h": 34,
   "active": 3
  },
- "alerts": [
-  {
-   "kind": "missing",
-   "detail": "12시간 넘게 보고 없음(마지막 12-06 20:57)",
-   "who": "manus"
-  }
- ],
+ "alerts": [],
  "failover": {
   "active": true,
   "stale": false,
   "ageMin": 0,
-  "kst": "12-07 19:17",
+  "kst": "12-10 09:05",
   "count": 1,
   "members": [
    "마누스"
@@ -32,18 +26,18 @@
     "toName": "하크",
     "role": "automation",
     "label": "유입 분석·자동화",
-    "reason": "22.3시간 무보고(기대 12h·마지막 12-06 20:57)"
+    "reason": "60.5시간 무보고(기대 14.0h·마지막 12-07 11:33)"
    }
   ],
   "orphans": []
  },
  "directive": {
   "active": true,
-  "title": "미회신 5명(브이·하크·키링·제미나이·GPT) 12/13(일) 21:30 전 회신 요청",
-  "kst": "12-07 19:16",
-  "agoMin": 1,
-  "version": "v18.3",
-  "localVersion": "v18.3",
+  "title": "매시간 빈 슬롯·'신규 없음' 금지 및 상시 수익화 백로그 의무 산출",
+  "kst": "12-10 08:35",
+  "agoMin": 30,
+  "version": "v18.12",
+  "localVersion": "v18.12",
   "stale": false
  },
  "error": {
@@ -57,51 +51,51 @@
    "mission": "업무 분해 · 지시 · 검수 · 취합",
    "state": "active",
    "source": "directive",
-   "title": "미회신 5명(브이·하크·키링·제미나이·GPT) 12/13(일) 21:30 전 회신 요청",
-   "short": "미회신 5명(브이·하크·키링·제미나이·GPT)…",
-   "lastTs": 1796638584000,
-   "lastKst": "12-07 19:16",
-   "agoMin": 1
+   "title": "매시간 빈 슬롯·'신규 없음' 금지 및 상시 수익화 백로그 의무 산출",
+   "short": "매시간 빈 슬롯·'신규 없음' 금지 및 상시 수익화…",
+   "lastTs": 1796859327000,
+   "lastKst": "12-10 08:35",
+   "agoMin": 30
   },
   {
    "id": "waffi",
    "name": "와피",
    "role": "쇼츠 제작 · 납품",
-   "mission": "영상 실물 제작 · 08:50 정기 납품",
-   "state": "idle",
+   "mission": "최종 검수·업로드 · 08:50 보고(기획 토큰 0)",
+   "state": "active",
    "source": "routine",
    "title": "정기 납품 · 영상 루틴 (클론 직통)",
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
-   "lastTs": 1796601000000,
-   "lastKst": "12-07 08:50",
-   "agoMin": 627,
+   "lastTs": 1796860200000,
+   "lastKst": "12-10 08:50",
+   "agoMin": 15,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
    "id": "keyring",
    "name": "키링",
-   "role": "카피 · 제목",
-   "mission": "감성 카피 · 제목 · 태그",
-   "state": "idle",
+   "role": "현장 실행 대리",
+   "mission": "실물 완성물 · 완성 MP4 패키지 · 와피 보고 실발송",
+   "state": "working",
    "source": "gmail",
-   "title": "인천 청년 전세대출 이자지원 연장 숏츠",
-   "short": "인천 청년 전세대출 이자지원 연장 숏츠",
-   "lastTs": 1796630688000,
-   "lastKst": "12-07 17:04",
-   "agoMin": 133
+   "title": "썸네일 2장 — 카드포인트 현금화 / 폐가전 무료 수거",
+   "short": "썸네일 2장 — 카드포인트 현금화 / 폐가전 무료 수거",
+   "lastTs": 1796857294000,
+   "lastKst": "12-10 08:01",
+   "agoMin": 64
   },
   {
    "id": "vooy",
    "name": "브이",
-   "role": "시장조사 · 기획",
-   "mission": "시장조사 · 1차 팩트체크 · 수익화 구조",
-   "state": "working",
+   "role": "발굴·필터(1번 톱니)",
+   "mission": "20고개 팩트팩 · 공모전·경품 자격 원문 · 컷 소스",
+   "state": "active",
    "source": "gmail",
-   "title": "뉴테이크 AI 영상 공모전 원문확인 2026-12-07 18:00",
-   "short": "뉴테이크 AI 영상 공모전 원문확인…",
-   "lastTs": 1796634176000,
-   "lastKst": "12-07 18:02",
-   "agoMin": 74
+   "title": "상금 공모전 뉴테이크 AI 영상 공모전 1건",
+   "short": "상금 공모전 뉴테이크 AI 영상 공모전 1건",
+   "lastTs": 1796860960000,
+   "lastKst": "12-10 09:02",
+   "agoMin": 3
   },
   {
    "id": "hark",
@@ -112,22 +106,22 @@
    "source": "gmail",
    "title": "핵심요약",
    "short": "핵심요약",
-   "lastTs": 1796555660000,
-   "lastKst": "12-06 20:14",
-   "agoMin": 1383
+   "lastTs": 1796814929000,
+   "lastKst": "12-09 20:15",
+   "agoMin": 770
   },
   {
    "id": "cue",
    "name": "큐",
-   "role": "영상 · 대본",
-   "mission": "영문 대본 · 1분 게임 · SNS 후킹",
-   "state": "active",
+   "role": "대본·조립(2번 톱니)",
+   "mission": "쇼츠 대본 · 정보글 · 코드 · MP4 마감",
+   "state": "working",
    "source": "drive",
    "title": ".md",
    "short": ".md",
-   "lastTs": 1796638108456,
-   "lastKst": "12-07 19:08",
-   "agoMin": 9,
+   "lastTs": 1796857483668,
+   "lastKst": "12-10 08:04",
+   "agoMin": 61,
    "note": "Drive `키브_작업보고함` 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
   },
   {
@@ -135,53 +129,54 @@
    "name": "제미나이",
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
-   "state": "working",
-   "source": "drive",
-   "title": "교차검수 완료.md",
-   "short": "교차검수 완료.md",
-   "lastTs": 1796633400629,
-   "lastKst": "12-07 17:50",
-   "agoMin": 87,
-   "note": "Drive `키브_작업보고함` 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
+   "state": "idle",
+   "source": "gmail",
+   "title": "팀지시 4건 1차 원문 교차검증 및 자동차세 1월 연납 초안",
+   "short": "팀지시 4건 1차 원문 교차검증 및 자동차세 1월…",
+   "lastTs": 1796837858000,
+   "lastKst": "12-10 02:37",
+   "agoMin": 388
   },
   {
    "id": "grok",
    "name": "그록",
    "role": "실시간 리서치 · 초안",
    "mission": "실시간 이슈 리서치 · 유입 초안",
-   "state": "idle",
-   "source": "gmail",
-   "title": "팀지시 v18.3 확인 및 10건 과제 보고 (2026-12-07 07:00 KST)",
-   "short": "팀지시 v18.3 확인 및 10건 과제 보고…",
-   "lastTs": 1796601298000,
-   "lastKst": "12-07 08:54",
-   "agoMin": 622
+   "state": "working",
+   "source": "drive",
+   "title": "핵심요약.md",
+   "short": "핵심요약.md",
+   "lastTs": 1796856074723,
+   "lastKst": "12-10 07:41",
+   "agoMin": 84,
+   "note": "Drive `키브_작업보고함` 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "active",
+   "state": "idle",
    "source": "gmail",
-   "title": "보고 도착 (12-07 18:47)",
-   "short": "보고 도착 (12-07 18:47)",
-   "lastTs": 1796636881000,
-   "lastKst": "12-07 18:48",
-   "agoMin": 29
+   "title": "보고 도착 (12-09 18:52)",
+   "short": "보고 도착 (12-09 18:52)",
+   "lastTs": 1796809978000,
+   "lastKst": "12-09 18:52",
+   "agoMin": 852
   },
   {
    "id": "manus",
    "name": "마누스",
    "role": "유입 분석 · 자동화",
    "mission": "해외·국내 유입 키워드 분석 · 자동화",
-   "state": "missing",
-   "source": "gmail",
-   "title": "핵심요약",
-   "short": "핵심요약",
-   "lastTs": 1796558255000,
-   "lastKst": "12-06 20:57",
-   "agoMin": 1340,
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null,
+   "note": "2026-12-01 11:12 지메일 연동. 첫 예약 실행 전이면 보고가 없습니다. · 대타 가동 중 → 하크",
    "failover": {
     "active": true,
     "to": "하크",
@@ -189,9 +184,8 @@
     "roles": [
      "유입 분석·자동화"
     ],
-    "reason": "22.3시간 무보고(기대 12h·마지막 12-06 20:57)"
-   },
-   "note": "대타 가동 중 → 하크"
+    "reason": "60.5시간 무보고(기대 14.0h·마지막 12-07 11:33)"
+   }
   }
  ]
 }
