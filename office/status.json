@@ -1,42 +1,66 @@
 {
  "ok": true,
- "generatedTs": 1796861119846,
- "kst": "12-10 09:05",
+ "generatedTs": 1796879314303,
+ "kst": "12-10 14:08",
  "source": "status.json",
- "team": 10,
+ "team": 9,
  "counts": {
-  "reports24h": 34,
+  "reports24h": 32,
   "active": 3
  },
- "alerts": [],
+ "alerts": [
+  {
+   "kind": "missing",
+   "detail": "2시간 넘게 보고 없음(마지막 12-10 11:28)",
+   "who": "linda"
+  }
+ ],
  "failover": {
   "active": true,
   "stale": false,
   "ageMin": 0,
-  "kst": "12-10 09:05",
-  "count": 1,
+  "kst": "12-10 14:08",
+  "count": 3,
   "members": [
-   "마누스"
+   "키링"
   ],
   "assignments": [
    {
-    "from": "manus",
-    "fromName": "마누스",
-    "to": "hark",
-    "toName": "하크",
-    "role": "automation",
-    "label": "유입 분석·자동화",
-    "reason": "60.5시간 무보고(기대 14.0h·마지막 12-07 11:33)"
+    "from": "keyring",
+    "fromName": "키링",
+    "to": "cue",
+    "toName": "큐",
+    "role": "copy",
+    "label": "카피·제목·태그",
+    "reason": "6.1시간 무보고(기대 2h·마지막 12-10 08:01)"
+   },
+   {
+    "from": "keyring",
+    "fromName": "키링",
+    "to": "cue",
+    "toName": "큐",
+    "role": "shorts-mp4",
+    "label": "쇼츠 완성 MP4·컷 소스 제작",
+    "reason": "6.1시간 무보고(기대 2h·마지막 12-10 08:01)"
+   },
+   {
+    "from": "keyring",
+    "fromName": "키링",
+    "to": "cue",
+    "toName": "큐",
+    "role": "delivery",
+    "label": "와피 보고 실발송·용량 점검",
+    "reason": "6.1시간 무보고(기대 2h·마지막 12-10 08:01)"
    }
   ],
   "orphans": []
  },
  "directive": {
   "active": true,
-  "title": "매시간 빈 슬롯·'신규 없음' 금지 및 상시 수익화 백로그 의무 산출",
-  "kst": "12-10 08:35",
-  "agoMin": 30,
-  "version": "v18.12",
+  "title": "12-10 파이프라인 정비 반영 — 스탬프 규칙·게이트 번들 5c34efbb8d8a",
+  "kst": "12-10 11:28",
+  "agoMin": 160,
+  "version": null,
   "localVersion": "v18.12",
   "stale": false
  },
@@ -49,26 +73,26 @@
    "name": "린다",
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 검수 · 취합",
-   "state": "active",
+   "state": "missing",
    "source": "directive",
-   "title": "매시간 빈 슬롯·'신규 없음' 금지 및 상시 수익화 백로그 의무 산출",
-   "short": "매시간 빈 슬롯·'신규 없음' 금지 및 상시 수익화…",
-   "lastTs": 1796859327000,
-   "lastKst": "12-10 08:35",
-   "agoMin": 30
+   "title": "12-10 파이프라인 정비 반영 — 스탬프 규칙·게이트 번들 5c34efbb8d8a",
+   "short": "12-10 파이프라인 정비 반영 — 스탬프…",
+   "lastTs": 1796869691000,
+   "lastKst": "12-10 11:28",
+   "agoMin": 160
   },
   {
    "id": "waffi",
    "name": "와피",
    "role": "쇼츠 제작 · 납품",
    "mission": "최종 검수·업로드 · 08:50 보고(기획 토큰 0)",
-   "state": "active",
+   "state": "idle",
    "source": "routine",
    "title": "정기 납품 · 영상 루틴 (클론 직통)",
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796860200000,
    "lastKst": "12-10 08:50",
-   "agoMin": 15,
+   "agoMin": 319,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -76,13 +100,25 @@
    "name": "키링",
    "role": "현장 실행 대리",
    "mission": "실물 완성물 · 완성 MP4 패키지 · 와피 보고 실발송",
-   "state": "working",
+   "state": "active",
    "source": "gmail",
-   "title": "썸네일 2장 — 카드포인트 현금화 / 폐가전 무료 수거",
-   "short": "썸네일 2장 — 카드포인트 현금화 / 폐가전 무료 수거",
-   "lastTs": 1796857294000,
-   "lastKst": "12-10 08:01",
-   "agoMin": 64
+   "title": "정화조 청소 주기·수수료 계산기 (단일 HTML)",
+   "short": "정화조 청소 주기·수수료 계산기 (단일 HTML)",
+   "lastTs": 1796879126000,
+   "lastKst": "12-10 14:05",
+   "agoMin": 3,
+   "failover": {
+    "active": true,
+    "to": "큐",
+    "toId": "cue",
+    "roles": [
+     "카피·제목·태그",
+     "쇼츠 완성 MP4·컷 소스 제작",
+     "와피 보고 실발송·용량 점검"
+    ],
+    "reason": "6.1시간 무보고(기대 2h·마지막 12-10 08:01)"
+   },
+   "note": "대타 가동 중 → 큐"
   },
   {
    "id": "vooy",
@@ -91,11 +127,11 @@
    "mission": "20고개 팩트팩 · 공모전·경품 자격 원문 · 컷 소스",
    "state": "active",
    "source": "gmail",
-   "title": "상금 공모전 뉴테이크 AI 영상 공모전 1건",
-   "short": "상금 공모전 뉴테이크 AI 영상 공모전 1건",
-   "lastTs": 1796860960000,
-   "lastKst": "12-10 09:02",
-   "agoMin": 3
+   "title": "전 사이트 최저가 핫딜 이마트 제주 물산전 1건",
+   "short": "전 사이트 최저가 핫딜 이마트 제주 물산전 1건",
+   "lastTs": 1796878948000,
+   "lastKst": "12-10 14:02",
+   "agoMin": 6
   },
   {
    "id": "hark",
@@ -108,20 +144,20 @@
    "short": "핵심요약",
    "lastTs": 1796814929000,
    "lastKst": "12-09 20:15",
-   "agoMin": 770
+   "agoMin": 1073
   },
   {
    "id": "cue",
    "name": "큐",
    "role": "대본·조립(2번 톱니)",
    "mission": "쇼츠 대본 · 정보글 · 코드 · MP4 마감",
-   "state": "working",
+   "state": "active",
    "source": "drive",
    "title": ".md",
    "short": ".md",
-   "lastTs": 1796857483668,
-   "lastKst": "12-10 08:04",
-   "agoMin": 61,
+   "lastTs": 1796879086168,
+   "lastKst": "12-10 14:04",
+   "agoMin": 4,
    "note": "Drive `키브_작업보고함` 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
   },
   {
@@ -131,24 +167,24 @@
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
    "state": "idle",
    "source": "gmail",
-   "title": "팀지시 4건 1차 원문 교차검증 및 자동차세 1월 연납 초안",
-   "short": "팀지시 4건 1차 원문 교차검증 및 자동차세 1월…",
-   "lastTs": 1796837858000,
-   "lastKst": "12-10 02:37",
-   "agoMin": 388
+   "title": "브이·키링 4건 1차 교차검증 및 대형 폐가전 무상수거 쇼츠·블로그 초안",
+   "short": "브이·키링 4건 1차 교차검증 및 대형 폐가전…",
+   "lastTs": 1796870691000,
+   "lastKst": "12-10 11:44",
+   "agoMin": 144
   },
   {
    "id": "grok",
    "name": "그록",
    "role": "실시간 리서치 · 초안",
    "mission": "실시간 이슈 리서치 · 유입 초안",
-   "state": "working",
+   "state": "idle",
    "source": "drive",
    "title": "핵심요약.md",
    "short": "핵심요약.md",
    "lastTs": 1796856074723,
    "lastKst": "12-10 07:41",
-   "agoMin": 84,
+   "agoMin": 387,
    "note": "Drive `키브_작업보고함` 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
   },
   {
@@ -162,30 +198,7 @@
    "short": "보고 도착 (12-09 18:52)",
    "lastTs": 1796809978000,
    "lastKst": "12-09 18:52",
-   "agoMin": 852
-  },
-  {
-   "id": "manus",
-   "name": "마누스",
-   "role": "유입 분석 · 자동화",
-   "mission": "해외·국내 유입 키워드 분석 · 자동화",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null,
-   "note": "2026-12-01 11:12 지메일 연동. 첫 예약 실행 전이면 보고가 없습니다. · 대타 가동 중 → 하크",
-   "failover": {
-    "active": true,
-    "to": "하크",
-    "toId": "hark",
-    "roles": [
-     "유입 분석·자동화"
-    ],
-    "reason": "60.5시간 무보고(기대 14.0h·마지막 12-07 11:33)"
-   }
+   "agoMin": 1156
   }
  ]
 }
