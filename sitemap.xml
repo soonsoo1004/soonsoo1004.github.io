@@ -193,6 +193,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://soonsoo1004.github.io/office/chat.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://soonsoo1004.github.io/phonebook/</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>

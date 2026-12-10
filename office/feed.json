@@ -1,0 +1,137 @@
+{
+ "schema": "office/feed/1",
+ "built_at": "2026-12-11T08:06:49+09:00",
+ "note": "공개 가능한 산출물만. 개인정보·사적 관계어 0건 필터 통과분.",
+ "counts": {
+  "outputs": 4,
+  "pages": 10
+ },
+ "items": [
+  {
+   "id": "page:games/one-minute-just-tap.html",
+   "ts": 1795791600000,
+   "precision": "day",
+   "tag": "웹게임",
+   "text": "공개 페이지 — 1분 승부",
+   "title": "1분 승부",
+   "url": "https://soonsoo1004.github.io/games/one-minute-just-tap.html"
+  },
+  {
+   "id": "page:tools/kb-compress.html",
+   "ts": 1795964400000,
+   "precision": "day",
+   "tag": "웹도구",
+   "text": "공개 페이지 — 목표 KB 사진·PDF 압축기",
+   "title": "목표 KB 사진·PDF 압축기",
+   "url": "https://soonsoo1004.github.io/tools/kb-compress.html"
+  },
+  {
+   "id": "page:tools/github-top50.html",
+   "ts": 1796050800000,
+   "precision": "day",
+   "tag": "웹도구",
+   "text": "공개 페이지 — 깃허브 오픈소스 Top 50",
+   "title": "깃허브 오픈소스 Top 50",
+   "url": "https://soonsoo1004.github.io/tools/github-top50.html"
+  },
+  {
+   "id": "page:tools/kiosk-practice.html",
+   "ts": 1796137200000,
+   "precision": "day",
+   "tag": "웹도구",
+   "text": "공개 페이지 — 키오스크 연습",
+   "title": "키오스크 연습",
+   "url": "https://soonsoo1004.github.io/tools/kiosk-practice.html"
+  },
+  {
+   "id": "page:tools/char-counter.html",
+   "ts": 1796137200000,
+   "precision": "day",
+   "tag": "웹도구",
+   "text": "공개 페이지 — 글자수 세기",
+   "title": "글자수 세기",
+   "url": "https://soonsoo1004.github.io/tools/char-counter.html"
+  },
+  {
+   "id": "page:tools/dday-calculator.html",
+   "ts": 1796137200000,
+   "precision": "day",
+   "tag": "웹도구",
+   "text": "공개 페이지 — 디데이 계산기",
+   "title": "디데이 계산기",
+   "url": "https://soonsoo1004.github.io/tools/dday-calculator.html"
+  },
+  {
+   "id": "page:tools/age-calculator.html",
+   "ts": 1796137200000,
+   "precision": "day",
+   "tag": "웹도구",
+   "text": "공개 페이지 — 만 나이 계산기",
+   "title": "만 나이 계산기",
+   "url": "https://soonsoo1004.github.io/tools/age-calculator.html"
+  },
+  {
+   "id": "page:invite-hub.html",
+   "ts": 1796482800000,
+   "precision": "day",
+   "tag": "초대 허브",
+   "text": "공개 페이지 — AI 초대장 허브",
+   "title": "AI 초대장 허브",
+   "url": "https://soonsoo1004.github.io/invite-hub.html"
+  },
+  {
+   "id": "page:tools/calendar-2027.html",
+   "ts": 1796569200000,
+   "precision": "day",
+   "tag": "웹도구",
+   "text": "공개 페이지 — 2027년 달력",
+   "title": "2027년 달력",
+   "url": "https://soonsoo1004.github.io/tools/calendar-2027.html"
+  },
+  {
+   "id": "page:tools/sadaritagi.html",
+   "ts": 1796569200000,
+   "precision": "day",
+   "tag": "웹도구",
+   "text": "공개 페이지 — 사다리타기 게임",
+   "title": "사다리타기 게임",
+   "url": "https://soonsoo1004.github.io/tools/sadaritagi.html"
+  },
+  {
+   "id": "out:delivery-net-calculator",
+   "ts": 1796870706000,
+   "precision": "time",
+   "tag": "웹도구",
+   "text": "새 웹도구 발행 — 배달 하루 실수령 계산기",
+   "title": "배달 하루 실수령 계산기",
+   "url": "https://soonsoo1004.github.io/tools/delivery-net-calculator.html"
+  },
+  {
+   "id": "out:unit-price-compare",
+   "ts": 1796870890000,
+   "precision": "time",
+   "tag": "웹도구",
+   "text": "새 웹도구 발행 — 장바구니 100g당 가격 비교",
+   "title": "장바구니 100g당 가격 비교",
+   "url": "https://soonsoo1004.github.io/tools/unit-price-compare.html"
+  },
+  {
+   "id": "out:info-delivery-tax",
+   "ts": 1796879300000,
+   "precision": "time",
+   "tag": "정보글",
+   "text": "새 정보글 발행 — 3.3%가 빠진 정산서, 5월에 뭘 해야 할까",
+   "title": "3.3%가 빠진 정산서, 5월에 뭘 해야 할까",
+   "url": "https://mireunote.tistory.com/64"
+  },
+  {
+   "id": "out:prize-net-calculator",
+   "ts": 1796902342000,
+   "precision": "time",
+   "tag": "웹도구",
+   "text": "새 웹도구 발행 — 공모전 상금 실수령 계산기",
+   "title": "공모전 상금 실수령 계산기",
+   "url": "https://soonsoo1004.github.io/tools/prize-net-calculator.html"
+  }
+ ]
+}
