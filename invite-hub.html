@@ -1099,6 +1099,15 @@ function L(o){if(!o)return "";return typeof o==="string"?o:(o[lang]||o.ko||"")}
 function t(k,v){var s=(UI[lang]&&UI[lang][k])||UI.ko[k]||k;if(v){Object.keys(v).forEach(function(x){s=s.split("{"+x+"}").join(v[x])})}return s}
 function byId(id){for(var i=0;i<SV.length;i++)if(SV[i].id===id)return SV[i];return null}
 function ext(sv){var p=LANG_OK();if(sv&&sv.direct)return sv.direct;if(sv&&sv.join)return sv.join;return sv&&sv.slug?EXT+p+"/"+sv.slug+"/":EXT+p+"/"}
+function exchangeUrl(sv){var p=LANG_OK();return sv&&sv.slug?EXT+p+"/"+sv.slug+"/":EXT+p+"/"}
+/* main CTA target when our exchange has none: the service's 1st outside board that shares its invites, else the live exchange page */
+function firstExtUrl(sv){
+ if(!sv)return exchangeUrl(null);
+ if(sv.direct)return sv.direct;
+ var list=boardsFor(sv).filter(function(b){return b.id!=="exchange"});
+ if(list.length)return list[0].url;
+ return exchangeUrl(sv);
+}
 function LANG_OK(){return lang==="ko"||lang==="en"||lang==="ja"?lang:"ko"}
 function nm(sv){return L(sv.name)}
 function cards(){return SV.filter(function(s){return !s.noCard})}
@@ -1263,7 +1272,7 @@ function renderCTA(){
  if(!sv){box.innerHTML='<button class="cta" type="button" disabled>'+esc(t("choose"))+'</button>';return}
  if(sv.direct){box.innerHTML='<a class="cta" href="'+esc(sv.direct)+'" target="_blank" rel="noopener">'+esc(t("claim.direct",{n:nm(sv)}))+' →</a>';return}
  if(!sv.api||(stock&&(stock[sv.id]||0)===0)){
-  box.innerHTML='<button class="cta ext" type="button" id="cta">'+esc(t("claim.more",{n:nm(sv)}))+'</button>';
+  box.innerHTML='<a class="cta ext" href="'+esc(firstExtUrl(sv))+'" target="_blank" rel="noopener" id="cta">'+esc(t("claim.more",{n:nm(sv)}))+' ↗</a>';
   $("cta").onclick=function(){showFallback(sv,sv.api?"nostock":"unsup")};
   return;
  }
@@ -1292,8 +1301,9 @@ function showFallback(sv,kind){
  var r=$("cres");if(!r||!sv)return;
  var msg=kind==="unsup"?t("fb.unsup",{n:nm(sv)}):(kind==="error"?t("err.load"):t("fb.nostock",{n:nm(sv)}));
  var main=sv.direct?'<a class="rlink" href="'+esc(sv.direct)+'" target="_blank" rel="noopener">'+esc(t("claim.direct",{n:nm(sv)}))+'</a>'
-  :'<a class="rlink" href="'+esc(ext(sv))+'" target="_blank" rel="noopener">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>';
+  :'<a class="rlink" href="'+esc(firstExtUrl(sv))+'" target="_blank" rel="noopener">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>';
  r.hidden=false;
+ try{r.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
  r.innerHTML='<p class="rmsg'+(kind==="error"?" err":"")+'">'+esc(msg)+'</p>'+main
   +'<button class="rbtn" type="button" data-give2="'+sv.id+'">'+esc(t("res.share",{n:nm(sv)}))+'</button>'
   +'<p class="note">'+esc(t("fb.boards"))+'</p>'+boardMini(sv);
