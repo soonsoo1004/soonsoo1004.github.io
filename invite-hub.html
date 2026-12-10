@@ -61,6 +61,9 @@ h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 .dir h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em}
 .dir .cta{margin-top:var(--s3)}
 .dir .cta+.cta{margin-top:var(--s2)}
+.dir .codebox{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s3);padding:var(--s3);border-radius:var(--r2);background:var(--surface-2);border:1px dashed var(--line)}
+.dir .codebox .lbl{font-size:var(--t2);color:var(--muted);font-weight:700}
+.dir .codebox .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t5);font-weight:800;letter-spacing:.16em;user-select:all;-webkit-user-select:all}
 .tabs{display:flex;gap:var(--s1);margin:var(--s4) 0 var(--s1);padding:var(--s1);border-radius:var(--r2);background:var(--surface-2);border:1px solid var(--line)}
 .tabs button{flex:1;min-height:var(--tap);border:0;border-radius:var(--r1);background:transparent;color:var(--muted);font:inherit;font-size:var(--t3);font-weight:700}
 .tabs button[aria-selected=true]{background:var(--brand);color:var(--brand-ink)}
@@ -261,6 +264,14 @@ details.fold{scroll-margin-top:76px}
 <p class="note" data-i18n="dir.note">두 링크는 서로 다른 초대장이에요. 마감된 링크는 더 이상 초대장을 나눠 주지 않고, 열려 있는 링크도 남은 장수가 다 나가면 마감 화면으로 바뀝니다. 시작 화면에 초대가 붙는지 먼저 보고 가입하세요.</p>
 </section>
 
+<section class="dir" aria-labelledby="dm">
+<h2 id="dm" data-i18n="mu.t">뮤즈(Muse) 초대 코드 바로 쓰기</h2>
+<p class="csub" data-i18n="mu.sub">12월 10일 한국 오픈 — Meta의 개인 AI 에이전트 Muse는 코드 없이도 가입되고, 가입한 뒤 48시간 안에 설정에 코드를 넣으면 넣은 사람과 코드 주인 모두 Muse 토큰 10억 개를 받아요.</p>
+<p class="codebox"><span class="lbl" data-i18n="mu.codeLabel">초대 코드</span><span class="code">A5EY6E</span></p>
+<a class="cta" href="https://muse.ai/join" rel="noopener"><span data-i18n="mu.main">muse.ai/join 열고 가입하기</span> →</a>
+<p class="note" data-i18n="mu.note">링크만 열어서는 코드가 적용되지 않아요. 가입한 뒤 웹은 설정 → 일반 → 사용량 → 초대 코드 사용, 앱은 설정 → Redeem token에 A5EY6E를 직접 넣어야 합니다. 코드마다 쓸 수 있는 횟수가 정해져 있어 다 차면 입력이 안 될 수 있고, 코드는 무료라 돈을 요구하면 사기예요. 이 코드는 운영자 초대 코드라 입력하면 코드 주인도 같은 혜택을 받습니다.</p>
+</section>
+
 <section class="cards" aria-labelledby="cs">
 <div class="secHead"><h2 id="cs" data-i18n="sec.cards">서비스 둘러보기</h2><span class="live" id="live"></span></div>
 <p class="csub" data-i18n="sec.cardsSub">카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.</p>
@@ -342,6 +353,7 @@ ko:{ "doc.title":"AI 초대장 허브 — AI 11종 초대코드 재고·가이�
  choose:"서비스를 고르세요", "claim.btn":"{n} 초대장 받기", "claim.ext":"교환소에서 {n} 받기", "claim.direct":"{n} 초대 링크 열기", "claim.join":"{n} 공식 페이지 열기", "claim.loading":"초대장을 찾는 중…", "cta.mine":"초대 링크 바로 열기", "cta.mine2":"예비 초대 링크 열기", "card.join":"공식 페이지 열기",
  "dir.t":"피클 초대 링크 바로 열기", "dir.sub":"12월 10일 확인 — 앞서 걸어둔 링크는 초대장이 모두 나가 마감됐고, 다른 링크 하나가 지금 열려 있어요. 링크를 여는 사람에게 한 장씩 나갑니다.", "dir.main":"초대 링크 열기 · 지금 열려 있음", "dir.main2":"앞서 걸어둔 링크는 마감 · 초대장 전량 소진", "dir.spare":"예비 초대 링크 열기", "dir.ex":"교환함에서 남은 초대장 받기", "dir.note":"두 링크는 서로 다른 초대장이에요. 마감된 링크는 더 이상 초대장을 나눠 주지 않고, 열려 있는 링크도 남은 장수가 다 나가면 마감 화면으로 바뀝니다. 시작 화면에 초대가 붙는지 먼저 보고 가입하세요.",
  "mine.note":"이 허브에 걸린 피클 초대 링크로 바로 가입할 수 있어요. 초대 혜택은 가입 화면 안내를 보세요.",
+ "mu.t":"뮤즈(Muse) 초대 코드 바로 쓰기", "mu.sub":"12월 10일 한국 오픈 — Meta의 개인 AI 에이전트 Muse는 코드 없이도 가입되고, 가입한 뒤 48시간 안에 설정에 코드를 넣으면 넣은 사람과 코드 주인 모두 Muse 토큰 10억 개를 받아요.", "mu.codeLabel":"초대 코드", "mu.main":"muse.ai/join 열고 가입하기", "mu.note":"링크만 열어서는 코드가 적용되지 않아요. 가입한 뒤 웹은 설정 → 일반 → 사용량 → 초대 코드 사용, 앱은 설정 → Redeem token에 A5EY6E를 직접 넣어야 합니다. 코드마다 쓸 수 있는 횟수가 정해져 있어 다 차면 입력이 안 될 수 있고, 코드는 무료라 돈을 요구하면 사기예요. 이 코드는 운영자 초대 코드라 입력하면 코드 주인도 같은 혜택을 받습니다.",
  "stk.in":"재고 {n}장", "stk.out":"품절", "stk.na":"교환소", "stk.direct":"초대 링크", "stk.official":"공식 페이지", "live.n":"지금 바로 시작 {c}/11",
  "badge.official":"공식 확인", "badge.unk":"확인 중",
  "card.guide":"가이드", "card.site":"공식 바로가기",
@@ -379,6 +391,7 @@ en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
  choose:"Choose a service", "claim.btn":"Get a {n} invite", "claim.ext":"Get {n} at the exchange", "claim.direct":"Open the {n} invite link", "claim.join":"Open the {n} official page", "claim.loading":"Looking for an invite…", "cta.mine":"Open the invite link", "cta.mine2":"Open the backup invite link", "card.join":"Open official page",
  "dir.t":"Open a Pickle invite right now", "dir.sub":"Checked Dec 10 — the link we posted first has handed out every invite and closed; one other link is still open. Each link gives one invite to the person who opens it.", "dir.main":"Open the invite link · open now", "dir.main2":"The first link is closed · every invite used", "dir.spare":"Open the backup invite link", "dir.ex":"Get a remaining invite at the exchange", "dir.note":"The two links are separate invites. A closed link no longer hands any out, and the open one switches to the same closed screen once its last invite goes. Check that the invite appears on the start screen before you sign up.",
  "mine.note":"You can sign up straight from the Pickle invite link on this hub. What the invite adds follows the sign-up screen.",
+ "mu.t":"Use a Muse invite code right away", "mu.sub":"Muse, Meta's personal AI agent, opened in Korea on Dec 10. You can sign up without a code, and if you enter one in Settings within 48 hours of signing up, both you and the code's owner get 1 billion Muse tokens.", "mu.codeLabel":"Invite code", "mu.main":"Open muse.ai/join and sign up", "mu.note":"Opening the link alone does not apply the code. After signing up, enter A5EY6E on the web at Settings → General → Usage → Redeem invite code, or in the app at Settings → Redeem token. Each code has a limited number of uses and may stop working when full. The code is free — anyone asking for money is a scam. This is the operator's code, so entering it also gives the owner the same bonus.",
  "stk.in":"{n} left", "stk.out":"None left", "stk.na":"Exchange", "stk.direct":"Invite link", "stk.official":"Official page", "live.n":"Ready now {c}/11",
  "badge.official":"Verified", "badge.unk":"Checking",
  "card.guide":"Guide", "card.site":"Official site",
@@ -416,6 +429,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI 11種の在庫とガイドを1画面�
  choose:"サービスを選んでください", "claim.btn":"{n} の招待状を受け取る", "claim.ext":"交換所で {n} を受け取る", "claim.direct":"{n} の招待リンクを開く", "claim.join":"{n} の公式ページを開く", "claim.loading":"招待状を探しています…", "cta.mine":"招待リンクを開く", "cta.mine2":"予備の招待リンクを開く", "card.join":"公式ページを開く",
  "dir.t":"Pickleの招待リンクをすぐ開く", "dir.sub":"12月10日確認 — 先に案内したリンクは招待状がすべて配られて終了し、もう1本のリンクがいま開いています。開いた方に1枚ずつ渡ります。", "dir.main":"招待リンクを開く・現在受付中", "dir.main2":"先のリンクは終了・招待状は配布済み", "dir.spare":"予備の招待リンクを開く", "dir.ex":"交換ボックスで残りの招待状を受け取る", "dir.note":"この2本は別々の招待状です。終了したリンクはもう配られません。開いているリンクも残りがなくなれば同じ終了画面に変わります。開始画面に招待が出るか確認してから登録してください。",
  "mine.note":"このハブのPickle招待リンクからそのまま登録できます。特典は登録画面の案内をご確認ください。",
+ "mu.t":"Museの招待コードをすぐ使う", "mu.sub":"12月10日に韓国で開放 — Metaの個人AIエージェントMuseはコードなしでも登録でき、登録後48時間以内に設定でコードを入れると、入れた人とコードの持ち主の両方にMuseトークン10億個が入ります。", "mu.codeLabel":"招待コード", "mu.main":"muse.ai/join を開いて登録", "mu.note":"リンクを開くだけではコードは適用されません。登録後、Webは設定 → 一般 → 使用量 → 招待コードを使用、アプリは設定 → Redeem token に A5EY6E を直接入力します。コードごとに使える回数が決まっており、埋まると入力できなくなります。コードは無料で、お金を要求されたら詐欺です。これは運営者のコードなので、入力すると持ち主にも同じ特典が入ります。",
  "stk.in":"残り{n}", "stk.out":"品切れ", "stk.na":"交換所", "stk.direct":"招待リンク", "stk.official":"公式ページ", "live.n":"いま開始できる {c}/11",
  "badge.official":"公式確認", "badge.unk":"確認中",
  "card.guide":"ガイド", "card.site":"公式サイト",
