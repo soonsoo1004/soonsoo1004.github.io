@@ -144,6 +144,7 @@
   .divider span{font-size:13px; font-weight:800; color:var(--ink-3); letter-spacing:.01em; white-space:nowrap}
 
   .empty{text-align:center; color:var(--ink-3); font-size:15px; padding:26px 10px}
+  .hint{text-align:center; font-size:13.5px; line-height:1.55; color:var(--ink-3); padding:0 14px 4px; word-break:keep-all}
   .fresh{text-align:center; font-size:13px; color:var(--ink-3); padding:12px 0 6px; font-family:var(--font-mono); letter-spacing:-.2px}
 
   /* ── 하단 도크 ─────────────────────────────── */
@@ -474,6 +475,9 @@
 
     var div = el("div", "divider");
     div.appendChild(el("span", null, FILTER === "all" ? ("지금 상태 · " + (STATUS.kst || "—") + " 기준") : "지금 상태"));
+    if (FILTER !== "all" && FILTER !== "linda"){
+      box.appendChild(el("div", "hint", "이 멤버의 공개 산출물은 아직 없어요 — 발행 소식은 [전체]·[린다] 칩에 모입니다."));
+    }
     box.appendChild(div);
 
     var list = ROSTER.filter(function(m){ return FILTER === "all" || FILTER === m.id; })
