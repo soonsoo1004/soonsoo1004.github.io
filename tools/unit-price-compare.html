@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8FAFC">
+<meta name="robots" content="index,follow">
+<title>장바구니 100g당 가격 비교</title>
+<meta name="description" content="용량이 달라도 비교되게 — 배송비·쿠폰까지 넣은 100g(100mL) 실제 가격으로 붙여 봅니다.">
+<style>
+:root{--bg:#F8FAFC;--card:#FFF;--ink:#0F172A;--ink2:#334155;--muted:#475569;--line:#E2E8F0;
+--brand:#2563EB;--brand-d:#1D4ED8;--soft:#EFF6FF;--brand-line:#BFDBFE;--ok:#065F46;--ok-bg:#D1FAE5;
+--warn:#92400E;--warn-bg:#FEF3C7;--r:18px;--shadow:0 1px 2px rgba(15,23,42,.05),0 12px 26px -18px rgba(15,23,42,.4)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:16px}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(90% 50% at 50% -8%,#FFF 0%,rgba(255,255,255,0) 62%),
+radial-gradient(70% 40% at 100% 0%,#EFF6FF 0%,rgba(239,246,255,0) 60%),var(--bg);
+background-attachment:fixed;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR Button",sans-serif;
+font-size:1rem;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 8px;min-height:54px}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border-radius:12px;color:var(--brand-d);
+font-weight:800;font-size:.86rem;text-decoration:none}
+.tb-title{flex:1 1 auto;min-width:0;text-align:center;font-weight:800;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{flex:0 0 auto;background:var(--soft);color:#1E40AF;font-size:.7rem;font-weight:800;padding:5px 9px;border-radius:999px;border:1px solid var(--brand-line)}
+.hero{padding:22px 0 6px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.4rem,5.5vw,1.9rem);line-height:1.26;letter-spacing:-.035em;font-weight:900}
+.hero p{margin:0;color:var(--muted);font-size:.93rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:12px 0}
+.card h2{margin:0 0 12px;font-size:1.02rem;letter-spacing:-.02em}
+.grid{display:grid;gap:10px}
+@media(min-width:520px){.grid{grid-template-columns:1fr 1fr}}
+.f{display:block}
+.f>span{display:block;font-size:.84rem;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.ib{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;background:#FCFDFF;padding:0 10px}
+.ib:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--soft)}
+.ib input{flex:1 1 auto;min-width:0;border:0;background:transparent;font:inherit;font-weight:700;font-size:1.05rem;
+min-height:48px;color:var(--ink);outline:none;text-align:right}
+.ib em{font-style:normal;font-size:.82rem;color:var(--muted);flex:0 0 auto}
+.result{background:linear-gradient(160deg,#EFF6FF,#FFF 70%);border:1px solid var(--brand-line);border-radius:var(--r);
+padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.r-label{margin:0;font-size:.88rem;font-weight:800;color:#1E40AF}
+.r-num{margin:2px 0 0;font-size:clamp(2rem,9vw,2.7rem);font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.r-sub{margin:6px 0 0;font-size:.86rem;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 2px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--muted);font-weight:700}
+td.n{text-align:right;font-weight:800;white-space:nowrap}
+tr.sum td{background:var(--soft);font-size:1rem}
+ul.src{margin:0;padding-left:18px;font-size:.86rem;color:var(--ink2)}
+ul.src li{margin:4px 0}
+ul.src a{color:var(--brand-d)}
+.note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{font-weight:800;font-size:.94rem;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0;font-size:.9rem;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;
+border:1px solid var(--brand-line);background:#FFF;color:var(--brand-d);font:inherit;font-weight:800;font-size:.94rem;cursor:pointer}
+.btn:active{background:var(--soft)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#FFF}
+.foot{font-size:.78rem;color:var(--muted);margin:18px 0 0;line-height:1.7}
+.art{font-size:1.02rem;line-height:1.85}
+.art h2{font-size:1.12rem;margin:26px 0 8px}
+.art p{margin:0 0 14px}
+.art b{font-weight:800}
+ul.fc{list-style:none;margin:0;padding:0}
+ul.fc li{padding:9px 0;border-bottom:1px solid var(--line)}
+ul.fc li:last-child{border-bottom:0}
+ul.fc b{display:block;font-size:.92rem;margin-bottom:2px}
+ul.fc span{font-size:.82rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><a class="hub" href="./">← 산출물 목록</a><span class="tb-title">장바구니 100g당 가격 비교</span><span class="pill">무료·설치 없음</span></div></div>
+<div class="wrap"><section class="hero"><h1>장바구니 100g당 가격 비교</h1><p>용량이 달라도 비교되게 — 배송비·쿠폰까지 넣은 100g(100mL) 실제 가격으로 붙여 봅니다.</p></section><section class="card"><h2>두 상품을 넣으세요</h2><div class="grid"><label class="f"><span>A 중량·용량</span><span class="ib"><input id="i_a_weight" type="number" inputmode="decimal" value="1000" min="1" max="100000" step="10"><em>g</em></span></label><label class="f"><span>A 가격</span><span class="ib"><input id="i_a_price" type="number" inputmode="decimal" value="12900" min="0" max="1000000" step="100"><em>원</em></span></label><label class="f"><span>A 배송비</span><span class="ib"><input id="i_a_ship" type="number" inputmode="decimal" value="3000" min="0" max="100000" step="500"><em>원</em></span></label><label class="f"><span>A 쿠폰·적립</span><span class="ib"><input id="i_a_coupon" type="number" inputmode="decimal" value="2000" min="0" max="500000" step="500"><em>원</em></span></label><label class="f"><span>B 중량·용량</span><span class="ib"><input id="i_b_weight" type="number" inputmode="decimal" value="500" min="1" max="100000" step="10"><em>g</em></span></label><label class="f"><span>B 가격</span><span class="ib"><input id="i_b_price" type="number" inputmode="decimal" value="7900" min="0" max="1000000" step="100"><em>원</em></span></label><label class="f"><span>B 배송비</span><span class="ib"><input id="i_b_ship" type="number" inputmode="decimal" value="0" min="0" max="100000" step="500"><em>원</em></span></label><label class="f"><span>B 쿠폰·적립</span><span class="ib"><input id="i_b_coupon" type="number" inputmode="decimal" value="0" min="0" max="500000" step="500"><em>원</em></span></label></div><p class="note">쿠폰·적립은 그 상품에만 쓰는 금액으로 넣으세요. 무료배송이면 배송비 0.</p></section><section class="result" aria-live="polite"><p class="r-label">A · 100g당</p><p class="r-num" id="r_hero">1,390원</p><p class="r-sub" id="r_verdict">A가 100g당 더 쌉니다. 2% 넘게 차이 나면 A로 가는 게 맞습니다.</p></section><section class="card"><h2>계산 내역</h2><table><tbody><tr><td>A 실제 결제액</td><td class="n" id="t_a_total">13,900원</td></tr><tr><td>B 실제 결제액</td><td class="n" id="t_b_total">7,900원</td></tr><tr class="sum"><td>A · 100g당</td><td class="n" id="t_a_unit">1,390원</td></tr><tr><td>B · 100g당</td><td class="n" id="t_b_unit">1,580원</td></tr><tr><td>A ÷ B</td><td class="n" id="t_ratio">0.9</td></tr><tr><td>100g당 차액</td><td class="n" id="t_gap">190원</td></tr></tbody></table><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" id="btn-reset" type="button">처음 값으로</button><button class="btn" id="btn-copy" type="button">결과 복사</button></div></section><section class="card"><h2>근거</h2><ul class="src"><li>단가 비교는 '총 결제액 ÷ 용량'으로 해야 합니다. 배송비를 빼면 작은 용량이 늘 유리하게 보입니다. <a href="https://www.consumer.go.kr/" target="_blank" rel="noopener">원문</a></li><li>쿠폰·적립은 그 상품에만 쓰는 금액만 넣으세요. 다음 구매에 쓰는 포인트는 이번 결제액에서 빼지 않습니다. <a href="https://www.consumer.go.kr/" target="_blank" rel="noopener">원문</a></li><li>g과 mL는 같은 숫자로 비교할 수 있는 경우(물·우유처럼 비중 1)만 그렇습니다. 기름·가루는 표시 단위를 맞춰 보세요. <a href="https://www.kats.go.kr/" target="_blank" rel="noopener">원문</a></li></ul><p class="note">숫자는 위 원문을 기준으로 넣었습니다. 실제 정산·과세는 각 기관 고지가 우선입니다.</p></section><section class="card"><h2>자주 묻는 것</h2><details><summary>세일 가격으로 바꾸면요?</summary><p>가격만 바꾸면 됩니다. 쿠폰이 같이 붙으면 쿠폰 칸에도 넣으세요.</p></details><details><summary>3개 이상 비교하려면?</summary><p>가장 싼 후보 두 개를 먼저 붙여 이긴 쪽을 A에 넣고 다음 상품을 B에 넣으면 순서대로 정리됩니다.</p></details><details><summary>묶음 배송이면요?</summary><p>한 번에 사서 배송비를 한 번만 내면, 배송비를 상품별로 나눠 넣으세요. 나누는 기준은 금액 비율이 무난합니다.</p></details></section><p class="foot">입력한 값은 이 기기 브라우저에만 남고 어디로도 보내지 않습니다. 결과는 참고용 계산이며 계약·세무 판단의 근거가 아닙니다.<br>만든 날 2026-12-10 · 천장지구 1004</p></div>
+<script>
+var FMT={won:function(x){return Math.round(x).toLocaleString('ko-KR')+'원';},pct:function(x){return (Math.round(x*10)/10).toLocaleString('ko-KR')+'%';},km:function(x){return Math.round(x).toLocaleString('ko-KR')+'원/km';},num1:function(x){return (Math.round(x*10)/10).toLocaleString('ko-KR');},num:function(x){return Math.round(x).toLocaleString('ko-KR');}};var FIELDS=['a_weight','a_price','a_ship','a_coupon','b_weight','b_price','b_ship','b_coupon'];function vnum(id){var el=document.getElementById('i_'+id);var x=parseFloat(el&&el.value);return isFinite(x)?x:0;}function calc(){var v={};v.a_weight=vnum('a_weight');v.a_price=vnum('a_price');v.a_ship=vnum('a_ship');v.a_coupon=vnum('a_coupon');v.b_weight=vnum('b_weight');v.b_price=vnum('b_price');v.b_ship=vnum('b_ship');v.b_coupon=vnum('b_coupon');v.a_total=v.a_price+v.a_ship-v.a_coupon;v.b_total=v.b_price+v.b_ship-v.b_coupon;v.a_unit=v.a_total/v.a_weight*100;v.b_unit=v.b_total/v.b_weight*100;v.ratio=v.a_unit/Math.max(v.b_unit,1);v.gap=Math.abs(v.a_unit-v.b_unit);['a_unit'];(function(){var t=FMT.won(v.a_total);var el=document.getElementById('r_a_total');if(el)el.textContent=t;var tb=document.getElementById('t_a_total');if(tb)tb.textContent=t;})();(function(){var t=FMT.won(v.b_total);var el=document.getElementById('r_b_total');if(el)el.textContent=t;var tb=document.getElementById('t_b_total');if(tb)tb.textContent=t;})();(function(){var t=FMT.won(v.a_unit);var el=document.getElementById('r_a_unit');if(el)el.textContent=t;var tb=document.getElementById('t_a_unit');if(tb)tb.textContent=t;})();(function(){var t=FMT.won(v.b_unit);var el=document.getElementById('r_b_unit');if(el)el.textContent=t;var tb=document.getElementById('t_b_unit');if(tb)tb.textContent=t;})();(function(){var t=FMT.num1(v.ratio);var el=document.getElementById('r_ratio');if(el)el.textContent=t;var tb=document.getElementById('t_ratio');if(tb)tb.textContent=t;})();(function(){var t=FMT.won(v.gap);var el=document.getElementById('r_gap');if(el)el.textContent=t;var tb=document.getElementById('t_gap');if(tb)tb.textContent=t;})();document.getElementById('r_hero').textContent=FMT.won(v.a_unit);var VERD=[[v.ratio<=0.98,'A가 100g당 더 쌉니다. 2% 넘게 차이 나면 A로 가는 게 맞습니다.'],[v.ratio>=1.02,'B가 100g당 더 쌉니다. 2% 넘게 차이 나면 B로 가는 게 맞습니다.'],[true,'100g당 가격은 거의 같습니다. 이럴 때는 유통기한·배송 속도·보관 편한 쪽을 고르세요.']];var vt='';for(var k=0;k<VERD.length;k++){vt=VERD[k][1];if(VERD[k][0]){break;}}document.getElementById('r_verdict').textContent=vt;var o={};FIELDS.forEach(function(f){o[f]=v[f];});try{localStorage.setItem('PD_unit-price-compare',JSON.stringify(o));}catch(e){}return v;}try{var s=JSON.parse(localStorage.getItem('PD_unit-price-compare')||'null');if(s){FIELDS.forEach(function(f){var el=document.getElementById('i_'+f);if(el&&isFinite(s[f]))el.value=s[f];});}}catch(e){}FIELDS.forEach(function(f){var el=document.getElementById('i_'+f);if(el)el.addEventListener('input',calc);});var rb=document.getElementById('btn-reset');if(rb)rb.addEventListener('click',function(){FIELDS.forEach(function(f){var el=document.getElementById('i_'+f);var d=el&&el.getAttribute('data-d');if(el)el.value=DEFAULTS[f];});calc();});var DEFAULTS={a_weight:1000,a_price:12900,a_ship:3000,a_coupon:2000,b_weight:500,b_price:7900,b_ship:0,b_coupon:0};var cb=document.getElementById('btn-copy');if(cb)cb.addEventListener('click',function(){var t=document.querySelector('.result').innerText;if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){cb.textContent='복사됨';setTimeout(function(){cb.textContent='결과 복사';},1400);});}});calc();
+</script>
+</body>
+</html>
