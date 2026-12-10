@@ -1,28 +1,84 @@
 {
  "ok": true,
- "generatedTs": 1796879314303,
- "kst": "12-10 14:08",
+ "generatedTs": 1796902358516,
+ "kst": "12-10 20:32",
  "source": "status.json",
  "team": 9,
  "counts": {
-  "reports24h": 32,
-  "active": 3
+  "reports24h": null,
+  "active": 0
  },
  "alerts": [
   {
-   "kind": "missing",
-   "detail": "2시간 넘게 보고 없음(마지막 12-10 11:28)",
-   "who": "linda"
+   "kind": "degraded",
+   "detail": "[팀지시] 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "[팀오류] 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "24시간 보고 수 집계 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "Drive 보고함(키브_작업보고함) 조회 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/drive.md are not in your context.",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "키링 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "keyring"
+  },
+  {
+   "kind": "degraded",
+   "detail": "브이 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "vooy"
+  },
+  {
+   "kind": "degraded",
+   "detail": "하크 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "hark"
+  },
+  {
+   "kind": "degraded",
+   "detail": "큐 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "cue"
+  },
+  {
+   "kind": "degraded",
+   "detail": "제미나이 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "gemini"
+  },
+  {
+   "kind": "degraded",
+   "detail": "제미나이 Tasks 확인 실패: tasks lists 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/tasks.md are not in your context.",
+   "who": "gemini"
+  },
+  {
+   "kind": "degraded",
+   "detail": "그록 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "grok"
+  },
+  {
+   "kind": "degraded",
+   "detail": "GPT 보고 검색 실패: gog failed: This gog call was not executed because the current versions of skills/gog/SKILL.md, skills/gog/references/gmail.md are not in your context.",
+   "who": "gpt"
   }
  ],
  "failover": {
   "active": true,
   "stale": false,
   "ageMin": 0,
-  "kst": "12-10 14:08",
-  "count": 3,
+  "kst": "12-10 20:32",
+  "count": 5,
   "members": [
-   "키링"
+   "키링",
+   "그록"
   ],
   "assignments": [
    {
@@ -32,7 +88,25 @@
     "toName": "큐",
     "role": "copy",
     "label": "카피·제목·태그",
-    "reason": "6.1시간 무보고(기대 2h·마지막 12-10 08:01)"
+    "reason": "5.4시간 무보고(기대 2h·마지막 12-10 15:05)"
+   },
+   {
+    "from": "grok",
+    "fromName": "그록",
+    "to": "gemini",
+    "toName": "제미나이",
+    "role": "realtime",
+    "label": "실시간 이슈 리서치",
+    "reason": "12.9시간 무보고(기대 12h·마지막 12-10 07:41)"
+   },
+   {
+    "from": "grok",
+    "fromName": "그록",
+    "to": "cue",
+    "toName": "큐",
+    "role": "automation",
+    "label": "유입 분석·자동화",
+    "reason": "12.9시간 무보고(기대 12h·마지막 12-10 07:41)"
    },
    {
     "from": "keyring",
@@ -41,7 +115,7 @@
     "toName": "큐",
     "role": "shorts-mp4",
     "label": "쇼츠 완성 MP4·컷 소스 제작",
-    "reason": "6.1시간 무보고(기대 2h·마지막 12-10 08:01)"
+    "reason": "5.4시간 무보고(기대 2h·마지막 12-10 15:05)"
    },
    {
     "from": "keyring",
@@ -50,17 +124,13 @@
     "toName": "큐",
     "role": "delivery",
     "label": "와피 보고 실발송·용량 점검",
-    "reason": "6.1시간 무보고(기대 2h·마지막 12-10 08:01)"
+    "reason": "5.4시간 무보고(기대 2h·마지막 12-10 15:05)"
    }
   ],
   "orphans": []
  },
  "directive": {
-  "active": true,
-  "title": "12-10 파이프라인 정비 반영 — 스탬프 규칙·게이트 번들 5c34efbb8d8a",
-  "kst": "12-10 11:28",
-  "agoMin": 160,
-  "version": null,
+  "active": false,
   "localVersion": "v18.12",
   "stale": false
  },
@@ -73,13 +143,13 @@
    "name": "린다",
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 검수 · 취합",
-   "state": "missing",
-   "source": "directive",
-   "title": "12-10 파이프라인 정비 반영 — 스탬프 규칙·게이트 번들 5c34efbb8d8a",
-   "short": "12-10 파이프라인 정비 반영 — 스탬프…",
-   "lastTs": 1796869691000,
-   "lastKst": "12-10 11:28",
-   "agoMin": 160
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "waffi",
@@ -92,7 +162,7 @@
    "short": "정기 납품 · 영상 루틴 (클론 직통)",
    "lastTs": 1796860200000,
    "lastKst": "12-10 08:50",
-   "agoMin": 319,
+   "agoMin": 703,
    "note": "클론 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -100,13 +170,13 @@
    "name": "키링",
    "role": "현장 실행 대리",
    "mission": "실물 완성물 · 완성 MP4 패키지 · 와피 보고 실발송",
-   "state": "active",
-   "source": "gmail",
-   "title": "정화조 청소 주기·수수료 계산기 (단일 HTML)",
-   "short": "정화조 청소 주기·수수료 계산기 (단일 HTML)",
-   "lastTs": 1796879126000,
-   "lastKst": "12-10 14:05",
-   "agoMin": 3,
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null,
    "failover": {
     "active": true,
     "to": "큐",
@@ -116,7 +186,7 @@
      "쇼츠 완성 MP4·컷 소스 제작",
      "와피 보고 실발송·용량 점검"
     ],
-    "reason": "6.1시간 무보고(기대 2h·마지막 12-10 08:01)"
+    "reason": "5.4시간 무보고(기대 2h·마지막 12-10 15:05)"
    },
    "note": "대타 가동 중 → 큐"
   },
@@ -125,13 +195,13 @@
    "name": "브이",
    "role": "발굴·필터(1번 톱니)",
    "mission": "20고개 팩트팩 · 공모전·경품 자격 원문 · 컷 소스",
-   "state": "active",
-   "source": "gmail",
-   "title": "전 사이트 최저가 핫딜 이마트 제주 물산전 1건",
-   "short": "전 사이트 최저가 핫딜 이마트 제주 물산전 1건",
-   "lastTs": 1796878948000,
-   "lastKst": "12-10 14:02",
-   "agoMin": 6
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "hark",
@@ -139,26 +209,25 @@
    "role": "코딩 · 검수",
    "mission": "웹게임·도구 코딩 · 교차 검수",
    "state": "idle",
-   "source": "gmail",
-   "title": "핵심요약",
-   "short": "핵심요약",
-   "lastTs": 1796814929000,
-   "lastKst": "12-09 20:15",
-   "agoMin": 1073
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "cue",
    "name": "큐",
    "role": "대본·조립(2번 톱니)",
    "mission": "쇼츠 대본 · 정보글 · 코드 · MP4 마감",
-   "state": "active",
-   "source": "drive",
-   "title": ".md",
-   "short": ".md",
-   "lastTs": 1796879086168,
-   "lastKst": "12-10 14:04",
-   "agoMin": 4,
-   "note": "Drive `키브_작업보고함` 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "gemini",
@@ -166,12 +235,13 @@
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
    "state": "idle",
-   "source": "gmail",
-   "title": "브이·키링 4건 1차 교차검증 및 대형 폐가전 무상수거 쇼츠·블로그 초안",
-   "short": "브이·키링 4건 1차 교차검증 및 대형 폐가전…",
-   "lastTs": 1796870691000,
-   "lastKst": "12-10 11:44",
-   "agoMin": 144
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null,
+   "note": "Tasks 보고는 이 계정에서 확인되지 않습니다. Gmail [제미나이보고] 로 받아야 잡힙니다."
   },
   {
    "id": "grok",
@@ -179,13 +249,23 @@
    "role": "실시간 리서치 · 초안",
    "mission": "실시간 이슈 리서치 · 유입 초안",
    "state": "idle",
-   "source": "drive",
-   "title": "핵심요약.md",
-   "short": "핵심요약.md",
-   "lastTs": 1796856074723,
-   "lastKst": "12-10 07:41",
-   "agoMin": 387,
-   "note": "Drive `키브_작업보고함` 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null,
+   "failover": {
+    "active": true,
+    "to": "제미나이·큐",
+    "toId": "gemini",
+    "roles": [
+     "실시간 이슈 리서치",
+     "유입 분석·자동화"
+    ],
+    "reason": "12.9시간 무보고(기대 12h·마지막 12-10 07:41)"
+   },
+   "note": "대타 가동 중 → 제미나이·큐"
   },
   {
    "id": "gpt",
@@ -193,12 +273,12 @@
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
    "state": "idle",
-   "source": "gmail",
-   "title": "보고 도착 (12-09 18:52)",
-   "short": "보고 도착 (12-09 18:52)",
-   "lastTs": 1796809978000,
-   "lastKst": "12-09 18:52",
-   "agoMin": 1156
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   }
  ]
 }
