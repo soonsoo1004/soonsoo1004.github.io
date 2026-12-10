@@ -220,6 +220,25 @@ ul.chk li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--ok)
 .stk:empty{display:none}
 details.fold{scroll-margin-top:76px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* boards + instant claim */
+.boards{margin-top:var(--s5);padding:var(--s4);border-radius:var(--r2);background:var(--surface);border:1px solid var(--line)}
+.boards h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em}
+.bgrid{display:grid;grid-template-columns:1fr;gap:var(--s2);margin-top:var(--s3)}
+@media(min-width:620px){.bgrid{grid-template-columns:1fr 1fr}}
+.bcard{display:flex;flex-direction:column;gap:2px;padding:var(--s3);border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:inherit;text-decoration:none}
+.bcard strong{display:flex;align-items:center;gap:var(--s2);font-size:var(--t2);font-weight:800;color:var(--ink)}
+.bcard strong .go{margin-left:auto;color:var(--brand);font-weight:800}
+.bcard span{font-size:var(--t1);color:var(--muted);line-height:1.5}
+.bcard em{font-style:normal;font-size:var(--t1);color:var(--ok);font-weight:700;margin-top:2px}
+.bmin{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s2)}
+.bmin a{min-height:var(--tap);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 var(--s2);border-radius:var(--r1);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:var(--t2);font-weight:700;text-decoration:none}
+.cres .rstat{font-size:var(--t2);font-weight:800;color:var(--ok);margin:2px 0 var(--s1)}
+.cres .rstat.warn{color:var(--brand)}
+.rrow.two{margin-top:var(--s2)}
+.rrow a:only-child{grid-column:1/-1}
+.rbtn{width:100%;min-height:var(--tap);margin-top:var(--s2);border-radius:var(--r1);border:1px solid var(--brand);background:var(--surface);color:var(--brand);font:inherit;font-size:var(--t2);font-weight:800;cursor:pointer}
+.cact{grid-template-columns:1fr 1fr 1fr}
+.cact .b.share{border-color:var(--brand);color:var(--brand)}
 </style>
 </head>
 <body>
@@ -250,8 +269,10 @@ details.fold{scroll-margin-top:76px}
 <label for="gl" data-i18n="give.link">내 초대 링크 또는 코드</label><input id="gl" placeholder="https://pickle.com/i/..." autocomplete="off" inputmode="url" data-i18n-ph="give.linkPh">
 <label for="gq" data-i18n="give.quota">나눌 수 있는 인원(정원)</label><input id="gq" type="number" min="1" max="50" value="1" inputmode="numeric">
 <button class="cta go" id="giveb" type="button" data-i18n="give.btn">등록하기</button>
+<button class="cta second" id="gtxt" type="button" data-i18n="give.txt">나눔 문구 복사</button>
 <div class="res" id="vres" aria-live="polite" hidden></div>
 <p class="note" data-i18n="give.note">등록한 링크는 받는 사람에게 한 건씩 전달되고 화면에는 재고 숫자만 보여요. 공식 도메인 링크만 받아요.</p>
+<div id="gbd"></div>
 </div>
 </section>
 
@@ -270,6 +291,13 @@ details.fold{scroll-margin-top:76px}
 <p class="codebox"><span class="lbl" data-i18n="mu.codeLabel">초대 코드</span><span class="code">A5EY6E</span></p>
 <a class="cta" href="https://muse.ai/join" rel="noopener"><span data-i18n="mu.main">muse.ai/join 열고 가입하기</span> →</a>
 <p class="note" data-i18n="mu.note">링크만 열어서는 코드가 적용되지 않아요. 가입한 뒤 웹은 설정 → 일반 → 사용량 → 초대 코드 사용, 앱은 설정 → Redeem token에 A5EY6E를 직접 넣어야 합니다. 코드마다 쓸 수 있는 횟수가 정해져 있어 다 차면 입력이 안 될 수 있고, 코드는 무료라 돈을 요구하면 사기예요. 이 코드는 운영자 초대 코드라 입력하면 코드 주인도 같은 혜택을 받습니다.</p>
+</section>
+
+<section class="boards" aria-labelledby="bt">
+<h2 id="bt" data-i18n="board.t">초대장 나눔처 — 다른 카페·게시판</h2>
+<p class="csub" data-i18n="board.sub">우리 교환함에 없거나 재고가 0장이어도, 아래 게시판에서 받거나 나눌 수 있어요. 링크는 2026-12-10에 접속 확인했습니다.</p>
+<div class="bgrid" id="bgrid"></div>
+<p class="note" data-i18n="board.note">게시판마다 규칙이 달라요. 초대장 판매나 대가성 홍보 글은 올리지 말고, 각 게시판 공지의 추천인·초대 규정을 먼저 확인하세요.</p>
 </section>
 
 <section class="cards" aria-labelledby="cs">
@@ -321,7 +349,7 @@ details.fold{scroll-margin-top:76px}
 </section>
 
 <footer>
-<div class="fnav"><a href="https://cafe.naver.com/f-e/cafes/31818824/menus/6" data-i18n="hero.cafe">카페 초대권 게시판</a><a href="https://ai-invite-web.vercel.app/ko/" data-i18n="hero.ex">실시간 교환소</a></div>
+<div class="fnav"><a href="https://cafe.naver.com/f-e/cafes/31818824/menus/6" data-i18n="hero.cafe">카페 초대권 게시판</a><a href="https://ai-invite-web.vercel.app/ko/" data-i18n="hero.ex">실시간 교환소</a><a href="https://www.clien.net/service/board/cm_ai">클리앙 AI당</a><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=relay">뽐뿌 추천릴레이</a></div>
 <p data-i18n="foot.legend">표시 기준 — 공식 확인: 공식 도메인과 초대 방식이 확인된 서비스 · 확인 중: 미국 계정·결제 정보처럼 조건이 붙어 국내에서 바로 쓸 수 없는지 확인이 더 필요한 서비스.</p>
 <p data-i18n="foot.src">조건 확인일 2026-11-30(Hark 2026-12-06 · Pickle 2026-12-09 · Muse 2026-12-10) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요.</p>
 </footer>
@@ -348,9 +376,25 @@ var UI={
 ko:{ "doc.title":"AI 초대장 허브 — AI 11종 초대코드 재고·가이드 한 화면",
  "doc.desc":"피클·Hark·Muse·vooy·키링·Claude·Manus·Pally 등 AI 11종의 초대 방식과 재고를 한 화면에서. 서비스별 4단계 가입 안내·체크리스트·FAQ를 모달로 보고 바로 받으세요.",
  h1:"AI 초대장 허브", xmas:"12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요",
- "claim.t":"초대장 바로 받기", "claim.sub":"서비스를 고르면 실시간 재고를 확인하고 링크나 코드를 바로 받아요.",
+ "claim.t":"초대장 바로 받기", "claim.sub":"서비스를 고르면 재고를 확인해 링크형은 새 창에서 바로 열고, 코드형은 코드를 복사해 가입 화면을 엽니다.",
  "tab.get":"초대장 받기", "tab.give":"내 초대장 나누기", "lang.aria":"언어 선택", "chips.aria":"서비스 선택",
  choose:"서비스를 고르세요", "claim.btn":"{n} 초대장 받기", "claim.ext":"교환소에서 {n} 받기", "claim.direct":"{n} 초대 링크 열기", "claim.join":"{n} 공식 페이지 열기", "claim.loading":"초대장을 찾는 중…", "cta.mine":"초대 링크 바로 열기", "cta.mine2":"예비 초대 링크 열기", "card.join":"공식 페이지 열기",
+ "claim.more":"다른 나눔처에서 {n} 받기",
+ "res.opened":"새 창에서 바로 열었어요. 주소창이 공식 도메인인지 확인하세요.",
+ "res.blocked":"새 창이 막혔어요. 링크는 복사해 두었으니 아래 '바로 열기'를 누르세요.",
+ "res.codeOpen":"코드를 복사하고 가입 화면을 열었어요. 가입한 뒤 코드 칸에 붙여 넣으세요.",
+ "res.codeCopy":"화면이 코드 복사를 막았어요. 코드를 길게 눌러 복사한 뒤 가입 화면에 넣으세요.",
+ "res.copying":"코드를 복사하는 중…", "res.share":"{n} 초대장 나누기", "act.signup":"가입 화면 열기",
+ "card.give":"나누기", "card.siteShort":"공식",
+ "fb.nostock":"지금 교환함의 {n} 재고는 0장이에요. 아래 나눔처에서 받거나, 내 초대장을 먼저 나눠 주세요.",
+ "fb.unsup":"{n}은(는) 교환함에 아직 연결되지 않았어요. 아래 나눔처에서 받거나 나눠 주세요.",
+ "fb.boards":"바로 열리는 외부 나눔처",
+ "give.boards":"교환함에 올린 초대장은 바로 재고에 잡혀요. 다른 카페에도 나누려면 아래 게시판에 붙여 넣으세요.",
+ "give.txt":"나눔 문구 복사", "give.txtOk":"문구를 복사했어요", "give.txtFail":"직접 긁어 복사하세요",
+ "give.txtTpl":"{n} 초대 {c}명 나눕니다.\n{l}",
+ "board.t":"초대장 나눔처 — 다른 카페·게시판",
+ "board.sub":"우리 교환함에 없거나 재고가 0장이어도, 아래 게시판에서 받거나 나눌 수 있어요. 링크는 2026-12-10에 접속 확인했습니다.",
+ "board.note":"게시판마다 규칙이 달라요. 초대장 판매나 대가성 홍보 글은 올리지 말고, 각 게시판 공지의 추천인·초대 규정을 먼저 확인하세요.",
  "dir.t":"피클 초대 링크 바로 열기", "dir.sub":"12월 10일 확인 — 앞서 걸어둔 링크는 초대장이 모두 나가 마감됐고, 다른 링크 하나가 지금 열려 있어요. 링크를 여는 사람에게 한 장씩 나갑니다.", "dir.main":"초대 링크 열기 · 지금 열려 있음", "dir.main2":"앞서 걸어둔 링크는 마감 · 초대장 전량 소진", "dir.spare":"예비 초대 링크 열기", "dir.ex":"교환함에서 남은 초대장 받기", "dir.note":"두 링크는 서로 다른 초대장이에요. 마감된 링크는 더 이상 초대장을 나눠 주지 않고, 열려 있는 링크도 남은 장수가 다 나가면 마감 화면으로 바뀝니다. 시작 화면에 초대가 붙는지 먼저 보고 가입하세요.",
  "mine.note":"이 허브에 걸린 피클 초대 링크로 바로 가입할 수 있어요. 초대 혜택은 가입 화면 안내를 보세요.",
  "mu.t":"뮤즈(Muse) 초대 코드 바로 쓰기", "mu.sub":"12월 10일 한국 오픈 — Meta의 개인 AI 에이전트 Muse는 코드 없이도 가입되고, 가입한 뒤 48시간 안에 설정에 코드를 넣으면 넣은 사람과 코드 주인 모두 Muse 토큰 10억 개를 받아요.", "mu.codeLabel":"초대 코드", "mu.main":"muse.ai/join 열고 가입하기", "mu.note":"링크만 열어서는 코드가 적용되지 않아요. 가입한 뒤 웹은 설정 → 일반 → 사용량 → 초대 코드 사용, 앱은 설정 → Redeem token에 A5EY6E를 직접 넣어야 합니다. 코드마다 쓸 수 있는 횟수가 정해져 있어 다 차면 입력이 안 될 수 있고, 코드는 무료라 돈을 요구하면 사기예요. 이 코드는 운영자 초대 코드라 입력하면 코드 주인도 같은 혜택을 받습니다.",
@@ -386,9 +430,25 @@ ko:{ "doc.title":"AI 초대장 허브 — AI 11종 초대코드 재고·가이�
 en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
  "doc.desc":"Invite methods and live stock for 11 AI services — Pickle, Muse, vooy, Keyring, Claude, Manus, Pally and more — on one page. Read the four-step guide, checklist and FAQ in a modal, then claim right away.",
  h1:"AI Invite Hub", xmas:"December — pass on the invites you don't need, Santa style",
- "claim.t":"Get an invite now", "claim.sub":"Pick a service to see live stock, then take its link or code.",
+ "claim.t":"Get an invite now", "claim.sub":"Pick a service: a link invite opens in a new tab right away, and a code invite is copied while its sign-up screen opens.",
  "tab.get":"Get an invite", "tab.give":"Share my invite", "lang.aria":"Language", "chips.aria":"Choose a service",
  choose:"Choose a service", "claim.btn":"Get a {n} invite", "claim.ext":"Get {n} at the exchange", "claim.direct":"Open the {n} invite link", "claim.join":"Open the {n} official page", "claim.loading":"Looking for an invite…", "cta.mine":"Open the invite link", "cta.mine2":"Open the backup invite link", "card.join":"Open official page",
+ "claim.more":"Find {n} at another board",
+ "res.opened":"Opened in a new tab. Check the address bar shows the official domain.",
+ "res.blocked":"The new tab was blocked. The link is copied — tap Open below.",
+ "res.codeOpen":"Code copied and the sign-up screen opened. Paste it into the code field after signing up.",
+ "res.codeCopy":"This screen blocked copying. Press and hold the code, copy it, then paste it on the sign-up screen.",
+ "res.copying":"Copying the code…", "res.share":"Share a {n} invite", "act.signup":"Open sign-up",
+ "card.give":"Share", "card.siteShort":"Site",
+ "fb.nostock":"Our exchange has 0 {n} invites right now. Take one from the boards below, or share yours first.",
+ "fb.unsup":"{n} isn't wired to our exchange yet. Take one from the boards below, or share yours there.",
+ "fb.boards":"Outside boards that open right away",
+ "give.boards":"Invites you register go live in the exchange at once. To share on other cafés, paste them on the boards below.",
+ "give.txt":"Copy share text", "give.txtOk":"Share text copied", "give.txtFail":"Select and copy it yourself",
+ "give.txtTpl":"Sharing {c} {n} invites.\n{l}",
+ "board.t":"Where else to get and share invites",
+ "board.sub":"Even when our exchange has none, these boards let you take or share an invite. Links checked 10 Dec 2026.",
+ "board.note":"Each board has its own rules. Don't post invite sales or paid promotion — read the board's referral and invite policy first.",
  "dir.t":"Open a Pickle invite right now", "dir.sub":"Checked Dec 10 — the link we posted first has handed out every invite and closed; one other link is still open. Each link gives one invite to the person who opens it.", "dir.main":"Open the invite link · open now", "dir.main2":"The first link is closed · every invite used", "dir.spare":"Open the backup invite link", "dir.ex":"Get a remaining invite at the exchange", "dir.note":"The two links are separate invites. A closed link no longer hands any out, and the open one switches to the same closed screen once its last invite goes. Check that the invite appears on the start screen before you sign up.",
  "mine.note":"You can sign up straight from the Pickle invite link on this hub. What the invite adds follows the sign-up screen.",
  "mu.t":"Use a Muse invite code right away", "mu.sub":"Muse, Meta's personal AI agent, opened in Korea on Dec 10. You can sign up without a code, and if you enter one in Settings within 48 hours of signing up, both you and the code's owner get 1 billion Muse tokens.", "mu.codeLabel":"Invite code", "mu.main":"Open muse.ai/join and sign up", "mu.note":"Opening the link alone does not apply the code. After signing up, enter A5EY6E on the web at Settings → General → Usage → Redeem invite code, or in the app at Settings → Redeem token. Each code has a limited number of uses and may stop working when full. The code is free — anyone asking for money is a scam. This is the operator's code, so entering it also gives the owner the same bonus.",
@@ -424,9 +484,25 @@ en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
 ja:{ "doc.title":"AI招待状ハブ — AI 11種の在庫とガイドを1画面で",
  "doc.desc":"Pickle・Hark・Muse・vooy・Keyring・Claude・Manus・Pally などAI 11種の招待方式と在庫を1ページに。4ステップの案内・チェックリスト・FAQをモーダルで確認して、そのまま受け取れます。",
  h1:"AI招待状ハブ", xmas:"12月シーズン — 余った招待状はサンタのように分け合いましょう",
- "claim.t":"招待状をすぐ受け取る", "claim.sub":"サービスを選ぶと在庫が出ます。リンクかコードをその場で受け取れます。",
+ "claim.t":"招待状をすぐ受け取る", "claim.sub":"サービスを選ぶと在庫を確認し、リンク型は新しいタブで開き、コード型はコードをコピーして登録画面を開きます。",
  "tab.get":"招待状を受け取る", "tab.give":"自分の招待状を分ける", "lang.aria":"言語", "chips.aria":"サービスの選択",
  choose:"サービスを選んでください", "claim.btn":"{n} の招待状を受け取る", "claim.ext":"交換所で {n} を受け取る", "claim.direct":"{n} の招待リンクを開く", "claim.join":"{n} の公式ページを開く", "claim.loading":"招待状を探しています…", "cta.mine":"招待リンクを開く", "cta.mine2":"予備の招待リンクを開く", "card.join":"公式ページを開く",
+ "claim.more":"他の掲示板で {n} を受け取る",
+ "res.opened":"新しいタブで開きました。アドレスバーが公式ドメインか確認してください。",
+ "res.blocked":"新しいタブがブロックされました。リンクはコピー済みなので下の「リンクを開く」を押してください。",
+ "res.codeOpen":"コードをコピーし、登録画面を開きました。登録後にコード欄へ貼り付けてください。",
+ "res.codeCopy":"この画面ではコピーがブロックされました。コードを長押ししてコピーし、登録画面に入れてください。",
+ "res.copying":"コードをコピーしています…", "res.share":"{n} の招待状を分ける", "act.signup":"登録画面を開く",
+ "card.give":"分ける", "card.siteShort":"公式",
+ "fb.nostock":"いま交換ボックスの {n} は在庫0です。下の掲示板で受け取るか、自分の招待状を先に分けてください。",
+ "fb.unsup":"{n} はまだ交換ボックスに接続されていません。下の掲示板で受け取るか、分けてください。",
+ "fb.boards":"すぐ開ける外部の交換先",
+ "give.boards":"登録した招待状はすぐ在庫に入ります。他のカフェにも分けるなら、下の掲示板に貼り付けてください。",
+ "give.txt":"共有文をコピー", "give.txtOk":"共有文をコピーしました", "give.txtFail":"長押しでコピーしてください",
+ "give.txtTpl":"{n} の招待 {c}名分です。\n{l}",
+ "board.t":"招待状の交換先 — 他のカフェ・掲示板",
+ "board.sub":"当交換ボックスにない、または在庫0でも、下の掲示板で受け取ったり分けたりできます。リンクは2026-12-10に接続確認済みです。",
+ "board.note":"掲示板ごとにルールが違います。招待状の販売や対価を伴う宣伝は投稿せず、各掲示板の紹介・招待規定を先に確認してください。",
  "dir.t":"Pickleの招待リンクをすぐ開く", "dir.sub":"12月10日確認 — 先に案内したリンクは招待状がすべて配られて終了し、もう1本のリンクがいま開いています。開いた方に1枚ずつ渡ります。", "dir.main":"招待リンクを開く・現在受付中", "dir.main2":"先のリンクは終了・招待状は配布済み", "dir.spare":"予備の招待リンクを開く", "dir.ex":"交換ボックスで残りの招待状を受け取る", "dir.note":"この2本は別々の招待状です。終了したリンクはもう配られません。開いているリンクも残りがなくなれば同じ終了画面に変わります。開始画面に招待が出るか確認してから登録してください。",
  "mine.note":"このハブのPickle招待リンクからそのまま登録できます。特典は登録画面の案内をご確認ください。",
  "mu.t":"Museの招待コードをすぐ使う", "mu.sub":"12月10日に韓国で開放 — Metaの個人AIエージェントMuseはコードなしでも登録でき、登録後48時間以内に設定でコードを入れると、入れた人とコードの持ち主の両方にMuseトークン10億個が入ります。", "mu.codeLabel":"招待コード", "mu.main":"muse.ai/join を開いて登録", "mu.note":"リンクを開くだけではコードは適用されません。登録後、Webは設定 → 一般 → 使用量 → 招待コードを使用、アプリは設定 → Redeem token に A5EY6E を直接入力します。コードごとに使える回数が決まっており、埋まると入力できなくなります。コードは無料で、お金を要求されたら詐欺です。これは運営者のコードなので、入力すると持ち主にも同じ特典が入ります。",
@@ -968,6 +1044,50 @@ var SV=[
            "公式ページと登録手順が未確認のため、確認できた情報だけを載せています。")}]}
 ];
 
+/* ---------- outside boards (URLs opened and checked 2026-12-10) ---------- */
+var BOARDS=[
+{id:"exchange",name:"AI 초대장 교환소",short:m("교환소","Exchange","交換所"),url:"https://ai-invite-web.vercel.app/ko/",all:1,
+ what:m("서비스별로 남은 장수와 링크·코드를 바로 보여 주는 실시간 교환소. 링크를 열면 그 자리에서 받을 수 있어요.",
+        "A live exchange that shows what's left per service with links and codes; open the link and take one on the spot.",
+        "サービスごとの残数とリンク・コードをすぐ表示するリアルタイム交換所。開いた場で受け取れます。"),
+ how:m("받기·나누기 모두","get & share","受取・共有")},
+{id:"clien",name:"클리앙 · AI당",short:"클리앙 AI당",url:"https://www.clien.net/service/board/cm_ai",svc:["pickle","muse","cue"],
+ what:m("회원이 뮤즈·피클·큐 초대코드를 댓글로 주고받는 AI 게시판. 새 글이 계속 올라옵니다.",
+        "An AI board where members swap Muse, Pickle and Cue invite codes in the comments; new posts keep coming.",
+        "会員がMuse・Pickle・Cueの招待コードをコメントで交換するAI掲示板。新着が続きます。"),
+ how:m("받기·나누기 모두","get & share","受取・共有")},
+{id:"kepple",name:"캐플 · 추천인 코드",short:"캐플",url:"https://www.keppleai.com/invite",svc:["pickle","muse"],
+ what:m("AI 서비스 추천인 코드를 올리고 한 번에 복사하는 공개 보드. 로그인 없이 볼 수 있어요.",
+        "A public board for AI referral codes with one-tap copy; readable without signing in.",
+        "AIサービスの紹介コードを投稿・コピーできる公開ボード。ログイン不要で見られます。"),
+ how:m("받기·나누기 모두","get & share","受取・共有")},
+{id:"hits",name:"핏자 · 초대코드 품앗이",short:"핏자",url:"https://board.aiaiai.im/invites",svc:["pickle","muse","keyring","cue","instinct","vooy"],
+ what:m("피클·키링·큐·뮤즈 코드를 남은 횟수와 함께 모아 둔 품앗이 보드. 다 쓴 코드는 내려갑니다.",
+        "A code-sharing pool for Pickle, Keyring, Cue and Muse with remaining uses shown; dead codes drop out.",
+        "Pickle・Keyring・Cue・Museのコードを残り回数つきで集めた交換ボード。使い切ったコードは下がります。"),
+ how:m("받기·나누기 모두","get & share","受取・共有")},
+{id:"cafe",name:"AI 소통 라운지 · 초대권 게시판",short:m("AI 라운지 카페","AI Lounge cafe","AIラウンジカフェ"),url:"https://cafe.naver.com/f-e/cafes/31818824/menus/6",all:1,
+ what:m("카페 회원이 초대권을 새 글로 올리는 게시판. 글에 남긴 링크·코드를 받거나 내 초대장을 올릴 수 있어요.",
+        "A board where members post invites as new threads — take the link or code in a post, or post your own.",
+        "会員が招待状を新規投稿する掲示板。投稿のリンクやコードを受け取ることも、自分で投稿することもできます。"),
+ how:m("받기·나누기 모두","get & share","受取・共有")},
+{id:"daangn",name:"당근 카페 · 초대장 나눔",short:m("당근 카페","Daangn cafe","タンジンカフェ"),url:"https://cafe.daangn.com/pikeulkiling-ai/boards/%EC%B4%88%EB%8C%80%EC%9E%A5-%EB%82%98%EB%88%94-QdYbNw6j",svc:["pickle","keyring","vooy"],
+ what:m("피클·키링 중심으로 초대장을 나누는 카페 게시판. 가입 인사와 함께 초대장을 주고받아요.",
+        "A cafe board sharing Pickle and Keyring invites alongside member introductions.",
+        "Pickle・Keyring中心に招待状を分けるカフェ掲示板。自己紹介と一緒に交換します。"),
+ how:m("받기·나누기 모두","get & share","受取・共有")},
+{id:"ts",name:"타임스프레드 · 추천인코드",short:m("타임스프레드","Timespread","タイムスプレッド"),url:"https://www.timespread.co.kr/community/recommend",all:1,
+ what:m("추천인 코드를 서로 남기는 커뮤니티. AI 서비스 코드도 섞여 올라옵니다.",
+        "A community where people leave referral codes, AI services included.",
+        "紹介コードを書き込むコミュニティ。AIサービスのコードも混ざります。"),
+ how:m("받기·나누기 모두","get & share","受取・共有")},
+{id:"ppomppu",name:"뽐뿌 · 추천릴레이",short:m("뽐뿌 추천릴레이","Ppomppu relay","ポムプ推薦リレー"),url:"https://www.ppomppu.co.kr/zboard/zboard.php?id=relay",svc:["pickle","muse"],
+ what:m("추천 요청과 릴레이가 오가는 게시판. 피클·뮤즈 글이 올라오고 댓글로 코드를 주고받아요.",
+        "A board for referral requests and relays, with Pickle and Muse posts and codes exchanged in comments.",
+        "紹介依頼とリレーが行き交う掲示板。Pickle・Museの投稿があり、コメントでコードを交換します。"),
+ how:m("받기·나누기 모두","get & share","受取・共有")}
+];
+
 /* ---------- state ---------- */
 var lang=(function(){try{var s=localStorage.getItem("ih_lang");if(s&&UI[s])return s;}catch(e){}
  var n=(navigator.language||"ko").toLowerCase();return n.indexOf("ja")===0?"ja":(n.indexOf("en")===0?"en":"ko")})();
@@ -982,6 +1102,29 @@ function ext(sv){var p=LANG_OK();if(sv&&sv.direct)return sv.direct;if(sv&&sv.joi
 function LANG_OK(){return lang==="ko"||lang==="en"||lang==="ja"?lang:"ko"}
 function nm(sv){return L(sv.name)}
 function cards(){return SV.filter(function(s){return !s.noCard})}
+
+/* ---------- outside boards ---------- */
+function boardsFor(sv){var id=sv&&sv.id;return BOARDS.filter(function(b){return !id||b.all||(b.svc||[]).indexOf(id)>=0})}
+function boardMini(sv){
+ var list=boardsFor(sv).filter(function(b){return b.id!=="exchange"}).slice(0,4);
+ if(!list.length)list=BOARDS.filter(function(b){return b.id!=="exchange"}).slice(0,4);
+ var h='<div class="bmin">';
+ list.forEach(function(b){h+='<a href="'+esc(b.url)+'" target="_blank" rel="noopener">'+esc(typeof b.short==="string"?b.short:L(b.short))+'</a>'});
+ return h+'</div>';
+}
+function renderBoards(){
+ var el=$("bgrid");if(!el)return;var h="";
+ BOARDS.forEach(function(b){
+  h+='<a class="bcard" href="'+esc(b.url)+'" target="_blank" rel="noopener"><strong>'+esc(b.name)+'<span class="go" aria-hidden="true">↗</span></strong>'
+   +'<span>'+esc(L(b.what))+'</span><em>'+esc(L(b.how))+'</em></a>';
+ });
+ el.innerHTML=h;
+}
+function renderGiveBoards(){
+ var el=$("gbd");if(!el)return;
+ var sv=$("gs")?byId($("gs").value):null;
+ el.innerHTML='<p class="note">'+esc(t("give.boards"))+'</p>'+boardMini(sv||{id:""});
+}
 
 /* ---------- JSONP ---------- */
 var jn=0;
@@ -1082,7 +1225,8 @@ function renderCards(){
    +'<p class="cdesc">'+esc(L(s.what))+'</p>'
    +'<div class="cact">'
    +'<button class="b main" type="button" data-guide="'+s.id+'">'+esc(t("card.guide"))+'</button>'
-   +'<a class="b site" href="'+esc(s.site)+'" rel="noopener">'+esc(t("card.site"))+'</a>'
+   +'<a class="b site" href="'+esc(s.site)+'" target="_blank" rel="noopener">'+esc(t("card.siteShort"))+'</a>'
+   +'<button class="b share" type="button" data-give="'+s.id+'">'+esc(t("card.give"))+'</button>'
    +(s.join?'<a class="b wide" href="'+esc(s.join)+'" rel="noopener">'+esc(t("card.join"))+'</a>':'')+(s.invite?'<a class="b wide" href="'+esc(s.invite)+'" rel="noopener">'+esc(t("cta.mine"))+'</a>':'')+(s.invite2?'<a class="b wide" href="'+esc(s.invite2)+'" rel="noopener">'+esc(t("cta.mine2"))+'</a>':'')
    +'</div></article>';
  });
@@ -1117,10 +1261,11 @@ function renderTable(){
 function renderCTA(){
  var box=$("ctabox"),sv=sel?byId(sel):null;
  if(!sv){box.innerHTML='<button class="cta" type="button" disabled>'+esc(t("choose"))+'</button>';return}
- var clabel=t(sv.direct?"claim.direct":(sv.join?"claim.join":"claim.ext"),{n:nm(sv)});
- if(!sv.api){box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>';return}
- if(stock&&(stock[sv.id]||0)===0){
-  box.innerHTML='<a class="cta ext" href="'+esc(ext(sv))+'">'+esc(clabel)+' →</a>';return;
+ if(sv.direct){box.innerHTML='<a class="cta" href="'+esc(sv.direct)+'" target="_blank" rel="noopener">'+esc(t("claim.direct",{n:nm(sv)}))+' →</a>';return}
+ if(!sv.api||(stock&&(stock[sv.id]||0)===0)){
+  box.innerHTML='<button class="cta ext" type="button" id="cta">'+esc(t("claim.more",{n:nm(sv)}))+'</button>';
+  $("cta").onclick=function(){showFallback(sv,sv.api?"nostock":"unsup")};
+  return;
  }
  box.innerHTML='<button class="cta" type="button" id="cta">'+esc(t("claim.btn",{n:nm(sv)}))+'</button>';
  $("cta").onclick=claim;
@@ -1135,36 +1280,101 @@ function select(id,scroll){
 
 /* ---------- claim ---------- */
 function mine(id){try{var v=localStorage.getItem("ih_"+id);if(!v)return"";var o=JSON.parse(v);return typeof o==="string"?o:(v.length<=300?v:"")}catch(e){return""}}
+function preWindow(){
+ try{var w=window.open("about:blank","ih_open");if(w){try{w.opener=null}catch(e){}try{w.document.title="…"}catch(e){}}return w}catch(e){return null}
+}
+function copyVal(txt,cb){
+ function done(ok){if(cb)cb(ok)}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(copyFallback(txt))})}
+ else{done(copyFallback(txt))}
+}
+function showFallback(sv,kind){
+ var r=$("cres");if(!r||!sv)return;
+ var msg=kind==="unsup"?t("fb.unsup",{n:nm(sv)}):(kind==="error"?t("err.load"):t("fb.nostock",{n:nm(sv)}));
+ var main=sv.direct?'<a class="rlink" href="'+esc(sv.direct)+'" target="_blank" rel="noopener">'+esc(t("claim.direct",{n:nm(sv)}))+'</a>'
+  :'<a class="rlink" href="'+esc(ext(sv))+'" target="_blank" rel="noopener">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>';
+ r.hidden=false;
+ r.innerHTML='<p class="rmsg'+(kind==="error"?" err":"")+'">'+esc(msg)+'</p>'+main
+  +'<button class="rbtn" type="button" data-give2="'+sv.id+'">'+esc(t("res.share",{n:nm(sv)}))+'</button>'
+  +'<p class="note">'+esc(t("fb.boards"))+'</p>'+boardMini(sv);
+}
+function goGive(id){
+ var s=byId(id);
+ setTab("give");
+ if(s&&!s.direct){try{$("gs").value=id}catch(e){}}
+ if(s&&s.api){giveMsg=null}else{setGive("unsup",id)}
+ paintGive();renderGiveBoards();
+ try{$("ct").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
+ setTimeout(function(){try{if(s&&s.api)$("gl").focus({preventScroll:true})}catch(e){}},350);
+}
+function giveCopy(){
+ var sv=byId($("gs").value),l=$("gl").value.trim();
+ if(!sv)return;
+ if(!l){setGive("empty",sv.id);return}
+ var n=Math.max(1,Math.min(50,parseInt($("gq").value,10)||1));
+ var b=$("gtxt");
+ copyVal(t("give.txtTpl",{n:nm(sv),c:n,l:l}),function(ok){
+  if(!b)return;b.textContent=ok?t("give.txtOk"):t("give.txtFail");
+  setTimeout(function(){b.textContent=t("give.txt")},2200);
+ });
+}
 function claim(){
  if(!sel)return;
  var sv=byId(sel),r=$("cres"),btn=$("cta");
  if(!sv||!sv.api)return;
+ var w=preWindow();
  if(btn){btn.disabled=true;btn.textContent=t("claim.loading")}
  function reset(){if(btn){btn.disabled=false;btn.textContent=t("claim.btn",{n:nm(sv)})}}
- function withLink(kind){return '<p class="rmsg'+(kind==="err"?" err":"")+'">'+esc(kind==="err"?t("err.load"):t("err.nostock"))+'</p><a class="rlink" href="'+esc(ext(sv))+'">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>'}
+ function fail(kind){
+  if(w){try{w.close()}catch(e){}}
+  reset();showFallback(sv,kind);
+ }
  r.hidden=false;r.innerHTML='<p class="rmsg">'+esc(t("claim.loading"))+'</p>';
  api({action:"claim",service:sel,have:mine(sel)||""}).then(function(d){
-  if(!d||!d.ok){r.innerHTML=withLink("err");reset();return}
-  if(!d.link){r.innerHTML=withLink("none");reset();return}
+  if(!d||!d.ok){fail("error");return}
+  if(!d.link){fail("nostock");return}
   try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}
+  var v=d.link,url=isUrl(v),target=url?v:(sv.join||sv.site),opened=false;
+  if(w&&target){
+   try{w.location.replace(target);opened=true}catch(e){try{w.location.href=target;opened=true}catch(e2){opened=false}}
+  }
   reset();
-  last={id:sel,val:d.link};renderResult();refresh();
- }).catch(function(){r.innerHTML=withLink("err");reset()});
+  last={id:sel,val:v,url:url,opened:opened,copied:null};
+  renderResult();
+  copyVal(v,function(ok){
+   if(!last||last.val!==v)return;
+   last.copied=ok;renderResult();
+  });
+  refresh();
+ }).catch(function(){fail("error")});
 }
 function renderResult(){
  if(!last)return;
- var sv=byId(last.id),v=last.val,url=isUrl(v),r=$("cres");
+ var sv=byId(last.id),v=last.val,url=last.url,r=$("cres");
+ if(!sv||!r)return;
  r.hidden=false;
+ var cls="rstat",stat="";
+ if(url){
+  if(last.opened){stat=t("res.opened")}else{cls="rstat warn";stat=t("res.blocked")}
+ }else{
+  if(last.copied===true){stat=t("res.codeOpen")}
+  else if(last.copied===false){cls="rstat warn";stat=t("res.codeCopy")}
+  else{stat=t("res.copying")}
+ }
  var btns="";
- if(url)btns+='<a class="main" href="'+esc(v)+'" rel="noopener">'+esc(t("act.open"))+'</a>';
- if(sv.site)btns+='<a href="'+esc(sv.site)+'" rel="noopener">'+esc(t("act.official"))+'</a>';
- btns+='<button type="button" data-copy="1">'+esc(t("act.copy"))+'</button>';
- btns+='<button type="button" data-rep="1">'+esc(t("act.report"))+'</button>';
+ if(url)btns+='<a class="main" href="'+esc(v)+'" target="_blank" rel="noopener">'+esc(t("act.open"))+'</a>';
+ else if(sv.join)btns+='<a class="main" href="'+esc(sv.join)+'" target="_blank" rel="noopener">'+esc(t("act.signup"))+'</a>';
+ if(sv.site)btns+='<a href="'+esc(sv.site)+'" target="_blank" rel="noopener">'+esc(t("act.official"))+'</a>';
+ var b2='<button type="button" data-copy="1">'+esc(t("act.copy"))+'</button>'
+  +'<button type="button" data-rep="1">'+esc(t("act.report"))+'</button>';
  r.innerHTML='<div class="rl">'+esc(t(url?"res.link":"res.code",{n:nm(sv)}))+'</div>'
+  +'<p class="'+cls+'">'+esc(stat)+'</p>'
   +'<span class="lk">'+esc(v)+'</span>'
   +'<p class="tip">'+esc(t("res.tip",{t:L(sv.when)}))+'</p>'
   +'<div class="rrow">'+btns+'</div>'
-  +'<p class="note">'+esc(url?t("res.dom"):t("res.incode"))+'</p>';
+  +'<div class="rrow two">'+b2+'</div>'
+  +'<p class="note">'+esc(url?t("res.dom"):t("res.incode"))+'</p>'
+  +'<button class="rbtn" type="button" data-give2="'+last.id+'">'+esc(t("res.share",{n:nm(sv)}))+'</button>';
  var cp=r.querySelector("[data-copy]");
  if(cp)cp.onclick=function(){copyText(v,cp)};
  var rp=r.querySelector("[data-rep]");
@@ -1229,6 +1439,7 @@ function fillModal(){
  }
  if(s.invite)foot+='<a class="wide" href="'+esc(s.invite)+'" rel="noopener">'+esc(t("cta.mine"))+'</a>';
  if(s.invite2)foot+='<a class="wide" href="'+esc(s.invite2)+'" rel="noopener">'+esc(t("cta.mine2"))+'</a>';
+ if(s.api)foot+='<button class="wide" type="button" data-mgive="'+s.id+'">'+esc(t("res.share",{n:nm(s)}))+'</button>';
  mf.innerHTML=foot;
  $("mbody").scrollTop=0;
 }
@@ -1277,7 +1488,9 @@ function paintGive(){
  if(!giveMsg){r.hidden=true;r.textContent="";return}
  var type=giveMsg.type,sv=byId(giveMsg.id);r.hidden=false;
  if(type==="unsup"||type==="service"){
-  r.innerHTML=esc(t("give.unsup"))+' <a class="inl" href="'+esc(ext(sv))+'">'+esc(t("give.ex"))+'</a>';return;
+  if(!sv){r.textContent=t("give.unsup");return}
+  r.innerHTML=esc(t("give.unsup"))+' <a class="inl" href="'+esc(ext(sv))+'">'+esc(t("give.ex"))+'</a>'
+   +'<p class="note">'+esc(t("fb.boards"))+'</p>'+boardMini(sv);return;
  }
  if(type==="invalid"){r.textContent=t("give.invalid",{rule:ruleText(sv)});return}
  r.textContent=t("give."+type);
@@ -1308,6 +1521,7 @@ function give(){
 function boot(){
  applyStatic();
  renderChips();renderSelect();renderCards();renderTable();renderCTA();setTab("get");
+ renderBoards();renderGiveBoards();
  $("chips").addEventListener("click",function(e){
   var b=e.target.closest("[data-id]");if(!b)return;
   select(b.getAttribute("data-id"),false);
@@ -1318,23 +1532,32 @@ function boot(){
    var v=b.getAttribute("data-lang");if(!UI[v])return;
    lang=v;try{localStorage.setItem("ih_lang",v)}catch(e){}
    applyStatic();renderChips();renderSelect();renderCards();renderTable();renderCTA();
+   renderBoards();renderGiveBoards();
    if(modalId)fillModal();
    if(last)renderResult();else if(!$("cres").hidden){}
    paintGive();
   };
  });
  $("g").addEventListener("click",function(e){
-  var g=e.target.closest("[data-guide]");if(g)openGuide(g.getAttribute("data-guide"));
+  var g=e.target.closest("[data-guide]");if(g){openGuide(g.getAttribute("data-guide"));return}
+  var sh=e.target.closest("[data-give]");if(sh)goGive(sh.getAttribute("data-give"));
  });
  $("tbb").addEventListener("click",function(e){
   var g=e.target.closest("[data-guide]");if(g)openGuide(g.getAttribute("data-guide"));
  });
  $("md").addEventListener("click",function(e){
   if(e.target.closest("[data-close]")){closeGuide();return}
+  var g=e.target.closest("[data-mgive]");
+  if(g){var gid=g.getAttribute("data-mgive");closeGuide();goGive(gid);return}
   var c=e.target.closest("[data-mcta]");
   if(c){var id=c.getAttribute("data-mcta");closeGuide();select(id,true);setTimeout(claim,60)}
  });
  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeGuide()});
+ $("cres").addEventListener("click",function(e){
+  var s=e.target.closest("[data-give2]");if(s)goGive(s.getAttribute("data-give2"));
+ });
+ $("gs").addEventListener("change",function(){giveMsg=null;paintGive();renderGiveBoards()});
+ $("gtxt").onclick=giveCopy;
  $("giveb").onclick=give;
  refresh().then(function(){if(!stock)setTimeout(refresh,2500)}).catch(function(){setTimeout(refresh,2500)});
 }
