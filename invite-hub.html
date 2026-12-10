@@ -1489,8 +1489,8 @@ function paintGive(){
  var type=giveMsg.type,sv=byId(giveMsg.id);r.hidden=false;
  if(type==="unsup"||type==="service"){
   if(!sv){r.textContent=t("give.unsup");return}
-  r.innerHTML=esc(t("give.unsup"))+' <a class="inl" href="'+esc(ext(sv))+'">'+esc(t("give.ex"))+'</a>'
-   +'<p class="note">'+esc(t("fb.boards"))+'</p>'+boardMini(sv);return;
+  var ex=sv.direct?'':'<a class="inl" href="'+esc(ext(sv))+'">'+esc(t("give.ex"))+'</a>';
+  r.innerHTML=esc(t("give.unsup"))+(ex?' '+ex:'')+'<p class="note">'+esc(t("fb.boards"))+'</p>'+boardMini(sv);return;
  }
  if(type==="invalid"){r.textContent=t("give.invalid",{rule:ruleText(sv)});return}
  r.textContent=t("give."+type);
