@@ -1298,7 +1298,7 @@ function showFallback(sv,kind){
  var r=$("cres");if(!r||!sv)return;
  var msg=kind==="unsup"?t("fb.unsup",{n:nm(sv)}):(kind==="error"?t("err.load"):t("fb.nostock",{n:nm(sv)}));
  var main=sv.direct?'<a class="rlink" href="'+esc(sv.direct)+'" target="_blank" rel="noopener">'+esc(t("claim.direct",{n:nm(sv)}))+'</a>'
-  :'<a class="rlink" href="'+esc(firstExtUrl(sv))+'" target="_blank" rel="noopener">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>';
+  :'<a class="rlink" href="'+esc(ext(sv))+'" target="_blank" rel="noopener">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>';
  r.hidden=false;
  try{r.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
  r.innerHTML='<p class="rmsg'+(kind==="error"?" err":"")+'">'+esc(msg)+'</p>'+main
