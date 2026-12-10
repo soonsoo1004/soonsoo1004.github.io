@@ -91,9 +91,9 @@ h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 .cres .note{font-size:var(--t1);color:var(--muted);margin-top:var(--s2);line-height:1.5}
 
 /* share form */
-#pgive label{display:block;font-size:var(--t2);color:var(--muted);margin:var(--s3) 0 var(--s1)}
-#pgive input,#pgive select{width:100%;min-height:48px;border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t3);padding:0 var(--s3)}
-#pgive .go{margin-top:var(--s4)}
+#give label{display:block;font-size:var(--t2);color:var(--muted);margin:var(--s3) 0 var(--s1)}
+#give input,#give select{width:100%;min-height:48px;border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t3);padding:0 var(--s3)}
+#give .go{margin-top:var(--s4)}
 .res{margin-top:var(--s3);padding:var(--s3);border-radius:var(--r1);background:var(--surface-2);border:1px solid var(--line);font-size:var(--t2);line-height:1.55}
 .res a.inl{color:var(--brand);font-weight:700}
 .note{font-size:var(--t2);color:var(--muted);margin-top:var(--s2);line-height:1.55}
@@ -239,6 +239,47 @@ details.fold{scroll-margin-top:76px}
 .rbtn{width:100%;min-height:var(--tap);margin-top:var(--s2);border-radius:var(--r1);border:1px solid var(--brand);background:var(--surface);color:var(--brand);font:inherit;font-size:var(--t2);font-weight:800;cursor:pointer}
 .cact{grid-template-columns:1fr 1fr 1fr}
 .cact .b.share{border-color:var(--brand);color:var(--brand)}
+/* ---------- code pool board (2026-12-11) ---------- */
+.claim .secHead{margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s4)}
+.stat{padding:var(--s3) var(--s1);border-radius:var(--r1);background:var(--surface-2);border:1px solid var(--line);text-align:center}
+.stat b{display:block;font-size:var(--t6);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:2px;font-size:var(--t1);color:var(--muted);line-height:1.35}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s4)}
+.fchip{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 11px;border-radius:var(--r3);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t2);font-weight:700}
+.fchip i{font-style:normal;font-size:var(--t1);font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.fchip[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.fchip[aria-selected=true] i{color:var(--brand-ink);opacity:.72}
+.psearch{position:relative;display:flex;align-items:center;margin-top:var(--s3)}
+.psearch input{width:100%;min-height:48px;padding:0 42px 0 var(--s3);border-radius:var(--r2);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t3)}
+.psearch input::-webkit-search-cancel-button{display:none}
+.psearch .px{position:absolute;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);font:inherit;font-size:var(--t3)}
+.plist{display:grid;grid-template-columns:1fr;gap:var(--s2);margin-top:var(--s3)}
+@media(min-width:620px){.plist{grid-template-columns:1fr 1fr}}
+.pcard{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3);border-radius:var(--r2);background:var(--surface);border:1px solid var(--line)}
+.pcard.pin{border-color:var(--brand);background:linear-gradient(180deg,rgba(242,200,121,.07),transparent 62%),var(--surface)}
+.ptop{display:flex;align-items:center;gap:var(--s2);min-width:0}
+.pico{width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;border-radius:var(--r1);background:var(--surface-2);border:1px solid var(--line);color:var(--brand);font-size:var(--t1);font-weight:800}
+.pname{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;font-size:var(--t3);font-weight:800;line-height:1.3}
+.pname .pn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.pname small{flex:0 0 100%;font-size:var(--t1);font-weight:600;color:var(--muted)}
+.pbadge{flex:0 0 auto;font-size:var(--t1);font-weight:800;color:var(--brand);border:1px solid var(--brand);border-radius:var(--r3);padding:0 6px;line-height:18px}
+.pbadge.new{color:var(--ok);border-color:var(--ok)}
+.pbadge.src{color:var(--muted);border-color:var(--line)}
+.pleft{flex:0 0 auto;font-size:var(--t1);font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pleft.low{color:var(--brand)}
+.pcode{display:flex;align-items:center;min-height:44px;padding:0 var(--s3);border-radius:var(--r1);background:var(--bg);border:1px dashed var(--line);color:var(--ink);text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t2);font-weight:700;line-height:1.35;overflow:hidden}
+.pcode span{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcode:active{border-color:var(--brand)}
+.pact{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px}
+.pact button{min-height:44px;padding:0 4px;border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t2);font-weight:700;line-height:1.2}
+.pact .cp{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.pact .used{color:var(--ok)}
+.pact .rep{color:var(--muted);font-size:var(--t1)}
+.pact button:disabled{opacity:.55}
+.pnote{margin-top:var(--s3);font-size:var(--t1);color:var(--muted);line-height:1.55}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:88vw;padding:10px var(--s4);border-radius:var(--r3);background:var(--brand);color:var(--brand-ink);font-size:var(--t2);font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
+@media(max-width:359px){.stats{grid-template-columns:1fr 1fr 1fr;gap:4px}.stat b{font-size:var(--t5)}.pact{grid-template-columns:1fr 1fr}.pact .rep{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -251,29 +292,33 @@ details.fold{scroll-margin-top:76px}
 </div>
 </header>
 <main>
-<section class="claim" aria-labelledby="ct">
+<section class="claim" id="ct" aria-labelledby="ctt">
 <p class="xmasline"><span aria-hidden="true">🎅</span><span data-i18n="xmas">12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요</span></p>
-<h2 id="ct" data-i18n="claim.t">초대장 바로 받기</h2>
-<p class="csub" data-i18n="claim.sub">서비스를 고르면 실시간 재고를 확인하고 링크나 코드를 바로 받아요.</p>
-<div class="tabs" role="tablist" aria-labelledby="ct">
-<button type="button" role="tab" aria-selected="true" data-t="get" data-i18n="tab.get">초대장 받기</button>
-<button type="button" role="tab" aria-selected="false" data-t="give" data-i18n="tab.give">내 초대장 나누기</button>
+<div class="secHead"><h2 id="ctt" data-i18n="pool.t">AI 초대 코드 풀</h2><span class="live" id="plive"></span></div>
+<p class="csub" data-i18n="pool.sub">지금 쓸 수 있는 코드를 그대로 복사해 쓰고, 다 쓴 코드는 눌러서 내리세요. 남는 초대장을 올리면 다음 사람이 바로 씁니다.</p>
+<div class="stats">
+<div class="stat"><b id="stC">–</b><span data-i18n="pool.stC">지금 쓸 수 있는 코드</span></div>
+<div class="stat"><b id="stS">–</b><span data-i18n="pool.stS">남은 총 횟수</span></div>
+<div class="stat"><b id="stU">–</b><span data-i18n="pool.stU">지금까지 쓴 횟수</span></div>
 </div>
-<div id="pget" role="tabpanel">
-<div class="chips" id="chips" role="group" aria-label="서비스 선택" data-i18n-aria="chips.aria"></div>
-<div id="ctabox"></div>
-<div class="cres" id="cres" aria-live="polite" hidden></div>
-</div>
-<div id="pgive" role="tabpanel" hidden>
+<div class="ftabs" id="ftabs" role="tablist" aria-label="서비스 필터" data-i18n-aria="pool.tabsAria"></div>
+<div class="psearch"><input id="pq" type="search" autocomplete="off" enterkeyhint="search" placeholder="코드·서비스 검색" data-i18n-ph="pool.qPh" aria-label="코드 검색" data-i18n-aria="pool.qAria"><button type="button" id="pqx" class="px" aria-label="검색어 지우기" data-i18n-aria="pool.qClear" hidden>✕</button></div>
+<div class="plist" id="plist" aria-live="polite"></div>
+<p class="note" id="pempty" hidden data-i18n="pool.empty">조건에 맞는 코드가 아직 없어요. 검색을 지우거나 다른 서비스를 골라 보세요.</p>
+<p class="pnote"><span data-i18n="pool.rule1">코드는 서비스마다 남은 횟수가 정해져 있어요.</span> <span data-i18n="pool.rule2">‘사용했어요’를 누르면 그 코드의 남은 횟수가 1 줄고, ‘마감 신고’가 두 번 쌓이면 풀에서 내려갑니다.</span></p>
+</section>
+
+<section class="dir" id="give" aria-labelledby="gvt">
+<h2 id="gvt" data-i18n="pool.giveT">내 초대장 올리기</h2>
+<p class="csub" data-i18n="pool.giveSub">남는 초대 링크나 코드를 올리면 바로 위 풀 보드에 뜹니다. 무료로만 나눠 주세요.</p>
 <label for="gs" data-i18n="give.svc">서비스</label><select id="gs"></select>
 <label for="gl" data-i18n="give.link">내 초대 링크 또는 코드</label><input id="gl" placeholder="https://pickle.com/i/..." autocomplete="off" inputmode="url" data-i18n-ph="give.linkPh">
 <label for="gq" data-i18n="give.quota">나눌 수 있는 인원(정원)</label><input id="gq" type="number" min="1" max="50" value="1" inputmode="numeric">
 <button class="cta go" id="giveb" type="button" data-i18n="give.btn">등록하기</button>
 <button class="cta second" id="gtxt" type="button" data-i18n="give.txt">나눔 문구 복사</button>
 <div class="res" id="vres" aria-live="polite" hidden></div>
-<p class="note" data-i18n="give.note">등록한 링크는 받는 사람에게 한 건씩 전달되고 화면에는 재고 숫자만 보여요. 공식 도메인 링크만 받아요.</p>
+<p class="note" data-i18n="give.note">등록한 초대장은 위 풀 보드에 코드와 남은 횟수가 함께 공개됩니다. 공식 도메인 링크만 받아요.</p>
 <div id="gbd"></div>
-</div>
 </section>
 
 <section class="dir" aria-labelledby="dl">
@@ -355,6 +400,7 @@ details.fold{scroll-margin-top:76px}
 </footer>
 </main>
 
+<div id="toast" role="status" aria-live="polite" hidden></div>
 <div class="md" id="md" hidden>
 <div class="mbd" data-close="1"></div>
 <div class="ms" role="dialog" aria-modal="true" aria-labelledby="mdt">
@@ -389,7 +435,7 @@ ko:{ "doc.title":"AI 초대장 허브 — AI 11종 초대코드 재고·가이�
  "fb.nostock":"지금 교환함의 {n} 재고는 0장이에요. 아래 나눔처에서 받거나, 내 초대장을 먼저 나눠 주세요.",
  "fb.unsup":"{n}은(는) 교환함에 아직 연결되지 않았어요. 아래 나눔처에서 받거나 나눠 주세요.",
  "fb.boards":"바로 열리는 외부 나눔처",
- "give.boards":"교환함에 올린 초대장은 바로 재고에 잡혀요. 다른 카페에도 나누려면 아래 게시판에 붙여 넣으세요.",
+ "give.boards":"올린 초대장은 위 풀 보드에 바로 뜹니다. 다른 카페에도 나누려면 아래 게시판에 붙여 넣으세요.",
  "give.txt":"나눔 문구 복사", "give.txtOk":"문구를 복사했어요", "give.txtFail":"직접 긁어 복사하세요",
  "give.txtTpl":"{n} 초대 {c}명 나눕니다.\n{l}",
  "board.t":"초대장 나눔처 — 다른 카페·게시판",
@@ -412,7 +458,7 @@ ko:{ "doc.title":"AI 초대장 허브 — AI 11종 초대코드 재고·가이�
  "give.btn":"등록하기", "give.reg":"등록 중…", "give.ok":"등록됐어요. 바로 교환함에 올라갑니다. 고마워요!",
  "give.dup":"이미 등록된 초대장이에요.", "give.empty":"초대 링크나 코드를 적어 주세요.",
  "give.invalid":"이 서비스는 {rule} 형식만 등록할 수 있어요.", "give.ruleCode":"영문·숫자 코드", "give.ruleLink":"공식 도메인({d}) 주소",
- "give.fail":"등록하지 못했어요. 다시 눌러 주세요.", "give.note":"등록한 링크는 받는 사람에게 한 건씩 전달되고 화면에는 재고 숫자만 보여요. 공식 도메인 링크만 받아요.",
+ "give.fail":"등록하지 못했어요. 다시 눌러 주세요.", "give.note":"등록한 초대장은 위 풀 보드에 코드와 남은 횟수가 함께 공개됩니다. 공식 도메인 링크만 받아요.",
  "give.unsup":"이 서비스는 아직 우리 교환함에 연결되지 않았어요. 외부 교환소에서 나눠 주세요.", "give.ex":"교환소에서 나누기 →",
  "table.t":"11개 서비스 조건 비교표", "table.sub":"링크형인지 코드형인지, 언제 어디에 넣는지 먼저 확인하세요.",
  "th.svc":"서비스", "th.dev":"개발사", "th.form":"초대 방식", "th.when":"입력 시점·조건", "th.region":"지역·계정", "th.benefit":"혜택", "th.guide":"가이드",
@@ -426,7 +472,16 @@ ko:{ "doc.title":"AI 초대장 허브 — AI 11종 초대코드 재고·가이�
  "foot.q3":"만료된 초대를 받으면 어떻게 하나요?", "foot.a3":"결과 화면의 만료 신고를 누르면 목록에서 내려갑니다. 재고가 남아 있으면 다른 초대를 이어서 받을 수 있습니다.",
  "foot.q4":"개발사와 제휴한 사이트인가요?", "foot.a4":"아닙니다. 사용자가 남는 초대를 자발적으로 나누는 독립 공간이며, 각 서비스의 상표권과 운영 권한은 해당 개발사에 있습니다.",
  "foot.legend":"표시 기준 — 공식 확인: 공식 도메인과 초대 방식이 확인된 서비스 · 확인 중: 미국 계정·결제 정보처럼 조건이 붙어 국내에서 바로 쓸 수 없는지 확인이 더 필요한 서비스.",
- "foot.src":"조건 확인일 2026-11-30(Hark 2026-12-06 · Pickle 2026-12-09 · Muse 2026-12-10 · 타 서비스 2026-12-09) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요."},
+ "foot.src":"조건 확인일 2026-11-30(Hark 2026-12-06 · Pickle 2026-12-09 · Muse 2026-12-10 · 타 서비스 2026-12-09) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요.",
+ "pool.t":"AI 초대 코드 풀", "pool.sub":"지금 쓸 수 있는 코드를 그대로 복사해 쓰고, 다 쓴 코드는 눌러서 내리세요. 남는 초대장을 올리면 다음 사람이 바로 씁니다.",
+ "pool.stC":"지금 쓸 수 있는 코드", "pool.stS":"남은 총 횟수", "pool.stU":"지금까지 쓴 횟수", "pool.live":"● LIVE · {t} 갱신",
+ "pool.all":"전체", "pool.srcPizza":"핏자", "pool.pin":"대표", "pool.kindLink":"초대 링크", "pool.kindCode":"초대 코드", "pool.left":"남은 {n}/{q}회",
+ "pool.copy":"복사", "pool.used":"사용했어요", "pool.report":"마감 신고", "pool.busy":"처리 중…",
+ "pool.usedOk":"{n}회 남았어요. 다음 사람 몫으로 남겨 뒀어요.", "pool.reportOk":"신고를 받았어요. 다른 사람 신고까지 쌓이면 풀에서 내려갑니다.",
+ "pool.fail":"잠시 뒤 다시 눌러 주세요.", "pool.empty":"조건에 맞는 코드가 아직 없어요. 검색을 지우거나 다른 서비스를 골라 보세요.",
+ "pool.rule1":"코드는 서비스마다 남은 횟수가 정해져 있어요.", "pool.rule2":"‘사용했어요’를 누르면 그 코드의 남은 횟수가 1 줄고, ‘마감 신고’가 두 번 쌓이면 풀에서 내려갑니다.",
+ "pool.giveT":"내 초대장 올리기", "pool.giveSub":"남는 초대 링크나 코드를 올리면 바로 위 풀 보드에 뜹니다. 무료로만 나눠 주세요.",
+ "pool.tabsAria":"서비스 필터", "pool.qAria":"코드 검색", "pool.qClear":"검색어 지우기", "pool.qPh":"코드·서비스 검색", "m.pool":"이 서비스 코드 보기"},
 en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
  "doc.desc":"Invite methods and live stock for 11 AI services — Pickle, Muse, vooy, Keyring, Claude, Manus, Pally and more — on one page. Read the four-step guide, checklist and FAQ in a modal, then claim right away.",
  h1:"AI Invite Hub", xmas:"December — pass on the invites you don't need, Santa style",
@@ -443,7 +498,7 @@ en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
  "fb.nostock":"Our exchange has 0 {n} invites right now. Take one from the boards below, or share yours first.",
  "fb.unsup":"{n} isn't wired to our exchange yet. Take one from the boards below, or share yours there.",
  "fb.boards":"Outside boards that open right away",
- "give.boards":"Invites you register go live in the exchange at once. To share on other cafés, paste them on the boards below.",
+ "give.boards":"Your invite shows on the board above right away. To share on other cafés, paste it on the boards below.",
  "give.txt":"Copy share text", "give.txtOk":"Share text copied", "give.txtFail":"Select and copy it yourself",
  "give.txtTpl":"Sharing {c} {n} invites.\n{l}",
  "board.t":"Where else to get and share invites",
@@ -466,7 +521,7 @@ en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
  "give.btn":"Register", "give.reg":"Registering…", "give.ok":"Registered. It's live in the exchange now — thank you!",
  "give.dup":"That invite is already registered.", "give.empty":"Add an invite link or code first.",
  "give.invalid":"Only {rule} can be registered for this service.", "give.ruleCode":"an alphanumeric code", "give.ruleLink":"a link on {d}",
- "give.fail":"Registration failed. Please tap again.", "give.note":"A registered link goes to one person at a time; only the stock number is public. Official domains only.",
+ "give.fail":"Registration failed. Please tap again.", "give.note":"Invites you register are published on the board above with their code and remaining uses. Official domains only.",
  "give.unsup":"This service isn't wired to our exchange yet. Share it at the outside exchange.", "give.ex":"Share at the exchange →",
  "table.t":"Invite terms for 11 services", "table.sub":"Check whether it is a link or a code, and where the code goes.",
  "th.svc":"Service", "th.dev":"Maker", "th.form":"Invite type", "th.when":"Where and when", "th.region":"Region / account", "th.benefit":"Benefit", "th.guide":"Guide",
@@ -480,7 +535,16 @@ en:{ "doc.title":"AI Invite Hub — live stock and guides for 11 AI services",
  "foot.q3":"The invite I received has expired.", "foot.a3":"Tap report on the result panel and it drops out of the pool. If stock remains you can claim another one.",
  "foot.q4":"Are you partnered with the makers?", "foot.a4":"No. This is an independent space where people pass on spare invites. Trademarks and service rights belong to each maker.",
  "foot.legend":"Labels — Verified: official domain and invite type confirmed · Checking: limited by a US account or payment details, so usability may vary.",
- "foot.src":"Conditions checked 2026-11-30 (Hark 2026-12-06, Pickle 2026-12-09, Muse 2026-12-10, other services 2026-12-09). Policies change — trust the sign-up screen first."},
+ "foot.src":"Conditions checked 2026-11-30 (Hark 2026-12-06, Pickle 2026-12-09, Muse 2026-12-10, other services 2026-12-09). Policies change — trust the sign-up screen first.",
+ "pool.t":"Live AI invite code pool", "pool.sub":"Copy a code that works right now, and retire the ones that don't. Share a spare invite and the next person gets it.",
+ "pool.stC":"Codes available now", "pool.stS":"Uses left in total", "pool.stU":"Uses so far", "pool.live":"● LIVE · updated {t}",
+ "pool.all":"All", "pool.srcPizza":"Pizza pool", "pool.pin":"Featured", "pool.kindLink":"Invite link", "pool.kindCode":"Invite code", "pool.left":"{n}/{q} left",
+ "pool.copy":"Copy", "pool.used":"I used it", "pool.report":"Report dead", "pool.busy":"Working…",
+ "pool.usedOk":"{n} uses left — kept for the next person.", "pool.reportOk":"Reported. Two reports retire the code from the pool.",
+ "pool.fail":"Please tap again in a moment.", "pool.empty":"Nothing matches yet. Clear the search or pick another service.",
+ "pool.rule1":"Each code has a set number of uses.", "pool.rule2":"'I used it' takes one use off that code, and two reports retire it from the pool.",
+ "pool.giveT":"Share my invite", "pool.giveSub":"A spare link or code you add appears on the board above right away. Free shares only.",
+ "pool.tabsAria":"Filter by service", "pool.qAria":"Search codes", "pool.qClear":"Clear search", "pool.qPh":"Search code or service", "m.pool":"See codes for this service"},
 ja:{ "doc.title":"AI招待状ハブ — AI 11種の在庫とガイドを1画面で",
  "doc.desc":"Pickle・Hark・Muse・vooy・Keyring・Claude・Manus・Pally などAI 11種の招待方式と在庫を1ページに。4ステップの案内・チェックリスト・FAQをモーダルで確認して、そのまま受け取れます。",
  h1:"AI招待状ハブ", xmas:"12月シーズン — 余った招待状はサンタのように分け合いましょう",
@@ -497,7 +561,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI 11種の在庫とガイドを1画面�
  "fb.nostock":"いま交換ボックスの {n} は在庫0です。下の掲示板で受け取るか、自分の招待状を先に分けてください。",
  "fb.unsup":"{n} はまだ交換ボックスに接続されていません。下の掲示板で受け取るか、分けてください。",
  "fb.boards":"すぐ開ける外部の交換先",
- "give.boards":"登録した招待状はすぐ在庫に入ります。他のカフェにも分けるなら、下の掲示板に貼り付けてください。",
+ "give.boards":"登録した招待状は上のプールにすぐ表示されます。他のカフェにも分けるなら、下の掲示板に貼り付けてください。",
  "give.txt":"共有文をコピー", "give.txtOk":"共有文をコピーしました", "give.txtFail":"長押しでコピーしてください",
  "give.txtTpl":"{n} の招待 {c}名分です。\n{l}",
  "board.t":"招待状の交換先 — 他のカフェ・掲示板",
@@ -520,7 +584,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI 11種の在庫とガイドを1画面�
  "give.btn":"登録する", "give.reg":"登録中…", "give.ok":"登録できました。すぐ交換ボックスに並びます。ありがとうございます！",
  "give.dup":"すでに登録済みの招待状です。", "give.empty":"招待リンクかコードを入力してください。",
  "give.invalid":"このサービスは{rule}の形式のみ登録できます。", "give.ruleCode":"英数字のコード", "give.ruleLink":"公式ドメイン（{d}）のリンク",
- "give.fail":"登録できませんでした。もう一度押してください。", "give.note":"登録したリンクは1人に1件ずつ渡り、画面には在庫数だけが出ます。公式ドメインのみ受け付けます。",
+ "give.fail":"登録できませんでした。もう一度押してください。", "give.note":"登録した招待は上のプールにコードと残り回数つきで公開されます。公式ドメインのリンクのみ受け付けます。",
  "give.unsup":"このサービスはまだ当ハブに接続されていません。外部の交換所で分けてください。", "give.ex":"交換所で分ける →",
  "table.t":"11サービスの条件比較表", "table.sub":"リンク型かコード型か、どこで入力するかを先に確認しましょう。",
  "th.svc":"サービス", "th.dev":"開発元", "th.form":"招待方式", "th.when":"入力の時期", "th.region":"地域・アカウント", "th.benefit":"特典", "th.guide":"ガイド",
@@ -534,7 +598,16 @@ ja:{ "doc.title":"AI招待状ハブ — AI 11種の在庫とガイドを1画面�
  "foot.q3":"期限切れの招待状が届きました。", "foot.a3":"結果画面の報告を押すと一覧から外れます。在庫があれば別の招待状を受け取れます。",
  "foot.q4":"開発元と提携していますか？", "foot.a4":"いいえ。余った招待状を利用者が自発的に分け合う独立の場です。商標と運営権は各開発元にあります。",
  "foot.legend":"表示の基準 — 公式確認：公式ドメインと招待方式を確認済み · 確認中：米国アカウントや支払い情報などの条件があり、国内での利用可否をさらに確認する必要があるサービス。",
- "foot.src":"条件の確認日 2026-11-30（Hark 2026-12-06・Pickle 2026-12-09・Muse 2026-12-10・他サービス 2026-12-09）· 各サービスの方針は変わるため、登録画面の案内を優先してください。"}
+ "foot.src":"条件の確認日 2026-11-30（Hark 2026-12-06・Pickle 2026-12-09・Muse 2026-12-10・他サービス 2026-12-09）· 各サービスの方針は変わるため、登録画面の案内を優先してください。",
+ "pool.t":"AI招待コードプール", "pool.sub":"今使えるコードをそのままコピーして使い、使えなかったコードは押して下げてください。余った招待を載せると次の人がすぐ使えます。",
+ "pool.stC":"今使えるコード", "pool.stS":"残り回数の合計", "pool.stU":"これまでの使用回数", "pool.live":"● LIVE · {t} 更新",
+ "pool.all":"すべて", "pool.srcPizza":"ピザ", "pool.pin":"代表", "pool.kindLink":"招待リンク", "pool.kindCode":"招待コード", "pool.left":"残り {n}/{q}回",
+ "pool.copy":"コピー", "pool.used":"使いました", "pool.report":"期限切れ報告", "pool.busy":"処理中…",
+ "pool.usedOk":"残り {n}回になりました。次の人の分も残しています。", "pool.reportOk":"報告を受け付けました。他の人の報告が重なるとプールから下がります。",
+ "pool.fail":"少し待ってからもう一度押してください。", "pool.empty":"条件に合うコードがまだありません。検索を消すか別のサービスを選んでください。",
+ "pool.rule1":"コードはサービスごとに使える回数が決まっています。", "pool.rule2":"「使いました」を押すと残り回数が1減り、「期限切れ報告」が2件集まるとプールから下がります。",
+ "pool.giveT":"自分の招待を載せる", "pool.giveSub":"余った招待リンクやコードを載せると、上のプールにすぐ表示されます。無料の分け合いのみ。",
+ "pool.tabsAria":"サービスの絞り込み", "pool.qAria":"コード検索", "pool.qClear":"検索語を消す", "pool.qPh":"コード・サービス検索", "m.pool":"このサービスのコードを見る"}
 };
 
 function m(ko,en,ja){return {ko:ko,en:en,ja:ja}}
@@ -1100,14 +1173,6 @@ function t(k,v){var s=(UI[lang]&&UI[lang][k])||UI.ko[k]||k;if(v){Object.keys(v).
 function byId(id){for(var i=0;i<SV.length;i++)if(SV[i].id===id)return SV[i];return null}
 function ext(sv){var p=LANG_OK();if(sv&&sv.direct)return sv.direct;if(sv&&sv.join)return sv.join;return sv&&sv.slug?EXT+p+"/"+sv.slug+"/":EXT+p+"/"}
 function exchangeUrl(sv){var p=LANG_OK();return sv&&sv.slug?EXT+p+"/"+sv.slug+"/":EXT+p+"/"}
-/* main CTA target when our exchange has none: the service's 1st outside board that shares its invites, else the live exchange page */
-function firstExtUrl(sv){
- if(!sv)return exchangeUrl(null);
- if(sv.direct)return sv.direct;
- var list=boardsFor(sv).filter(function(b){return b.id!=="exchange"});
- if(list.length)return list[0].url;
- return exchangeUrl(sv);
-}
 function LANG_OK(){return lang==="ko"||lang==="en"||lang==="ja"?lang:"ko"}
 function nm(sv){return L(sv.name)}
 function cards(){return SV.filter(function(s){return !s.noCard})}
@@ -1206,21 +1271,131 @@ function applyStatic(){
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false")});
 }
 
-/* ---------- chips ---------- */
-function renderChips(){
- var h="";
- cards().forEach(function(s){
-  var n=s.api?(stock?(stock[s.id]||0):""):"";
-  var cls=s.api?((stock&&(stock[s.id]||0)>0)?" has":" zero"):" zero";
-  h+='<button type="button" class="chip" data-id="'+s.id+'" aria-pressed="'+(sel===s.id)+'">'+esc(nm(s))
-   +(s.api?'<span class="n'+cls+'">'+esc(String(n===""?"…":n))+'</span>':'')+'</button>';
- });
- $("chips").innerHTML=h;
-}
+/* ---------- service select (share form) ---------- */
 function renderSelect(){
  var v=$("gs").value,h="";
  cards().filter(function(s){return !s.direct}).forEach(function(s){h+='<option value="'+s.id+'">'+esc(nm(s))+(s.api?"":" · "+t(s.join?"stk.official":"stk.na"))+'</option>'});
  $("gs").innerHTML=h;if(v)$("gs").value=v;
+}
+
+/* ---------- code pool board ---------- */
+var poolData=null,poolSel="all",poolQ="",rendered=[],toastT=null;
+var PINS=["A5EY6E","K5KN6PYQX9XM","DEK87Q","3LW6MM6V","64DN8P64C86F","89ZSX9TT756T"];
+function isPin(it){var v=String(it.link||"");for(var i=0;i<PINS.length;i++)if(v.indexOf(PINS[i])>=0)return true;return false}
+function hhmm(d){var p=function(n){return (n<10?"0":"")+n};return p(d.getHours())+":"+p(d.getMinutes())}
+function toast(msg){var el=$("toast");if(!el)return;el.textContent=msg;el.hidden=false;if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true},2600)}
+function poolActive(){var a=[],src=(poolData&&poolData.items)||[];for(var i=0;i<src.length;i++)if(!src[i].closed)a.push(src[i]);return a}
+function svcLabel(it){var sv=byId(it.service);return sv?nm(sv):it.service}
+function renderStats(){
+ var tt=poolData&&poolData.totals;
+ $("stC").textContent=tt?tt.codes:"–";
+ $("stS").textContent=tt?tt.slots:"–";
+ $("stU").textContent=tt?tt.used:"–";
+ var lv=$("plive");
+ if(poolData&&poolData.now){try{lv.textContent=t("pool.live",{t:hhmm(new Date(poolData.now))})}catch(e){lv.textContent=""}}
+}
+function ensureSel(){
+ if(poolSel==="all")return;
+ var a=poolActive();
+ for(var i=0;i<a.length;i++)if(a[i].service===poolSel)return;
+ poolSel="all";
+}
+function renderFilters(){
+ ensureSel();
+ var list=poolActive(),cnt={},order=[];
+ for(var i=0;i<list.length;i++){var s=list[i].service;if(!cnt[s]){cnt[s]={n:0,s:0};order.push(s)}cnt[s].n++;cnt[s].s+=list[i].left}
+ order.sort(function(a,b){return (cnt[b].n-cnt[a].n)||(cnt[b].s-cnt[a].s)});
+ var h='<button type="button" class="fchip" role="tab" data-f="all" aria-selected="'+(poolSel==="all")+'">'+esc(t("pool.all"))+' <i>'+list.length+'</i></button>';
+ for(var k=0;k<order.length;k++){var id=order[k];
+  h+='<button type="button" class="fchip" role="tab" data-f="'+esc(id)+'" aria-selected="'+(poolSel===id)+'">'+esc(svcLabel({service:id}))+' <i>'+cnt[id].n+'</i></button>';
+ }
+ $("ftabs").innerHTML=h;
+}
+function renderPool(){
+ ensureSel();
+ var list=poolActive(),q=poolQ.replace(/^\s+|\s+$/g,"").toLowerCase();
+ if(poolSel!=="all")list=list.filter(function(x){return x.service===poolSel});
+ if(q)list=list.filter(function(x){var sv=byId(x.service);var hay=(x.link+" "+(sv?nm(sv):"")+" "+(sv?sv.dev:"")+" "+(x.service||"")).toLowerCase();return hay.indexOf(q)>=0});
+ list.sort(function(a,b){var pa=isPin(a)?1:0,pb=isPin(b)?1:0;if(pa!==pb)return pb-pa;return (b.ts||0)-(a.ts||0)});
+ rendered=list;
+ var h="";for(var i=0;i<list.length;i++)h+=pcard(list[i],i);
+ $("plist").innerHTML=h;
+ $("pempty").hidden=list.length>0;
+}
+function pcard(it,i){
+ var sv=byId(it.service),url=isUrl(it.link),pin=isPin(it);
+ var letter=sv?esc(sv.letter):"•";
+ var badge=pin?'<span class="pbadge">'+esc(t("pool.pin"))+'</span>':"";
+ var src=it.src?'<span class="pbadge src">'+esc(it.src==="핏자"?t("pool.srcPizza"):it.src)+'</span>':"";
+ var left=it.left||0,quota=it.quota||left;
+ var code=url?('<a class="pcode" href="'+esc(it.link)+'" rel="noopener"><span>'+esc(it.link)+'</span></a>')
+             :('<div class="pcode"><span>'+esc(it.link)+'</span></div>');
+ return '<article class="pcard'+(pin?" pin":"")+'" data-i="'+i+'">'
+  +'<div class="ptop"><span class="pico" aria-hidden="true">'+letter+'</span><div class="pname"><span class="pn">'+esc(svcLabel(it))+'</span>'+badge+src+'<small>'+(url?esc(t("pool.kindLink")):esc(t("pool.kindCode")))+'</small></div><span class="pleft'+(left<=1?" low":"")+'">'+esc(t("pool.left",{n:left,q:quota}))+'</span></div>'
+  +code
+  +'<div class="pact"><button type="button" class="cp" data-act="copy">'+esc(t("pool.copy"))+'</button><button type="button" class="used" data-act="use">'+esc(t("pool.used"))+'</button><button type="button" class="rep" data-act="report">'+esc(t("pool.report"))+'</button></div>'
+  +'</article>';
+}
+function poolItem(el){var c=el.closest?el.closest("[data-i]"):null;if(!c)return null;var i=parseInt(c.getAttribute("data-i"),10);return (i>=0&&rendered[i])?rendered[i]:null}
+function flash(btn,txt){if(!btn)return;if(!btn.getAttribute("data-t0"))btn.setAttribute("data-t0",btn.textContent);btn.disabled=true;btn.textContent=txt;setTimeout(function(){btn.textContent=btn.getAttribute("data-t0");btn.disabled=false},1900)}
+function doCopy(btn,it){
+ function done(ok){flash(btn,ok?t("act.copied"):t("act.copyfail"));if(!ok)toast(t("act.copyfail"))}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(it.link).then(function(){done(true)},function(){done(copyFallback(it.link))});
+ else done(copyFallback(it.link));
+}
+function doUse(btn,it){
+ var t0=btn.textContent;btn.disabled=true;btn.textContent=t("pool.busy");
+ api({action:"use",service:it.service,link:it.link}).then(function(d){
+  if(d&&d.ok){toast(t("pool.usedOk",{n:(typeof d.left==="number"?d.left:Math.max(0,(it.left||1)-1))}));return loadPool()}
+  btn.disabled=false;btn.textContent=t0;toast(t("pool.fail"));
+ }).catch(function(){btn.disabled=false;btn.textContent=t0;toast(t("pool.fail"))});
+}
+function doReport(btn,it){
+ var t0=btn.textContent;btn.disabled=true;btn.textContent=t("pool.busy");
+ api({action:"report",service:it.service,link:it.link}).then(function(d){
+  if(d&&d.ok){toast(t("pool.reportOk"));return loadPool()}
+  btn.disabled=false;btn.textContent=t0;toast(t("pool.fail"));
+ }).catch(function(){btn.disabled=false;btn.textContent=t0;toast(t("pool.fail"))});
+}
+function loadPool(){
+ return api({action:"pool"}).then(function(d){
+  if(!d||!d.ok||!d.items)throw new Error("pool");
+  poolData=d;renderStats();renderFilters();renderPool();
+  return d;
+ });
+}
+
+/* ---------- clipboard (share text) ---------- */
+function copyVal(txt,cb){
+ function done(ok){if(cb)cb(ok)}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(copyFallback(txt))})}
+ else{done(copyFallback(txt))}
+}
+function giveCopy(){
+ var sv=byId($("gs").value),l=$("gl").value.trim();
+ if(!sv)return;
+ if(!l){setGive("empty",sv.id);return}
+ var n=Math.max(1,Math.min(50,parseInt($("gq").value,10)||1));
+ var b=$("gtxt");
+ copyVal(t("give.txtTpl",{n:nm(sv),c:n,l:l}),function(ok){
+  if(!b)return;b.textContent=ok?t("give.txtOk"):t("give.txtFail");
+  setTimeout(function(){b.textContent=t("give.txt")},2200);
+ });
+}
+function goGive(id){
+ var s=byId(id);
+ if(s&&!s.direct){try{$("gs").value=id}catch(e){}}
+ if(s&&s.api){giveMsg=null}else{setGive("unsup",id)}
+ paintGive();renderGiveBoards();
+ try{$("give").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
+ setTimeout(function(){try{if(s&&s.api)$("gl").focus({preventScroll:true})}catch(e){}},350);
+}
+function focusPool(id){
+ poolSel=id||"all";poolQ="";
+ var q=$("pq");if(q)q.value="";
+ var x=$("pqx");if(x)x.hidden=true;
+ renderFilters();renderPool();
+ try{$("ct").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
 }
 
 /* ---------- cards ---------- */
@@ -1266,146 +1441,13 @@ function renderTable(){
  $("tbb").innerHTML=h;
 }
 
-/* ---------- CTA ---------- */
-function renderCTA(){
- var box=$("ctabox"),sv=sel?byId(sel):null;
- if(!sv){box.innerHTML='<button class="cta" type="button" disabled>'+esc(t("choose"))+'</button>';return}
- if(sv.direct){box.innerHTML='<a class="cta" href="'+esc(sv.direct)+'" target="_blank" rel="noopener">'+esc(t("claim.direct",{n:nm(sv)}))+' →</a>';return}
- if(!sv.api||(stock&&(stock[sv.id]||0)===0)){
-  box.innerHTML='<a class="cta ext" href="'+esc(firstExtUrl(sv))+'" target="_blank" rel="noopener" id="cta">'+esc(t("claim.more",{n:nm(sv)}))+' ↗</a>';
-  $("cta").onclick=function(){showFallback(sv,sv.api?"nostock":"unsup")};
-  return;
- }
- box.innerHTML='<button class="cta" type="button" id="cta">'+esc(t("claim.btn",{n:nm(sv)}))+'</button>';
- $("cta").onclick=claim;
-}
-function select(id,scroll){
- var sv=byId(id);if(!sv)return;
- if(tab!=="get")setTab("get");
- sel=id;last=null;$("cres").hidden=true;$("cres").innerHTML="";
- renderChips();renderCTA();
- if(scroll){try{$("ct").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}
-}
-
-/* ---------- claim ---------- */
-function mine(id){try{var v=localStorage.getItem("ih_"+id);if(!v)return"";var o=JSON.parse(v);return typeof o==="string"?o:(v.length<=300?v:"")}catch(e){return""}}
-function copyVal(txt,cb){
- function done(ok){if(cb)cb(ok)}
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(copyFallback(txt))})}
- else{done(copyFallback(txt))}
-}
-function showFallback(sv,kind){
- var r=$("cres");if(!r||!sv)return;
- var msg=kind==="unsup"?t("fb.unsup",{n:nm(sv)}):(kind==="error"?t("err.load"):t("fb.nostock",{n:nm(sv)}));
- var main=sv.direct?'<a class="rlink" href="'+esc(sv.direct)+'" target="_blank" rel="noopener">'+esc(t("claim.direct",{n:nm(sv)}))+'</a>'
-  :'<a class="rlink" href="'+esc(ext(sv))+'" target="_blank" rel="noopener">'+esc(t("err.exLink",{n:nm(sv)}))+'</a>';
- r.hidden=false;
- try{r.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
- r.innerHTML='<p class="rmsg'+(kind==="error"?" err":"")+'">'+esc(msg)+'</p>'+main
-  +'<button class="rbtn" type="button" data-give2="'+sv.id+'">'+esc(t("res.share",{n:nm(sv)}))+'</button>'
-  +'<p class="note">'+esc(t("fb.boards"))+'</p>'+boardMini(sv);
-}
-function goGive(id){
- var s=byId(id);
- setTab("give");
- if(s&&!s.direct){try{$("gs").value=id}catch(e){}}
- if(s&&s.api){giveMsg=null}else{setGive("unsup",id)}
- paintGive();renderGiveBoards();
- try{$("ct").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
- setTimeout(function(){try{if(s&&s.api)$("gl").focus({preventScroll:true})}catch(e){}},350);
-}
-function giveCopy(){
- var sv=byId($("gs").value),l=$("gl").value.trim();
- if(!sv)return;
- if(!l){setGive("empty",sv.id);return}
- var n=Math.max(1,Math.min(50,parseInt($("gq").value,10)||1));
- var b=$("gtxt");
- copyVal(t("give.txtTpl",{n:nm(sv),c:n,l:l}),function(ok){
-  if(!b)return;b.textContent=ok?t("give.txtOk"):t("give.txtFail");
-  setTimeout(function(){b.textContent=t("give.txt")},2200);
- });
-}
-function claim(){
- if(!sel)return;
- var sv=byId(sel),r=$("cres"),btn=$("cta");
- if(!sv||!sv.api)return;
- if(btn){btn.disabled=true;btn.textContent=t("claim.loading")}
- function reset(){if(btn){btn.disabled=false;btn.textContent=t("claim.btn",{n:nm(sv)})}}
- function fail(kind){
-  reset();showFallback(sv,kind);
- }
- r.hidden=false;r.innerHTML='<p class="rmsg">'+esc(t("claim.loading"))+'</p>';
- api({action:"claim",service:sel,have:mine(sel)||""}).then(function(d){
-  if(!d||!d.ok){fail("error");return}
-  if(!d.link){fail("nostock");return}
-  try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}
-  var v=d.link,url=isUrl(v),target=url?v:(sv.join||sv.site);
-  last={id:sel,val:v,url:url,opened:!!target,copied:null};
-  if(url&&target){window.location.href=target;return}
-  if(!url&&target){
-   copyVal(v,function(ok){
-    if(!last||last.val!==v)return;
-    last.copied=ok;
-    if(ok){window.location.href=target;return}
-    reset();renderResult();
-   });
-   return;
-  }
-  reset();renderResult();
-  copyVal(v,function(ok){
-   if(!last||last.val!==v)return;
-   last.copied=ok;renderResult();
-  });
-  refresh();
- }).catch(function(){fail("error")});
-}
-function renderResult(){
- if(!last)return;
- var sv=byId(last.id),v=last.val,url=last.url,r=$("cres");
- if(!sv||!r)return;
- r.hidden=false;
- var cls="rstat",stat="";
- if(url){
-  if(last.opened){stat=t("res.opened")}else{cls="rstat warn";stat=t("res.blocked")}
- }else{
-  if(last.copied===true){stat=t("res.codeOpen")}
-  else if(last.copied===false){cls="rstat warn";stat=t("res.codeCopy")}
-  else{stat=t("res.copying")}
- }
- var btns="";
- if(url)btns+='<a class="main" href="'+esc(v)+'" target="_blank" rel="noopener">'+esc(t("act.open"))+'</a>';
- else if(sv.join)btns+='<a class="main" href="'+esc(sv.join)+'" target="_blank" rel="noopener">'+esc(t("act.signup"))+'</a>';
- if(sv.site)btns+='<a href="'+esc(sv.site)+'" target="_blank" rel="noopener">'+esc(t("act.official"))+'</a>';
- var b2='<button type="button" data-copy="1">'+esc(t("act.copy"))+'</button>'
-  +'<button type="button" data-rep="1">'+esc(t("act.report"))+'</button>';
- r.innerHTML='<div class="rl">'+esc(t(url?"res.link":"res.code",{n:nm(sv)}))+'</div>'
-  +'<p class="'+cls+'">'+esc(stat)+'</p>'
-  +'<span class="lk">'+esc(v)+'</span>'
-  +'<p class="tip">'+esc(t("res.tip",{t:L(sv.when)}))+'</p>'
-  +'<div class="rrow">'+btns+'</div>'
-  +'<div class="rrow two">'+b2+'</div>'
-  +'<p class="note">'+esc(url?t("res.dom"):t("res.incode"))+'</p>'
-  +'<button class="rbtn" type="button" data-give2="'+last.id+'">'+esc(t("res.share",{n:nm(sv)}))+'</button>';
- var cp=r.querySelector("[data-copy]");
- if(cp)cp.onclick=function(){copyText(v,cp)};
- var rp=r.querySelector("[data-rep]");
- if(rp)rp.onclick=function(){
-  rp.disabled=true;rp.textContent=t("claim.loading");
-  api({action:"report",service:last.id,link:v}).then(function(d){
-   if(d&&d.ok){try{localStorage.removeItem("ih_"+last.id)}catch(e){}rp.textContent=t("act.reported");rp.disabled=true;refresh()}
-   else{rp.disabled=false;rp.textContent=t("act.reportfail")}
-  }).catch(function(){rp.disabled=false;rp.textContent=t("act.reportfail")});
- };
-}
-
 /* ---------- stock refresh ---------- */
 function refresh(){
  return api({action:"stock"}).then(function(d){
   if(d&&d.ok&&d.stock){
    stock=d.stock;
-   if(!sel){var f=null;cards().forEach(function(s){if(!f&&s.api&&(stock[s.id]||0)>0)f=s});
-    if(f){sel=f.id;$("cres").hidden=true;}}
-   renderChips();renderCards();renderStock();renderCTA();if(modalId)fillModal()}
+   renderCards();renderStock();if(modalId)fillModal();
+  }
   return stock;
  });
 }
@@ -1442,7 +1484,7 @@ function fillModal(){
   foot='<a class="main" href="'+esc(ext(s))+'" rel="noopener">'+esc(t(s.join?"claim.join":"claim.ext",{n:nm(s)}))+' →</a>'
    +'<a href="'+esc(s.site)+'" rel="noopener">'+esc(t("m.site"))+'</a>';
  }else if(s.api){
-  foot='<button class="main" type="button" data-mcta="'+s.id+'">'+esc(t("m.cta"))+'</button>'
+  foot='<button class="main" type="button" data-mcta="'+s.id+'">'+esc(t("m.pool"))+'</button>'
    +'<a href="'+esc(s.site)+'" rel="noopener">'+esc(t("m.site"))+'</a>';
  }else{
   foot='<a class="main" href="'+esc(ext(s))+'">'+esc(t(s.direct?"claim.direct":(s.join?"claim.join":"claim.ext"),{n:nm(s)}))+'</a>'
@@ -1467,13 +1509,6 @@ function closeGuide(){
  $("mbody").innerHTML="";$("mf").innerHTML="";
  modalId=null;
  if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true})}catch(e){}}
-}
-
-/* ---------- tabs ---------- */
-function setTab(v){
- tab=v;
- document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x.getAttribute("data-t")===v?"true":"false")});
- $("pget").hidden=v!=="get";$("pgive").hidden=v==="get";
 }
 
 /* ---------- share ---------- */
@@ -1524,28 +1559,35 @@ function give(){
    return;
   }
   if(d.duplicate){setGive("dup",sv.id);return}
-  setGive("ok",sv.id);$("gl").value="";refresh();
+  setGive("ok",sv.id);$("gl").value="";refresh();loadPool();
  }).catch(function(){setGive("fail",sv.id)}).then(function(){$("giveb").disabled=false});
 }
 
 /* ---------- wiring ---------- */
 function boot(){
  applyStatic();
- renderChips();renderSelect();renderCards();renderTable();renderCTA();setTab("get");
- renderBoards();renderGiveBoards();
- $("chips").addEventListener("click",function(e){
-  var b=e.target.closest("[data-id]");if(!b)return;
-  select(b.getAttribute("data-id"),false);
+ renderSelect();renderCards();renderTable();renderBoards();renderGiveBoards();renderFilters();
+ $("ftabs").addEventListener("click",function(e){
+  var b=e.target.closest("[data-f]");if(!b)return;
+  poolSel=b.getAttribute("data-f");renderFilters();renderPool();
  });
- document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){setTab(b.getAttribute("data-t"))}});
+ $("pq").addEventListener("input",function(){poolQ=this.value;var x=$("pqx");if(x)x.hidden=!poolQ;renderPool()});
+ $("pqx").addEventListener("click",function(){poolQ="";$("pq").value="";this.hidden=true;renderPool();try{$("pq").focus()}catch(e){}});
+ $("plist").addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;
+  var it=poolItem(b);if(!it)return;
+  var a=b.getAttribute("data-act");
+  if(a==="copy")doCopy(b,it);
+  else if(a==="use")doUse(b,it);
+  else if(a==="report")doReport(b,it);
+ });
  document.querySelectorAll(".lang button").forEach(function(b){
   b.onclick=function(){
    var v=b.getAttribute("data-lang");if(!UI[v])return;
    lang=v;try{localStorage.setItem("ih_lang",v)}catch(e){}
-   applyStatic();renderChips();renderSelect();renderCards();renderTable();renderCTA();
-   renderBoards();renderGiveBoards();
+   applyStatic();renderSelect();renderCards();renderTable();renderBoards();renderGiveBoards();
+   renderStats();renderFilters();renderPool();
    if(modalId)fillModal();
-   if(last)renderResult();else if(!$("cres").hidden){}
    paintGive();
   };
  });
@@ -1561,15 +1603,13 @@ function boot(){
   var g=e.target.closest("[data-mgive]");
   if(g){var gid=g.getAttribute("data-mgive");closeGuide();goGive(gid);return}
   var c=e.target.closest("[data-mcta]");
-  if(c){var id=c.getAttribute("data-mcta");closeGuide();select(id,true);setTimeout(claim,60)}
+  if(c){var id=c.getAttribute("data-mcta");closeGuide();focusPool(id);}
  });
  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeGuide()});
- $("cres").addEventListener("click",function(e){
-  var s=e.target.closest("[data-give2]");if(s)goGive(s.getAttribute("data-give2"));
- });
  $("gs").addEventListener("change",function(){giveMsg=null;paintGive();renderGiveBoards()});
  $("gtxt").onclick=giveCopy;
  $("giveb").onclick=give;
+ loadPool().catch(function(){var lv=$("plive");if(lv)lv.textContent="";});
  refresh().then(function(){if(!stock)setTimeout(refresh,2500)}).catch(function(){setTimeout(refresh,2500)});
 }
 boot();
