@@ -1289,9 +1289,6 @@ function select(id,scroll){
 
 /* ---------- claim ---------- */
 function mine(id){try{var v=localStorage.getItem("ih_"+id);if(!v)return"";var o=JSON.parse(v);return typeof o==="string"?o:(v.length<=300?v:"")}catch(e){return""}}
-function preWindow(){
- try{var w=window.open("about:blank","ih_open");if(w){try{w.opener=null}catch(e){}try{w.document.title="…"}catch(e){}}return w}catch(e){return null}
-}
 function copyVal(txt,cb){
  function done(ok){if(cb)cb(ok)}
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(copyFallback(txt))})}
@@ -1332,11 +1329,9 @@ function claim(){
  if(!sel)return;
  var sv=byId(sel),r=$("cres"),btn=$("cta");
  if(!sv||!sv.api)return;
- var w=preWindow();
  if(btn){btn.disabled=true;btn.textContent=t("claim.loading")}
  function reset(){if(btn){btn.disabled=false;btn.textContent=t("claim.btn",{n:nm(sv)})}}
  function fail(kind){
-  if(w){try{w.close()}catch(e){}}
   reset();showFallback(sv,kind);
  }
  r.hidden=false;r.innerHTML='<p class="rmsg">'+esc(t("claim.loading"))+'</p>';
@@ -1344,13 +1339,19 @@ function claim(){
   if(!d||!d.ok){fail("error");return}
   if(!d.link){fail("nostock");return}
   try{localStorage.setItem("ih_"+sel,JSON.stringify(d.link))}catch(e){}
-  var v=d.link,url=isUrl(v),target=url?v:(sv.join||sv.site),opened=false;
-  if(w&&target){
-   try{w.location.replace(target);opened=true}catch(e){try{w.location.href=target;opened=true}catch(e2){opened=false}}
+  var v=d.link,url=isUrl(v),target=url?v:(sv.join||sv.site);
+  last={id:sel,val:v,url:url,opened:!!target,copied:null};
+  if(url&&target){window.location.href=target;return}
+  if(!url&&target){
+   copyVal(v,function(ok){
+    if(!last||last.val!==v)return;
+    last.copied=ok;
+    if(ok){window.location.href=target;return}
+    reset();renderResult();
+   });
+   return;
   }
-  reset();
-  last={id:sel,val:v,url:url,opened:opened,copied:null};
-  renderResult();
+  reset();renderResult();
   copyVal(v,function(ok){
    if(!last||last.val!==v)return;
    last.copied=ok;renderResult();
