@@ -1294,7 +1294,14 @@ function renderStats(){
  var lv=$("plive");
  if(poolData&&poolData.now){try{lv.textContent=t("pool.live",{t:hhmm(new Date(poolData.now))})}catch(e){lv.textContent=""}}
 }
+function ensureSel(){
+ if(poolSel==="all")return;
+ var a=poolActive();
+ for(var i=0;i<a.length;i++)if(a[i].service===poolSel)return;
+ poolSel="all";
+}
 function renderFilters(){
+ ensureSel();
  var list=poolActive(),cnt={},order=[];
  for(var i=0;i<list.length;i++){var s=list[i].service;if(!cnt[s]){cnt[s]={n:0,s:0};order.push(s)}cnt[s].n++;cnt[s].s+=list[i].left}
  order.sort(function(a,b){return (cnt[b].n-cnt[a].n)||(cnt[b].s-cnt[a].s)});
@@ -1305,6 +1312,7 @@ function renderFilters(){
  $("ftabs").innerHTML=h;
 }
 function renderPool(){
+ ensureSel();
  var list=poolActive(),q=poolQ.replace(/^\s+|\s+$/g,"").toLowerCase();
  if(poolSel!=="all")list=list.filter(function(x){return x.service===poolSel});
  if(q)list=list.filter(function(x){var sv=byId(x.service);var hay=(x.link+" "+(sv?nm(sv):"")+" "+(sv?sv.dev:"")+" "+(x.service||"")).toLowerCase();return hay.indexOf(q)>=0});
