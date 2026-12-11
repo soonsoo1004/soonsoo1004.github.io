@@ -278,6 +278,7 @@ details.fold{scroll-margin-top:76px}
 .chips-sub{display:inline-block;margin:var(--s2) 0 0;padding:var(--s1) var(--s3);border-radius:var(--r3);border:1px solid var(--line);background:var(--surface-2);font-size:var(--t1);font-weight:800;color:var(--ink);letter-spacing:-.01em}
 .chips-sub.has{color:var(--ok)}
 .chips-sub.zero{color:var(--muted)}
+.chips-note{margin:var(--s2) 0 0;font-size:var(--t1);color:var(--muted);line-height:1.55}
 .chip .n.zero{opacity:.55}
 .poolfold{margin-top:var(--s4);border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);overflow:hidden}
 .poolfold>summary{min-height:56px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);font-size:var(--t3);font-weight:800;cursor:pointer;list-style:none}
@@ -351,6 +352,7 @@ details.fold{scroll-margin-top:76px}
 <div class="secHead"><h3 data-i18n="chips.t">서비스 11개 — 눌러서 바로 받기</h3></div>
 <p class="chips-sub" id="chipsSub" data-i18n="chips.subPend">잔여 갯수 확인 중…</p>
 <div class="chips" id="chips" role="group" aria-label="서비스 선택" data-i18n-aria="chips.aria"></div>
+<p class="chips-note" data-i18n="chips.note">0은 교환함에 지금 없다는 뜻이에요. 0인 서비스는 카드의 공식 안내로 신청하세요.</p>
 </div>
 
 
@@ -553,6 +555,7 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "dir.quick":"12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 남은 초대장은 교환함에서 받아요.",
  "chips.t":"서비스 11개 — 눌러서 바로 받기",
  "chips.sub":"잔여 {n}회 · 11개 서비스 합계", "chips.checked":"{t} 확인", "chips.subPend":"잔여 갯수 확인 중…", "chips.left":"남은 {n}장", "chips.pend":"…",
+ "chips.note":"0은 교환함에 지금 없다는 뜻이에요. 0인 서비스는 카드의 공식 안내로 신청하세요.",
  "pool.strip":"코드 {c}개 · 남은 {s}회", "pool.stripPend":"지금 쓸 수 있는 코드 확인 중…", "pool.stripFail":"코드 풀을 불러오지 못했어요 · 눌러서 열기", "hc.n":"{n}장"},
 en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI services",
  "doc.desc":"Invite methods and live stock for 11 AI services — Pickle, Muse, vooy, Keyring, Claude, Manus, Pally and more — on one page. Read the four-step guide, checklist and FAQ in a modal, then claim right away.",
@@ -623,6 +626,7 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "dir.quick":"Checked Dec 11 — the direct link handed out every invite and closed. Take a remaining one from the exchange.",
  "chips.t":"11 services — tap to get one",
  "chips.sub":"{n} uses left across the 11 services", "chips.checked":"checked {t}", "chips.subPend":"Checking how many are left…", "chips.left":"{n} left", "chips.pend":"…",
+ "chips.note":"0 means none in the exchange right now — apply through the official page on each service card below.",
  "pool.strip":"{c} codes · {s} uses left", "pool.stripPend":"Checking codes available now…", "pool.stripFail":"Couldn't load the code pool — tap to open", "hc.n":"{n} left"},
 ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイド",
  "doc.desc":"Pickle・Hark・Muse・vooy・Keyring・Claude・Manus・Pally などAI 11種の招待方式と在庫を1ページに。4ステップの案内・チェックリスト・FAQをモーダルで確認して、そのまま受け取れます。",
@@ -693,6 +697,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "dir.quick":"12月11日確認 — 直接リンクは招待状がすべて配られて終了しました。残りは交換ボックスで受け取れます。",
  "chips.t":"11サービス — 押して受け取る",
  "chips.sub":"残り{n}回・11サービス合計", "chips.checked":"{t}確認", "chips.subPend":"残り数を確認中…", "chips.left":"残り{n}枚", "chips.pend":"…",
+ "chips.note":"0は交換ボックスに今ないという意味です。0のサービスは各カードの公式案内から申請してください。",
  "pool.strip":"コード{c}件・残り{s}回", "pool.stripPend":"今使えるコードを確認中…", "pool.stripFail":"コードプールを読み込めませんでした・押して開く", "hc.n":"残り{n}枚"}
 };
 
