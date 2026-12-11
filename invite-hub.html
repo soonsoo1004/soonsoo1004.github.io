@@ -275,6 +275,10 @@ details.fold{scroll-margin-top:76px}
 .chips-wrap{margin-top:var(--s5)}
 .hero>.chips-wrap{margin-top:0}
 .chips-wrap h3{font-size:var(--t5);font-weight:800;letter-spacing:-.02em}
+.chips-sub{display:inline-block;margin:var(--s2) 0 0;padding:var(--s1) var(--s3);border-radius:var(--r3);border:1px solid var(--line);background:var(--surface-2);font-size:var(--t1);font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.chips-sub.has{color:var(--ok)}
+.chips-sub.zero{color:var(--muted)}
+.chip .n.zero{opacity:.55}
 .poolfold{margin-top:var(--s4);border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);overflow:hidden}
 .poolfold>summary{min-height:56px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);font-size:var(--t3);font-weight:800;cursor:pointer;list-style:none}
 .poolfold>summary::-webkit-details-marker{display:none}
@@ -345,6 +349,7 @@ details.fold{scroll-margin-top:76px}
 <h2 id="ctt" class="sr" data-i18n="claim.t">초대장 바로 받기</h2>
 <div class="chips-wrap">
 <div class="secHead"><h3 data-i18n="chips.t">서비스 11개 — 눌러서 바로 받기</h3></div>
+<p class="chips-sub" id="chipsSub" data-i18n="chips.subPend">잔여 갯수 확인 중…</p>
 <div class="chips" id="chips" role="group" aria-label="서비스 선택" data-i18n-aria="chips.aria"></div>
 </div>
 
@@ -547,6 +552,7 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "mu.quick":"가입한 뒤 48시간 안에 설정에 코드를 넣어야 적용돼요. 웹은 설정 → 일반 → 사용량, 앱은 설정 → Redeem token. 30명이 다 차면 코드가 사라져요.",
  "dir.quick":"12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 남은 초대장은 교환함에서 받아요.",
  "chips.t":"서비스 11개 — 눌러서 바로 받기",
+ "chips.sub":"잔여 {n}회 · 11개 서비스 합계", "chips.checked":"{t} 확인", "chips.subPend":"잔여 갯수 확인 중…", "chips.left":"남은 {n}장", "chips.pend":"…",
  "pool.strip":"코드 {c}개 · 남은 {s}회", "pool.stripPend":"지금 쓸 수 있는 코드 확인 중…", "pool.stripFail":"코드 풀을 불러오지 못했어요 · 눌러서 열기", "hc.n":"{n}장"},
 en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI services",
  "doc.desc":"Invite methods and live stock for 11 AI services — Pickle, Muse, vooy, Keyring, Claude, Manus, Pally and more — on one page. Read the four-step guide, checklist and FAQ in a modal, then claim right away.",
@@ -616,6 +622,7 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "mu.quick":"Enter the code in Settings within 48 hours of signing up. Web: Settings → General → Usage; app: Settings → Redeem token. The code disappears once its 30 uses are gone.",
  "dir.quick":"Checked Dec 11 — the direct link handed out every invite and closed. Take a remaining one from the exchange.",
  "chips.t":"11 services — tap to get one",
+ "chips.sub":"{n} uses left across the 11 services", "chips.checked":"checked {t}", "chips.subPend":"Checking how many are left…", "chips.left":"{n} left", "chips.pend":"…",
  "pool.strip":"{c} codes · {s} uses left", "pool.stripPend":"Checking codes available now…", "pool.stripFail":"Couldn't load the code pool — tap to open", "hc.n":"{n} left"},
 ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイド",
  "doc.desc":"Pickle・Hark・Muse・vooy・Keyring・Claude・Manus・Pally などAI 11種の招待方式と在庫を1ページに。4ステップの案内・チェックリスト・FAQをモーダルで確認して、そのまま受け取れます。",
@@ -685,6 +692,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "mu.quick":"登録後48時間以内に設定でコードを入力してください。Webは設定→一般→使用量、アプリは設定→Redeem token。30名分が埋まるとコードは消えます。",
  "dir.quick":"12月11日確認 — 直接リンクは招待状がすべて配られて終了しました。残りは交換ボックスで受け取れます。",
  "chips.t":"11サービス — 押して受け取る",
+ "chips.sub":"残り{n}回・11サービス合計", "chips.checked":"{t}確認", "chips.subPend":"残り数を確認中…", "chips.left":"残り{n}枚", "chips.pend":"…",
  "pool.strip":"コード{c}件・残り{s}回", "pool.stripPend":"今使えるコードを確認中…", "pool.stripFail":"コードプールを読み込めませんでした・押して開く", "hc.n":"残り{n}枚"}
 };
 
@@ -1402,14 +1410,24 @@ function poolHas(id){
 }
 function renderChips(){
  var el=$("chips");if(!el)return;
- var h="";
- cards().forEach(function(s){
-  var q=qtyOf(s),n="",cls="";
-  if(s.api){n=(q==null?"…":String(q));cls=(q!=null&&q>0)?" has":" zero"}
-  h+='<button type="button" class="chip" data-chip="'+esc(s.id)+'">'+esc(nm(s))
-   +(n!==""?'<span class="n'+cls+'">'+esc(n)+'</span>':'')+'</button>';
+ var list=cards(),h="",tot=0,known=0,pend=t("chips.pend");
+ list.forEach(function(s){
+  var q=qtyOf(s),n=pend,cls="",lab=nm(s);
+  if(q!=null){n=String(q);cls=(q>0)?" has":" zero";tot+=q;known++;lab=nm(s)+", "+t("chips.left",{n:n})}
+  h+='<button type="button" class="chip" data-chip="'+esc(s.id)+'" aria-label="'+esc(lab)+'">'+esc(nm(s))
+   +'<span class="n'+cls+'" aria-hidden="true">'+esc(n)+'</span></button>';
  });
  el.innerHTML=h;
+ var sub=$("chipsSub");
+ if(sub){
+  if(known===list.length){
+   var tm="";try{if(poolData&&poolData.now)tm=hhmm(new Date(poolData.now))}catch(e){}
+   sub.textContent=t("chips.sub",{n:tot})+(tm?" · "+t("chips.checked",{t:tm}):"");
+   sub.className="chips-sub"+(tot>0?" has":" zero");
+  }else{
+   sub.textContent=t("chips.subPend");sub.className="chips-sub";
+  }
+ }
 }
 function renderHero(){
  var p=byId("pickle"),q=p?qtyOf(p):null;
