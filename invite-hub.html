@@ -64,6 +64,7 @@ h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 .dir .codebox{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s3);padding:var(--s3);border-radius:var(--r2);background:var(--surface-2);border:1px dashed var(--line)}
 .dir .codebox .lbl{font-size:var(--t2);color:var(--muted);font-weight:700}
 .dir .codebox .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t5);font-weight:800;letter-spacing:.16em;user-select:all;-webkit-user-select:all}
+.dir .codebox a.code{color:var(--brand);text-decoration:underline}
 .tabs{display:flex;gap:var(--s1);margin:var(--s4) 0 var(--s1);padding:var(--s1);border-radius:var(--r2);background:var(--surface-2);border:1px solid var(--line)}
 .tabs button{flex:1;min-height:var(--tap);border:0;border-radius:var(--r1);background:transparent;color:var(--muted);font:inherit;font-size:var(--t3);font-weight:700}
 .tabs button[aria-selected=true]{background:var(--brand);color:var(--brand-ink)}
@@ -124,7 +125,7 @@ h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 .ovnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .oico{flex:0 0 auto;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);font-size:var(--t2);font-weight:800}
 .ochev{color:var(--muted);font-weight:400}
-.ovq{font-size:var(--t2);font-weight:800;color:var(--ok);white-space:nowrap}
+.ovq{font-size:var(--t2);font-weight:800;color:var(--ok);white-space:nowrap;text-decoration:none}
 .ovq.zero{color:var(--muted)}
 .ovb{flex:0 0 auto;min-height:34px;min-width:64px;display:inline-flex;align-items:center;justify-content:center;padding:0 var(--s3);border-radius:var(--r1);border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);font:inherit;font-size:var(--t2);font-weight:800;text-decoration:none;cursor:pointer}
 .cdesc{font-size:var(--t2);color:var(--muted);line-height:1.6;flex:1}
@@ -337,7 +338,7 @@ details.fold{scroll-margin-top:76px}
 <section class="dir" aria-labelledby="dm">
 <h2 id="dm" data-i18n="mu.t">뮤즈(Muse) 초대 코드 바로 쓰기</h2>
 <p class="csub" data-i18n="mu.sub">12월 10일 한국 오픈 — Meta의 개인 AI 에이전트 Muse는 코드 없이도 가입되고, 가입한 뒤 48시간 안에 설정에 코드를 넣으면 넣은 사람과 코드 주인 모두 Muse 토큰 10억 개를 받아요.</p>
-<p class="codebox"><span class="lbl" data-i18n="mu.codeLabel">초대 코드</span><span class="code">A5EY6E</span></p>
+<p class="codebox"><span class="lbl" data-i18n="mu.codeLabel">초대 코드</span><a class="code" href="https://muse.ai/join" target="_blank" rel="noopener">A5EY6E</a></p>
 <a class="cta" href="https://muse.ai/join" rel="noopener"><span data-i18n="mu.main">muse.ai/join 열고 가입하기</span> →</a>
 <p class="note" data-i18n="mu.note">링크만 열어서는 코드가 적용되지 않아요. 가입한 뒤 웹은 설정 → 일반 → 사용량 → 초대 코드 사용, 앱은 설정 → Redeem token에 A5EY6E를 직접 넣어야 합니다. 코드마다 쓸 수 있는 횟수가 정해져 있어 다 차면 입력이 안 될 수 있고, 코드는 무료라 돈을 요구하면 사기예요. 이 코드는 운영자 초대 코드라 입력하면 코드 주인도 같은 혜택을 받습니다.</p>
 </section>
@@ -363,7 +364,7 @@ details.fold{scroll-margin-top:76px}
 <p class="csub" data-i18n="sec.cardsSub">카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.</p>
 <div class="ovwrap">
 <h3 data-i18n="ov.t">한눈에 보기</h3>
-<p class="csub" data-i18n="ov.sub">이름을 누르면 가이드가 열리고, 받기 버튼을 누르면 바로 받을 수 있어요.</p>
+<p class="csub" data-i18n="ov.sub">이름을 누르면 가이드가 열리고, 받기 버튼을 누르면 바로 받을 수 있어요. 수량을 누르면 가입 페이지가 바로 열려요.</p>
 <div class="ov" id="ov"></div>
 </div>
 <div class="g" id="g"></div>
@@ -465,7 +466,7 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "stk.in":"재고 {n}장", "stk.out":"품절", "stk.na":"교환소", "stk.direct":"초대 링크", "stk.official":"공식 페이지", "live.n":"지금 바로 시작 {c}/11",
  "badge.official":"공식 확인", "badge.unk":"확인 중",
  "card.guide":"가이드", "card.site":"공식 바로가기",
- "sec.cards":"서비스 둘러보기", "sec.cardsSub":"카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.", "ov.t":"한눈에 보기", "ov.sub":"이름을 누르면 가이드가 열리고, 받기 버튼을 누르면 바로 받을 수 있어요.", "ov.get":"받기", "ov.left":"{n}장",
+ "sec.cards":"서비스 둘러보기", "sec.cardsSub":"카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.", "ov.t":"한눈에 보기", "ov.sub":"이름을 누르면 가이드가 열리고, 받기 버튼을 누르면 바로 받을 수 있어요. 수량을 누르면 가입 페이지가 바로 열려요.", "ov.get":"받기", "ov.left":"{n}장",
  "res.link":"{n} 초대 링크", "res.code":"{n} 초대 코드", "res.dom":"주소창이 공식 도메인인지 확인한 뒤 가입하세요.",
  "res.incode":"가입 화면의 코드 칸에 이 값을 넣으세요.", "res.tip":"가입 위치 — {t}",
  "act.open":"바로 열기", "act.official":"공식 사이트", "act.copy":"복사", "act.copied":"복사했어요", "act.copyfail":"길게 눌러 복사하세요",
@@ -528,7 +529,7 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "stk.in":"{n} left", "stk.out":"None left", "stk.na":"Exchange", "stk.direct":"Invite link", "stk.official":"Official page", "live.n":"Ready now {c}/11",
  "badge.official":"Verified", "badge.unk":"Checking",
  "card.guide":"Guide", "card.site":"Official site",
- "sec.cards":"Browse services", "sec.cardsSub":"Tap Guide on a card for the invite method, sign-up order and official address in one place.", "ov.t":"At a glance", "ov.sub":"Tap a name for the guide, tap Get to claim one right away.", "ov.get":"Get", "ov.left":"{n} left",
+ "sec.cards":"Browse services", "sec.cardsSub":"Tap Guide on a card for the invite method, sign-up order and official address in one place.", "ov.t":"At a glance", "ov.sub":"Tap a name for the guide, tap Get to claim one right away. Tap the quantity to open the sign-up page.", "ov.get":"Get", "ov.left":"{n} left",
  "res.link":"Your {n} invite link", "res.code":"Your {n} invite code", "res.dom":"Check the address bar shows the official domain before signing up.",
  "res.incode":"Paste this into the code field on the sign-up screen.", "res.tip":"Where it goes — {t}",
  "act.open":"Open link", "act.official":"Official site", "act.copy":"Copy", "act.copied":"Copied", "act.copyfail":"Press and hold to copy",
@@ -591,7 +592,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "stk.in":"残り{n}", "stk.out":"品切れ", "stk.na":"交換所", "stk.direct":"招待リンク", "stk.official":"公式ページ", "live.n":"いま開始できる {c}/11",
  "badge.official":"公式確認", "badge.unk":"確認中",
  "card.guide":"ガイド", "card.site":"公式サイト",
- "sec.cards":"サービス一覧", "sec.cardsSub":"カードのガイドを押すと、招待方法・登録手順・公式アドレスがまとめて開きます。", "ov.t":"ひと目で見る", "ov.sub":"名前をタップでガイド、受取ボタンで今すぐ受け取れます。", "ov.get":"受取", "ov.left":"{n}枚",
+ "sec.cards":"サービス一覧", "sec.cardsSub":"カードのガイドを押すと、招待方法・登録手順・公式アドレスがまとめて開きます。", "ov.t":"ひと目で見る", "ov.sub":"名前をタップでガイド、受取ボタンで今すぐ受け取れます。数量をタップすると登録ページがすぐ開きます。", "ov.get":"受取", "ov.left":"{n}枚",
  "res.link":"{n} の招待リンク", "res.code":"{n} の招待コード", "res.dom":"アドレスバーが公式ドメインか確認してから登録してください。",
  "res.incode":"登録画面のコード欄にこの値を入れてください。", "res.tip":"入力場所 — {t}",
  "act.open":"リンクを開く", "act.official":"公式サイト", "act.copy":"コピー", "act.copied":"コピーしました", "act.copyfail":"長押しでコピーしてください",
@@ -1363,8 +1364,10 @@ function pcard(it,i){
  var badge=pin?'<span class="pbadge">'+esc(t("pool.pin"))+'</span>':"";
  var src=it.src?'<span class="pbadge src">'+esc(it.src==="핏자"?t("pool.srcPizza"):it.src)+'</span>':"";
  var left=it.left||0,quota=it.quota||left;
+ var jurl=sv?ext(sv):"";
  var code=url?('<a class="pcode" href="'+esc(it.link)+'" rel="noopener"><span>'+esc(it.link)+'</span></a>')
-             :('<div class="pcode"><span>'+esc(it.link)+'</span></div>');
+             :(jurl?'<a class="pcode" href="'+esc(jurl)+'" target="_blank" rel="noopener"><span>'+esc(it.link)+'</span></a>'
+                   :'<div class="pcode"><span>'+esc(it.link)+'</span></div>');
  return '<article class="pcard'+(pin?" pin":"")+'" data-i="'+i+'">'
   +'<div class="ptop"><span class="pico" aria-hidden="true">'+letter+'</span><div class="pname"><span class="pn">'+esc(svcLabel(it))+'</span>'+badge+src+'<small>'+(url?esc(t("pool.kindLink")):esc(t("pool.kindCode")))+'</small></div><span class="pleft'+(left<=1?" low":"")+'">'+esc(t("pool.left",{n:left,q:quota}))+'</span></div>'
   +code
@@ -1471,7 +1474,7 @@ function renderOverview(){
    act='<a class="ovb" href="'+esc(ext(s))+'" target="_blank" rel="noopener">'+esc(t("act.open"))+'</a>';
   }
   h+='<div class="ovr"><button class="ovnm" type="button" data-ovguide="'+s.id+'"><span class="oico" aria-hidden="true">'+esc(s.letter)+'</span><b>'+esc(nm(s))+'</b><span class="ochev" aria-hidden="true">›</span></button>'
-   +'<span class="ovq'+(q===0?' zero':'')+'">'+esc(qtxt)+'</span>'+act+'</div>';
+   +'<a class="ovq'+(q===0?' zero':'')+'" href="'+esc(ext(s))+'" target="_blank" rel="noopener">'+esc(qtxt)+'</a>'+act+'</div>';
  });
  el.innerHTML=h;
 }
