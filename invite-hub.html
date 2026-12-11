@@ -267,7 +267,7 @@ details.fold{scroll-margin-top:76px}
 .hc-code{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s3);border-radius:var(--r1);background:var(--bg);border:1px dashed var(--line)}
 .hc-cwrap{flex:1;min-width:0}
 .hc-lbl{display:block;font-size:var(--t1);font-weight:700;color:var(--muted)}
-.hc-val{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t6);font-weight:800;letter-spacing:.16em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all;-webkit-user-select:all}
+.hc-val{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t6);font-weight:800;letter-spacing:.1em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all;-webkit-user-select:all}
 .hc-cp{flex:0 0 auto;min-height:40px;padding:0 var(--s3);border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t2);font-weight:700}
 .hc-val.num{font-size:var(--t5);letter-spacing:0;font-family:-apple-system,BlinkMacSystemFont,system-ui,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Roboto,"Liberation Sans",Arial,sans-serif}
 .hcard .cta{margin-top:var(--s3)}
@@ -318,11 +318,12 @@ details.fold{scroll-margin-top:76px}
 .pcode{display:flex;align-items:center;min-height:44px;padding:0 var(--s3);border-radius:var(--r1);background:var(--bg);border:1px dashed var(--line);color:var(--ink);text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t2);font-weight:700;line-height:1.35;overflow:hidden}
 .pcode span{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pcode:active{border-color:var(--brand)}
-.pact{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:6px}
+.pact{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pact .claim{grid-column:1/-1;min-height:48px;font-size:var(--t3)}
 .pact button{min-height:44px;padding:0 4px;border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t2);font-weight:700;line-height:1.2}
 .pact .claim{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .pact .used{color:var(--ok)}
-.pact .rep{color:var(--muted);font-size:var(--t1)}
+.pact .rep{color:var(--muted)}
 .pact button:disabled{opacity:.55}
 .pnote{margin-top:var(--s3);font-size:var(--t1);color:var(--muted);line-height:1.55}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:88vw;padding:10px var(--s4);border-radius:var(--r3);background:var(--brand);color:var(--brand-ink);font-size:var(--t2);font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
@@ -354,7 +355,7 @@ details.fold{scroll-margin-top:76px}
 <div class="hc-top"><span class="hc-ico" aria-hidden="true">P</span><div class="hc-nm"><b data-i18n="hc.pickle">피클</b><small data-i18n="hc.pickleSub">Pickle · 교환함에서 받기</small></div><span class="hc-badge off" data-i18n="hc.closed">직접 링크 마감</span></div>
 <div class="hc-code"><div class="hc-cwrap"><span class="hc-lbl" data-i18n="hc.leftLbl">교환함 남은 초대장</span><b class="hc-val num"><span id="pkq">–</span></b></div></div>
 <a class="cta" href="#pool" data-pool="pickle"><span data-i18n="dir.main">교환함에서 피클 초대장 받기</span> →</a>
-<p class="hc-note" data-i18n="dir.quick">12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 남은 초대장은 아래 코드 풀과 다른 나눔처에서 받을 수 있어요.</p>
+<p class="hc-note" data-i18n="dir.quick">12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 남은 초대장은 교환함에서 받아요.</p>
 </article>
 
 <div class="chips-wrap">
@@ -542,7 +543,7 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "hc.museSub":"Meta 개인 AI 에이전트 · 12월 10일 한국 오픈", "hc.pickle":"피클", "hc.pickleSub":"Pickle · 교환함에서 받기", "hc.closed":"직접 링크 마감", "hc.leftLbl":"교환함 남은 초대장",
  "mu.badge":"⏳ 48시간 마감 임박",
  "mu.quick":"가입한 뒤 48시간 안에 설정에 코드를 넣어야 적용돼요. 웹은 설정 → 일반 → 사용량, 앱은 설정 → Redeem token. 30명이 다 차면 코드가 사라져요.",
- "dir.quick":"12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 남은 초대장은 아래 코드 풀과 다른 나눔처에서 받을 수 있어요.",
+ "dir.quick":"12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 남은 초대장은 교환함에서 받아요.",
  "chips.t":"서비스 11개 — 눌러서 바로 받기",
  "pool.strip":"코드 {c}개 · 남은 {s}회", "pool.stripPend":"지금 쓸 수 있는 코드 확인 중…", "pool.stripFail":"코드 풀을 불러오지 못했어요 · 눌러서 열기", "hc.n":"{n}장"},
 en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI services",
@@ -611,7 +612,7 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "hc.museSub":"Meta's personal AI agent · opened in Korea on Dec 10", "hc.pickle":"Pickle", "hc.pickleSub":"Pickle · take one from the exchange", "hc.closed":"Direct link closed", "hc.leftLbl":"Invites left in the exchange",
  "mu.badge":"⏳ 48-hour window",
  "mu.quick":"Enter the code in Settings within 48 hours of signing up. Web: Settings → General → Usage; app: Settings → Redeem token. The code disappears once its 30 uses are gone.",
- "dir.quick":"Checked Dec 11 — the direct link handed out every invite and closed. Take a remaining one from the code pool or the boards below.",
+ "dir.quick":"Checked Dec 11 — the direct link handed out every invite and closed. Take a remaining one from the exchange.",
  "chips.t":"11 services — tap to get one",
  "pool.strip":"{c} codes · {s} uses left", "pool.stripPend":"Checking codes available now…", "pool.stripFail":"Couldn't load the code pool — tap to open", "hc.n":"{n} left"},
 ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイド",
@@ -680,7 +681,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "hc.museSub":"Metaの個人AIエージェント・12月10日韓国で開放", "hc.pickle":"Pickle", "hc.pickleSub":"Pickle・交換ボックスで受け取る", "hc.closed":"直接リンク終了", "hc.leftLbl":"交換ボックスの残り招待状",
  "mu.badge":"⏳ 48時間の期限",
  "mu.quick":"登録後48時間以内に設定でコードを入力してください。Webは設定→一般→使用量、アプリは設定→Redeem token。30名分が埋まるとコードは消えます。",
- "dir.quick":"12月11日確認 — 直接リンクは招待状がすべて配られて終了しました。残りは下のコードプールと掲示板で受け取れます。",
+ "dir.quick":"12月11日確認 — 直接リンクは招待状がすべて配られて終了しました。残りは交換ボックスで受け取れます。",
  "chips.t":"11サービス — 押して受け取る",
  "pool.strip":"コード{c}件・残り{s}回", "pool.stripPend":"今使えるコードを確認中…", "pool.stripFail":"コードプールを読み込めませんでした・押して開く", "hc.n":"残り{n}枚"}
 };
