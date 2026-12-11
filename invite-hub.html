@@ -306,9 +306,10 @@ details.fold{scroll-margin-top:76px}
 .psearch input{width:100%;min-height:48px;padding:0 42px 0 var(--s3);border-radius:var(--r2);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t3)}
 .psearch input::-webkit-search-cancel-button{display:none}
 .psearch .px{position:absolute;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);font:inherit;font-size:var(--t3)}
-.plist{display:grid;grid-template-columns:1fr;gap:var(--s2);margin-top:var(--s3)}
-@media(min-width:620px){.plist{grid-template-columns:1fr 1fr}}
-.pcard{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3);border-radius:var(--r2);background:var(--surface);border:1px solid var(--line)}
+.plist{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2);margin-top:var(--s3)}
+@media(min-width:620px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{display:flex;flex-direction:column;gap:var(--s2);min-width:0;max-width:100%;padding:var(--s3);border-radius:var(--r2);background:var(--surface);border:1px solid var(--line)}
+.pcard>*{min-width:0;max-width:100%}
 .pcard.pin{border-color:var(--brand);background:linear-gradient(180deg,rgba(242,200,121,.07),transparent 62%),var(--surface)}
 .ptop{display:flex;align-items:center;gap:var(--s2);min-width:0}
 .pico{width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;border-radius:var(--r1);background:var(--surface-2);border:1px solid var(--line);color:var(--brand);font-size:var(--t1);font-weight:800}
@@ -321,19 +322,19 @@ details.fold{scroll-margin-top:76px}
 .pbadge.cnt{color:var(--muted);border-color:var(--line)}
 .pleft{flex:0 0 auto;font-size:var(--t1);font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pleft.low{color:var(--brand)}
-.pcode{display:flex;align-items:center;min-height:44px;padding:0 var(--s3);border-radius:var(--r1);background:var(--bg);border:1px dashed var(--line);color:var(--ink);text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t2);font-weight:700;line-height:1.35;overflow:hidden}
-.pcode span{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcode{display:flex;align-items:center;min-width:0;max-width:100%;min-height:44px;padding:7px var(--s3);border-radius:var(--r1);background:var(--bg);border:1px dashed var(--line);color:var(--ink);text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t2);font-weight:700;line-height:1.35;overflow:hidden}
+.pcode span{display:block;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-all}
 .pcode:active{border-color:var(--brand)}
-.pact{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pact .claim{grid-column:1/-1;min-height:48px;font-size:var(--t3)}
-.pact button{min-height:44px;padding:0 4px;border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t2);font-weight:700;line-height:1.2}
+.pact button{min-width:0;overflow:hidden;min-height:44px;padding:0 4px;border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t2);font-weight:700;line-height:1.2}
 .pact .claim{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .pact .used{color:var(--ok)}
 .pact .rep{color:var(--muted)}
 .pact button:disabled{opacity:.55}
 .pnote{margin-top:var(--s3);font-size:var(--t1);color:var(--muted);line-height:1.55}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:88vw;padding:10px var(--s4);border-radius:var(--r3);background:var(--brand);color:var(--brand-ink);font-size:var(--t2);font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
-@media(max-width:359px){.stats{grid-template-columns:1fr 1fr 1fr;gap:4px}.stat b{font-size:var(--t5)}.pact{grid-template-columns:1fr 1fr}}
+@media(max-width:359px){.stats{grid-template-columns:1fr 1fr 1fr;gap:4px}.stat b{font-size:var(--t5)}.pact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
