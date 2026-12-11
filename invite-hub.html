@@ -273,6 +273,7 @@ details.fold{scroll-margin-top:76px}
 .hcard .cta{margin-top:var(--s3)}
 .hc-note{margin-top:var(--s2);font-size:var(--t1);color:var(--muted);line-height:1.55}
 .chips-wrap{margin-top:var(--s5)}
+.hero>.chips-wrap{margin-top:0}
 .chips-wrap h3{font-size:var(--t5);font-weight:800;letter-spacing:-.02em}
 .poolfold{margin-top:var(--s4);border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);overflow:hidden}
 .poolfold>summary{min-height:56px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);font-size:var(--t3);font-weight:800;cursor:pointer;list-style:none}
@@ -341,8 +342,12 @@ details.fold{scroll-margin-top:76px}
 </header>
 <main>
 <section class="hero" id="ct" aria-labelledby="ctt">
-<p class="xmasline"><span aria-hidden="true">🎅</span><span data-i18n="xmas">12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요</span></p>
 <h2 id="ctt" class="sr" data-i18n="claim.t">초대장 바로 받기</h2>
+<div class="chips-wrap">
+<div class="secHead"><h3 data-i18n="chips.t">서비스 11개 — 눌러서 바로 받기</h3></div>
+<div class="chips" id="chips" role="group" aria-label="서비스 선택" data-i18n-aria="chips.aria"></div>
+</div>
+
 
 <article class="hcard muse">
 <div class="hc-top"><span class="hc-ico" aria-hidden="true">M</span><div class="hc-nm"><b>Muse</b><small data-i18n="hc.museSub">Meta 개인 AI 에이전트 · 12월 10일 한국 오픈</small></div><span class="hc-badge" data-i18n="mu.badge">⏳ 48시간 마감 임박</span></div>
@@ -357,11 +362,6 @@ details.fold{scroll-margin-top:76px}
 <a class="cta" href="#pool" data-pool="pickle"><span data-i18n="dir.main">교환함에서 피클 초대장 받기</span> →</a>
 <p class="hc-note" data-i18n="dir.quick">12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 남은 초대장은 교환함에서 받아요.</p>
 </article>
-
-<div class="chips-wrap">
-<div class="secHead"><h3 data-i18n="chips.t">서비스 11개 — 눌러서 바로 받기</h3></div>
-<div class="chips" id="chips" role="group" aria-label="서비스 선택" data-i18n-aria="chips.aria"></div>
-</div>
 
 <details class="poolfold" id="pool">
 <summary><span class="ps-dot" aria-hidden="true">●</span><span id="pstat" data-i18n="pool.stripPend">지금 쓸 수 있는 코드 확인 중…</span></summary>
@@ -394,6 +394,8 @@ details.fold{scroll-margin-top:76px}
 <div id="gbd"></div>
 </div>
 </details>
+
+<p class="xmasline"><span aria-hidden="true">🎅</span><span data-i18n="xmas">12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요</span></p>
 </section>
 
 <section class="boards" aria-labelledby="bt">
