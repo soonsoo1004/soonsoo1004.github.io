@@ -253,6 +253,38 @@ details.fold{scroll-margin-top:76px}
 .rbtn{width:100%;min-height:var(--tap);margin-top:var(--s2);border-radius:var(--r1);border:1px solid var(--brand);background:var(--surface);color:var(--brand);font:inherit;font-size:var(--t2);font-weight:800;cursor:pointer}
 .cact{grid-template-columns:1fr 1fr 1fr}
 .cact .b.share{border-color:var(--brand);color:var(--brand)}
+/* ---------- hero: 한눈에 보이는 카드형 (2026-12-11) ---------- */
+.hero{margin-top:var(--s5)}
+.hcard{margin-top:var(--s4);padding:var(--s4);border-radius:var(--r2);background:var(--surface);border:1px solid var(--line)}
+.hcard.muse{border-color:var(--brand)}
+.hc-top{display:flex;align-items:center;gap:var(--s2)}
+.hc-ico{width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;border-radius:var(--r1);background:var(--surface-2);border:1px solid var(--line);color:var(--brand);font-size:var(--t2);font-weight:800}
+.hc-nm{flex:1;min-width:0;line-height:1.3}
+.hc-nm b{display:block;font-size:var(--t5);font-weight:800;letter-spacing:-.02em}
+.hc-nm small{display:block;margin-top:2px;font-size:var(--t1);color:var(--muted);line-height:1.4}
+.hc-badge{flex:0 0 auto;padding:3px var(--s2);border-radius:var(--r3);background:var(--brand);color:var(--brand-ink);font-size:var(--t1);font-weight:800;white-space:nowrap}
+.hc-badge.off{background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.hc-code{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s3);border-radius:var(--r1);background:var(--bg);border:1px dashed var(--line)}
+.hc-cwrap{flex:1;min-width:0}
+.hc-lbl{display:block;font-size:var(--t1);font-weight:700;color:var(--muted)}
+.hc-val{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t6);font-weight:800;letter-spacing:.16em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all;-webkit-user-select:all}
+.hc-cp{flex:0 0 auto;min-height:40px;padding:0 var(--s3);border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t2);font-weight:700}
+.hc-val.num{font-size:var(--t5);letter-spacing:0;font-family:-apple-system,BlinkMacSystemFont,system-ui,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Roboto,"Liberation Sans",Arial,sans-serif}
+.hcard .cta{margin-top:var(--s3)}
+.hc-note{margin-top:var(--s2);font-size:var(--t1);color:var(--muted);line-height:1.55}
+.chips-wrap{margin-top:var(--s5)}
+.chips-wrap h3{font-size:var(--t5);font-weight:800;letter-spacing:-.02em}
+.poolfold{margin-top:var(--s4);border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.poolfold>summary{min-height:56px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);font-size:var(--t3);font-weight:800;cursor:pointer;list-style:none}
+.poolfold>summary::-webkit-details-marker{display:none}
+.poolfold>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-weight:800}
+.poolfold[open]>summary::after{content:"▴"}
+.ps-dot{color:var(--ok);font-size:var(--t2);line-height:1}
+.ps-inner{padding:0 var(--s4) var(--s4)}
+.poolfold .stats{margin-top:0}
+.poolfold .ftabs{margin-top:var(--s3)}
+#give{margin-top:var(--s4)}
+
 /* ---------- code pool board (2026-12-11) ---------- */
 .claim .secHead{margin-top:0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s4)}
@@ -307,50 +339,60 @@ details.fold{scroll-margin-top:76px}
 </div>
 </header>
 <main>
-<section class="claim" id="ct" aria-labelledby="ctt">
+<section class="hero" id="ct" aria-labelledby="ctt">
 <p class="xmasline"><span aria-hidden="true">🎅</span><span data-i18n="xmas">12월 시즌 — 남는 초대장은 산타처럼 나눠 주세요</span></p>
-<div class="secHead"><h2 id="ctt" data-i18n="pool.t">AI 초대 코드 풀</h2><span class="live" id="plive"></span></div>
-<p class="csub" data-i18n="pool.sub">서비스마다 한 장으로 모았어요. ‘받기’를 누르면 코드 하나를 받아오고, 다 쓴 코드는 눌러서 내리세요. 남는 초대장을 올리면 다음 사람이 바로 씁니다.</p>
+<h2 id="ctt" class="sr" data-i18n="claim.t">초대장 바로 받기</h2>
+
+<article class="hcard muse">
+<div class="hc-top"><span class="hc-ico" aria-hidden="true">M</span><div class="hc-nm"><b>Muse</b><small data-i18n="hc.museSub">Meta 개인 AI 에이전트 · 12월 10일 한국 오픈</small></div><span class="hc-badge" data-i18n="mu.badge">⏳ 48시간 마감 임박</span></div>
+<div class="hc-code"><div class="hc-cwrap"><span class="hc-lbl" data-i18n="mu.codeLabel">초대 코드</span><b class="hc-val">A5EY6E</b></div><button type="button" class="hc-cp" data-copy="A5EY6E" data-i18n="pool.copy">복사</button></div>
+<a class="cta" href="https://muse.ai/join" rel="noopener"><span data-i18n="mu.main">muse.ai/join 열고 가입하기</span> →</a>
+<p class="hc-note" data-i18n="mu.quick">가입한 뒤 48시간 안에 설정에 코드를 넣어야 적용돼요. 웹은 설정 → 일반 → 사용량, 앱은 설정 → Redeem token. 30명이 다 차면 코드가 사라져요.</p>
+</article>
+
+<article class="hcard pickle">
+<div class="hc-top"><span class="hc-ico" aria-hidden="true">P</span><div class="hc-nm"><b data-i18n="hc.pickle">피클</b><small data-i18n="hc.pickleSub">Pickle · 교환함에서 받기</small></div><span class="hc-badge off" data-i18n="hc.closed">직접 링크 마감</span></div>
+<div class="hc-code"><div class="hc-cwrap"><span class="hc-lbl" data-i18n="hc.leftLbl">교환함 남은 초대장</span><b class="hc-val num"><span id="pkq">–</span></b></div></div>
+<a class="cta" href="#pool" data-pool="pickle"><span data-i18n="dir.main">교환함에서 피클 초대장 받기</span> →</a>
+<p class="hc-note" data-i18n="dir.quick">12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 남은 초대장은 아래 코드 풀과 다른 나눔처에서 받을 수 있어요.</p>
+</article>
+
+<div class="chips-wrap">
+<div class="secHead"><h3 data-i18n="chips.t">서비스 11개 — 눌러서 바로 받기</h3><span class="live" id="live"></span></div>
+<div class="chips" id="chips" role="group" aria-label="서비스 선택" data-i18n-aria="chips.aria"></div>
+</div>
+
+<details class="poolfold" id="pool">
+<summary><span class="ps-dot" aria-hidden="true">●</span><span id="pstat" data-i18n="pool.stripPend">지금 쓸 수 있는 코드 확인 중…</span></summary>
+<div class="ps-inner">
 <div class="stats">
 <div class="stat"><b id="stC">–</b><span data-i18n="pool.stC">지금 쓸 수 있는 코드</span></div>
 <div class="stat"><b id="stS">–</b><span data-i18n="pool.stS">남은 총 횟수</span></div>
 <div class="stat"><b id="stU">–</b><span data-i18n="pool.stU">지금까지 쓴 횟수</span></div>
 </div>
+<p class="pnote"><span class="live" id="plive"></span> <span data-i18n="pool.sub">서비스마다 한 장으로 모았어요. ‘받기’를 누르면 코드 하나를 받아오고, 다 쓴 코드는 눌러서 내리세요. 남는 초대장을 올리면 다음 사람이 바로 씁니다.</span></p>
 <div class="ftabs" id="ftabs" role="tablist" aria-label="서비스 필터" data-i18n-aria="pool.tabsAria"></div>
 <div class="psearch"><input id="pq" type="search" autocomplete="off" enterkeyhint="search" placeholder="코드·서비스 검색" data-i18n-ph="pool.qPh" aria-label="코드 검색" data-i18n-aria="pool.qAria"><button type="button" id="pqx" class="px" aria-label="검색어 지우기" data-i18n-aria="pool.qClear" hidden>✕</button></div>
 <div class="plist" id="plist" aria-live="polite"></div>
 <p class="note" id="pempty" hidden data-i18n="pool.empty">조건에 맞는 코드가 아직 없어요. 검색을 지우거나 다른 서비스를 골라 보세요.</p>
 <p class="pnote"><span data-i18n="pool.rule1">코드는 서비스마다 남은 횟수가 정해져 있어요.</span> <span data-i18n="pool.rule2">‘받기’를 누르면 코드 하나를 받아오고 남은 횟수가 1 줄어요. ‘마감 신고’가 두 번 쌓이면 풀에서 내려갑니다.</span></p>
-</section>
+</div>
+</details>
 
-<section class="dir" id="give" aria-labelledby="gvt">
-<h2 id="gvt" data-i18n="pool.giveT">내 초대장 올리기</h2>
-<p class="csub" data-i18n="pool.giveSub">남는 초대 링크나 코드를 올리면 바로 위 풀 보드에 뜹니다. 무료로만 나눠 주세요.</p>
+<details class="fold" id="give">
+<summary data-i18n="pool.giveT">내 초대장 나누기</summary>
+<div class="inner">
+<p class="csub" data-i18n="pool.giveSub">남는 초대 링크나 코드를 올리면 위 코드 풀에 바로 뜹니다. 무료로만 나눠 주세요.</p>
 <label for="gs" data-i18n="give.svc">서비스</label><select id="gs"></select>
 <label for="gl" data-i18n="give.link">내 초대 링크 또는 코드</label><input id="gl" placeholder="https://pickle.com/i/..." autocomplete="off" inputmode="url" data-i18n-ph="give.linkPh">
 <label for="gq" data-i18n="give.quota">나눌 수 있는 인원(정원)</label><input id="gq" type="number" min="1" max="50" value="1" inputmode="numeric">
 <button class="cta go" id="giveb" type="button" data-i18n="give.btn">등록하기</button>
 <button class="cta second" id="gtxt" type="button" data-i18n="give.txt">나눔 문구 복사</button>
 <div class="res" id="vres" aria-live="polite" hidden></div>
-<p class="note" data-i18n="give.note">등록한 초대장은 위 풀 보드에 코드와 남은 횟수가 함께 공개됩니다. 공식 도메인 링크만 받아요.</p>
+<p class="note" data-i18n="give.note">등록한 초대장은 코드 풀에 코드와 남은 횟수가 함께 공개됩니다. 공식 도메인 링크만 받아요.</p>
 <div id="gbd"></div>
-</section>
-
-<section class="dir" aria-labelledby="dm">
-<h2 id="dm" data-i18n="mu.t">뮤즈(Muse) 초대 코드 바로 쓰기</h2>
-<p class="csub" data-i18n="mu.sub">12월 10일 한국 오픈 — Meta의 개인 AI 에이전트 Muse는 코드 없이도 가입되고, 가입한 뒤 48시간 안에 설정에 코드를 넣으면 넣은 사람과 코드 주인 모두 Muse 토큰 10억 개를 받아요.</p>
-<p class="codebox"><span class="lbl" data-i18n="mu.codeLabel">초대 코드</span><a class="code" href="https://muse.ai/join" target="_blank" rel="noopener">A5EY6E</a></p>
-<a class="cta" href="https://muse.ai/join" rel="noopener"><span data-i18n="mu.main">muse.ai/join 열고 가입하기</span> →</a>
-<p class="note" data-i18n="mu.note">링크만 열어서는 코드가 적용되지 않아요. 가입한 뒤 웹은 설정 → 일반 → 사용량 → 초대 코드 사용, 앱은 설정 → Redeem token에 A5EY6E를 직접 넣어야 합니다. 코드마다 쓸 수 있는 횟수가 정해져 있어 다 차면 입력이 안 될 수 있고, 코드는 무료라 돈을 요구하면 사기예요. 이 코드는 운영자 초대 코드라 입력하면 코드 주인도 같은 혜택을 받습니다.</p>
-</section>
-
-
-<section class="dir" aria-labelledby="dl">
-<h2 id="dl" data-i18n="dir.t">피클 초대 링크 바로 열기</h2>
-<p class="csub" data-i18n="dir.sub">12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 교환함에 남은 피클 초대장 22장이 있어요.</p>
-<a class="cta" href="#ct" rel="noopener"><span data-i18n="dir.main">직접 링크 마감됨 · 교환함에서 받기</span> →</a>
-<p class="cta closed" role="note"><span data-i18n="dir.main2">앞서 걸어둔 링크는 마감 · 초대장 전량 소진</span></p>
-<p class="note" data-i18n="dir.note">직접 링크는 마감돼 더 이상 초대장을 나눠 주지 않아요. 교환함의 남은 초대장도 다 나가면 마감 화면으로 바뀝니다. 시작 화면에 초대가 붙는지 먼저 보고 가입하세요.</p>
+</div>
+</details>
 </section>
 
 <section class="boards" aria-labelledby="bt">
@@ -361,13 +403,8 @@ details.fold{scroll-margin-top:76px}
 </section>
 
 <section class="cards" aria-labelledby="cs">
-<div class="secHead"><h2 id="cs" data-i18n="sec.cards">서비스 둘러보기</h2><span class="live" id="live"></span></div>
+<div class="secHead"><h2 id="cs" data-i18n="sec.cards">서비스 둘러보기</h2></div>
 <p class="csub" data-i18n="sec.cardsSub">카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.</p>
-<div class="ovwrap">
-<h3 data-i18n="ov.t">한눈에 보기</h3>
-<p class="csub" data-i18n="ov.sub">이름을 누르면 가이드가 열리고, 초대 받기 버튼을 누르면 그 서비스 초대받는 곳이 바로 열려요. 수량(0장)도 초대 링크예요.</p>
-<div class="ov" id="ov"></div>
-</div>
 <div class="g" id="g"></div>
 </section>
 
@@ -501,7 +538,13 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "pool.fail":"잠시 뒤 다시 눌러 주세요.", "pool.empty":"조건에 맞는 코드가 아직 없어요. 검색을 지우거나 다른 서비스를 골라 보세요.",
  "pool.rule1":"코드는 서비스마다 남은 횟수가 정해져 있어요.", "pool.rule2":"‘받기’를 누르면 코드 하나를 받아오고 남은 횟수가 1 줄어요. ‘마감 신고’가 두 번 쌓이면 풀에서 내려갑니다.",
  "pool.giveT":"내 초대장 올리기", "pool.giveSub":"남는 초대 링크나 코드를 올리면 바로 위 풀 보드에 뜹니다. 무료로만 나눠 주세요.",
- "pool.tabsAria":"서비스 필터", "pool.qAria":"코드 검색", "pool.qClear":"검색어 지우기", "pool.qPh":"코드·서비스 검색", "m.pool":"이 서비스 코드 보기"},
+ "pool.tabsAria":"서비스 필터", "pool.qAria":"코드 검색", "pool.qClear":"검색어 지우기", "pool.qPh":"코드·서비스 검색", "m.pool":"이 서비스 코드 보기",
+ "hc.museSub":"Meta 개인 AI 에이전트 · 12월 10일 한국 오픈", "hc.pickle":"피클", "hc.pickleSub":"Pickle · 교환함에서 받기", "hc.closed":"직접 링크 마감", "hc.leftLbl":"교환함 남은 초대장",
+ "mu.badge":"⏳ 48시간 마감 임박",
+ "mu.quick":"가입한 뒤 48시간 안에 설정에 코드를 넣어야 적용돼요. 웹은 설정 → 일반 → 사용량, 앱은 설정 → Redeem token. 30명이 다 차면 코드가 사라져요.",
+ "dir.quick":"12월 11일 확인 — 걸어둔 직접 링크는 초대장이 모두 나가 마감됐어요. 남은 초대장은 아래 코드 풀과 다른 나눔처에서 받을 수 있어요.",
+ "chips.t":"서비스 11개 — 눌러서 바로 받기",
+ "pool.strip":"코드 {c}개 · 남은 {s}회", "pool.stripPend":"지금 쓸 수 있는 코드 확인 중…", "pool.stripFail":"코드 풀을 불러오지 못했어요 · 눌러서 열기", "hc.n":"{n}장"},
 en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI services",
  "doc.desc":"Invite methods and live stock for 11 AI services — Pickle, Muse, vooy, Keyring, Claude, Manus, Pally and more — on one page. Read the four-step guide, checklist and FAQ in a modal, then claim right away.",
  h1:"AI Invite Hub", xmas:"December — pass on the invites you don't need, Santa style",
@@ -564,7 +607,13 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "pool.fail":"Please tap again in a moment.", "pool.empty":"Nothing matches yet. Clear the search or pick another service.",
  "pool.rule1":"Each code has a set number of uses.", "pool.rule2":"'Get' takes one code and one use off the pool, and two reports retire it from the pool.",
  "pool.giveT":"Share my invite", "pool.giveSub":"A spare link or code you add appears on the board above right away. Free shares only.",
- "pool.tabsAria":"Filter by service", "pool.qAria":"Search codes", "pool.qClear":"Clear search", "pool.qPh":"Search code or service", "m.pool":"See codes for this service"},
+ "pool.tabsAria":"Filter by service", "pool.qAria":"Search codes", "pool.qClear":"Clear search", "pool.qPh":"Search code or service", "m.pool":"See codes for this service",
+ "hc.museSub":"Meta's personal AI agent · opened in Korea on Dec 10", "hc.pickle":"Pickle", "hc.pickleSub":"Pickle · take one from the exchange", "hc.closed":"Direct link closed", "hc.leftLbl":"Invites left in the exchange",
+ "mu.badge":"⏳ 48-hour window",
+ "mu.quick":"Enter the code in Settings within 48 hours of signing up. Web: Settings → General → Usage; app: Settings → Redeem token. The code disappears once its 30 uses are gone.",
+ "dir.quick":"Checked Dec 11 — the direct link handed out every invite and closed. Take a remaining one from the code pool or the boards below.",
+ "chips.t":"11 services — tap to get one",
+ "pool.strip":"{c} codes · {s} uses left", "pool.stripPend":"Checking codes available now…", "pool.stripFail":"Couldn't load the code pool — tap to open", "hc.n":"{n} left"},
 ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイド",
  "doc.desc":"Pickle・Hark・Muse・vooy・Keyring・Claude・Manus・Pally などAI 11種の招待方式と在庫を1ページに。4ステップの案内・チェックリスト・FAQをモーダルで確認して、そのまま受け取れます。",
  h1:"AI招待状ハブ", xmas:"12月シーズン — 余った招待状はサンタのように分け合いましょう",
@@ -627,7 +676,13 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "pool.fail":"少し待ってからもう一度押してください。", "pool.empty":"条件に合うコードがまだありません。検索を消すか別のサービスを選んでください。",
  "pool.rule1":"コードはサービスごとに使える回数が決まっています。", "pool.rule2":"「受取」を押すとコードを1つ受け取り、残り回数が1減ります。「期限切れ報告」が2件集まるとプールから下がります。",
  "pool.giveT":"自分の招待を載せる", "pool.giveSub":"余った招待リンクやコードを載せると、上のプールにすぐ表示されます。無料の分け合いのみ。",
- "pool.tabsAria":"サービスの絞り込み", "pool.qAria":"コード検索", "pool.qClear":"検索語を消す", "pool.qPh":"コード・サービス検索", "m.pool":"このサービスのコードを見る"}
+ "pool.tabsAria":"サービスの絞り込み", "pool.qAria":"コード検索", "pool.qClear":"検索語を消す", "pool.qPh":"コード・サービス検索", "m.pool":"このサービスのコードを見る",
+ "hc.museSub":"Metaの個人AIエージェント・12月10日韓国で開放", "hc.pickle":"Pickle", "hc.pickleSub":"Pickle・交換ボックスで受け取る", "hc.closed":"直接リンク終了", "hc.leftLbl":"交換ボックスの残り招待状",
+ "mu.badge":"⏳ 48時間の期限",
+ "mu.quick":"登録後48時間以内に設定でコードを入力してください。Webは設定→一般→使用量、アプリは設定→Redeem token。30名分が埋まるとコードは消えます。",
+ "dir.quick":"12月11日確認 — 直接リンクは招待状がすべて配られて終了しました。残りは下のコードプールと掲示板で受け取れます。",
+ "chips.t":"11サービス — 押して受け取る",
+ "pool.strip":"コード{c}件・残り{s}回", "pool.stripPend":"今使えるコードを確認中…", "pool.stripFail":"コードプールを読み込めませんでした・押して開く", "hc.n":"残り{n}枚"}
 };
 
 function m(ko,en,ja){return {ko:ko,en:en,ja:ja}}
@@ -1330,8 +1385,33 @@ function renderStats(){
  $("stC").textContent=tt?tt.codes:"–";
  $("stS").textContent=tt?tt.slots:"–";
  $("stU").textContent=tt?tt.used:"–";
+ var ps=$("pstat");
+ if(ps)ps.textContent=tt?t("pool.strip",{c:tt.codes,s:tt.slots}):t("pool.stripPend");
+ renderChips();renderHero();
  var lv=$("plive");
  if(poolData&&poolData.now){try{lv.textContent=t("pool.live",{t:hhmm(new Date(poolData.now))})}catch(e){lv.textContent=""}}
+}
+/* ---------- hero chips + live counts (2026-12-11 한눈에 보기) ---------- */
+function poolHas(id){
+ var a=poolActive();
+ for(var i=0;i<a.length;i++)if(a[i].service===id)return true;
+ return false;
+}
+function renderChips(){
+ var el=$("chips");if(!el)return;
+ var h="";
+ cards().forEach(function(s){
+  var q=qtyOf(s),n="",cls="";
+  if(s.api||s.direct){n=(q==null?"…":String(q));cls=(q!=null&&q>0)?" has":" zero"}
+  h+='<button type="button" class="chip" data-chip="'+esc(s.id)+'">'+esc(nm(s))
+   +(n!==""?'<span class="n'+cls+'">'+esc(n)+'</span>':'')+'</button>';
+ });
+ el.innerHTML=h;
+}
+function renderHero(){
+ var p=byId("pickle"),q=p?qtyOf(p):null;
+ var el=$("pkq");
+ if(el)el.textContent=(q==null?"…":t("hc.n",{n:q}));
 }
 function ensureSel(){
  if(poolSel==="all")return;
@@ -1452,11 +1532,15 @@ function giveCopy(){
   setTimeout(function(){b.textContent=t("give.txt")},2200);
  });
 }
+function openFold(id){
+ var d=$(id);if(!d)return;
+ try{d.open=true}catch(e){if(d.setAttribute)d.setAttribute("open","")}
+}
 function goGive(id){
  var s=byId(id);
  if(s){try{$("gs").value=id}catch(e){}}
  giveMsg=null;
- paintGive();renderGiveBoards();
+ openFold("give");paintGive();renderGiveBoards();
  try{$("give").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
  setTimeout(function(){try{if(s)$("gl").focus({preventScroll:true})}catch(e){}},350);
 }
@@ -1464,8 +1548,8 @@ function focusPool(id){
  poolSel=id||"all";poolQ="";
  var q=$("pq");if(q)q.value="";
  var x=$("pqx");if(x)x.hidden=true;
- renderFilters();renderPool();
- try{$("ct").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
+ openFold("pool");renderFilters();renderPool();
+ try{$("pool").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
 }
 
 /* ---------- cards ---------- */
@@ -1487,6 +1571,7 @@ function renderCards(){
  $("g").innerHTML=h;painted=true;
  var lv=$("live");
  if(stock)lv.textContent=t("live.n",{c:liveCount()});else lv.textContent="";
+ renderChips();renderHero();
 }
 /* ---------- at-a-glance overview ---------- */
 function renderOverview(){
@@ -1656,9 +1741,23 @@ function give(){
 function boot(){
  applyStatic();
  renderSelect();renderCards();renderOverview();renderTable();renderBoards();renderGiveBoards();renderFilters();
+ $("chips").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-chip]"):null;if(!b)return;
+  var id=b.getAttribute("data-chip"),sv=byId(id);if(!sv)return;
+  if(poolHas(id)){focusPool(id);return}
+  var u=inviteSrc(sv);
+  if(u){try{window.location.href=u}catch(err){}}
+ });
  $("ftabs").addEventListener("click",function(e){
   var b=e.target.closest("[data-f]");if(!b)return;
-  poolSel=b.getAttribute("data-f");renderFilters();renderPool();
+  poolSel=b.getAttribute("data-f");openFold("pool");renderFilters();renderPool();
+ });
+ document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var c=e.target.closest("[data-copy]");
+  if(c){var v=c.getAttribute("data-copy");if(v)copyVal(v,function(ok){toast(ok?t("act.copied"):t("act.copyfail"))});return}
+  var p=e.target.closest("[data-pool]");
+  if(p){if(e.preventDefault)e.preventDefault();focusPool(p.getAttribute("data-pool"));return}
  });
  $("pq").addEventListener("input",function(){poolQ=this.value;var x=$("pqx");if(x)x.hidden=!poolQ;renderPool()});
  $("pqx").addEventListener("click",function(){poolQ="";$("pq").value="";this.hidden=true;renderPool();try{$("pq").focus()}catch(e){}});
@@ -1685,10 +1784,6 @@ function boot(){
   var g=e.target.closest("[data-guide]");if(g){openGuide(g.getAttribute("data-guide"));return}
   var sh=e.target.closest("[data-give]");if(sh)goGive(sh.getAttribute("data-give"));
  });
- $("ov").addEventListener("click",function(e){
-  var a=e.target.closest("[data-ovact]");if(a){focusPool(a.getAttribute("data-ovact"));return}
-  var g2=e.target.closest("[data-ovguide]");if(g2)openGuide(g2.getAttribute("data-ovguide"));
- });
  $("tbb").addEventListener("click",function(e){
   var g=e.target.closest("[data-guide]");if(g)openGuide(g.getAttribute("data-guide"));
  });
@@ -1703,7 +1798,7 @@ function boot(){
  $("gs").addEventListener("change",function(){giveMsg=null;paintGive();renderGiveBoards()});
  $("gtxt").onclick=giveCopy;
  $("giveb").onclick=give;
- loadPool().catch(function(){var lv=$("plive");if(lv)lv.textContent="";});
+ loadPool().catch(function(){var lv=$("plive");if(lv)lv.textContent="";var ps=$("pstat");if(ps)ps.textContent=t("pool.stripFail")});
  refresh().then(function(){if(!stock)setTimeout(refresh,2500)}).catch(function(){setTimeout(refresh,2500)});
 }
 boot();
