@@ -358,7 +358,7 @@ details.fold{scroll-margin-top:76px}
 </article>
 
 <div class="chips-wrap">
-<div class="secHead"><h3 data-i18n="chips.t">서비스 11개 — 눌러서 바로 받기</h3><span class="live" id="live"></span></div>
+<div class="secHead"><h3 data-i18n="chips.t">서비스 11개 — 눌러서 바로 받기</h3></div>
 <div class="chips" id="chips" role="group" aria-label="서비스 선택" data-i18n-aria="chips.aria"></div>
 </div>
 
@@ -1570,7 +1570,7 @@ function renderCards(){
  });
  $("g").innerHTML=h;painted=true;
  var lv=$("live");
- if(stock)lv.textContent=t("live.n",{c:liveCount()});else lv.textContent="";
+ if(lv){if(stock)lv.textContent=t("live.n",{c:liveCount()});else lv.textContent=""}
  renderChips();renderHero();
 }
 /* ---------- at-a-glance overview ---------- */
