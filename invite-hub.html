@@ -114,6 +114,19 @@ h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 .cnm small{display:block;font-size:var(--t1);color:var(--muted);margin-top:2px;line-height:1.4}
 .stk{flex:0 0 auto;font-size:var(--t1);font-weight:800;padding:var(--s1) var(--s2);border-radius:var(--r1);background:var(--surface-2);border:1px solid var(--line);color:var(--ok);white-space:nowrap}
 .stk.zero{color:var(--muted)}
+/* at-a-glance overview */
+.ovwrap{margin-top:var(--s3)}
+.ovwrap h3{font-size:var(--t4);font-weight:800;letter-spacing:-.02em}
+.ov{margin-top:var(--s2);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--surface)}
+.ovr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--s2);padding:0 var(--s2);min-height:44px;border-top:1px solid var(--line)}
+.ovr:first-child{border-top:0}
+.ovnm{display:flex;align-items:center;gap:var(--s2);min-width:0;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:var(--t3);font-weight:700;text-align:left;cursor:pointer}
+.ovnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oico{flex:0 0 auto;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);font-size:var(--t2);font-weight:800}
+.ochev{color:var(--muted);font-weight:400}
+.ovq{font-size:var(--t2);font-weight:800;color:var(--ok);white-space:nowrap}
+.ovq.zero{color:var(--muted)}
+.ovb{flex:0 0 auto;min-height:34px;min-width:64px;display:inline-flex;align-items:center;justify-content:center;padding:0 var(--s3);border-radius:var(--r1);border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);font:inherit;font-size:var(--t2);font-weight:800;text-decoration:none;cursor:pointer}
 .cdesc{font-size:var(--t2);color:var(--muted);line-height:1.6;flex:1}
 .cact{display:grid;grid-template-columns:1fr 1.3fr;gap:var(--s2)}
 .cact .b{min-height:var(--tap);display:flex;align-items:center;justify-content:center;gap:var(--s1);border-radius:var(--r1);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:var(--t2);font-weight:700;text-decoration:none;padding:0 var(--s1);text-align:center}
@@ -348,6 +361,11 @@ details.fold{scroll-margin-top:76px}
 <section class="cards" aria-labelledby="cs">
 <div class="secHead"><h2 id="cs" data-i18n="sec.cards">서비스 둘러보기</h2><span class="live" id="live"></span></div>
 <p class="csub" data-i18n="sec.cardsSub">카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.</p>
+<div class="ovwrap">
+<h3 data-i18n="ov.t">한눈에 보기</h3>
+<p class="csub" data-i18n="ov.sub">이름을 누르면 가이드가 열리고, 받기 버튼을 누르면 바로 받을 수 있어요.</p>
+<div class="ov" id="ov"></div>
+</div>
 <div class="g" id="g"></div>
 </section>
 
@@ -447,7 +465,7 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "stk.in":"재고 {n}장", "stk.out":"품절", "stk.na":"교환소", "stk.direct":"초대 링크", "stk.official":"공식 페이지", "live.n":"지금 바로 시작 {c}/11",
  "badge.official":"공식 확인", "badge.unk":"확인 중",
  "card.guide":"가이드", "card.site":"공식 바로가기",
- "sec.cards":"서비스 둘러보기", "sec.cardsSub":"카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.",
+ "sec.cards":"서비스 둘러보기", "sec.cardsSub":"카드의 가이드를 누르면 초대 방법·가입 순서·공식 주소가 한 번에 열려요.", "ov.t":"한눈에 보기", "ov.sub":"이름을 누르면 가이드가 열리고, 받기 버튼을 누르면 바로 받을 수 있어요.", "ov.get":"받기", "ov.left":"{n}장",
  "res.link":"{n} 초대 링크", "res.code":"{n} 초대 코드", "res.dom":"주소창이 공식 도메인인지 확인한 뒤 가입하세요.",
  "res.incode":"가입 화면의 코드 칸에 이 값을 넣으세요.", "res.tip":"가입 위치 — {t}",
  "act.open":"바로 열기", "act.official":"공식 사이트", "act.copy":"복사", "act.copied":"복사했어요", "act.copyfail":"길게 눌러 복사하세요",
@@ -510,7 +528,7 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "stk.in":"{n} left", "stk.out":"None left", "stk.na":"Exchange", "stk.direct":"Invite link", "stk.official":"Official page", "live.n":"Ready now {c}/11",
  "badge.official":"Verified", "badge.unk":"Checking",
  "card.guide":"Guide", "card.site":"Official site",
- "sec.cards":"Browse services", "sec.cardsSub":"Tap Guide on a card for the invite method, sign-up order and official address in one place.",
+ "sec.cards":"Browse services", "sec.cardsSub":"Tap Guide on a card for the invite method, sign-up order and official address in one place.", "ov.t":"At a glance", "ov.sub":"Tap a name for the guide, tap Get to claim one right away.", "ov.get":"Get", "ov.left":"{n} left",
  "res.link":"Your {n} invite link", "res.code":"Your {n} invite code", "res.dom":"Check the address bar shows the official domain before signing up.",
  "res.incode":"Paste this into the code field on the sign-up screen.", "res.tip":"Where it goes — {t}",
  "act.open":"Open link", "act.official":"Official site", "act.copy":"Copy", "act.copied":"Copied", "act.copyfail":"Press and hold to copy",
@@ -573,7 +591,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "stk.in":"残り{n}", "stk.out":"品切れ", "stk.na":"交換所", "stk.direct":"招待リンク", "stk.official":"公式ページ", "live.n":"いま開始できる {c}/11",
  "badge.official":"公式確認", "badge.unk":"確認中",
  "card.guide":"ガイド", "card.site":"公式サイト",
- "sec.cards":"サービス一覧", "sec.cardsSub":"カードのガイドを押すと、招待方法・登録手順・公式アドレスがまとめて開きます。",
+ "sec.cards":"サービス一覧", "sec.cardsSub":"カードのガイドを押すと、招待方法・登録手順・公式アドレスがまとめて開きます。", "ov.t":"ひと目で見る", "ov.sub":"名前をタップでガイド、受取ボタンで今すぐ受け取れます。", "ov.get":"受取", "ov.left":"{n}枚",
  "res.link":"{n} の招待リンク", "res.code":"{n} の招待コード", "res.dom":"アドレスバーが公式ドメインか確認してから登録してください。",
  "res.incode":"登録画面のコード欄にこの値を入れてください。", "res.tip":"入力場所 — {t}",
  "act.open":"リンクを開く", "act.official":"公式サイト", "act.copy":"コピー", "act.copied":"コピーしました", "act.copyfail":"長押しでコピーしてください",
@@ -1235,25 +1253,42 @@ function copyText(txt,btn){
 }
 
 /* ---------- stock text ---------- */
+/* ---------- pool quantity: stock API first, pool sum for the rest ---------- */
+function poolLeft(id){
+ var n=0,items=(poolData&&poolData.items)||[];
+ for(var i=0;i<items.length;i++){var it=items[i];if(it.service===id&&!it.closed)n+=(it.left||0);}
+ return n;
+}
+function qtyOf(sv){
+ if(stock&&typeof stock[sv.id]==="number")return stock[sv.id];
+ if(poolData)return poolLeft(sv.id);
+ return null;
+}
 function stockText(sv){
+ var q=qtyOf(sv);
+ if(q==null){
+  if(sv.api)return "";
+  return sv.direct?t("stk.direct"):(sv.join?t("stk.official"):t("stk.na"));
+ }
+ if(q>0)return t("stk.in",{n:q});
  if(sv.direct)return t("stk.direct");
- if(!sv.api)return sv.join?t("stk.official"):t("stk.na");
- if(!stock)return "";
- var n=stock[sv.id]||0;
- return n>0?t("stk.in",{n:n}):(sv.join?t("stk.official"):t("stk.out"));
+ return t("ov.left",{n:0});
 }
 function stockClass(sv){
+ var q=qtyOf(sv);
+ if(q==null)return sv.direct?"":(sv.api?" zero":(sv.join?"":" zero"));
  if(sv.direct)return "";
- if(!sv.api)return sv.join?"":" zero";
- if(!stock)return " zero";
- return (stock[sv.id]||0)>0?"":(sv.join?"":" zero");
+ return q>0?"":" zero";
 }
 function stockShort(sv){
+ var q=qtyOf(sv);
+ if(q==null){
+  if(sv.api)return "…";
+  return sv.direct?t("stk.direct"):(sv.join?t("stk.official"):t("stk.na"));
+ }
+ if(q>0)return String(q);
  if(sv.direct)return t("stk.direct");
- if(!sv.api)return sv.join?t("stk.official"):t("stk.na");
- if(!stock)return "…";
- var n=stock[sv.id]||0;
- return n>0?String(n):(sv.join?t("stk.official"):t("stk.out"));
+ return "0";
 }
 function liveCount(){
  var c=0;cards().forEach(function(s){if(s.direct||s.join||(s.api&&stock&&(stock[s.id]||0)>0))c+=1});return c;
@@ -1274,7 +1309,7 @@ function applyStatic(){
 /* ---------- service select (share form) ---------- */
 function renderSelect(){
  var v=$("gs").value,h="";
- cards().filter(function(s){return !s.direct}).forEach(function(s){h+='<option value="'+s.id+'">'+esc(nm(s))+(s.api?"":" · "+t(s.join?"stk.official":"stk.na"))+'</option>'});
+ cards().forEach(function(s){h+='<option value="'+s.id+'">'+esc(nm(s))+(s.api?"":" · "+t(s.join?"stk.official":"stk.na"))+'</option>'});
  $("gs").innerHTML=h;if(v)$("gs").value=v;
 }
 
@@ -1360,7 +1395,7 @@ function doReport(btn,it){
 function loadPool(){
  return api({action:"pool"}).then(function(d){
   if(!d||!d.ok||!d.items)throw new Error("pool");
-  poolData=d;renderStats();renderFilters();renderPool();
+  poolData=d;renderStats();renderFilters();renderPool();renderCards();renderStock();renderOverview();
   return d;
  });
 }
@@ -1384,11 +1419,11 @@ function giveCopy(){
 }
 function goGive(id){
  var s=byId(id);
- if(s&&!s.direct){try{$("gs").value=id}catch(e){}}
- if(s&&s.api){giveMsg=null}else{setGive("unsup",id)}
+ if(s){try{$("gs").value=id}catch(e){}}
+ giveMsg=null;
  paintGive();renderGiveBoards();
  try{$("give").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
- setTimeout(function(){try{if(s&&s.api)$("gl").focus({preventScroll:true})}catch(e){}},350);
+ setTimeout(function(){try{if(s)$("gl").focus({preventScroll:true})}catch(e){}},350);
 }
 function focusPool(id){
  poolSel=id||"all";poolQ="";
@@ -1418,6 +1453,28 @@ function renderCards(){
  var lv=$("live");
  if(stock)lv.textContent=t("live.n",{c:liveCount()});else lv.textContent="";
 }
+/* ---------- at-a-glance overview ---------- */
+function renderOverview(){
+ var el=$("ov");if(!el)return;
+ var h="";
+ cards().forEach(function(s){
+  var q=qtyOf(s);
+  var qtxt=q==null?"…":t("ov.left",{n:q});
+  var act="";
+  if((q!=null&&q>0)||(s.api&&q==null)){
+   act='<button class="ovb" type="button" data-ovact="'+s.id+'">'+esc(t("ov.get"))+'</button>';
+  }else if(s.direct){
+   act='<a class="ovb" href="'+esc(s.direct)+'" target="_blank" rel="noopener">'+esc(t("act.open"))+'</a>';
+  }else if(s.join){
+   act='<a class="ovb" href="'+esc(s.join)+'" target="_blank" rel="noopener">'+esc(t("act.open"))+'</a>';
+  }else{
+   act='<a class="ovb" href="'+esc(ext(s))+'" target="_blank" rel="noopener">'+esc(t("act.open"))+'</a>';
+  }
+  h+='<div class="ovr"><button class="ovnm" type="button" data-ovguide="'+s.id+'"><span class="oico" aria-hidden="true">'+esc(s.letter)+'</span><b>'+esc(nm(s))+'</b><span class="ochev" aria-hidden="true">›</span></button>'
+   +'<span class="ovq'+(q===0?' zero':'')+'">'+esc(qtxt)+'</span>'+act+'</div>';
+ });
+ el.innerHTML=h;
+}
 function renderStock(){
  document.querySelectorAll("[data-stk]").forEach(function(el){
   var s=byId(el.getAttribute("data-stk"));if(!s)return;
@@ -1446,7 +1503,7 @@ function refresh(){
  return api({action:"stock"}).then(function(d){
   if(d&&d.ok&&d.stock){
    stock=d.stock;
-   renderCards();renderStock();if(modalId)fillModal();
+   renderCards();renderStock();renderOverview();if(modalId)fillModal();
   }
   return stock;
  });
@@ -1545,7 +1602,6 @@ function setGive(type,id){giveMsg={type:type,id:id||$("gs").value};paintGive()}
 function give(){
  var sv=byId($("gs").value),l=$("gl").value.trim();
  if(!sv){setGive("fail","pickle");return}
- if(!sv.api){setGive("unsup",sv.id);return}
  var bad=validInput(sv,l);
  if(bad==="empty"){setGive("empty",sv.id);return}
  if(bad==="invalid"){setGive("invalid",sv.id);return}
@@ -1566,7 +1622,7 @@ function give(){
 /* ---------- wiring ---------- */
 function boot(){
  applyStatic();
- renderSelect();renderCards();renderTable();renderBoards();renderGiveBoards();renderFilters();
+ renderSelect();renderCards();renderOverview();renderTable();renderBoards();renderGiveBoards();renderFilters();
  $("ftabs").addEventListener("click",function(e){
   var b=e.target.closest("[data-f]");if(!b)return;
   poolSel=b.getAttribute("data-f");renderFilters();renderPool();
@@ -1585,7 +1641,7 @@ function boot(){
   b.onclick=function(){
    var v=b.getAttribute("data-lang");if(!UI[v])return;
    lang=v;try{localStorage.setItem("ih_lang",v)}catch(e){}
-   applyStatic();renderSelect();renderCards();renderTable();renderBoards();renderGiveBoards();
+   applyStatic();renderSelect();renderCards();renderOverview();renderTable();renderBoards();renderGiveBoards();
    renderStats();renderFilters();renderPool();
    if(modalId)fillModal();
    paintGive();
@@ -1594,6 +1650,10 @@ function boot(){
  $("g").addEventListener("click",function(e){
   var g=e.target.closest("[data-guide]");if(g){openGuide(g.getAttribute("data-guide"));return}
   var sh=e.target.closest("[data-give]");if(sh)goGive(sh.getAttribute("data-give"));
+ });
+ $("ov").addEventListener("click",function(e){
+  var a=e.target.closest("[data-ovact]");if(a){focusPool(a.getAttribute("data-ovact"));return}
+  var g2=e.target.closest("[data-ovguide]");if(g2)openGuide(g2.getAttribute("data-ovguide"));
  });
  $("tbb").addEventListener("click",function(e){
   var g=e.target.closest("[data-guide]");if(g)openGuide(g.getAttribute("data-guide"));
