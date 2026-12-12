@@ -283,16 +283,16 @@ var CHAT_EXTRA = {name:"오빠", glyph:"오", color:"#B7791F", role:"오빠"};
 
 /* 공개 표기 명단 — 역할 이름만 쓴다(개인정보·관계어 0건). status.json 의 id 와 1:1 */
 var ROSTER = [
-  {id:"linda",   name:"총괄",   glyph:"총", color:"#6C5CE7", role:"총괄·검수",   line:"업무를 나누고 지시·검수·발행을 맡습니다."},
-  {id:"waffi",   name:"쇼츠",   glyph:"쇼", color:"#E0559B", role:"쇼츠·납품",   line:"영상 마감과 납품을 맡습니다."},
-  {id:"keyring", name:"현장",   glyph:"현", color:"#F97316", role:"현장 실행",   line:"실물 완성과 현장 실행을 맡습니다."},
-  {id:"vooy",    name:"발굴",   glyph:"발", color:"#12A594", role:"발굴·필터",   line:"후보 발굴과 조건 원문 확인을 맡습니다."},
-  {id:"cue",     name:"대본",   glyph:"대", color:"#3B82F6", role:"대본·코드",   line:"대본과 코드 조립을 맡습니다."},
-  {id:"hark",    name:"검수",   glyph:"검", color:"#EF4444", role:"코딩·검수",   line:"웹게임·도구 코딩과 교차 검수를 맡습니다."},
-  {id:"muse",    name:"비주얼", glyph:"비", color:"#D946A6", role:"비주얼·문서", line:"컷 이미지와 문서 시안을 맡습니다."},
-  {id:"gemini",  name:"검증",   glyph:"증", color:"#0EA5E9", role:"팩트체크",    line:"1차 원문 리서치와 팩트체크를 맡습니다."},
-  {id:"grok",    name:"리서치", glyph:"리", color:"#64748B", role:"실시간",      line:"실시간 이슈 리서치를 맡습니다."},
-  {id:"gpt",     name:"카피",   glyph:"카", color:"#10B981", role:"카피",        line:"초안과 카피 비교를 맡습니다."}
+  {id:"linda",   name:"린다",   glyph:"린", color:"#6C5CE7", role:"총괄·검수",   line:"업무를 나누고 지시·검수·발행을 맡습니다."},
+  {id:"waffi",   name:"와피",   glyph:"와", color:"#E0559B", role:"쇼츠·납품",   line:"영상 마감과 납품을 맡습니다."},
+  {id:"keyring", name:"키링",   glyph:"키", color:"#F97316", role:"현장 실행",   line:"실물 완성과 현장 실행을 맡습니다."},
+  {id:"vooy",    name:"브이",   glyph:"브", color:"#12A594", role:"발굴·필터",   line:"후보 발굴과 조건 원문 확인을 맡습니다."},
+  {id:"cue",     name:"큐",     glyph:"큐", color:"#3B82F6", role:"대본·코드",   line:"대본과 코드 조립을 맡습니다."},
+  {id:"hark",    name:"하크",   glyph:"하", color:"#EF4444", role:"코딩·검수",   line:"웹게임·도구 코딩과 교차 검수를 맡습니다."},
+  {id:"muse",    name:"뮤즈",   glyph:"뮤", color:"#D946A6", role:"비주얼·문서", line:"컷 이미지와 문서 시안을 맡습니다."},
+  {id:"gemini",  name:"제미나이", glyph:"제", color:"#0EA5E9", role:"팩트체크",    line:"1차 원문 리서치와 팩트체크를 맡습니다."},
+  {id:"grok",    name:"그록",   glyph:"그", color:"#64748B", role:"실시간",      line:"실시간 이슈 리서치를 맡습니다."},
+  {id:"gpt",     name:"GPT",    glyph:"G", color:"#10B981", role:"카피",        line:"초안과 카피 비교를 맡습니다."}
 ];
 var BY = {}; ROSTER.forEach(function(m,i){ m.rank=i; BY[m.id]=m; });
 var STATE_LABEL = {active:"가동 중",working:"작업 중",idle:"휴식",missing:"무보고",error:"오류",limit:"한도 소진",none:"보고 없음"};
@@ -491,7 +491,7 @@ function events(){
   if(d&&d.active&&d.title){
     var ts=S.status.generatedTs||Date.now();
     var dup=items.some(function(it){return it.id==="linda"&&Math.abs(it.ts-ts)<3600000;});
-    if(!dup) items.push({ts:ts,id:"linda",name:"총괄",color:BY.linda.color,title:d.title});
+    if(!dup) items.push({ts:ts,id:"linda",name:"린다",color:BY.linda.color,title:d.title});
   }
   return items.sort(function(x,y){return y.ts-x.ts;});
 }
@@ -846,8 +846,10 @@ var RT = {
   polling:false, sending:false, loaded:false, err:"", name:"오빠"
 };
 function chatNames(){ return ROSTER.map(function(m){return m.name;}).concat([CHAT_EXTRA.name]); }
+var OLD_NAMES={"총괄":"린다","쇼츠":"와피","현장":"키링","발굴":"브이","대본":"큐","검수":"하크","비주얼":"뮤즈","검증":"제미나이","리서치":"그록","카피":"GPT"};
 function chatDef(name){
-  for(var i=0;i<ROSTER.length;i++) if(ROSTER[i].name===name) return ROSTER[i];
+  var n=OLD_NAMES[name]||name;
+  for(var i=0;i<ROSTER.length;i++) if(ROSTER[i].name===n) return ROSTER[i];
   return CHAT_EXTRA;
 }
 function gateOpen(){ return true; }
