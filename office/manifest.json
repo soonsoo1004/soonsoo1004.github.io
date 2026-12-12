@@ -1,0 +1,12 @@
+{
+  "name": "AI 오피스 단톡방",
+  "short_name": "AI오피스",
+  "start_url": "./v2.html#chat",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15171B",
+  "theme_color": "#4C7A63",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
