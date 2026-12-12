@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <style>html.locked body>*:not(#gate){display:none!important}html.locked body::before{content:"";position:fixed;inset:0;background:#15171B;z-index:9998}#gate{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#15171B;color:#F4F1EA;font-family:system-ui,sans-serif}#gate h1{font-size:20px;margin:0}#gate input{font-size:22px;text-align:center;letter-spacing:8px;width:180px;padding:12px;border-radius:12px;border:1px solid #444;background:#23262B;color:#fff}#gate button{font-size:16px;padding:12px 28px;border-radius:12px;border:0;background:#4C7A63;color:#fff}#gate .err{color:#E88;font-size:14px;min-height:18px}</style>
 <script>
@@ -62,7 +62,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit}
-.app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:720px;margin:0 auto;position:relative}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--vvh,100dvh);max-width:720px;margin:0 auto;position:relative}
 @media(min-width:760px){.app{box-shadow:0 0 0 1px var(--line)}}
 
 /* 헤더 */
@@ -80,7 +80,7 @@ a{color:inherit}
 .tabs{display:flex;gap:6px;padding:4px 12px 10px}
 .tab{flex:1;padding:9px 4px;border-radius:11px;font-size:15px;font-weight:800;text-align:center;color:#C7CED7;background:rgba(255,255,255,.08);position:relative}
 .tab[aria-selected="true"]{background:#EDE6D8;color:#23262B}
-.tab .bdg{display:inline-block;min-width:20px;padding:0 5px;margin-left:5px;border-radius:999px;background:rgba(217,106,110,.9);color:#fff;font-size:11.5px;font-weight:800;vertical-align:2px}
+.tab .bdg{display:inline-block;min-width:20px;line-height:18px;padding:0 5px;margin-left:5px;border-radius:999px;background:rgba(217,106,110,.95);color:#fff;font-size:11.5px;font-weight:800;vertical-align:1px}
 
 /* 요약 스트립 */
 .strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-bottom:1px solid var(--line);flex:none}
@@ -165,7 +165,10 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 /* 단톡방 */
 .day{display:flex;justify-content:center;margin:12px 0}
 .day span{font-size:12.5px;font-weight:700;color:var(--ink-3);background:var(--surface);border:1px solid var(--line);padding:3px 12px;border-radius:999px}
-.msg{display:flex;gap:8px;margin:0 0 12px;align-items:flex-start}
+.msg{display:flex;gap:8px;margin:0 0 11px;align-items:flex-start}
+.msg.cont{margin-top:-7px}
+.msg.cont .av{visibility:hidden}
+.msg.cont .meta{display:none}
 .msg .av{width:33px;height:33px;border-radius:11px;flex:none;position:relative;display:grid;place-items:center;color:#fff;font-size:13.5px;font-weight:800}
 .msg .av .st{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;border:2px solid var(--bg);background:#9AA3AE}
 .msg .av .st.active{background:#4FAE82}.msg .av .st.working{background:#3D7FD0}
@@ -179,28 +182,34 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .bubble p{margin:0;font-size:15.5px;line-height:1.55}
 .bubble p a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .bubble .sub{display:block;margin-top:4px;font-size:13px;color:var(--ink-3)}
-.bubble .t{display:block;text-align:right;font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:3px}
+.bubble .t{display:block;text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-3);margin-top:2px}
 .divider{display:flex;align-items:center;gap:10px;margin:16px 2px 14px}
 .divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
 .divider span{font-size:12.5px;font-weight:800;color:var(--ink-3);white-space:nowrap}
 
 /* 실시간 챗 */
 #panel-chat{padding-bottom:0}
-.tab .ubdg{display:inline-block;min-width:20px;padding:0 5px;margin-left:5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;vertical-align:2px}
-#rtList .bubble p{white-space:pre-wrap}
+.tab .ubdg{display:inline-block;min-width:20px;line-height:18px;padding:0 5px;margin-left:5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;vertical-align:1px}
+#rtList{padding-bottom:2px}
+#rtList .msg .body{max-width:min(80%,calc(100% - 46px))}
+#rtList .bubble p{white-space:pre-wrap;line-height:1.5}
 .msg.me{flex-direction:row-reverse}
 .msg.me .body{display:flex;flex-direction:column;align-items:flex-end}
 .msg.me .meta{flex-direction:row-reverse}
 .msg.me .bubble{background:var(--accent);border-color:transparent;color:#fff;border-radius:14px 3px 14px 14px}
+.msg.me .bubble .t{color:rgba(255,255,255,.88)}
 .rt-note{font-size:13px;color:var(--ink-3);text-align:center;margin:6px 0 2px;min-height:18px}
 .rt-note.err{color:var(--bad);font-weight:700}
-#rtComposer{position:sticky;bottom:0;z-index:4;display:flex;gap:8px;align-items:center;margin:10px -12px 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+#rtComposer{position:sticky;bottom:0;z-index:4;display:flex;gap:7px;align-items:center;margin:8px -12px 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+html.kb-open #rtComposer{padding-bottom:8px}
 #rtComposer.off{opacity:.55}
-#rtName{flex:none;max-width:98px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:0 6px}
-#rtInput{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15.5px;padding:0 12px}
-#rtSend{flex:none;height:44px;padding:0 18px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:15px}
+#rtName{flex:none;max-width:96px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:0 8px;text-align:center}
+#rtInput{flex:1;min-width:0;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;padding:0 15px;outline:none;transition:border-color .15s,box-shadow .15s}
+#rtInput:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#rtSend{flex:none;min-width:66px;height:46px;padding:0 16px;border-radius:23px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;transition:transform .08s,opacity .15s;touch-action:manipulation}
+#rtSend:active{transform:scale(.96)}
 #rtName:disabled,#rtInput:disabled,#rtSend:disabled{opacity:.6}
-@media(prefers-color-scheme:dark){.msg.me .bubble{color:#12211A}#rtSend{color:#12211A}}
+@media(prefers-color-scheme:dark){.msg.me .bubble{color:#12211A}.msg.me .bubble .t{color:rgba(18,33,26,.72)}#rtSend{color:#12211A}}
 
 /* 산출물 */
 .outs{display:grid;grid-template-columns:1fr;gap:8px}
@@ -855,7 +864,7 @@ function closeSheet(){ S.openId=null; $("#sheetwrap").classList.remove("on"); }
 
 /* ── 실시간 챗 ── */
 var RT = {
-  msgs:[], seen:{}, lastTs:0, lastDay:null, unread:0,
+  msgs:[], seen:{}, lastTs:0, lastDay:null, lastSender:null, unread:0,
   polling:false, sending:false, loaded:false, err:"", name:"오빠"
 };
 function chatNames(){ return ROSTER.map(function(m){return m.name;}).concat([CHAT_EXTRA.name]); }
@@ -906,13 +915,16 @@ function rtAppend(m){
   if(m.ts>RT.lastTs) RT.lastTs=m.ts;
   var list=$("#rtList");
   var k=dayKey(m.ts);
-  if(k!==RT.lastDay){
-    RT.lastDay=k;
+  var newDay=(k!==RT.lastDay);
+  if(newDay){
+    RT.lastDay=k; RT.lastSender=null;
     var d=el("div","day"); d.appendChild(el("span",null,dayLabel(m.ts)));
     list.appendChild(d);
   }
   var mine=(m.name===RT.name);
-  var row=el("div","msg"+(mine?" me":""));
+  var cont=(RT.lastSender===m.name&&k===RT.lastDay);
+  RT.lastSender=m.name;
+  var row=el("div","msg"+(mine?" me":"")+(cont?" cont":""));
   row.appendChild(avatar(chatDef(m.name),null));
   var body=el("div","body");
   var meta=el("div","meta");
@@ -928,7 +940,7 @@ function rtAppend(m){
 }
 function rtRenderAll(){
   var msgs=RT.msgs.slice();
-  RT.msgs=[]; RT.seen={}; RT.lastDay=null;
+  RT.msgs=[]; RT.seen={}; RT.lastDay=null; RT.lastSender=null;
   $("#rtList").textContent="";
   msgs.forEach(rtAppend);
 }
@@ -989,6 +1001,14 @@ function chatSend(){
     rtRefreshNote();
   });
 }
+function fitViewport(){
+  var vv=window.visualViewport;
+  var h=vv?vv.height:window.innerHeight;
+  document.documentElement.style.setProperty("--vvh",h+"px");
+  var kb=Math.max(0,window.innerHeight-h-(vv?vv.offsetTop:0));
+  document.documentElement.classList.toggle("kb-open",kb>80);
+  if(S.tab==="chat"&&kb>80) requestAnimationFrame(scrollBottom);
+}
 function initChat(){
   var sel=$("#rtName");
   chatNames().forEach(function(n){
@@ -1010,6 +1030,24 @@ function initChat(){
     e.preventDefault();
     chatSend();
   });
+  $("#rtSend").addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    chatSend();
+  });
+  $("#rtInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.isComposing){ e.preventDefault(); chatSend(); }
+  });
+  $("#rtInput").addEventListener("focus",function(){
+    fitViewport();
+    setTimeout(function(){ if(S.tab==="chat") scrollBottom(); },280);
+  });
+  if(window.visualViewport){
+    window.visualViewport.addEventListener("resize",fitViewport);
+    window.visualViewport.addEventListener("scroll",fitViewport);
+  }
+  window.addEventListener("resize",fitViewport);
+  window.addEventListener("orientationchange",function(){ setTimeout(fitViewport,120); });
+  fitViewport();
   rtSetEnabled(); rtRefreshNote();
   chatPoll();
   setInterval(chatPoll,CHAT_POLL_MS);
