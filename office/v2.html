@@ -284,6 +284,30 @@ body[data-tab="chat"] #panel-chat{padding:8px 8px 0}
 #rtJump{display:none;position:fixed;right:14px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:6;padding:8px 14px;border-radius:999px;background:#3E4C5C;color:#F2F2F2;border:1px solid var(--line);font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 body[data-tab="chat"] #rtJump.on{display:block}
 #rtList .bubble p a{color:inherit;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+
+/* 마스코트 챗방 스타일 (2026-12-13 예시 이미지) — 단톡방 탭만, 차분한 연회색 */
+body[data-tab="chat"]{background:#C7CCD1;color:#22262A}
+body[data-tab="chat"] #panel-chat{background:#C7CCD1;min-height:100dvh}
+body[data-tab="chat"] #rtList .bubble{background:#E7F0E3;border-color:transparent;color:#22262A;border-radius:18px 18px 18px 6px;box-shadow:0 1px 2px rgba(60,70,75,.08)}
+body[data-tab="chat"] #rtList .bubble p{color:#22262A}
+body[data-tab="chat"] #rtList .msg.me .bubble{background:#F2F5F7;border-color:transparent;color:#22262A;border-radius:18px 18px 6px 18px;box-shadow:0 1px 2px rgba(60,70,75,.08)}
+body[data-tab="chat"] #rtList .msg.me .bubble p{color:#22262A}
+body[data-tab="chat"] #rtList .msg .who{color:#33383D}
+body[data-tab="chat"] #rtList .bubble .t{color:#6B7280}
+body[data-tab="chat"] #rtList .msg .av{border-radius:50%}
+body[data-tab="chat"] .day span{background:#DDE3E7;border-color:transparent;color:#5A6268}
+body[data-tab="chat"] .rt-note{color:#5A6268}
+body[data-tab="chat"] #rtComposer{background:#D3D9DE;border-top:none}
+body[data-tab="chat"] #rtInput{background:#F4F6F7;color:#22262A;border-color:transparent;caret-color:#5F7A78}
+body[data-tab="chat"] #rtInput::placeholder{color:#8A949B}
+body[data-tab="chat"] #rtInput:focus{background:#F4F6F7;border-color:#A9C4C0;box-shadow:0 0 0 3px rgba(143,176,172,.25)}
+body[data-tab="chat"] #rtSend{background:#8FB0AC;color:#FFFFFF}
+body[data-tab="chat"] #rtImgBtn{background:transparent;border-color:transparent;color:#5F7A78}
+body[data-tab="chat"] .rt-chip{background:#E2E8EA;border-color:transparent;color:#44505A}
+body[data-tab="chat"] #rtCount{color:#6B7280}
+body[data-tab="chat"] #rtJump{background:#F2F5F7;color:#33383D;border-color:transparent}
+body[data-tab="chat"] #presence{background:transparent!important;color:#4A5257!important}
+body[data-tab="chat"] #rtRefresh{background:transparent!important;color:#7A9491!important;border:none!important;font-size:20px!important}
 </style>
 </head>
 <body>
