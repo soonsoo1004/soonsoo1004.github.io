@@ -293,10 +293,10 @@ var ROSTER = [
   {id:"vooy",    name:"브이",   glyph:"브", color:"#12A594", role:"발굴·필터",   line:"후보 발굴과 조건 원문 확인을 맡습니다."},
   {id:"cue",     name:"큐",     glyph:"큐", color:"#3B82F6", role:"대본·코드",   line:"대본과 코드 조립을 맡습니다."},
   {id:"hark",    name:"하크",   glyph:"하", color:"#EF4444", role:"코딩·검수",   line:"웹게임·도구 코딩과 교차 검수를 맡습니다."},
-  {id:"muse",    name:"뮤즈",   glyph:"뮤", color:"#D946A6", role:"비주얼·문서", line:"컷 이미지와 문서 시안을 맡습니다."},
-  {id:"gemini",  name:"제미나이", glyph:"제", color:"#0EA5E9", role:"팩트체크",    line:"1차 원문 리서치와 팩트체크를 맡습니다."},
-  {id:"grok",    name:"그록",   glyph:"그", color:"#64748B", role:"실시간",      line:"실시간 이슈 리서치를 맡습니다."},
-  {id:"gpt",     name:"GPT",    glyph:"G", color:"#10B981", role:"카피",        line:"초안과 카피 비교를 맡습니다."}
+  {id:"muse",    name:"뮤즈",   img:"https://cdn.simpleicons.org/meta/white", glyph:"뮤", color:"#D946A6", role:"비주얼·문서", line:"컷 이미지와 문서 시안을 맡습니다."},
+  {id:"gemini",  name:"제미나이", img:"https://cdn.simpleicons.org/googlegemini/white", glyph:"제", color:"#0EA5E9", role:"팩트체크",    line:"1차 원문 리서치와 팩트체크를 맡습니다."},
+  {id:"grok",    name:"그록",   img:"https://cdn.simpleicons.org/x/white", glyph:"그", color:"#64748B", role:"실시간",      line:"실시간 이슈 리서치를 맡습니다."},
+  {id:"gpt",     name:"GPT",    img:"https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg", glyph:"G", color:"#10B981", role:"카피",        line:"초안과 카피 비교를 맡습니다."}
 ];
 var BY = {}; ROSTER.forEach(function(m,i){ m.rank=i; BY[m.id]=m; });
 var STATE_LABEL = {active:"가동 중",working:"작업 중",idle:"휴식",missing:"무보고",error:"오류",limit:"한도 소진",none:"보고 없음"};
@@ -470,8 +470,11 @@ function refresh(){
 
 /* ── 공통 조각 ── */
 function avatar(m,state,size){
-  var av=el("span","av",m.glyph);
+  var av=el("span","av",m.img?null:m.glyph);
   av.style.background=m.color;
+  if(m.img){ var im=document.createElement("img"); im.src=m.img; im.alt=m.name;
+    im.style.cssText="width:72%;height:72%;object-fit:contain;display:block;margin:auto";
+    av.style.display="flex"; av.appendChild(im); }
   if(size){ av.style.width=size+"px"; av.style.height=size+"px"; }
   if(state!=null){ var st=el("span","st "+state); av.appendChild(st); }
   return av;
