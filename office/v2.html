@@ -159,6 +159,7 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .msg .badge{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
 .bubble{background:var(--surface);border:1px solid var(--line);border-radius:3px 14px 14px 14px;padding:9px 12px 7px;box-shadow:var(--shadow);word-break:keep-all;overflow-wrap:anywhere}
 .bubble .tag{display:block;font-size:12.5px;font-weight:800;margin-bottom:2px;color:var(--accent)}
+#rtList{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .bubble p{margin:0;font-size:15.5px;line-height:1.55;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .bubble p a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .bubble .sub{display:block;margin-top:4px;font-size:13px;color:var(--ink-3)}
@@ -185,13 +186,11 @@ body[data-tab="chat"] #strip,body[data-tab="chat"] #chatFeed,body[data-tab="chat
 #rtComposer{position:sticky;bottom:0;z-index:4;display:flex;gap:7px;align-items:center;margin:8px -12px 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 html.kb-open #rtComposer{padding-bottom:8px}
 #rtComposer.off{opacity:.55}
-#rtName{flex:none;max-width:96px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:0 8px;text-align:center}
 #rtInput{flex:1;min-width:0;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--ink);caret-color:var(--ink);font:inherit;font-size:18px;padding:0 15px;outline:none;transition:border-color .15s,box-shadow .15s}
 #rtInput::placeholder{color:var(--ink-3)}
 #rtInput:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 #rtSend{flex:none;min-width:66px;height:46px;padding:0 16px;border-radius:23px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;transition:transform .08s,opacity .15s;touch-action:manipulation}
 #rtSend:active{transform:scale(.96)}
-#rtName:disabled,#rtInput:disabled,#rtSend:disabled{opacity:.6}
 #rtImgBtn{flex:none;width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:19px;line-height:1}
 .bubble img.chatimg{display:block;max-width:min(260px,72vw);border-radius:10px;margin:2px 0}
 @media(prefers-color-scheme:dark){#rtSend{color:#12211A}}
@@ -214,7 +213,6 @@ body[data-tab="chat"] #panel-chat{padding:8px 8px 0}
 #rtList .bubble p{font-size:15.5px;line-height:1.55}
 #rtList .bubble .t{font-size:12.5px;margin-top:4px}
 #rtComposer{gap:8px;margin:10px -8px 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
-#rtName{height:46px;border-radius:23px;font-size:15px;max-width:104px}
 #rtInput{height:46px;border-radius:23px;font-size:16px;padding:0 17px}
 #rtSend{min-width:70px;height:46px;border-radius:23px;font-size:15px}
 #rtImgBtn{width:46px;height:46px;border-radius:23px;font-size:19px}
@@ -280,7 +278,6 @@ body[data-tab="chat"] #panel-chat{padding:8px 8px 0}
       <div id="rtList" aria-live="polite"></div>
       <p class="rt-note" id="rtNote"></p>
       <form id="rtComposer">
-        <select id="rtName" aria-label="내 이름" style="display:none"></select>
         <input id="rtInput" type="text" maxlength="500" placeholder="메시지 입력" autocomplete="on" autocorrect="on" autocapitalize="sentences" spellcheck="true" aria-label="메시지 입력">
         <button id="rtImgBtn" type="button" aria-label="사진 보내기">＋</button>
         <input id="rtFile" type="file" accept="image/*" hidden>
@@ -920,7 +917,6 @@ function rtSetEnabled(){
   var on=!!CHAT_API&&gateOpen();
   var form=$("#rtComposer"); if(!form) return;
   form.classList.toggle("off",!on);
-  $("#rtName").disabled=!on;
   $("#rtInput").disabled=!on;
   $("#rtSend").disabled=!on;
 }
@@ -962,11 +958,6 @@ function rtAppend(m){
   bub.appendChild(el("span","t",hm(m.ts)));
   body.appendChild(bub);
   row.appendChild(body);
-  bub.title="눌러서 복사";
-  bub.addEventListener("click",function(){
-    if(window.getSelection&&String(window.getSelection())) return;
-    if(navigator.clipboard) navigator.clipboard.writeText(m.text);
-  });
   list.appendChild(row);
   return true;
 }
@@ -1064,22 +1055,7 @@ function fitViewport(){
 function initChat(){
   $("#rtImgBtn").addEventListener("click",function(){ $("#rtFile").click(); });
   $("#rtFile").addEventListener("change",function(){ if(this.files&&this.files[0]) rtUploadImage(this.files[0]); this.value=""; });
-  var sel=$("#rtName");
-  chatNames().forEach(function(n){
-    var o=document.createElement("option");
-    o.value=n; o.textContent=n;
-    sel.appendChild(o);
-  });
-  try{
-    var saved=localStorage.getItem(CHAT_NAME_KEY);
-    if(saved&&chatNames().indexOf(saved)>=0) RT.name=saved;
-  }catch(e){}
-  sel.value=RT.name;
-  sel.addEventListener("change",function(){
-    RT.name=sel.value;
-    try{ localStorage.setItem(CHAT_NAME_KEY,RT.name); }catch(e){}
-    rtRenderAll();
-  });
+  RT.name="오빠"; /* 이름 선택창 없음: 오빠 고정 */
   $("#rtComposer").addEventListener("submit",function(e){
     e.preventDefault();
     chatSend(true);
