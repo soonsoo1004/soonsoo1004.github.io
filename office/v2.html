@@ -187,6 +187,8 @@ html.kb-open #rtComposer{padding-bottom:8px}
 #rtSend{flex:none;min-width:66px;height:46px;padding:0 16px;border-radius:23px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;transition:transform .08s,opacity .15s;touch-action:manipulation}
 #rtSend:active{transform:scale(.96)}
 #rtName:disabled,#rtInput:disabled,#rtSend:disabled{opacity:.6}
+#rtImgBtn{flex:none;width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:19px;line-height:1}
+.bubble img.chatimg{display:block;max-width:min(260px,72vw);border-radius:10px;margin:2px 0}
 @media(prefers-color-scheme:dark){.msg.me .bubble{color:#12211A}.msg.me .bubble .t{color:rgba(18,33,26,.72)}#rtSend{color:#12211A}}
 
 /* 산출물 */
@@ -251,6 +253,8 @@ html.kb-open #rtComposer{padding-bottom:8px}
       <form id="rtComposer">
         <select id="rtName" aria-label="내 이름"></select>
         <input id="rtInput" type="text" maxlength="500" placeholder="메시지 입력" autocomplete="off" aria-label="메시지 입력">
+        <button id="rtImgBtn" type="button" aria-label="사진 보내기">＋</button>
+        <input id="rtFile" type="file" accept="image/*" hidden>
         <button id="rtSend" type="submit">전송</button>
       </form>
     </section>
@@ -909,7 +913,13 @@ function rtAppend(m){
   meta.appendChild(el("span","who",m.name));
   body.appendChild(meta);
   var bub=el("div","bubble");
-  bub.appendChild(el("p",null,m.text));
+  if(m.text.indexOf("[img]")===0){
+    var im=document.createElement("img"); im.className="chatimg"; im.src=m.text.slice(5); im.alt="사진"; im.loading="lazy";
+    im.addEventListener("click",function(ev){ ev.stopPropagation(); window.open(im.src,"_blank"); });
+    bub.appendChild(im);
+  } else {
+    bub.appendChild(el("p",null,m.text));
+  }
   bub.appendChild(el("span","t",hm(m.ts)));
   body.appendChild(bub);
   row.appendChild(body);
@@ -926,6 +936,22 @@ function rtRenderAll(){
   RT.msgs=[]; RT.seen={}; RT.lastDay=null; RT.lastSender=null;
   $("#rtList").textContent="";
   msgs.forEach(rtAppend);
+}
+function rtUploadImage(file){
+  var img=new Image();
+  img.onload=function(){
+    var max=1000, w=img.width, h=img.height;
+    if(w>max||h>max){ var r=max/Math.max(w,h); w=Math.round(w*r); h=Math.round(h*r); }
+    var c=document.createElement("canvas"); c.width=w; c.height=h;
+    c.getContext("2d").drawImage(img,0,0,w,h);
+    var data=c.toDataURL("image/jpeg",0.82).split(",")[1];
+    rtNote("사진 보내는 중…");
+    fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"upload",name:RT.name,code:CHAT_CODE_HASH,data:data})})
+      .then(function(r){ return r.json(); })
+      .then(function(res){ rtNote(res&&res.ok?"사진 보냈어요":"사진 전송 실패"); chatPoll(); })
+      .catch(function(){ rtNote("사진 전송 실패"); });
+  };
+  img.src=URL.createObjectURL(file);
 }
 function chatPoll(){
   rtSetEnabled(); rtRefreshNote();
@@ -993,6 +1019,8 @@ function fitViewport(){
   if(S.tab==="chat"&&kb>80) requestAnimationFrame(scrollBottom);
 }
 function initChat(){
+  $("#rtImgBtn").addEventListener("click",function(){ $("#rtFile").click(); });
+  $("#rtFile").addEventListener("change",function(){ if(this.files&&this.files[0]) rtUploadImage(this.files[0]); this.value=""; });
   var sel=$("#rtName");
   chatNames().forEach(function(n){
     var o=document.createElement("option");
