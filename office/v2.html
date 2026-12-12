@@ -290,7 +290,7 @@ var CACHE_KEY = "office-v2-cache";
    비어 있으면 단톡방에 "연결 준비 중"으로 표시되고 입력이 비활성화된다. */
 var CHAT_API = "https://script.google.com/macros/s/AKfycbwYe8KMJChm0QCtJMzFSc1A9umvy0loa9spSJjxvE4f_YKwPb-KsUQa_2N0QGuPkKcC/exec";
 var CHAT_CODE_HASH = "dec1ab2f6d6e994cfe718666751e27a22a3c8c2e7c2708b995fb1e021197136e"; /* 게이트 코드 해시 */
-var CHAT_POLL_MS = 3000;
+var CHAT_POLL_MS = 800;
 var CHAT_NAME_KEY = "office-v2-chat-name";
 var CHAT_EXTRA = {name:"오빠", glyph:"오", color:"#B7791F", role:"오빠"};
 
@@ -892,7 +892,7 @@ function rtSetEnabled(){
   form.classList.toggle("off",!on);
   $("#rtName").disabled=!on;
   $("#rtInput").disabled=!on;
-  $("#rtSend").disabled=!on||RT.sending;
+  $("#rtSend").disabled=!on;
 }
 function rtBadge(){
   var tab=$("#tab-chat"); if(!tab) return;
@@ -962,21 +962,29 @@ function chatPoll(){
 function chatSend(){
   var input=$("#rtInput");
   var text=input.value.trim();
-  if(!text||RT.sending||!CHAT_API||!gateOpen()) return;
+  if(!text||!CHAT_API||!gateOpen()) return;
   if(text.length>500){ RT.err="500자까지 보낼 수 있어요"; rtRefreshNote(); return; }
-  RT.sending=true; rtSetEnabled();
+  RT.err=""; rtRefreshNote();
+  input.value=""; input.focus();
+  var temp={id:"tmp-"+Date.now()+"-"+Math.random().toString(36).slice(2),ts:Date.now(),name:RT.name,text:text};
+  rtAppend(temp);
+  scrollBottom();
   var url=CHAT_API+"?action=post&name="+encodeURIComponent(RT.name)
         +"&text="+encodeURIComponent(text)+"&code="+CHAT_CODE_HASH;
   jsonp(url,15000).then(function(res){
-    RT.sending=false; rtSetEnabled();
     if(res&&res.ok&&res.message){
       RT.err="";
-      input.value="";
-      rtAppend(res.message);
-      scrollBottom();
-      input.focus();
+      RT.msgs=RT.msgs.filter(function(m){return m.id!==temp.id;});
+      delete RT.seen[temp.id];
+      RT.seen[res.message.id]=1;
+      RT.msgs.push(res.message);
+      if(res.message.ts>RT.lastTs) RT.lastTs=res.message.ts;
     }else{
       RT.err=(res&&res.error)||"전송에 실패했어요. 다시 시도해 주세요";
+      RT.msgs=RT.msgs.filter(function(m){return m.id!==temp.id;});
+      delete RT.seen[temp.id];
+      rtRenderAll();
+      if(!input.value) input.value=text;
     }
     rtRefreshNote();
   });
