@@ -1106,6 +1106,11 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="visible"){ refresh(); chatPoll(); }
 });
+/* 화면 꺼짐 방지 */
+var wakeLock=null;
+function keepAwake(){ if("wakeLock" in navigator){ navigator.wakeLock.request("screen").then(function(w){wakeLock=w;}).catch(function(){}); } }
+keepAwake();
+document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") keepAwake(); });
 setInterval(function(){ if(!document.hidden) refresh(); },AUTO_MS);
 
 var startTab=(location.hash||"").replace("#","");
