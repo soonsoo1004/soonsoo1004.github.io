@@ -407,14 +407,14 @@ function normalize(raw){
 function agent(id){ for(var i=0;i<S.agents.length;i++) if(S.agents[i].id===id) return S.agents[i]; return null; }
 function counts(){
   var active={};
-  S.agents.forEach(function(a){ if(a.state==="active"||a.state==="working") active[a.name]=1; });
+  S.agents.forEach(function(a){ if(a.state==="active"||a.state==="working") active[a.def.name]=1; });
   if(typeof RT!=="undefined"&&RT.msgs){
     var cut=Date.now()-15*60*1000;
     RT.msgs.forEach(function(m){ var n=(typeof OLD_NAMES!=="undefined"&&OLD_NAMES[m.name])||m.name; if(m.ts>=cut) active[n]=1; });
   }
   var w=0,bad=0;
   S.agents.forEach(function(a){
-    if(active[a.name]) w++;
+    if(active[a.def.name]) w++;
     else if(a.state==="missing"||a.state==="error"||a.state==="limit") bad++;
   });
   return {working:w, bad:bad, team:ROSTER.length};
