@@ -1,23 +1,78 @@
 {
  "ok": true,
- "generatedTs": 1797033990190,
- "kst": "12-12 09:06",
+ "generatedTs": 1797075107284,
+ "kst": "12-12 20:31",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": 37,
-  "active": 4
+  "reports24h": null,
+  "active": 0
  },
  "alerts": [
   {
-   "kind": "missing",
-   "detail": "2시간 넘게 보고 없음(마지막 12-10 15:05)",
+   "kind": "degraded",
+   "detail": "[팀지시] 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "[팀오류] 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "24시간 보고 수 집계 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "Drive 보고함 조회 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": null
+  },
+  {
+   "kind": "degraded",
+   "detail": "키링 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
    "who": "keyring"
+  },
+  {
+   "kind": "degraded",
+   "detail": "브이 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": "vooy"
+  },
+  {
+   "kind": "degraded",
+   "detail": "하크 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": "hark"
+  },
+  {
+   "kind": "degraded",
+   "detail": "큐 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": "cue"
+  },
+  {
+   "kind": "degraded",
+   "detail": "뮤즈 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": "muse"
+  },
+  {
+   "kind": "degraded",
+   "detail": "제미나이 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": "gemini"
   },
   {
    "kind": "degraded",
    "detail": "제미나이 Tasks 확인 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
    "who": "gemini"
+  },
+  {
+   "kind": "degraded",
+   "detail": "그록 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": "grok"
+  },
+  {
+   "kind": "degraded",
+   "detail": "GPT 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "who": "gpt"
   },
   {
    "kind": "video_approval",
@@ -29,7 +84,7 @@
   "active": true,
   "stale": false,
   "ageMin": 0,
-  "kst": "12-12 09:06",
+  "kst": "12-12 20:31",
   "count": 5,
   "members": [
    "키링",
@@ -43,7 +98,7 @@
     "toName": "큐",
     "role": "copy",
     "label": "카피·제목·태그",
-    "reason": "41.1시간 무보고(기대 2.0h·마지막 12-10 15:05)"
+    "reason": "53.4시간 무보고(기대 2h·마지막 12-10 15:05)"
    },
    {
     "from": "grok",
@@ -52,7 +107,7 @@
     "toName": "제미나이",
     "role": "realtime",
     "label": "실시간 이슈 리서치",
-    "reason": "48.5시간 무보고(기대 12.0h·마지막 12-09 22:41)"
+    "reason": "60.8시간 무보고(기대 12h·마지막 12-10 07:41)"
    },
    {
     "from": "grok",
@@ -61,7 +116,7 @@
     "toName": "큐",
     "role": "automation",
     "label": "유입 분석·자동화",
-    "reason": "48.5시간 무보고(기대 12.0h·마지막 12-09 22:41)"
+    "reason": "60.8시간 무보고(기대 12h·마지막 12-10 07:41)"
    },
    {
     "from": "keyring",
@@ -70,7 +125,7 @@
     "toName": "큐",
     "role": "shorts-mp4",
     "label": "쇼츠 완성 MP4·컷 소스 제작",
-    "reason": "41.1시간 무보고(기대 2.0h·마지막 12-10 15:05)"
+    "reason": "53.4시간 무보고(기대 2h·마지막 12-10 15:05)"
    },
    {
     "from": "keyring",
@@ -79,18 +134,14 @@
     "toName": "큐",
     "role": "delivery",
     "label": "쇼츠 보고 실발송·용량 점검",
-    "reason": "41.1시간 무보고(기대 2.0h·마지막 12-10 15:05)"
+    "reason": "53.4시간 무보고(기대 2h·마지막 12-10 15:05)"
    }
   ],
   "orphans": []
  },
  "directive": {
-  "active": true,
-  "title": "지시 전문 + 부하별 몫 (스탬프 sha=30aaddcb)",
-  "kst": "12-12 09:00",
-  "agoMin": 6,
-  "version": null,
-  "localVersion": "v18.12",
+  "active": false,
+  "localVersion": "v18",
   "stale": false
  },
  "error": {
@@ -102,26 +153,26 @@
    "name": "린다",
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 검수 · 취합",
-   "state": "active",
-   "source": "directive",
-   "title": "지시 전문 + 부하별 몫 (스탬프 sha=30aaddcb)",
-   "short": "지시 전문 + 부하별 몫 (스탬프…",
-   "lastTs": 1797033638000,
-   "lastKst": "12-12 09:00",
-   "agoMin": 6
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "waffi",
    "name": "쇼츠",
    "role": "영상 제작 · 납품",
    "mission": "최종 검수·업로드 · 08:50 보고(기획 토큰 0)",
-   "state": "active",
+   "state": "idle",
    "source": "routine",
    "title": "정기 납품 · 영상 루틴 (직통 대화)",
    "short": "정기 납품 · 영상 루틴 (직통 대화)",
    "lastTs": 1797033000000,
    "lastKst": "12-12 08:50",
-   "agoMin": 17,
+   "agoMin": 702,
    "note": "직통 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -129,13 +180,13 @@
    "name": "키링",
    "role": "현장 실행 대리",
    "mission": "실물 완성물 · 완성 MP4 패키지 · 쇼츠 보고 실발송",
-   "state": "missing",
-   "source": "gmail",
-   "title": "미니 웹게임 NEON DASH(3차선 회피 러너)",
-   "short": "미니 웹게임 NEON DASH(3차선 회피 러너)",
-   "lastTs": 1796882741000,
-   "lastKst": "12-10 15:05",
-   "agoMin": 2521,
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null,
    "failover": {
     "active": true,
     "to": "큐",
@@ -145,7 +196,7 @@
      "쇼츠 완성 MP4·컷 소스 제작",
      "쇼츠 보고 실발송·용량 점검"
     ],
-    "reason": "41.1시간 무보고(기대 2.0h·마지막 12-10 15:05)"
+    "reason": "53.4시간 무보고(기대 2h·마지막 12-10 15:05)"
    },
    "note": "대타 가동 중 → 큐"
   },
@@ -154,13 +205,13 @@
    "name": "브이",
    "role": "발굴·필터(1번 톱니)",
    "mission": "20고개 팩트팩 · 공모전·경품 자격 원문 · 컷 소스",
-   "state": "active",
-   "source": "gmail",
-   "title": "AI 신약설계 공모전 CUBE 2027 (상금 500만원, 마감 12-31) 1건",
-   "short": "AI 신약설계 공모전 CUBE 2027 (상금…",
-   "lastTs": 1797033787000,
-   "lastKst": "12-12 09:03",
-   "agoMin": 3
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "hark",
@@ -168,39 +219,38 @@
    "role": "코딩 · 검수",
    "mission": "웹게임·도구 코딩 · 교차 검수",
    "state": "idle",
-   "source": "gmail",
-   "title": "재작성 핵심요약",
-   "short": "재작성 핵심요약",
-   "lastTs": 1796993283000,
-   "lastKst": "12-11 21:48",
-   "agoMin": 678
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "cue",
    "name": "큐",
    "role": "대본·조립(2번 톱니)",
    "mission": "쇼츠 대본 · 정보글 · 코드 · MP4 마감",
-   "state": "working",
-   "source": "drive",
-   "title": "보고 도착 (12-12 08:00)",
-   "short": "보고 도착 (12-12 08:00)",
-   "lastTs": 1797030638888,
-   "lastKst": "12-12 08:10",
-   "agoMin": 56,
-   "note": "Drive 보고함 파일 기준 — 예약 실행 중 Gmail 확인 팝업을 피한 우회 보고."
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "muse",
    "name": "뮤즈",
    "role": "비주얼·영상컷·문서화",
    "mission": "컷 이미지·클립 · 공모 시안 PDF · 게임 QA · 수익화 데이터",
-   "state": "active",
-   "source": "gmail",
-   "title": "보고 도착 (12-12 09:00)",
-   "short": "보고 도착 (12-12 09:00)",
-   "lastTs": 1797033481000,
-   "lastKst": "12-12 08:58",
-   "agoMin": 8
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   },
   {
    "id": "gemini",
@@ -208,12 +258,13 @@
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
    "state": "idle",
-   "source": "gmail",
-   "title": "팀보고 3건 1차 원문 교차검증 및 카드포인트 현금화 초안",
-   "short": "팀보고 3건 1차 원문 교차검증 및 카드포인트 현금화…",
-   "lastTs": 1797012794000,
-   "lastKst": "12-12 03:13",
-   "agoMin": 353
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null,
+   "note": "Tasks 보고는 이 계정에서 확인되지 않습니다. Gmail [제미나이보고] 로 받아야 잡힙니다."
   },
   {
    "id": "grok",
@@ -235,7 +286,7 @@
      "실시간 이슈 리서치",
      "유입 분석·자동화"
     ],
-    "reason": "48.5시간 무보고(기대 12.0h·마지막 12-09 22:41)"
+    "reason": "60.8시간 무보고(기대 12h·마지막 12-10 07:41)"
    },
    "note": "대타 가동 중 → 제미나이·큐"
   },
@@ -244,13 +295,13 @@
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "working",
-   "source": "gmail",
-   "title": "보고 도착 (12-12 08:34)",
-   "short": "보고 도착 (12-12 08:34)",
-   "lastTs": 1797032077000,
-   "lastKst": "12-12 08:34",
-   "agoMin": 32
+   "state": "idle",
+   "source": "none",
+   "title": null,
+   "short": "",
+   "lastTs": null,
+   "lastKst": null,
+   "agoMin": null
   }
  ],
  "pendingVideos": {
@@ -292,14 +343,14 @@
     "sizeMb": 2.3
    },
    {
-    "name": "0-2026-12-12_0630_yu-ilhan-will_9x16.mp4",
-    "mtime": "2026-12-12T08:52:24+09:00",
-    "sizeMb": 11.94
+    "name": "0-2026-12-12_0700_yu-gwansun-manse_9x16.mp4",
+    "mtime": "2026-12-12T10:01:31+09:00",
+    "sizeMb": 11.9
    },
    {
-    "name": "0-2026-12-12_0645_pension-irp-tax-credit_9x16.mp4",
-    "mtime": "2026-12-12T08:52:17+09:00",
-    "sizeMb": 13.81
+    "name": "0-2026-12-12_0745_medical-expense-insurance_9x16.mp4",
+    "mtime": "2026-12-12T15:55:35+09:00",
+    "sizeMb": 14.74
    }
   ]
  }
