@@ -29,10 +29,10 @@
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --ink:#E4E6EA; --ink-2:#B2B7C0; --ink-3:#8A919C;
-    --bg:#1A1C20; --surface:#23262C; --line:rgba(255,255,255,.09);
+    --ink:#E9E3D8; --ink-2:#C4BBA9; --ink-3:#9C9484;
+    --bg:#23211E; --surface:#2C2A26; --line:rgba(255,255,255,.09);
     --header:#15171B; --header-ink:#E8EAED; --header-dim:#98A0AB;
-    --accent:#7FAF95; --accent-soft:rgba(127,175,149,.16);
+    --accent:#93BCA4; --accent-soft:rgba(127,175,149,.16);
     --ok:#8CD3AE; --work:#9CC3F2; --idle:#9AA3AE; --bad:#EFA0A3; --warn:#D29A6E;
     --shadow:0 1px 2px rgba(0,0,0,.4);
   }
@@ -256,7 +256,7 @@ html.kb-open #rtComposer{padding-bottom:8px}
       <p class="rt-note" id="rtNote"></p>
       <form id="rtComposer">
         <select id="rtName" aria-label="내 이름"></select>
-        <input id="rtInput" type="text" maxlength="500" placeholder="메시지 입력" autocomplete="off" aria-label="메시지 입력">
+        <input id="rtInput" type="text" maxlength="500" placeholder="메시지 입력" autocomplete="on" autocorrect="on" autocapitalize="sentences" spellcheck="true" aria-label="메시지 입력">
         <button id="rtImgBtn" type="button" aria-label="사진 보내기">＋</button>
         <input id="rtFile" type="file" accept="image/*" hidden>
         <button id="rtSend" type="submit">전송</button>
