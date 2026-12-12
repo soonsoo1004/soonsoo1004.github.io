@@ -1057,7 +1057,7 @@ function initChat(){
     chatSend();
   });
   $("#rtInput").addEventListener("keydown",function(e){
-    if(e.key==="Enter"&&!e.isComposing){ e.preventDefault(); chatSend(true); }
+    if(e.key==="Enter"){ e.preventDefault(); chatSend(true); }
   });
   $("#rtInput").addEventListener("focus",function(){
     fitViewport();
