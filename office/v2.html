@@ -1148,6 +1148,16 @@ function fitViewport(){
   if(S.tab==="chat"&&kb>80) requestAnimationFrame(scrollBottom);
 }
 function initChat(){
+  var rb=document.createElement("button");
+  rb.id="rtRefresh"; rb.type="button"; rb.textContent="↻"; rb.title="새로고침"; rb.setAttribute("aria-label","채팅 새로고침");
+  rb.style.cssText="position:fixed;right:8px;top:8px;z-index:99;width:30px;height:30px;border-radius:999px;background:rgba(38,38,42,.85);color:#D9D5CD;border:1px solid rgba(255,255,255,.09);font-size:15px;line-height:1;cursor:pointer";
+  rb.addEventListener("click",function(){
+    RT.msgs=[]; RT.seen={}; RT.lastTs=0; RT.lastDay=null; RT.lastSender=null;
+    RT.loaded=false; RT.nextPollAt=0; RT.failStreak=0; RT.err="";
+    $("#rtList").textContent="";
+    chatPoll(true); /* 목록 강제 재불러오기+재렌더 */
+  });
+  document.body.appendChild(rb);
   $("#rtImgBtn").addEventListener("click",function(){ $("#rtFile").click(); });
   $("#rtFile").addEventListener("change",function(){ if(this.files&&this.files[0]) rtUploadImage(this.files[0]); this.value=""; });
   RT.name="오빠"; /* 이름 선택창 없음: 오빠 고정 */
@@ -1204,6 +1214,7 @@ function initChat(){
 /* ── 탭·시작 ── */
 function switchTab(tab){
   S.tab=tab; document.body.dataset.tab=tab;
+  var rb=document.getElementById("rtRefresh"); if(rb) rb.style.display=(tab==="chat")?"block":"none";
   ["board","chat","out"].forEach(function(t){
     $("#tab-"+t).setAttribute("aria-selected",String(t===tab));
     $("#panel-"+t).classList.toggle("on",t===tab);
