@@ -994,7 +994,7 @@ function chatSend(dismissKeyboard){
   if(text.length>500){ RT.err="500자까지 보낼 수 있어요"; rtRefreshNote(); return; }
   RT.err=""; rtRefreshNote();
   input.value="";
-  if(dismissKeyboard) input.blur(); else input.focus();
+  if(dismissKeyboard){ input.blur(); if(document.activeElement) document.activeElement.blur(); } else input.focus();
   var temp={id:"tmp-"+Date.now()+"-"+Math.random().toString(36).slice(2),ts:Date.now(),name:RT.name,text:text};
   rtAppend(temp);
   scrollBottom();
