@@ -194,6 +194,30 @@ html.kb-open #rtComposer{padding-bottom:8px}
 #rtImgBtn{flex:none;width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:19px;line-height:1}
 .bubble img.chatimg{display:block;max-width:min(260px,72vw);border-radius:10px;margin:2px 0}
 @media(prefers-color-scheme:dark){.msg.me .bubble{color:#12211A}.msg.me .bubble .t{color:rgba(18,33,26,.72)}#rtSend{color:#12211A}}
+/* 챗 화면 크게 (2026-12-12 오빠 지시): 상단 압축 + 글자·말풍선·입력창 확대 */
+body[data-tab="chat"] .bar{padding:6px 12px 2px}
+body[data-tab="chat"] .mark{width:28px;height:28px;font-size:15px;border-radius:8px}
+body[data-tab="chat"] .ttl h1{font-size:17px}
+body[data-tab="chat"] .ttl p{display:none}
+body[data-tab="chat"] .refresh{width:34px;height:34px}
+body[data-tab="chat"] .tabs{padding:2px 10px 8px}
+body[data-tab="chat"] .tab{padding:10px 4px;font-size:16px}
+body[data-tab="chat"] #panel-chat{padding:8px 8px 0}
+#rtList .msg{gap:10px;margin-bottom:15px}
+#rtList .msg.cont{margin-top:-9px}
+#rtList .msg .av{width:41px;height:41px;border-radius:13px;font-size:16px}
+#rtList .msg .body{max-width:min(92%,calc(100% - 53px))}
+#rtList .msg .who{font-size:15.5px}
+#rtList .bubble{padding:12px 15px 9px;border-radius:4px 17px 17px 17px}
+#rtList .msg.me .bubble{border-radius:17px 4px 17px 17px}
+#rtList .bubble p{font-size:18.5px;line-height:1.58}
+#rtList .bubble .t{font-size:12.5px;margin-top:4px}
+#rtComposer{gap:8px;margin:10px -8px 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+#rtName{height:54px;border-radius:27px;font-size:16px;max-width:104px}
+#rtInput{height:54px;border-radius:27px;font-size:17.5px;padding:0 17px}
+#rtSend{min-width:78px;height:54px;border-radius:27px;font-size:16.5px}
+#rtImgBtn{width:54px;height:54px;border-radius:27px;font-size:21px}
+.bubble img.chatimg{max-width:min(340px,80vw)}
 
 /* 산출물 */
 .outs{display:grid;grid-template-columns:1fr;gap:8px}
