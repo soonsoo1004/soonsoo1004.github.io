@@ -931,7 +931,7 @@ function closeSheet(){ S.openId=null; $("#sheetwrap").classList.remove("on"); }
 /* ── 실시간 챗 ── */
 var RT = {
   msgs:[], seen:{}, lastTs:0, lastDay:null, lastSender:null, unread:0,
-  polling:false, sending:false, loaded:false, err:"", name:"오빠", pendingNew:0
+  polling:false, sending:false, loaded:false, err:"", name:"오빠", pendingNew:0, failStreak:0, nextPollAt:0
 };
 function chatNames(){ return ROSTER.map(function(m){return m.name;}).concat([CHAT_EXTRA.name]); }
 var OLD_NAMES={"총괄":"린다","쇼츠":"와피","현장":"키링","발굴":"브이","대본":"큐","검수":"하크","비주얼":"뮤즈","검증":"제미나이","리서치":"그록","카피":"GPT"};
@@ -1033,7 +1033,10 @@ function rtRenderAll(){
 }
 function rtUploadImage(file){
   var img=new Image();
+  var objUrl=URL.createObjectURL(file);
+  img.onerror=function(){ URL.revokeObjectURL(objUrl); rtNote("사진을 읽지 못했어요"); };
   img.onload=function(){
+    URL.revokeObjectURL(objUrl);
     var max=1000, w=img.width, h=img.height;
     if(w>max||h>max){ var r=max/Math.max(w,h); w=Math.round(w*r); h=Math.round(h*r); }
     var c=document.createElement("canvas"); c.width=w; c.height=h;
@@ -1045,7 +1048,7 @@ function rtUploadImage(file){
       .then(function(res){ rtNote(res&&res.ok?"사진 보냈어요":"사진 전송 실패"); chatPoll(); })
       .catch(function(){ rtNote("사진 전송 실패"); });
   };
-  img.src=URL.createObjectURL(file);
+  img.src=objUrl;
 }
 function updatePresence(){
   var pr=document.getElementById("presence");
@@ -1061,18 +1064,22 @@ function updatePresence(){
   }
   pr.textContent="🟢 "+names.length+"명"+(names.length?" · "+names.join(" "):"");
 }
-function chatPoll(){
+function chatPoll(force){
   rtSetEnabled(); rtRefreshNote();
   if(!CHAT_API||!gateOpen()||document.hidden||RT.polling) return;
+  if(!force&&RT.nextPollAt&&Date.now()<RT.nextPollAt) return; /* 오류 백오프 중 */
   RT.polling=true;
   var url=CHAT_API+"?action=list&since="+RT.lastTs+"&code="+CHAT_CODE_HASH;
   jsonp(url,15000).then(function(res){
     RT.polling=false;
     if(!res||!res.ok){
+      RT.failStreak=(RT.failStreak||0)+1;
+      RT.nextPollAt=Date.now()+Math.min(30000,2000*Math.pow(2,RT.failStreak-1)); /* 2초→최대 30초 */
       if(RT.loaded) RT.err="연결이 불안정해요. 다시 시도 중…";
       rtRefreshNote();
       return;
     }
+    RT.failStreak=0; RT.nextPollAt=0;
     RT.err="";
     var wasBottom=nearBottom();
     var added=0, fresh=0;
@@ -1104,9 +1111,12 @@ function chatSend(dismissKeyboard){
   var temp={id:"tmp-"+Date.now()+"-"+Math.random().toString(36).slice(2),ts:Date.now(),name:RT.name,text:text};
   rtAppend(temp);
   scrollBottom();
+  var cid=temp.id; /* 멱등 키: 재시도해도 같은 키라 중복 게시 방지 */
   var url=CHAT_API+"?action=post&name="+encodeURIComponent(RT.name)
-        +"&text="+encodeURIComponent(text)+"&code="+CHAT_CODE_HASH;
+        +"&text="+encodeURIComponent(text)+"&cid="+encodeURIComponent(cid)+"&code="+CHAT_CODE_HASH;
+  function sendOnce(retried){
   jsonp(url,15000).then(function(res){
+    if(!res&&!retried){ sendOnce(true); return; } /* 통신 실패 시 같은 cid로 1회 재시도 */
     if(res&&res.ok&&res.message){
       RT.err="";
       RT.msgs=RT.msgs.filter(function(m){return m.id!==temp.id;});
@@ -1126,6 +1136,8 @@ function chatSend(dismissKeyboard){
     }
     rtRefreshNote();
   });
+  }
+  sendOnce(false);
 }
 function fitViewport(){
   var vv=window.visualViewport;
@@ -1161,7 +1173,7 @@ function initChat(){
     if(S.tab==="chat"&&RT.pendingNew&&nearBottom()){ RT.pendingNew=0; rtJumpSync(); }
   },{passive:true});
   window.addEventListener("offline",function(){ rtNote("연결 끊김 — 다시 붙으면 자동으로 이어져요",true); });
-  window.addEventListener("online",function(){ RT.err=""; rtRefreshNote(); chatPoll(); refresh(); });
+  window.addEventListener("online",function(){ RT.err=""; RT.nextPollAt=0; rtRefreshNote(); chatPoll(true); refresh(); });
   $("#rtComposer").addEventListener("submit",function(e){
     e.preventDefault();
     chatSend(true);
@@ -1234,7 +1246,7 @@ $("#refresh").addEventListener("click",refresh);
 $("#backdrop").addEventListener("click",closeSheet);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
 document.addEventListener("visibilitychange",function(){
-  if(document.visibilityState==="visible"){ refresh(); chatPoll(); }
+  if(document.visibilityState==="visible"){ refresh(); chatPoll(true); }
 });
 /* 화면 꺼짐 방지 */
 var wakeLock=null;
