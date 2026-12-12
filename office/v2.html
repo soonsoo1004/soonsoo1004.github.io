@@ -997,9 +997,12 @@ function chatSend(){
       RT.err="";
       RT.msgs=RT.msgs.filter(function(m){return m.id!==temp.id;});
       delete RT.seen[temp.id];
-      RT.seen[res.message.id]=1;
-      RT.msgs.push(res.message);
+      if(!RT.seen[res.message.id]){
+        RT.seen[res.message.id]=1;
+        RT.msgs.push(res.message);
+      }
       if(res.message.ts>RT.lastTs) RT.lastTs=res.message.ts;
+      rtRenderAll(); scrollBottom();
     }else{
       RT.err=(res&&res.error)||"전송에 실패했어요. 다시 시도해 주세요";
       RT.msgs=RT.msgs.filter(function(m){return m.id!==temp.id;});
