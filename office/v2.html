@@ -544,7 +544,8 @@ function renderHead(){
   var c=counts(), f=freshness();
   var dot=$("#liveDot"); dot.className="live "+f.cls;
   var kstTxt=(S.status&&S.status.kst)?S.status.kst+" 기준":"";
-  $("#sub").textContent="팀 "+c.team+"명 · 가동 "+c.working+"명 · "+f.text+(kstTxt?" · "+kstTxt:"");
+  var dots=S.agents.map(function(a){return (a.state==="active"||a.state==="working")?"🟢":"⚪";}).join("");
+  $("#sub").textContent="팀 "+c.team+"명 · 가동 "+c.working+"명 "+dots+" · "+f.text+(kstTxt?" · "+kstTxt:"");
   var strip=$("#strip"); strip.textContent="";
   var reports=(S.status&&S.status.counts&&S.status.counts.reports24h)||0;
   var fo=(S.status&&S.status.failover&&S.status.failover.active)?S.status.failover.count:0;
