@@ -985,13 +985,14 @@ function chatPoll(){
     rtRefreshNote();
   });
 }
-function chatSend(){
+function chatSend(dismissKeyboard){
   var input=$("#rtInput");
   var text=input.value.trim();
   if(!text||!CHAT_API||!gateOpen()) return;
   if(text.length>500){ RT.err="500자까지 보낼 수 있어요"; rtRefreshNote(); return; }
   RT.err=""; rtRefreshNote();
-  input.value=""; input.focus();
+  input.value="";
+  if(dismissKeyboard) input.blur(); else input.focus();
   var temp={id:"tmp-"+Date.now()+"-"+Math.random().toString(36).slice(2),ts:Date.now(),name:RT.name,text:text};
   rtAppend(temp);
   scrollBottom();
@@ -1047,14 +1048,14 @@ function initChat(){
   });
   $("#rtComposer").addEventListener("submit",function(e){
     e.preventDefault();
-    chatSend();
+    chatSend(true);
   });
   $("#rtSend").addEventListener("pointerdown",function(e){
     e.preventDefault();
     chatSend();
   });
   $("#rtInput").addEventListener("keydown",function(e){
-    if(e.key==="Enter"&&!e.isComposing){ e.preventDefault(); chatSend(); }
+    if(e.key==="Enter"&&!e.isComposing){ e.preventDefault(); chatSend(true); }
   });
   $("#rtInput").addEventListener("focus",function(){
     fitViewport();
