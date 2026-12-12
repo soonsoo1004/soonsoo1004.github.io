@@ -1054,7 +1054,7 @@ function initChat(){
   });
   $("#rtSend").addEventListener("pointerdown",function(e){
     e.preventDefault();
-    chatSend();
+    chatSend(true);
   });
   $("#rtInput").addEventListener("keydown",function(e){
     if(e.key==="Enter"){ e.preventDefault(); chatSend(true); }
