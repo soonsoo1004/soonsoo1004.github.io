@@ -596,11 +596,7 @@ function renderHead(){
   var kstTxt=(S.status&&S.status.kst)?S.status.kst+" 기준":"";
   var dots=S.agents.map(function(a){return (a.state==="active"||a.state==="working")?"🟢":"⚪";}).join("");
   $("#sub").textContent="팀 "+c.team+"명 · 가동 "+c.working+"명 "+dots+" · "+f.text+(kstTxt?" · "+kstTxt:"");
-  var pr=document.getElementById("presence");
-  if(!pr){ pr=document.createElement("div"); pr.id="presence";
-    pr.style.cssText="position:fixed;top:8px;right:8px;z-index:99;background:rgba(38,38,42,.85);color:#D9D5CD;font-size:11px;padding:3px 8px;border-radius:999px;pointer-events:none";
-    document.body.appendChild(pr); }
-  pr.textContent="🟢 "+c.working+"명"+(c.names.length?" · "+c.names.join(" "):"");
+  updatePresence();
   var strip=$("#strip"); strip.textContent="";
   var reports=(S.status&&S.status.counts&&S.status.counts.reports24h)||0;
   var fo=(S.status&&S.status.failover&&S.status.failover.active)?S.status.failover.count:0;
@@ -1051,6 +1047,20 @@ function rtUploadImage(file){
   };
   img.src=URL.createObjectURL(file);
 }
+function updatePresence(){
+  var pr=document.getElementById("presence");
+  if(!pr){ pr=document.createElement("div"); pr.id="presence";
+    pr.style.cssText="position:fixed;left:8px;bottom:88px;z-index:99;background:rgba(38,38,42,.85);color:#D9D5CD;font-size:11px;padding:3px 8px;border-radius:999px;pointer-events:none";
+    document.body.appendChild(pr); }
+  var cut=Date.now()-15*60*1000, seen={}, names=[];
+  if(typeof RT!=="undefined"&&RT.msgs){
+    RT.msgs.forEach(function(m){
+      var n=(typeof OLD_NAMES!=="undefined"&&OLD_NAMES[m.name])||m.name;
+      if(m.ts>=cut&&n!=="오빠"&&!seen[n]){ seen[n]=1; names.push(n); }
+    });
+  }
+  pr.textContent="🟢 "+names.length+"명"+(names.length?" · "+names.join(" "):"");
+}
 function chatPoll(){
   rtSetEnabled(); rtRefreshNote();
   if(!CHAT_API||!gateOpen()||document.hidden||RT.polling) return;
@@ -1078,7 +1088,7 @@ function chatPoll(){
       }
       else if(!first){ RT.unread+=fresh; rtBadge(); }
     }
-    rtRefreshNote();
+    rtRefreshNote(); updatePresence();
   });
 }
 function chatSend(dismissKeyboard){
