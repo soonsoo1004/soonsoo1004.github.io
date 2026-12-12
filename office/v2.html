@@ -443,7 +443,7 @@ function counts(){
     if(active[a.def.name]) w++;
     else if(a.state==="missing"||a.state==="error"||a.state==="limit") bad++;
   });
-  return {working:w, bad:bad, team:ROSTER.length};
+  return {working:w, bad:bad, team:ROSTER.length, names:Object.keys(active)};
 }
 
 /* ── 불러오기 ── */
@@ -575,6 +575,11 @@ function renderHead(){
   var kstTxt=(S.status&&S.status.kst)?S.status.kst+" 기준":"";
   var dots=S.agents.map(function(a){return (a.state==="active"||a.state==="working")?"🟢":"⚪";}).join("");
   $("#sub").textContent="팀 "+c.team+"명 · 가동 "+c.working+"명 "+dots+" · "+f.text+(kstTxt?" · "+kstTxt:"");
+  var pr=document.getElementById("presence");
+  if(!pr){ pr=document.createElement("div"); pr.id="presence";
+    pr.style.cssText="position:fixed;top:8px;right:8px;z-index:99;background:rgba(38,38,42,.85);color:#D9D5CD;font-size:11px;padding:3px 8px;border-radius:999px;pointer-events:none";
+    document.body.appendChild(pr); }
+  pr.textContent="🟢 "+c.working+"명"+(c.names.length?" · "+c.names.join(" "):"");
   var strip=$("#strip"); strip.textContent="";
   var reports=(S.status&&S.status.counts&&S.status.counts.reports24h)||0;
   var fo=(S.status&&S.status.failover&&S.status.failover.active)?S.status.failover.count:0;
