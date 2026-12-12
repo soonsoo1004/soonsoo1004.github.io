@@ -209,7 +209,8 @@ body[data-tab="chat"] #panel-chat{padding:8px 8px 0}
 #rtList .msg .body{max-width:min(92%,calc(100% - 53px))}
 #rtList .msg .who{font-size:14px}
 #rtList .bubble{padding:12px 15px 9px;border-radius:4px 17px 17px 17px}
-#rtList .msg.me .bubble{border-radius:17px 4px 17px 17px}
+#rtList .msg.me .bubble{background:#A6F750;border:1px solid transparent;color:#000000;border-radius:17px 4px 17px 17px;padding:12px 15px 9px;box-shadow:none}
+#rtList .msg.me .bubble p{color:#000000}
 #rtList .bubble p{font-size:15.5px;line-height:1.55}
 #rtList .bubble .t{font-size:12.5px;margin-top:4px}
 #rtComposer{gap:8px;margin:10px -8px 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
@@ -938,7 +939,7 @@ function rtAppend(m){
     var d=el("div","day"); d.appendChild(el("span",null,dayLabel(m.ts)));
     list.appendChild(d);
   }
-  var mine=(m.name===RT.name);
+  var mine=(m.name==="오빠"||m.name===RT.name); /* 오빠 글은 항상 오른쪽 말풍선 */
   var cont=(RT.lastSender===m.name&&k===RT.lastDay);
   RT.lastSender=m.name;
   var row=el("div","msg"+(mine?" me":"")+(cont?" cont":""));
