@@ -266,6 +266,12 @@ body[data-tab="chat"] #panel-chat{padding:8px 8px 0}
 .sh-close{width:100%;margin-top:16px;height:48px;border-radius:14px;font-weight:800;font-size:15px;background:var(--accent);color:#fff}
 @media(prefers-color-scheme:dark){.sh-close{color:#12211A}}
 @media(max-width:380px){.ttl h1{font-size:17.5px}.tab{font-size:14px}.card .nm{font-size:14px}.cell .val{font-size:16px}}
+/* 입력창 눈부심 패치 (키링 2026-12-13) */
+#rtInput{background:#EDE9E0;color:#2B3036}
+#rtInput::placeholder{color:#7A8089}
+:root[data-theme="low"] #rtInput{background:#141920;color:#E3EAF3}
+:root[data-theme="low"] #rtInput:focus{border-color:#5E7E96}
+@media(prefers-color-scheme:dark){:root:not([data-theme="low"]) #rtInput{background:#1A1E24;color:#E3EAF3}}
 </style>
 </head>
 <body>
