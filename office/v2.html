@@ -184,6 +184,24 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
 .divider span{font-size:12.5px;font-weight:800;color:var(--ink-3);white-space:nowrap}
 
+/* 실시간 챗 */
+#panel-chat{padding-bottom:0}
+.tab .ubdg{display:inline-block;min-width:20px;padding:0 5px;margin-left:5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;vertical-align:2px}
+#rtList .bubble p{white-space:pre-wrap}
+.msg.me{flex-direction:row-reverse}
+.msg.me .body{display:flex;flex-direction:column;align-items:flex-end}
+.msg.me .meta{flex-direction:row-reverse}
+.msg.me .bubble{background:var(--accent);border-color:transparent;color:#fff;border-radius:14px 3px 14px 14px}
+.rt-note{font-size:13px;color:var(--ink-3);text-align:center;margin:6px 0 2px;min-height:18px}
+.rt-note.err{color:var(--bad);font-weight:700}
+#rtComposer{position:sticky;bottom:0;z-index:4;display:flex;gap:8px;align-items:center;margin:10px -12px 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+#rtComposer.off{opacity:.55}
+#rtName{flex:none;max-width:98px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:0 6px}
+#rtInput{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15.5px;padding:0 12px}
+#rtSend{flex:none;height:44px;padding:0 18px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:15px}
+#rtName:disabled,#rtInput:disabled,#rtSend:disabled{opacity:.6}
+@media(prefers-color-scheme:dark){.msg.me .bubble{color:#12211A}#rtSend{color:#12211A}}
+
 /* 산출물 */
 .outs{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:560px){.outs{grid-template-columns:1fr 1fr}}
@@ -238,7 +256,17 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 
   <main id="main">
     <section class="panel on" id="panel-board" role="tabpanel" aria-labelledby="tab-board"></section>
-    <section class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat"></section>
+    <section class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+      <div id="chatFeed"></div>
+      <div class="divider"><span>실시간 챗</span></div>
+      <div id="rtList" aria-live="polite"></div>
+      <p class="rt-note" id="rtNote"></p>
+      <form id="rtComposer">
+        <select id="rtName" aria-label="내 이름"></select>
+        <input id="rtInput" type="text" maxlength="500" placeholder="메시지 입력" autocomplete="off" aria-label="메시지 입력">
+        <button id="rtSend" type="submit">전송</button>
+      </form>
+    </section>
     <section class="panel" id="panel-out" role="tabpanel" aria-labelledby="tab-out"></section>
   </main>
 </div>
@@ -256,6 +284,15 @@ var ENDPOINT = "https://script.google.com/macros/s/AKfycbzUz27fE2oYcAy9bdznpx9Rw
 var BASES = ["", "https://soonsoo1004.github.io/office/"]; /* 상대경로 우선, 실패 시 절대경로 */
 var AUTO_MS = 60000, FRESH_MIN = 45;
 var CACHE_KEY = "office-v2-cache";
+
+/* ── 실시간 챗 설정 ──
+   백엔드(Apps Script 웹앱, chat-backend.gs) 배포 후 발급 URL을 CHAT_API 에 붙여넣으면 바로 동작한다.
+   비어 있으면 단톡방에 "연결 준비 중"으로 표시되고 입력이 비활성화된다. */
+var CHAT_API = "https://script.google.com/macros/s/AKfycbwYe8KMJChm0QCtJMzFSc1A9umvy0loa9spSJjxvE4f_YKwPb-KsUQa_2N0QGuPkKcC/exec";
+var CHAT_CODE_HASH = "dec1ab2f6d6e994cfe718666751e27a22a3c8c2e7c2708b995fb1e021197136e"; /* 게이트 코드 해시 */
+var CHAT_POLL_MS = 3000;
+var CHAT_NAME_KEY = "office-v2-chat-name";
+var CHAT_EXTRA = {name:"오빠", glyph:"오", color:"#B7791F", role:"오빠"};
 
 /* 공개 표기 명단 — 역할 이름만 쓴다(개인정보·관계어 0건). status.json 의 id 와 1:1 */
 var ROSTER = [
@@ -647,7 +684,8 @@ function msgRow(m,state){
   return {row:row,body:body};
 }
 function renderChat(){
-  var box=$("#panel-chat"); box.textContent="";
+  var stick=(S.tab==="chat"&&nearBottom());
+  var box=$("#chatFeed"); box.textContent="";
 
   var chips=el("div","chips");
   var all=el("button","chip","전체"); all.type="button";
@@ -716,7 +754,8 @@ function renderChat(){
     });
 
   if(!rows) box.appendChild(el("div","empty","아직 표시할 소식이 없어요."));
-  box.appendChild(el("p","foot","읽기 전용 피드예요 · 역할·상태·시각·공개 링크만 보여 줍니다"));
+  box.appendChild(el("p","foot","팀 피드 · 역할·상태·시각·공개 링크만 보여 줍니다"));
+  if(stick) scrollBottom();
 }
 
 /* ── 산출물 ── */
@@ -814,6 +853,160 @@ function openSheet(id){
 }
 function closeSheet(){ S.openId=null; $("#sheetwrap").classList.remove("on"); }
 
+/* ── 실시간 챗 ── */
+var RT = {
+  msgs:[], seen:{}, lastTs:0, lastDay:null, unread:0,
+  polling:false, sending:false, loaded:false, err:"", name:"오빠"
+};
+function chatNames(){ return ROSTER.map(function(m){return m.name;}).concat([CHAT_EXTRA.name]); }
+function chatDef(name){
+  for(var i=0;i<ROSTER.length;i++) if(ROSTER[i].name===name) return ROSTER[i];
+  return CHAT_EXTRA;
+}
+function gateOpen(){
+  try{ return sessionStorage.getItem("office-v2-ok")==="1"; }catch(e){ return false; }
+}
+function nearBottom(){
+  var m=$("#main");
+  return m.scrollHeight-m.scrollTop-m.clientHeight<160;
+}
+function scrollBottom(){
+  var m=$("#main"); m.scrollTop=m.scrollHeight;
+}
+function rtNote(text,isErr){
+  var n=$("#rtNote"); if(!n) return;
+  n.textContent=text||"";
+  n.className="rt-note"+(isErr?" err":"");
+}
+function rtRefreshNote(){
+  if(RT.err){ rtNote(RT.err,true); return; }
+  if(!CHAT_API) rtNote("실시간 챗 연결 준비 중이에요");
+  else if(!gateOpen()) rtNote("코드를 입력하면 챗을 쓸 수 있어요");
+  else if(!RT.loaded) rtNote("불러오는 중…");
+  else if(!RT.msgs.length) rtNote("아직 메시지가 없어요. 첫 메시지를 보내 보세요");
+  else rtNote("");
+}
+function rtSetEnabled(){
+  var on=!!CHAT_API&&gateOpen();
+  var form=$("#rtComposer"); if(!form) return;
+  form.classList.toggle("off",!on);
+  $("#rtName").disabled=!on;
+  $("#rtInput").disabled=!on;
+  $("#rtSend").disabled=!on||RT.sending;
+}
+function rtBadge(){
+  var tab=$("#tab-chat"); if(!tab) return;
+  var old=tab.querySelector(".ubdg"); if(old) old.remove();
+  if(RT.unread>0) tab.appendChild(el("span","ubdg",RT.unread>99?"99+":String(RT.unread)));
+}
+function rtAppend(m){
+  if(!m||!m.id||RT.seen[m.id]) return false;
+  RT.seen[m.id]=1;
+  RT.msgs.push(m);
+  if(m.ts>RT.lastTs) RT.lastTs=m.ts;
+  var list=$("#rtList");
+  var k=dayKey(m.ts);
+  if(k!==RT.lastDay){
+    RT.lastDay=k;
+    var d=el("div","day"); d.appendChild(el("span",null,dayLabel(m.ts)));
+    list.appendChild(d);
+  }
+  var mine=(m.name===RT.name);
+  var row=el("div","msg"+(mine?" me":""));
+  row.appendChild(avatar(chatDef(m.name),null));
+  var body=el("div","body");
+  var meta=el("div","meta");
+  meta.appendChild(el("span","who",m.name));
+  body.appendChild(meta);
+  var bub=el("div","bubble");
+  bub.appendChild(el("p",null,m.text));
+  bub.appendChild(el("span","t",hm(m.ts)));
+  body.appendChild(bub);
+  row.appendChild(body);
+  list.appendChild(row);
+  return true;
+}
+function rtRenderAll(){
+  var msgs=RT.msgs.slice();
+  RT.msgs=[]; RT.seen={}; RT.lastDay=null;
+  $("#rtList").textContent="";
+  msgs.forEach(rtAppend);
+}
+function chatPoll(){
+  rtSetEnabled(); rtRefreshNote();
+  if(!CHAT_API||!gateOpen()||document.hidden||RT.polling) return;
+  RT.polling=true;
+  var url=CHAT_API+"?action=list&since="+RT.lastTs+"&code="+CHAT_CODE_HASH;
+  jsonp(url,15000).then(function(res){
+    RT.polling=false;
+    if(!res||!res.ok){
+      if(RT.loaded) RT.err="연결이 불안정해요. 다시 시도 중…";
+      rtRefreshNote();
+      return;
+    }
+    RT.err="";
+    var wasBottom=nearBottom();
+    var added=0, fresh=0;
+    (res.messages||[]).forEach(function(m){
+      if(rtAppend(m)){ added++; if(m.name!==RT.name) fresh++; }
+    });
+    var first=!RT.loaded;
+    RT.loaded=true;
+    if(added){
+      if(S.tab==="chat"){ if(first||wasBottom) scrollBottom(); }
+      else if(!first){ RT.unread+=fresh; rtBadge(); }
+    }
+    rtRefreshNote();
+  });
+}
+function chatSend(){
+  var input=$("#rtInput");
+  var text=input.value.trim();
+  if(!text||RT.sending||!CHAT_API||!gateOpen()) return;
+  if(text.length>500){ RT.err="500자까지 보낼 수 있어요"; rtRefreshNote(); return; }
+  RT.sending=true; rtSetEnabled();
+  var url=CHAT_API+"?action=post&name="+encodeURIComponent(RT.name)
+        +"&text="+encodeURIComponent(text)+"&code="+CHAT_CODE_HASH;
+  jsonp(url,15000).then(function(res){
+    RT.sending=false; rtSetEnabled();
+    if(res&&res.ok&&res.message){
+      RT.err="";
+      input.value="";
+      rtAppend(res.message);
+      scrollBottom();
+      input.focus();
+    }else{
+      RT.err=(res&&res.error)||"전송에 실패했어요. 다시 시도해 주세요";
+    }
+    rtRefreshNote();
+  });
+}
+function initChat(){
+  var sel=$("#rtName");
+  chatNames().forEach(function(n){
+    var o=document.createElement("option");
+    o.value=n; o.textContent=n;
+    sel.appendChild(o);
+  });
+  try{
+    var saved=localStorage.getItem(CHAT_NAME_KEY);
+    if(saved&&chatNames().indexOf(saved)>=0) RT.name=saved;
+  }catch(e){}
+  sel.value=RT.name;
+  sel.addEventListener("change",function(){
+    RT.name=sel.value;
+    try{ localStorage.setItem(CHAT_NAME_KEY,RT.name); }catch(e){}
+    rtRenderAll();
+  });
+  $("#rtComposer").addEventListener("submit",function(e){
+    e.preventDefault();
+    chatSend();
+  });
+  rtSetEnabled(); rtRefreshNote();
+  chatPoll();
+  setInterval(chatPoll,CHAT_POLL_MS);
+}
+
 /* ── 탭·시작 ── */
 function switchTab(tab){
   S.tab=tab;
@@ -821,7 +1014,13 @@ function switchTab(tab){
     $("#tab-"+t).setAttribute("aria-selected",String(t===tab));
     $("#panel-"+t).classList.toggle("on",t===tab);
   });
-  $("#main").scrollTop=0;
+  if(tab==="chat"){
+    RT.unread=0; rtBadge();
+    scrollBottom();
+    chatPoll();
+  }else{
+    $("#main").scrollTop=0;
+  }
   try{ history.replaceState(null,"","#"+tab); }catch(e){}
 }
 function renderAll(){
@@ -837,7 +1036,7 @@ $("#refresh").addEventListener("click",refresh);
 $("#backdrop").addEventListener("click",closeSheet);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
 document.addEventListener("visibilitychange",function(){
-  if(document.visibilityState==="visible") refresh();
+  if(document.visibilityState==="visible"){ refresh(); chatPoll(); }
 });
 setInterval(function(){ if(!document.hidden) refresh(); },AUTO_MS);
 
@@ -846,6 +1045,7 @@ if(["board","chat","out"].indexOf(startTab)>=0) S.tab=startTab;
 loadCache();                 /* 지난 값으로 먼저 그리고 */
 normalize(S.status||{agents:[]});
 renderAll();
+initChat();
 switchTab(S.tab);
 refresh();                   /* 최신 값으로 갱신 */
 })();
