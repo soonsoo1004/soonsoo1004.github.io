@@ -320,6 +320,7 @@ body[data-tab="chat"] #rtRefresh{background:transparent!important;color:#A8A49B!
         <p><span class="live" id="liveDot"></span><span id="sub">불러오는 중…</span></p>
       </div>
       <button class="refresh" id="themeToggle" type="button" aria-label="저휘도 다크 켜기" aria-pressed="false">🌙</button>
+      <button class="refresh" id="notifyToggle" type="button" aria-label="새 글 알림 켜기" aria-pressed="false" title="새 글 알림 켜기" style="font-size:15px;opacity:.55">🔔</button>
       <button class="refresh" id="refresh" type="button" aria-label="최신 상태로 새로고침">↻</button>
     </div>
     <nav class="tabs" role="tablist" aria-label="화면 전환">
@@ -957,6 +958,57 @@ var RT = {
   msgs:[], seen:{}, lastTs:0, lastDay:null, lastSender:null, unread:0,
   polling:false, sending:false, loaded:false, err:"", name:"오빠", pendingNew:0, failStreak:0, nextPollAt:0
 };
+/* ── 새 글 알림 ── */
+var NOTIFY={seen:{},primed:false};
+function notifySync(msg){
+  var btn=$("#notifyToggle"); if(!btn) return;
+  var sup=("Notification" in window);
+  var perm=sup?Notification.permission:"unsupported";
+  var on=(perm==="granted");
+  btn.textContent=on?"🔔":(perm==="denied"||!sup?"🔕":"🔔");
+  btn.style.opacity=on?"1":".55";
+  btn.setAttribute("aria-pressed",on?"true":"false");
+  btn.setAttribute("aria-label",on?"새 글 알림 켜짐":(!sup?"이 브라우저는 알림 미지원":(perm==="denied"?"알림 차단됨, 브라우저 설정에서 허용":"새 글 알림 켜기")));
+  btn.title=btn.getAttribute("aria-label");
+  if(msg) rtNote(msg);
+}
+function notifyInit(){
+  var btn=$("#notifyToggle"); if(!btn) return;
+  btn.addEventListener("click",function(){
+    if(!("Notification" in window)){ notifySync("이 브라우저는 알림을 지원하지 않아요"); return; }
+    if(Notification.permission==="granted"){ notifySync("새 글 알림이 켜져 있어요"); return; }
+    if(Notification.permission==="denied"){ notifySync("알림이 차단돼 있어요. 브라우저 사이트 설정에서 허용해 주세요"); return; }
+    try{
+      var p=Notification.requestPermission(function(){ notifySync(Notification.permission==="granted"?"새 글 알림이 켜졌어요":"알림이 꺼져 있어요"); });
+      if(p&&p.then) p.then(function(){ notifySync(Notification.permission==="granted"?"새 글 알림이 켜졌어요":"알림이 꺼져 있어요"); }).catch(function(){ notifySync("알림 권한을 받지 못했어요"); });
+    }catch(e){ notifySync("알림 권한을 받지 못했어요"); }
+  });
+  notifySync();
+}
+function notifyNew(m){
+  if(!m||!m.id||NOTIFY.seen[m.id]) return;
+  NOTIFY.seen[m.id]=1;
+  if(!NOTIFY.primed) return;
+  if(m.name==="오빠"||m.name===RT.name) return;
+  if(!document.hidden) return;
+  if(!("Notification" in window)||Notification.permission!=="granted") return;
+  var title=(typeof OLD_NAMES!=="undefined"&&OLD_NAMES[m.name])||m.name||"새 글";
+  var text=String(m.text||"");
+  var body=(text.indexOf("[img]")===0?"사진을 보냈어요":text).slice(0,80);
+  var opts={body:body,tag:"office-chat-"+m.id,icon:"icon.svg",data:{url:location.href}};
+  function fallback(){
+    try{
+      var n=new Notification(title,opts);
+      n.onclick=function(){ try{ window.focus(); }catch(e){} n.close(); };
+    }catch(e){}
+  }
+  if("serviceWorker" in navigator&&navigator.serviceWorker.ready){
+    navigator.serviceWorker.ready.then(function(reg){
+      if(reg&&reg.showNotification) return reg.showNotification(title,opts);
+      fallback();
+    }).catch(fallback);
+  }else fallback();
+}
 function chatNames(){ return ROSTER.map(function(m){return m.name;}).concat([CHAT_EXTRA.name]); }
 var OLD_NAMES={"총괄":"린다","쇼츠":"와피","현장":"키링","발굴":"브이","대본":"큐","검수":"하크","비주얼":"뮤즈","검증":"제미나이","리서치":"그록","카피":"GPT"};
 function chatDef(name){
@@ -1090,9 +1142,10 @@ function updatePresence(){
 }
 function chatPoll(force){
   rtSetEnabled(); rtRefreshNote();
-  if(!CHAT_API||!gateOpen()||document.hidden||RT.polling) return;
+  if(!CHAT_API||!gateOpen()||RT.polling) return;
+  if(document.hidden&&!force&&RT.lastPollAt&&Date.now()-RT.lastPollAt<5000) return; /* 숨김 상태에선 5초 간격으로만 확인(알림용) */
   if(!force&&RT.nextPollAt&&Date.now()<RT.nextPollAt) return; /* 오류 백오프 중 */
-  RT.polling=true;
+  RT.polling=true; RT.lastPollAt=Date.now();
   var url=CHAT_API+"?action=list&since="+RT.lastTs+"&code="+CHAT_CODE_HASH;
   jsonp(url,15000).then(function(res){
     RT.polling=false;
@@ -1107,10 +1160,11 @@ function chatPoll(force){
     RT.err="";
     var wasBottom=nearBottom();
     var added=0, fresh=0;
-    (res.messages||[]).forEach(function(m){
-      if(rtAppend(m)){ added++; if(m.name!==RT.name) fresh++; }
-    });
     var first=!RT.loaded;
+    (res.messages||[]).forEach(function(m){
+      if(rtAppend(m)){ added++; if(m.name!==RT.name) fresh++; notifyNew(m); }
+    });
+    if(first) NOTIFY.primed=true; /* 첫 로드의 기존 글은 알림 없이 기준만 잡음 */
     RT.loaded=true;
     if(added){
       if(S.tab==="chat"){
@@ -1230,6 +1284,7 @@ function initChat(){
   window.addEventListener("resize",fitViewport);
   window.addEventListener("orientationchange",function(){ setTimeout(fitViewport,120); });
   fitViewport();
+  notifyInit();
   rtSetEnabled(); rtRefreshNote();
   chatPoll();
   setInterval(chatPoll,CHAT_POLL_MS);
@@ -1300,6 +1355,6 @@ switchTab(S.tab);
 refresh();                   /* 최신 값으로 갱신 */
 })();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=2").catch(function(){});}</script>
 </body>
 </html>
