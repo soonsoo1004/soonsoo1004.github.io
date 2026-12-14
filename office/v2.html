@@ -1126,19 +1126,36 @@ function rtUploadImage(file){
   };
   img.src=objUrl;
 }
+var PRESENCE_TEAM=["린다","와피","키링","브이","큐","뮤즈","제미나이","퀵봇","젠","인스"];
 function updatePresence(){
   var pr=document.getElementById("presence");
-  if(!pr){ pr=document.createElement("div"); pr.id="presence";
-    pr.style.cssText="position:fixed;left:8px;bottom:88px;z-index:99;background:rgba(38,38,42,.85);color:#D9D5CD;font-size:11px;padding:3px 8px;border-radius:999px;pointer-events:none";
+  if(!pr){ pr=document.createElement("button"); pr.id="presence"; pr.type="button";
+    pr.style.cssText="position:fixed;left:8px;bottom:88px;z-index:99;max-width:calc(100vw - 16px);background:rgba(38,38,42,.88);color:#D9D5CD;font-size:11px;line-height:1.35;padding:4px 9px;border:1px solid rgba(255,255,255,.14);border-radius:999px;text-align:left;cursor:pointer";
+    pr.addEventListener("click",function(){
+      var missing=pr._missing||[]; if(!missing.length) return;
+      var input=$("#rtInput"); if(!input) return;
+      var call=missing.map(function(n){return "@"+n;}).join(" ")+" 출석 1줄 올려주세요. ";
+      if(input.value.indexOf(call)<0) input.value=call+input.value;
+      input.focus();
+    });
     document.body.appendChild(pr); }
-  var cut=Date.now()-15*60*1000, seen={}, names=[];
+  var cut=Date.now()-15*60*1000, seen={};
   if(typeof RT!=="undefined"&&RT.msgs){
     RT.msgs.forEach(function(m){
+      if(m.ts<cut) return;
       var n=(typeof OLD_NAMES!=="undefined"&&OLD_NAMES[m.name])||m.name;
-      if(m.ts>=cut&&n!=="오빠"&&!seen[n]){ seen[n]=1; names.push(n); }
+      if(n==="젠스") n="젠";
+      seen[n]=1;
+      var relay=String(m.text||"").match(/^\[(?:중계-디스코드|디스코드)\]\s*([^:\s]+)\s*:/);
+      if(relay) seen[relay[1]==="젠스"?"젠":relay[1]]=1;
     });
   }
-  pr.textContent="🟢 "+names.length+"명"+(names.length?" · "+names.join(" "):"");
+  var names=PRESENCE_TEAM.filter(function(n){return seen[n];});
+  var missing=PRESENCE_TEAM.filter(function(n){return !seen[n];});
+  pr._missing=missing;
+  pr.textContent="🟢 참여 "+names.length+"명"+(names.length?" · "+names.join(" "):"")+(missing.length?"  ⚪ 미참여 "+missing.join(" ")+" · 눌러서 호출":"  · 전원 참여");
+  pr.title=missing.length?"미참여 호출 문구를 입력창에 넣기":"최근 15분 전원 참여";
+  pr.setAttribute("aria-label",pr.textContent);
 }
 function chatPoll(force){
   rtSetEnabled(); rtRefreshNote();
