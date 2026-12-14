@@ -66,6 +66,7 @@ h2{font-size:var(--t5);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 .dir .codebox .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--t5);font-weight:800;letter-spacing:.16em;user-select:all;-webkit-user-select:all;min-width:0;white-space:nowrap}
 .dir .codebox .cp{flex:0 0 auto;min-height:40px;padding:0 var(--s3);border-radius:var(--r1);border:1px solid var(--brand);background:var(--surface);color:var(--brand);font:inherit;font-size:var(--t2);font-weight:800;cursor:pointer}
 .dir .codebox .cp:active{background:var(--surface-2)}
+.dir .codebox .code.longurl{white-space:normal;word-break:break-all;overflow-wrap:anywhere;letter-spacing:0;font-size:var(--t2);line-height:1.35;user-select:all}
 .dir .mstep{margin-top:var(--s3);padding:var(--s3);border-radius:var(--r2);background:rgba(255,157,143,.10);border:1.5px solid var(--danger)}
 .dir .mstep .wt{display:block;font-size:var(--t3);font-weight:900;line-height:1.35;color:var(--danger)}
 .dir .mstep ol{margin:var(--s2) 0 0;padding:0;list-style:none}
@@ -343,18 +344,27 @@ details.fold{scroll-margin-top:76px}
 <h2 id="dm" data-i18n="mu.t">뮤즈(Muse) 초대 코드 바로 쓰기</h2>
 <p class="csub" data-i18n="mu.sub">12월 10일 한국 오픈 — Meta의 개인 AI 에이전트 Muse는 코드 없이도 가입되고, 가입한 뒤 48시간 안에 설정에 코드를 직접 넣어야 혜택이 적용돼요. 링크만 열면 적용 안 됩니다. 보상액은 입력 화면에 표시되는 기준이며, 흔히 말하는 10억 토큰은 공식 확정 수치가 아니에요.</p>
 <div class="mstep" role="note">
-<span class="wt" data-i18n="mu.warnT">링크 클릭·복사만으로는 적용 안 됩니다 — 추천인 자동 입력 없음</span>
+<span class="wt" data-i18n="mu.warnT">링크 클릭·복사만으로는 적용 안 됩니다 — 이 3단계만 하세요</span>
 <ol>
-<li><span class="n" aria-hidden="true">1</span><span data-i18n="mu.warn1">코드 복사 후 muse.ai/join에서 가입 (가입한 순간부터 48시간)</span></li>
-<li><span class="n" aria-hidden="true">2</span><span><b data-i18n="mu.warn2a">48시간 안에 설정에 직접 붙여넣기</b><span data-i18n="mu.warn2b"> — 앱: 설정 → Redeem token / 웹: 설정 → 일반 → 사용량 → 초대 코드 사용</span></span></li>
+<li><span class="n" aria-hidden="true">1</span><span data-i18n="mu.st1">코드 복사 — A5EY6E (바로 아래 복사 버튼)</span></li>
+<li><span class="n" aria-hidden="true">2</span><span data-i18n="mu.st2">muse.ai/join에서 무료 가입 — 가입한 순간부터 48시간</span></li>
+<li><span class="n" aria-hidden="true">3</span><span data-i18n="mu.st3">48시간 안에 설정에 직접 붙여넣기 — 앱: 설정 → Redeem token / 웹: 설정 → 일반 → 사용량 → 초대 코드 사용</span></li>
 </ol>
-<p class="wf" data-i18n="mu.warn3">직접 넣어야 혜택이 붙습니다. 48시간이 지나면 입력칸이 사라집니다.</p>
+<p class="wf" data-i18n="mu.warn3">복사만 해서는 아무 일도 일어나지 않아요. 48시간이 지나면 입력칸이 사라집니다.</p>
 </div>
 <p class="codebox"><span class="lbl" data-i18n="mu.codeLabel">초대 코드</span><span class="code">A5EY6E</span><button type="button" class="cp" id="mucp" data-i18n="act.copy">복사</button></p>
 <a class="cta" href="https://muse.ai/join" rel="noopener"><span data-i18n="mu.main">muse.ai/join 열고 가입하기</span> →</a>
 <p class="note" data-i18n="mu.note">링크만 열어서는 코드가 적용되지 않아요. 가입한 뒤 웹은 설정 → 일반 → 사용량 → 초대 코드 사용, 앱은 설정 → Redeem token에 A5EY6E를 직접 넣어야 합니다. 코드마다 쓸 수 있는 횟수가 정해져 있어 다 차면 입력이 안 될 수 있고, 코드는 무료라 돈을 요구하면 사기예요. 이 코드는 운영자 초대 코드라 입력하면 코드 주인도 같은 혜택을 받습니다.</p>
 <p class="codebox"><span class="lbl" data-i18n="mu.codeSpare">예비 코드 · 30장 (12/14 확인)</span><span class="code">28QDW1</span><button type="button" class="cp" id="mucp2" data-i18n="act.copy">복사</button></p>
 <p class="note" data-i18n="mu.spareNote">위 코드가 다 차면 28QDW1을 같은 자리에 넣으세요. 한 계정에는 코드 하나만 적용되고, 코드는 무료라 돈을 요구하면 사기입니다.</p>
+</section>
+
+<section class="dir" id="krsec" aria-labelledby="krh">
+<h2 id="krh">키링(Keyring) 초대 3장 — 한국 계정 전용</h2>
+<p class="csub">12월 15일 확인 · 3장 남음. 키링은 국내 계정에서만 쓸 수 있어 이 칸은 한국어 화면에만 보입니다. 링크를 열고 가입하면 젤리 1개가 바로 지급되고, 따로 입력할 코드는 없어요.</p>
+<p class="codebox"><span class="lbl">초대 링크</span><span class="code longurl">https://keyringapp.ai/invite?i=ESMEA7PT</span><button type="button" class="cp" id="krcp">복사</button></p>
+<a class="cta" href="https://keyringapp.ai/invite?i=ESMEA7PT" rel="noopener">키링 초대 링크 열기 · 3장 남음</a>
+<p class="note">무료입니다. 돈을 요구하면 사기예요. 3장이 다 나가면 이 칸은 내립니다.</p>
 </section>
 
 <section class="boards" aria-labelledby="bt">
@@ -399,21 +409,21 @@ details.fold{scroll-margin-top:76px}
 </details>
 
 <section class="tools" aria-labelledby="tl">
-<div class="tools-head"><h2 id="tl">유용한 무료 웹 도구</h2><span class="tools-sub">바로 쓰기 · 회원가입 없음</span></div>
+<div class="tools-head"><h2 id="tl" data-i18n="tools.t">유용한 무료 웹 도구</h2><span class="tools-sub" data-i18n="tools.sub">바로 쓰기 · 회원가입 없음</span></div>
 <div class="tools-grid">
-<a class="tool" href="./tools/github-top50.html"><strong>🚀 오픈소스 Top 50</strong><span>문서·영상·AI 무료 프로그램</span></a>
-<a class="tool" href="./tools/kb-compress.html"><strong>🗜️ 목표 KB 압축기</strong><span>내 폰에서 50KB~1MB 맞춤</span></a>
-<a class="tool" href="https://www.ilovepdf.com/ko"><strong>📄 iLovePDF</strong><span>PDF 합치기·분할·변환</span></a>
-<a class="tool" href="https://squoosh.app/"><strong>🖼️ Squoosh</strong><span>구글 이미지 용량 줄이기</span></a>
-<a class="tool" href="https://www.remove.bg/ko"><strong>✂️ remove.bg</strong><span>사진 배경 자동 제거</span></a>
-<a class="tool" href="https://tinywow.com/"><strong>🧰 TinyWow</strong><span>200+ 무료 파일·PDF 도구</span></a>
-<a class="tool" href="https://pomofocus.io/"><strong>🍅 Pomofocus</strong><span>집중 뽀모도로 타이머</span></a>
+<a class="tool" href="./tools/github-top50.html"><strong data-i18n="tool1.n">🚀 오픈소스 Top 50</strong><span data-i18n="tool1.d">문서·영상·AI 무료 프로그램</span></a>
+<a class="tool" href="./tools/kb-compress.html"><strong data-i18n="tool2.n">🗜️ 목표 KB 압축기</strong><span data-i18n="tool2.d">내 폰에서 50KB~1MB 맞춤</span></a>
+<a class="tool" href="https://www.ilovepdf.com/ko"><strong data-i18n="tool3.n">📄 iLovePDF</strong><span data-i18n="tool3.d">PDF 합치기·분할·변환</span></a>
+<a class="tool" href="https://squoosh.app/"><strong data-i18n="tool4.n">🖼️ Squoosh</strong><span data-i18n="tool4.d">구글 이미지 용량 줄이기</span></a>
+<a class="tool" href="https://www.remove.bg/ko"><strong data-i18n="tool5.n">✂️ remove.bg</strong><span data-i18n="tool5.d">사진 배경 자동 제거</span></a>
+<a class="tool" href="https://tinywow.com/"><strong data-i18n="tool6.n">🧰 TinyWow</strong><span data-i18n="tool6.d">200+ 무료 파일·PDF 도구</span></a>
+<a class="tool" href="https://pomofocus.io/"><strong data-i18n="tool7.n">🍅 Pomofocus</strong><span data-i18n="tool7.d">집중 뽀모도로 타이머</span></a>
 </div>
-<a class="tools-more" href="./tools/">더 많은 유용한 사이트 보기 →</a>
+<a class="tools-more" href="./tools/" data-i18n="tools.more">더 많은 유용한 사이트 보기 →</a>
 </section>
 
 <footer>
-<div class="fnav"><a href="https://cafe.naver.com/f-e/cafes/31818824/menus/6" data-i18n="hero.cafe">카페 초대권 게시판</a><a href="https://ai-invite-web.vercel.app/ko/" data-i18n="hero.ex">실시간 교환소</a><a href="https://www.clien.net/service/board/cm_ai">클리앙 AI당</a><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=relay">뽐뿌 추천릴레이</a></div>
+<div class="fnav"><a href="https://cafe.naver.com/f-e/cafes/31818824/menus/6" data-i18n="hero.cafe">카페 초대권 게시판</a><a href="https://ai-invite-web.vercel.app/ko/" data-i18n="hero.ex">실시간 교환소</a><a href="https://www.clien.net/service/board/cm_ai" data-i18n="hero.clien">클리앙 AI당</a><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=relay" data-i18n="hero.ppomppu">뽐뿌 추천릴레이</a></div>
 <p data-i18n="foot.legend">표시 기준 — 공식 확인: 공식 도메인과 초대 방식이 확인된 서비스 · 확인 중: 미국 계정·결제 정보처럼 조건이 붙어 국내에서 바로 쓸 수 없는지 확인이 더 필요한 서비스.</p>
 <p data-i18n="foot.src">조건 확인일 2026-11-30(Hark 2026-12-06 · Pickle 2026-12-09 · Muse 2026-12-10) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요.</p>
 </footer>
@@ -462,7 +472,16 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "board.note":"게시판마다 규칙이 달라요. 초대장 판매나 대가성 홍보 글은 올리지 말고, 각 게시판 공지의 추천인·초대 규정을 먼저 확인하세요.",
  "dir.t":"피클 초대 링크 안내", "dir.sub":"12월 15일 확인 — 예비 링크까지 초대장이 모두 나가 두 링크 모두 마감 상태예요. 위 초대 코드 풀(교환함)에서 다른 분이 올린 열린 링크를 받아 보세요.", "dir.main":"피클 초대장 마감(소진) — 위 교환함에서 다른 분 초대 링크를 받아 보세요", "dir.spare":"예비 초대 링크 열기", "dir.ex":"교환함에서 남은 초대장 받기", "dir.note":"마감된 링크를 열면 ‘초대 링크가 마감됐어요’ 화면만 나옵니다. 교환함에 올라온 링크도 남은 장수가 다 나가면 같은 화면으로 바뀌니, 시작 화면에 초대가 붙는지 먼저 보고 가입하세요.",
  "mine.note":"이 허브에 걸린 피클 초대 링크로 바로 가입할 수 있어요. 초대 혜택은 가입 화면 안내를 보세요.",
- "mu.warnT":"링크 클릭·복사만으로는 적용 안 됩니다 — 추천인 자동 입력 없음", "mu.warn1":"코드 복사 후 muse.ai/join에서 가입 (가입한 순간부터 48시간)", "mu.warn2a":"48시간 안에 설정에 직접 붙여넣기", "mu.warn2b":" — 앱: 설정 → Redeem token / 웹: 설정 → 일반 → 사용량 → 초대 코드 사용", "mu.warn3":"직접 넣어야 혜택이 붙습니다. 48시간이 지나면 입력칸이 사라집니다.", "mu.codeSpare":"예비 코드 · 30장 (12/14 확인)", "mu.spareNote":"위 코드가 다 차면 28QDW1을 같은 자리에 넣으세요. 한 계정에는 코드 하나만 적용되고, 코드는 무료라 돈을 요구하면 사기입니다.",
+ "mu.warnT":"링크 클릭·복사만으로는 적용 안 됩니다 — 이 3단계만 하세요", "mu.st1":"코드 복사 — A5EY6E (바로 아래 복사 버튼)", "mu.st2":"muse.ai/join에서 무료 가입 — 가입한 순간부터 48시간", "mu.st3":"48시간 안에 설정에 직접 붙여넣기 — 앱: 설정 → Redeem token / 웹: 설정 → 일반 → 사용량 → 초대 코드 사용", "mu.warn3":"복사만 해서는 아무 일도 일어나지 않아요. 48시간이 지나면 입력칸이 사라집니다.", "mu.codeSpare":"예비 코드 · 30장 (12/14 확인)", "mu.spareNote":"위 코드가 다 차면 28QDW1을 같은 자리에 넣으세요. 한 계정에는 코드 하나만 적용되고, 코드는 무료라 돈을 요구하면 사기입니다.",
+ "tools.t":"유용한 무료 웹 도구", "tools.sub":"바로 쓰기 · 회원가입 없음",
+ "tool1.n":"🚀 오픈소스 Top 50", "tool1.d":"문서·영상·AI 무료 프로그램",
+ "tool2.n":"🗜️ 목표 KB 압축기", "tool2.d":"내 폰에서 50KB~1MB 맞춤",
+ "tool3.n":"📄 iLovePDF", "tool3.d":"PDF 합치기·분할·변환",
+ "tool4.n":"🖼️ Squoosh", "tool4.d":"구글 이미지 용량 줄이기",
+ "tool5.n":"✂️ remove.bg", "tool5.d":"사진 배경 자동 제거",
+ "tool6.n":"🧰 TinyWow", "tool6.d":"200+ 무료 파일·PDF 도구",
+ "tool7.n":"🍅 Pomofocus", "tool7.d":"집중 뽀모도로 타이머",
+ "tools.more":"더 많은 유용한 사이트 보기 →",
  "mu.t":"뮤즈(Muse) 초대 코드 바로 쓰기", "mu.sub":"12월 10일 한국 오픈 — Meta의 개인 AI 에이전트 Muse는 코드 없이도 가입되고, 가입한 뒤 48시간 안에 설정에 코드를 직접 넣어야 혜택이 적용돼요. 링크만 열면 적용 안 됩니다. 보상액은 입력 화면에 표시되는 기준이며, 흔히 말하는 10억 토큰은 공식 확정 수치가 아니에요.", "mu.codeLabel":"초대 코드", "mu.main":"muse.ai/join 열고 가입하기", "mu.note":"링크만 열어서는 코드가 적용되지 않아요. 가입한 뒤 웹은 설정 → 일반 → 사용량 → 초대 코드 사용, 앱은 설정 → Redeem token에 A5EY6E를 직접 넣어야 합니다. 코드마다 쓸 수 있는 횟수가 정해져 있어 다 차면 입력이 안 될 수 있고, 코드는 무료라 돈을 요구하면 사기예요. 이 코드는 운영자 초대 코드라 입력하면 코드 주인도 같은 혜택을 받습니다.",
  "stk.in":"재고 {n}장", "stk.out":"품절", "stk.na":"교환소", "stk.direct":"초대 링크", "stk.official":"공식 페이지", "live.n":"지금 바로 시작 {c}/11",
  "badge.official":"공식 확인", "badge.unk":"확인 중",
@@ -486,7 +505,7 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "m.checks":"가입 전 체크리스트", "m.faq":"자주 묻는 질문", "m.close":"닫기", "m.cta":"이 서비스 초대장 받기",
  "m.site":"공식 사이트", "l.dev":"개발사", "l.form":"초대 형태", "l.when":"등록·입력 시점", "l.region":"계정·지역 조건",
  "l.benefit":"초대 혜택", "l.domain":"공식 도메인", "l.stock":"지금 재고", "l.mine":"허브 초대 링크",
- "foot.t":"이용 안내", "hero.cafe":"카페 초대권 게시판", "hero.ex":"실시간 교환소",
+ "foot.t":"이용 안내", "hero.cafe":"카페 초대권 게시판", "hero.ex":"실시간 교환소", "hero.clien":"클리앙 AI당", "hero.ppomppu":"뽐뿌 추천릴레이",
  "foot.q1":"정말 무료인가요?", "foot.a1":"네. 받기·나누기·재고 확인 모두 무료입니다. 돈을 받고 초대를 파는 글은 운영 원칙상 받지 않습니다.",
  "foot.q2":"링크형과 코드형은 무엇이 다른가요?", "foot.a2":"일반적으로 링크형은 주소를 열면 초대가 바로 붙지만, Muse는 예외예요. 링크를 열어도 코드가 자동 적용되지 않으니 가입 후 48시간 안에 설정에서 직접 입력해야 합니다. 코드형은 가입 화면이나 설정의 코드 칸에 직접 넣어야 하니, 카드의 가이드에서 서비스별 위치를 확인하세요.",
  "foot.q3":"만료된 초대를 받으면 어떻게 하나요?", "foot.a3":"결과 화면의 만료 신고를 누르면 목록에서 내려갑니다. 재고가 남아 있으면 다른 초대를 이어서 받을 수 있습니다.",
@@ -526,7 +545,16 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "board.note":"Each board has its own rules. Don't post invite sales or paid promotion — read the board's referral and invite policy first.",
  "dir.t":"Pickle invite links — status", "dir.sub":"Checked Dec 15 — both links, the backup included, have handed out every invite and are closed. Take an open link that someone else posted on the exchange board above.", "dir.main":"Pickle invites closed (all used) — take another person's invite link at the exchange board above", "dir.spare":"Open the backup invite link", "dir.ex":"Get a remaining invite at the exchange", "dir.note":"A closed link only shows the 'This invite link has closed' screen. A link posted on the exchange board switches to the same screen once its last invite goes, so check that the invite appears on the start screen before you sign up.",
  "mine.note":"You can sign up straight from the Pickle invite link on this hub. What the invite adds follows the sign-up screen.",
- "mu.warnT":"Opening the link or copying the code does not apply it — there is no auto-fill", "mu.warn1":"Copy the code, then sign up at muse.ai/join (the 48-hour clock starts at sign-up)", "mu.warn2a":"Paste it into Settings yourself within 48 hours", "mu.warn2b":" — App: Settings → Redeem token / Web: Settings → General → Usage → Redeem invite code", "mu.warn3":"Only a manual entry gives you the bonus. The field disappears 48 hours after sign-up.", "mu.codeSpare":"Backup code · 30 seats (checked Dec 14)", "mu.spareNote":"When the code above runs out, enter 28QDW1 in the same place. Only one code applies to an account, and the code is free — anyone asking for money is a scam.",
+ "mu.warnT":"Clicking the link or copying the code does NOT apply it — just do these 3 steps", "mu.st1":"Copy the code — A5EY6E (copy button just below)", "mu.st2":"Sign up free at muse.ai/join — the 48 hours start the moment you sign up", "mu.st3":"Paste it yourself in Settings within 48 hours — app: Settings → Redeem token / web: Settings → General → Usage → Redeem invite code", "mu.warn3":"Copying alone changes nothing. After 48 hours the field disappears.", "mu.codeSpare":"Backup code · 30 seats (checked Dec 14)", "mu.spareNote":"When the code above runs out, enter 28QDW1 in the same place. Only one code applies to an account, and the code is free — anyone asking for money is a scam.",
+ "tools.t":"Useful free web tools", "tools.sub":"Use right away · no sign-up",
+ "tool1.n":"🚀 Open-source Top 50", "tool1.d":"Free docs, video and AI software",
+ "tool2.n":"🗜️ Target-KB compressor", "tool2.d":"Fit 50KB–1MB on your phone",
+ "tool3.n":"📄 iLovePDF", "tool3.d":"Merge, split and convert PDFs",
+ "tool4.n":"🖼️ Squoosh", "tool4.d":"Google's image size shrinker",
+ "tool5.n":"✂️ remove.bg", "tool5.d":"Erase photo backgrounds",
+ "tool6.n":"🧰 TinyWow", "tool6.d":"200+ free file and PDF tools",
+ "tool7.n":"🍅 Pomofocus", "tool7.d":"Pomodoro focus timer",
+ "tools.more":"See more useful sites →",
  "mu.t":"Use a Muse invite code right away", "mu.sub":"Muse, Meta's personal AI agent, opened in Korea on Dec 10. You can sign up without a code, and if you enter one in Settings within 48 hours of signing up, both sides may receive a reward; the amount shown on the redemption screen applies (the rumored 1B tokens is not an official guarantee). Opening the link alone does not apply the code.", "mu.codeLabel":"Invite code", "mu.main":"Open muse.ai/join and sign up", "mu.note":"Opening the link alone does not apply the code. After signing up, enter A5EY6E on the web at Settings → General → Usage → Redeem invite code, or in the app at Settings → Redeem token. Each code has a limited number of uses and may stop working when full. The code is free — anyone asking for money is a scam. This is the operator's code, so entering it also gives the owner the same bonus.",
  "stk.in":"{n} left", "stk.out":"None left", "stk.na":"Exchange", "stk.direct":"Invite link", "stk.official":"Official page", "live.n":"Ready now {c}/11",
  "badge.official":"Verified", "badge.unk":"Checking",
@@ -544,13 +572,13 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "give.invalid":"Only {rule} can be registered for this service.", "give.ruleCode":"an alphanumeric code", "give.ruleLink":"a link on {d}",
  "give.fail":"Registration failed. Please tap again.", "give.note":"Invites you register are published on the board above with their code and remaining uses. Official domains only.",
  "give.unsup":"This service isn't wired to our exchange yet. Share it at the outside exchange.", "give.ex":"Share at the exchange →",
- "table.t":"Invite terms for 11 services", "table.sub":"Check whether it is a link or a code, and where the code goes.",
+ "table.t":"Invite terms by service", "table.sub":"Check whether it is a link or a code, and where the code goes.",
  "th.svc":"Service", "th.dev":"Maker", "th.form":"Invite type", "th.when":"Where and when", "th.region":"Region / account", "th.benefit":"Benefit", "th.guide":"Guide",
  "read.guide":"Read guide", "m.guide":"guide", "m.spec":"Invite specs", "m.steps":"Four steps to join",
  "m.checks":"Before you start", "m.faq":"Questions", "m.close":"Close", "m.cta":"Get this invite",
  "m.site":"Official site", "l.dev":"Maker", "l.form":"Invite type", "l.when":"When to enter", "l.region":"Account / region",
  "l.benefit":"Benefit", "l.domain":"Official domain", "l.stock":"In stock", "l.mine":"Hub invite link",
- "foot.t":"How this works", "hero.cafe":"Cafe invite board", "hero.ex":"Live exchange",
+ "foot.t":"How this works", "hero.cafe":"Cafe invite board", "hero.ex":"Live exchange", "hero.clien":"Clien AI board (Korean)", "hero.ppomppu":"Ppomppu referral relay (Korean)",
  "foot.q1":"Is it really free?", "foot.a1":"Yes — claiming, sharing and stock checks are free. Posts selling invites are not accepted.",
  "foot.q2":"Link invites versus code invites?", "foot.a2":"A link applies the invite as soon as it opens. A code must be typed into the sign-up screen or settings, so check the card's guide for the exact spot.",
  "foot.q3":"The invite I received has expired.", "foot.a3":"Tap report on the result panel and it drops out of the pool. If stock remains you can claim another one.",
@@ -590,7 +618,16 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "board.note":"掲示板ごとにルールが違います。招待状の販売や対価を伴う宣伝は投稿せず、各掲示板の紹介・招待規定を先に確認してください。",
  "dir.t":"Pickle招待リンクの案内", "dir.sub":"12月15日確認 — 予備リンクも含め招待状がすべて配られ、2本とも終了しています。上の交換ボックス（招待コードプール）で、他の方が投稿した開いているリンクを受け取ってください。", "dir.main":"Pickleの招待状は終了（配布済み） — 上の交換ボックスで他の方の招待リンクを受け取ってください", "dir.spare":"予備の招待リンクを開く", "dir.ex":"交換ボックスで残りの招待状を受け取る", "dir.note":"終了したリンクを開くと「招待リンクが終了しました」画面だけが表示されます。交換ボックスに載ったリンクも残りがなくなれば同じ画面に変わります。開始画面に招待が出るか確認してから登録してください。",
  "mine.note":"このハブのPickle招待リンクからそのまま登録できます。特典は登録画面の案内をご確認ください。",
- "mu.warnT":"リンクを開く・コピーするだけでは適用されません — 自動入力はありません", "mu.warn1":"コードをコピーし、muse.ai/join で登録（登録した瞬間から48時間）", "mu.warn2a":"48時間以内に設定で自分で貼り付け", "mu.warn2b":" — アプリ: 設定 → Redeem token / Web: 設定 → 一般 → 使用量 → 招待コードを使用", "mu.warn3":"自分で入力して初めて特典が付きます。48時間を過ぎると入力欄が消えます。", "mu.codeSpare":"予備コード・30枠（12/14確認）", "mu.spareNote":"上のコードが埋まったら、同じ場所に 28QDW1 を入れてください。1つのアカウントに使えるのはどちらか1つで、コードは無料です。",
+ "mu.warnT":"リンクを開く・コピーするだけでは適用されません — この3ステップだけです", "mu.st1":"コードをコピー — A5EY6E（すぐ下のコピーボタン）", "mu.st2":"muse.ai/join で無料登録 — 登録した瞬間から48時間", "mu.st3":"48時間以内に設定に自分で貼る — アプリ: 設定 → Redeem token / Web: 設定 → 一般 → 使用量 → 招待コードを使用", "mu.warn3":"コピーしただけでは何も起きません。48時間を過ぎると入力欄が消えます。", "mu.codeSpare":"予備コード・30枠（12/14確認）", "mu.spareNote":"上のコードが埋まったら、同じ場所に 28QDW1 を入れてください。1つのアカウントに使えるのはどちらか1つで、コードは無料です。",
+ "tools.t":"便利な無料Webツール", "tools.sub":"すぐ使える・登録不要",
+ "tool1.n":"🚀 オープンソースTop50", "tool1.d":"無料のドキュメント・動画・AIソフト",
+ "tool2.n":"🗜️ 目標KB圧縮ツール", "tool2.d":"スマホで50KB〜1MBに調整",
+ "tool3.n":"📄 iLovePDF", "tool3.d":"PDFの結合・分割・変換",
+ "tool4.n":"🖼️ Squoosh", "tool4.d":"Googleの画像容量を圧縮",
+ "tool5.n":"✂️ remove.bg", "tool5.d":"写真の背景を自動で削除",
+ "tool6.n":"🧰 TinyWow", "tool6.d":"200以上の無料ファイル・PDFツール",
+ "tool7.n":"🍅 Pomofocus", "tool7.d":"集中用ポモドーロタイマー",
+ "tools.more":"もっと便利なサイトを見る →",
  "mu.t":"Museの招待コードをすぐ使う", "mu.sub":"12月10日に韓国で開放 — Metaの個人AIエージェントMuseはコードなしでも登録でき、登録後48時間以内に設定でコードを入れると、特典が適用されます。リンクを開くだけでは適用されません。報酬額は入力画面の表示が基準で、10億トークンは公式確定ではありません。", "mu.codeLabel":"招待コード", "mu.main":"muse.ai/join を開いて登録", "mu.note":"リンクを開くだけではコードは適用されません。登録後、Webは設定 → 一般 → 使用量 → 招待コードを使用、アプリは設定 → Redeem token に A5EY6E を直接入力します。コードごとに使える回数が決まっており、埋まると入力できなくなります。コードは無料で、お金を要求されたら詐欺です。これは運営者のコードなので、入力すると持ち主にも同じ特典が入ります。",
  "stk.in":"残り{n}", "stk.out":"品切れ", "stk.na":"交換所", "stk.direct":"招待リンク", "stk.official":"公式ページ", "live.n":"いま開始できる {c}/11",
  "badge.official":"公式確認", "badge.unk":"確認中",
@@ -608,13 +645,13 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "give.invalid":"このサービスは{rule}の形式のみ登録できます。", "give.ruleCode":"英数字のコード", "give.ruleLink":"公式ドメイン（{d}）のリンク",
  "give.fail":"登録できませんでした。もう一度押してください。", "give.note":"登録した招待は上のプールにコードと残り回数つきで公開されます。公式ドメインのリンクのみ受け付けます。",
  "give.unsup":"このサービスはまだ当ハブに接続されていません。外部の交換所で分けてください。", "give.ex":"交換所で分ける →",
- "table.t":"11サービスの条件比較表", "table.sub":"リンク型かコード型か、どこで入力するかを先に確認しましょう。",
+ "table.t":"サービス別 招待条件の比較", "table.sub":"リンク型かコード型か、どこで入力するかを先に確認しましょう。",
  "th.svc":"サービス", "th.dev":"開発元", "th.form":"招待方式", "th.when":"入力の時期", "th.region":"地域・アカウント", "th.benefit":"特典", "th.guide":"ガイド",
  "read.guide":"ガイドを読む", "m.guide":"ガイド", "m.spec":"招待状の基本仕様", "m.steps":"4ステップの参加案内",
  "m.checks":"始める前のチェック", "m.faq":"よくある質問", "m.close":"閉じる", "m.cta":"この招待状を受け取る",
  "m.site":"公式サイト", "l.dev":"開発元", "l.form":"招待の形", "l.when":"入力のタイミング", "l.region":"アカウント・地域",
  "l.benefit":"特典", "l.domain":"公式ドメイン", "l.stock":"現在の在庫", "l.mine":"ハブの招待リンク",
- "foot.t":"ご利用案内", "hero.cafe":"カフェ招待掲示板", "hero.ex":"リアルタイム交換所",
+ "foot.t":"ご利用案内", "hero.cafe":"カフェ招待掲示板", "hero.ex":"リアルタイム交換所", "hero.clien":"Clien AI板（韓国）", "hero.ppomppu":"Ppomppu 紹介リレー（韓国）",
  "foot.q1":"本当に無料ですか？", "foot.a1":"はい。受け取り・共有・在庫確認はすべて無料です。招待状の売買投稿は受け付けていません。",
  "foot.q2":"リンク型とコード型の違いは？", "foot.a2":"リンク型は開いた時点で適用されます。コード型は登録画面や設定のコード欄に入れる必要があるので、カードのガイドで場所を確認してください。",
  "foot.q3":"期限切れの招待状が届きました。", "foot.a3":"結果画面の報告を押すと一覧から外れます。在庫があれば別の招待状を受け取れます。",
@@ -1141,42 +1178,42 @@ var SV=[
 
 /* ---------- outside boards (URLs opened and checked 2026-12-10) ---------- */
 var BOARDS=[
-{id:"exchange",name:"AI 초대장 교환소",short:m("교환소","Exchange","交換所"),url:"https://ai-invite-web.vercel.app/ko/",all:1,
+{id:"exchange",name:m("AI 초대장 교환소","AI invite exchange","AI招待交換所"),short:m("교환소","Exchange","交換所"),url:"https://ai-invite-web.vercel.app/ko/",all:1,
  what:m("서비스별로 남은 장수와 링크·코드를 바로 보여 주는 실시간 교환소. 링크를 열면 그 자리에서 받을 수 있어요.",
         "A live exchange that shows what's left per service with links and codes; open the link and take one on the spot.",
         "サービスごとの残数とリンク・コードをすぐ表示するリアルタイム交換所。開いた場で受け取れます。"),
  how:m("받기·나누기 모두","get & share","受取・共有")},
-{id:"clien",name:"클리앙 · AI당",short:"클리앙 AI당",url:"https://www.clien.net/service/board/cm_ai",svc:["pickle","muse","cue"],
+{id:"clien",name:m("클리앙 · AI당","Clien · AI board","Clien · AI板"),short:m("클리앙 AI당","Clien","Clien"),url:"https://www.clien.net/service/board/cm_ai",svc:["pickle","muse","cue"],
  what:m("회원이 뮤즈·피클·큐 초대코드를 댓글로 주고받는 AI 게시판. 새 글이 계속 올라옵니다.",
         "An AI board where members swap Muse, Pickle and Cue invite codes in the comments; new posts keep coming.",
         "会員がMuse・Pickle・Cueの招待コードをコメントで交換するAI掲示板。新着が続きます。"),
  how:m("받기·나누기 모두","get & share","受取・共有")},
-{id:"kepple",name:"캐플 · 추천인 코드",short:"캐플",url:"https://www.keppleai.com/invite",svc:["pickle","muse"],
+{id:"kepple",name:m("캐플 · 추천인 코드","Cafeppl · referral codes","Cafeppl · 紹介コード"),short:m("캐플","Cafeppl","Cafeppl"),url:"https://www.keppleai.com/invite",svc:["pickle","muse"],
  what:m("AI 서비스 추천인 코드를 올리고 한 번에 복사하는 공개 보드. 로그인 없이 볼 수 있어요.",
         "A public board for AI referral codes with one-tap copy; readable without signing in.",
         "AIサービスの紹介コードを投稿・コピーできる公開ボード。ログイン不要で見られます。"),
  how:m("받기·나누기 모두","get & share","受取・共有")},
-{id:"hits",name:"핏자 · 초대코드 품앗이",short:"핏자",url:"https://board.aiaiai.im/invites",svc:["pickle","muse","keyring","cue","instinct","vooy"],
+{id:"hits",name:m("핏자 · 초대코드 품앗이","Pizza pool · invite swapping","ピザ · 招待コード交換"),short:m("핏자","Pizza pool","ピザ"),url:"https://board.aiaiai.im/invites",svc:["pickle","muse","keyring","cue","instinct","vooy"],
  what:m("피클·키링·큐·뮤즈 코드를 남은 횟수와 함께 모아 둔 품앗이 보드. 다 쓴 코드는 내려갑니다.",
         "A code-sharing pool for Pickle, Keyring, Cue and Muse with remaining uses shown; dead codes drop out.",
         "Pickle・Keyring・Cue・Museのコードを残り回数つきで集めた交換ボード。使い切ったコードは下がります。"),
  how:m("받기·나누기 모두","get & share","受取・共有")},
-{id:"cafe",name:"AI 소통 라운지 · 초대권 게시판",short:m("AI 라운지 카페","AI Lounge cafe","AIラウンジカフェ"),url:"https://cafe.naver.com/f-e/cafes/31818824/menus/6",all:1,
+{id:"cafe",name:m("AI 소통 라운지 · 초대권 게시판","AI Lounge · invite board","AIラウンジ · 招待掲示板"),short:m("AI 라운지 카페","AI Lounge cafe","AIラウンジカフェ"),url:"https://cafe.naver.com/f-e/cafes/31818824/menus/6",all:1,
  what:m("카페 회원이 초대권을 새 글로 올리는 게시판. 글에 남긴 링크·코드를 받거나 내 초대장을 올릴 수 있어요.",
         "A board where members post invites as new threads — take the link or code in a post, or post your own.",
         "会員が招待状を新規投稿する掲示板。投稿のリンクやコードを受け取ることも、自分で投稿することもできます。"),
  how:m("받기·나누기 모두","get & share","受取・共有")},
-{id:"daangn",name:"당근 카페 · 초대장 나눔",short:m("당근 카페","Daangn cafe","タンジンカフェ"),url:"https://cafe.daangn.com/pikeulkiling-ai/boards/%EC%B4%88%EB%8C%80%EC%9E%A5-%EB%82%98%EB%88%94-QdYbNw6j",svc:["pickle","keyring","vooy"],
+{id:"daangn",name:m("당근 카페 · 초대장 나눔","Daangn cafe · invite sharing","タンジンカフェ · 招待共有"),short:m("당근 카페","Daangn cafe","タンジンカフェ"),url:"https://cafe.daangn.com/pikeulkiling-ai/boards/%EC%B4%88%EB%8C%80%EC%9E%A5-%EB%82%98%EB%88%94-QdYbNw6j",svc:["pickle","keyring","vooy"],
  what:m("피클·키링 중심으로 초대장을 나누는 카페 게시판. 가입 인사와 함께 초대장을 주고받아요.",
         "A cafe board sharing Pickle and Keyring invites alongside member introductions.",
         "Pickle・Keyring中心に招待状を分けるカフェ掲示板。自己紹介と一緒に交換します。"),
  how:m("받기·나누기 모두","get & share","受取・共有")},
-{id:"ts",name:"타임스프레드 · 추천인코드",short:m("타임스프레드","Timespread","タイムスプレッド"),url:"https://www.timespread.co.kr/community/recommend",all:1,
+{id:"ts",name:m("타임스프레드 · 추천인코드","Timespread · referral codes","タイムスプレッド · 紹介コード"),short:m("타임스프레드","Timespread","タイムスプレッド"),url:"https://www.timespread.co.kr/community/recommend",all:1,
  what:m("추천인 코드를 서로 남기는 커뮤니티. AI 서비스 코드도 섞여 올라옵니다.",
         "A community where people leave referral codes, AI services included.",
         "紹介コードを書き込むコミュニティ。AIサービスのコードも混ざります。"),
  how:m("받기·나누기 모두","get & share","受取・共有")},
-{id:"ppomppu",name:"뽐뿌 · 추천릴레이",short:m("뽐뿌 추천릴레이","Ppomppu relay","ポムプ推薦リレー"),url:"https://www.ppomppu.co.kr/zboard/zboard.php?id=relay",svc:["pickle","muse"],
+{id:"ppomppu",name:m("뽐뿌 · 추천릴레이","Ppomppu · referral relay","ポムプ · 推薦リレー"),short:m("뽐뿌 추천릴레이","Ppomppu relay","ポムプ推薦リレー"),url:"https://www.ppomppu.co.kr/zboard/zboard.php?id=relay",svc:["pickle","muse"],
  what:m("추천 요청과 릴레이가 오가는 게시판. 피클·뮤즈 글이 올라오고 댓글로 코드를 주고받아요.",
         "A board for referral requests and relays, with Pickle and Muse posts and codes exchanged in comments.",
         "紹介依頼とリレーが行き交う掲示板。Pickle・Museの投稿があり、コメントでコードを交換します。"),
@@ -1197,7 +1234,11 @@ function ext(sv){var p=LANG_OK();if(sv&&sv.direct)return sv.direct;if(sv&&sv.joi
 function exchangeUrl(sv){var p=LANG_OK();return sv&&sv.slug?EXT+p+"/"+sv.slug+"/":EXT+p+"/"}
 function LANG_OK(){return lang==="ko"||lang==="en"||lang==="ja"?lang:"ko"}
 function nm(sv){return L(sv.name)}
-function cards(){return SV.filter(function(s){return !s.noCard})}
+function srcLabel(s){
+ if(!s||lang==="ko")return s;
+ return String(s).replace(/공개 게시판/g,"public board").replace(/공개글/g,"public post").replace(/핏자/g,t("pool.srcPizza")).replace(/캐플/g,"Cafeppl").replace(/아무말/g,"Amumal").replace(/복구/g,"restored").replace(/(\d+)\s*장/g,"$1 seats");
+}
+function cards(){return SV.filter(function(s){return !s.noCard&&!(s.id==="keyring"&&lang!=="ko")})}
 
 /* ---------- outside boards ---------- */
 function boardsFor(sv){var id=sv&&sv.id;return BOARDS.filter(function(b){return !id||b.all||(b.svc||[]).indexOf(id)>=0})}
@@ -1211,7 +1252,7 @@ function boardMini(sv){
 function renderBoards(){
  var el=$("bgrid");if(!el)return;var h="";
  BOARDS.forEach(function(b){
-  h+='<a class="bcard" href="'+esc(b.url)+'" target="_blank" rel="noopener"><strong>'+esc(b.name)+'<span class="go" aria-hidden="true">↗</span></strong>'
+  h+='<a class="bcard" href="'+esc(b.url)+'" target="_blank" rel="noopener"><strong>'+esc(L(b.name))+'<span class="go" aria-hidden="true">↗</span></strong>'
    +'<span>'+esc(L(b.what))+'</span><em>'+esc(L(b.how))+'</em></a>';
  });
  el.innerHTML=h;
@@ -1291,6 +1332,7 @@ function applyStatic(){
  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph")))});
  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria")))});
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false")});
+ var k=$("krsec");if(k)k.style.display=(lang==="ko")?"":"none";
 }
 
 /* ---------- service select (share form) ---------- */
@@ -1348,7 +1390,7 @@ function pcard(it,i){
  var sv=byId(it.service),url=isUrl(it.link),pin=isPin(it);
  var letter=sv?esc(sv.letter):"•";
  var badge=pin?'<span class="pbadge">'+esc(t("pool.pin"))+'</span>':"";
- var src=it.src?'<span class="pbadge src">'+esc(it.src==="핏자"?t("pool.srcPizza"):it.src)+'</span>':"";
+ var src=it.src?'<span class="pbadge src">'+esc(srcLabel(it.src))+'</span>':"";
  var left=it.left||0,quota=it.quota||left;
  var code=url?('<a class="pcode" href="'+esc(it.link)+'" rel="noopener"><span>'+esc(it.link)+'</span></a>')
              :('<div class="pcode"><span>'+esc(it.link)+'</span></div>');
@@ -1629,7 +1671,7 @@ function boot(){
  });
  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeGuide()});
  $("gs").addEventListener("change",function(){giveMsg=null;paintGive();renderGiveBoards()});
- ["mucp","mucp2"].forEach(function(id){var b=$(id);if(!b)return;b.onclick=function(){var box=b.parentNode,c=box?box.querySelector(".code"):null;copyText(c?c.textContent.replace(/\s+/g,""):"",b)}});
+ ["mucp","mucp2","krcp"].forEach(function(id){var b=$(id);if(!b)return;b.onclick=function(){var box=b.parentNode,c=box?box.querySelector(".code"):null;copyText(c?c.textContent.replace(/\s+/g,""):"",b)}});
  $("gtxt").onclick=giveCopy;
  $("giveb").onclick=give;
  loadPool().catch(function(){var lv=$("plive");if(lv)lv.textContent="";});
