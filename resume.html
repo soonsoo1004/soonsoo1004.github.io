@@ -60,10 +60,17 @@
     </div>
 
     <div class="action-card">
-      <small>터치 한 번으로 코드 복사 후 가입하세요</small>
+      <small>터치 한 번으로 코드 복사 + 가입창 바로 이동</small>
       <div class="code-display" id="codeVal">A5EY6E</div>
-      <button class="btn btn-copy" id="copyBtn" onclick="copyCode()">초대코드 A5EY6E 복사하기</button>
-      <a class="btn btn-link" href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join 열고 무료 가입하기 →</a>
+      <button class="btn btn-copy" id="copyBtn" onclick="copyAndJoin()">코드 복사하고 바로 가입하기 →</button>
+      <p style="margin-top:10px;font-size:12.5px;color:#1e3a8a;line-height:1.5;font-weight:700;">
+        가입 후 48시간 안에 설정에서 코드를 붙여 넣으세요.<br>
+        <span style="color:#475569;font-weight:500;">Paste it in Settings within 48 hours of joining.</span>
+      </p>
+      <p style="margin-top:6px;font-size:11.5px;color:#64748b;line-height:1.45;">
+        코드를 사용하면 초대한 사람도 토큰 보상을 받습니다.<br>
+        The sharer also gets a token reward.
+      </p>
     </div>
 
     <div class="other-section">
@@ -85,22 +92,26 @@
 <div class="toast" id="toast">초대코드 A5EY6E가 복사되었습니다!</div>
 
 <script>
-  function copyCode() {
+  function copyAndJoin() {
     const code = "A5EY6E";
-    navigator.clipboard.writeText(code).then(() => {
-      const btn = document.getElementById("copyBtn");
-      const toast = document.getElementById("toast");
-      btn.innerText = "복사 완료! 가입창으로 이동하세요";
-      btn.style.background = "#15803d";
-      toast.classList.add("show");
-      setTimeout(() => {
-        toast.classList.remove("show");
-        btn.innerText = "초대코드 A5EY6E 복사하기";
-        btn.style.background = "#2563eb";
-      }, 2500);
-    }).catch(err => {
-      alert("코드: " + code);
-    });
+    const btn = document.getElementById("copyBtn");
+    const toast = document.getElementById("toast");
+    const go = () => { window.open("https://muse.ai/join", "_blank", "noopener"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => {
+        btn.innerText = "복사됐어요! 가입창으로 이동합니다...";
+        btn.style.background = "#15803d";
+        toast.classList.add("show");
+        setTimeout(go, 350);
+        setTimeout(() => {
+          toast.classList.remove("show");
+          btn.innerText = "코드 복사하고 바로 가입하기 →";
+          btn.style.background = "#2563eb";
+        }, 2800);
+      }).catch(go);
+    } else {
+      go();
+    }
   }
 </script>
 </body>
