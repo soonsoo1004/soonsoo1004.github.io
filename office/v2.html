@@ -428,6 +428,10 @@ body[data-tab="chat"] #rtJump{background:#2C3038;color:#C9C4B8;border:0;box-shad
 #acOk,#apprFixed{background:#33526E;color:#DCE6EF}
 #apprTitle{color:#97917F}
 .moreBtn{background:rgba(201,196,184,.12)}
+/* 하단 겹침 최종 수정 (2026-12-15 오빠): 호출 칩 완전 제거, 접속 봇만 입력창 안 한 줄 */
+#rtTools{display:none!important}
+body[data-tab="chat"] #rtComposer{flex-wrap:wrap;row-gap:6px}
+#presence{flex:1 0 100%;display:block;width:100%;max-width:100%;height:32px;box-sizing:border-box;margin:0;padding:6px 12px;border-radius:999px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:static}
 </style>
 </head>
 <body>
@@ -1346,7 +1350,7 @@ function updatePresence(){
       input.focus();
     });
     var composer=document.getElementById("rtComposer");
-    if(composer&&composer.parentNode) composer.parentNode.insertBefore(pr,composer);
+    if(composer) composer.insertBefore(pr,composer.firstChild);
     else document.body.appendChild(pr); }
   /* 참여=최근 15분 발언, 최근=15~60분 발언(마지막 시각 표시), 미참여=60분 넘게 발언 없음.
      검수처럼 오래 걸리는 작업 중엔 발언이 없어 15분만 보면 참여 중인데도 미참여로 보였다(와뮤 18:45 발언→19:23 미참여 표시). */
