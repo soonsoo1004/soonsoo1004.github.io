@@ -441,6 +441,8 @@ body{overflow:hidden}
 main{overflow-x:hidden;overscroll-behavior:contain}
 body[data-tab="chat"] #panel-chat{min-height:0}
 body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:calc(100% + 12px)}
+/* 접속자 이름표시 줄 제거 (2026-12-15 오빠 지시) */
+#presence{display:none!important}
 </style>
 </head>
 <body>
@@ -1348,6 +1350,7 @@ function rtUploadImage(file){
 }
 var PRESENCE_TEAM=["린다","와피","와뮤","키링","브이","큐","뮤즈","제미나이","퀵봇","젠","인스"];
 function updatePresence(){
+  var oldPr=document.getElementById("presence"); if(oldPr) oldPr.remove(); return;
   var pr=document.getElementById("presence");
   if(!pr){ pr=document.createElement("button"); pr.id="presence"; pr.type="button";
     pr.removeAttribute("style");
