@@ -353,6 +353,7 @@ body[data-tab="chat"] #rtSend{flex:none;min-width:84px;height:52px;font-size:16p
 /* 승인 버튼 하단 고정 (2026-12-15 오빠): 요청 유무와 무관하게 항상 표시 */
 body[data-tab="chat"] #rtComposer{flex-wrap:wrap}
 #apprBar{flex:1 0 100%;display:flex;gap:8px;align-items:stretch;margin-top:2px}
+#apprBar[hidden]{display:none}
 #apprTitle{flex:1 0 100%;font-size:12.5px;color:#9FB3C8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #apprTitle:empty{display:none}
 #apprHoldFixed{flex:0 0 84px;height:58px;background:#232830;color:#C9D1DB;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer}
@@ -451,7 +452,7 @@ body[data-tab="chat"] #rtInput{background:#232B38;color:#D3D9E1}
         <button id="rtImgBtn" type="button" aria-label="사진 보내기">＋</button>
         <input id="rtFile" type="file" accept="image/*" hidden>
         <button id="rtSend" type="submit">전송</button>
-        <div id="apprBar"><div id="apprTitle"></div><button id="apprHoldFixed" type="button" hidden>보류</button><button id="apprFixed" type="button" disabled>승인 대기 없음</button></div>
+        <div id="apprBar" hidden><div id="apprTitle"></div><button id="apprHoldFixed" type="button" hidden>보류</button><button id="apprFixed" type="button">✓ 승인</button></div>
       </form>
     </section>
     <section class="panel" id="panel-out" role="tabpanel" aria-labelledby="tab-out"></section>
@@ -1256,7 +1257,8 @@ function dashRender(){
   var ok=document.getElementById("apprFixed"),hold=document.getElementById("apprHoldFixed"),ttl=document.getElementById("apprTitle");
   if(!ok||!hold) return;
   if(ttl&&ttl.textContent!==title) ttl.textContent=title;
-  var label=!card?"승인 대기 없음":decided==="ok"?"✓ 승인 완료":decided==="hold"?"보류됨":"✓ 승인";
+  var bar=document.getElementById("apprBar"); if(bar) bar.hidden=!card;
+  var label=decided==="ok"?"✓ 승인 완료":decided==="hold"?"보류됨":"✓ 승인";
   if(ok.textContent!==label&&!DASH.posting) ok.textContent=label;
   ok.disabled=!card||!!decided||!!DASH.posting;
   hold.hidden=!card;
