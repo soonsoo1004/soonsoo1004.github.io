@@ -347,6 +347,7 @@ body[data-tab="chat"] #rtRefresh{background:transparent!important;color:#A8A49B!
           <button class="rt-chip" type="button" data-mention="키링 ">키링</button>
           <button class="rt-chip" type="button" data-mention="브이 ">브이</button>
           <button class="rt-chip" type="button" data-mention="제미나이 ">제미나이</button>
+          <button class="rt-chip" type="button" data-mention="와피 ">와피</button>
           <button class="rt-chip" type="button" data-mention="와뮤 ">와뮤</button>
           <button class="rt-chip" type="button" data-mention="전원 ">전원</button>
           <span id="rtCount"></span>
@@ -1261,12 +1262,12 @@ function initChat(){
   document.body.appendChild(rb);
   $("#rtImgBtn").addEventListener("click",function(){ $("#rtFile").click(); });
   $("#rtFile").addEventListener("change",function(){ if(this.files&&this.files[0]) rtUploadImage(this.files[0]); this.value=""; });
-  /* 이름 설정: ?name=와뮤 진입 링크로 설정·저장, ?name=오빠로 초기화. 그 외 이름은 오빠 고정(사칭 방지) */
+  /* 이름 설정: ?name=와피/와뮤 진입 링크로 설정·저장, ?name=오빠로 초기화. 그 외 이름은 오빠 고정(사칭 방지) */
   RT.name="오빠";
   try{
     var qName=new URLSearchParams(location.search).get("name");
-    if(qName==="와뮤"||qName==="오빠"){ RT.name=qName; localStorage.setItem(CHAT_NAME_KEY,qName); }
-    else if(localStorage.getItem(CHAT_NAME_KEY)==="와뮤") RT.name="와뮤";
+    if(qName==="와피"||qName==="와뮤"||qName==="오빠"){ RT.name=qName; localStorage.setItem(CHAT_NAME_KEY,qName); }
+    else if(localStorage.getItem(CHAT_NAME_KEY)==="와피"||localStorage.getItem(CHAT_NAME_KEY)==="와뮤") RT.name=localStorage.getItem(CHAT_NAME_KEY);
   }catch(e){}
   var rtInput=$("#rtInput");
   rtInput.placeholder=RT.name+"로 메시지 입력";
