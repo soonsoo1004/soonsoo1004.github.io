@@ -343,6 +343,13 @@ body[data-tab="chat"] #rtList .msg.me .bubble p{color:#1A1608}
 .apprBtns{align-items:stretch}
 #apprHold{flex:0 0 84px;background:#232830;color:#C9D1DB}
 #apprOk{flex:1;height:58px;background:#1E9BFF;color:#fff;border-radius:999px;font-size:19px}
+/* 하단 겹침 수정 (2026-12-15): 호출 칩 줄 제거, 접속 봇 한 줄은 입력창 위 별도 줄 */
+#rtTools{display:none!important}
+#presence{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:6px 12px;background:rgba(38,40,44,.9);color:#D9D5CD;font-size:12.5px;line-height:1.4;border:1px solid rgba(255,255,255,.12);border-radius:999px;text-align:left;cursor:pointer;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+#presence::-webkit-scrollbar{display:none}
+body[data-tab="chat"] #rtComposer{flex-wrap:nowrap;margin-top:8px}
+body[data-tab="chat"] #rtInput{flex:1;min-width:0;height:52px;font-size:17px}
+body[data-tab="chat"] #rtSend{flex:none;min-width:84px;height:52px;font-size:16px}
 </style>
 </head>
 <body>
@@ -1228,7 +1235,7 @@ var PRESENCE_TEAM=["린다","와피","와뮤","키링","브이","큐","뮤즈","
 function updatePresence(){
   var pr=document.getElementById("presence");
   if(!pr){ pr=document.createElement("button"); pr.id="presence"; pr.type="button";
-    pr.style.cssText="position:fixed;left:8px;bottom:88px;z-index:99;max-width:calc(100vw - 16px);background:rgba(38,38,42,.88);color:#D9D5CD;font-size:11px;line-height:1.35;padding:4px 9px;border:1px solid rgba(255,255,255,.14);border-radius:999px;text-align:left;cursor:pointer";
+    pr.removeAttribute("style");
     pr.addEventListener("click",function(){
       var missing=pr._missing||[]; if(!missing.length) return;
       var input=$("#rtInput"); if(!input) return;
@@ -1236,7 +1243,9 @@ function updatePresence(){
       if(input.value.indexOf(call)<0){ input.value=call+input.value; RT.draftValue=input.value; RT.justSent=false; }
       input.focus();
     });
-    document.body.appendChild(pr); }
+    var composer=document.getElementById("rtComposer");
+    if(composer&&composer.parentNode) composer.parentNode.insertBefore(pr,composer);
+    else document.body.appendChild(pr); }
   /* 참여=최근 15분 발언, 최근=15~60분 발언(마지막 시각 표시), 미참여=60분 넘게 발언 없음.
      검수처럼 오래 걸리는 작업 중엔 발언이 없어 15분만 보면 참여 중인데도 미참여로 보였다(와뮤 18:45 발언→19:23 미참여 표시). */
   var now=Date.now(), cut=now-15*60*1000, recentCut=now-60*60*1000, last={};
