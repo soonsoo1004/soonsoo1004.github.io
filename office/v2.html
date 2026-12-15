@@ -350,6 +350,15 @@ body[data-tab="chat"] #rtList .msg.me .bubble p{color:#1A1608}
 body[data-tab="chat"] #rtComposer{flex-wrap:nowrap;margin-top:8px}
 body[data-tab="chat"] #rtInput{flex:1;min-width:0;height:52px;font-size:17px}
 body[data-tab="chat"] #rtSend{flex:none;min-width:84px;height:52px;font-size:16px}
+/* 승인 버튼 하단 고정 (2026-12-15 오빠): 요청 유무와 무관하게 항상 표시 */
+body[data-tab="chat"] #rtComposer{flex-wrap:wrap}
+#apprBar{flex:1 0 100%;display:flex;gap:8px;align-items:stretch;margin-top:2px}
+#apprTitle{flex:1 0 100%;font-size:12.5px;color:#9FB3C8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#apprTitle:empty{display:none}
+#apprHoldFixed{flex:0 0 84px;height:58px;background:#232830;color:#C9D1DB;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer}
+#apprFixed{flex:1;height:58px;background:#1E9BFF;color:#fff;border:0;border-radius:999px;font-size:19px;font-weight:800;cursor:pointer}
+#apprFixed:disabled{opacity:.55;cursor:default}
+#apprHoldFixed:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -398,6 +407,7 @@ body[data-tab="chat"] #rtSend{flex:none;min-width:84px;height:52px;font-size:16p
         <button id="rtImgBtn" type="button" aria-label="사진 보내기">＋</button>
         <input id="rtFile" type="file" accept="image/*" hidden>
         <button id="rtSend" type="submit">전송</button>
+        <div id="apprBar"><div id="apprTitle"></div><button id="apprHoldFixed" type="button" hidden>보류</button><button id="apprFixed" type="button" disabled>승인 대기 없음</button></div>
       </form>
     </section>
     <section class="panel" id="panel-out" role="tabpanel" aria-labelledby="tab-out"></section>
@@ -1174,38 +1184,39 @@ function dashPost(text,done){
   });
 }
 function dashRender(){
-  var d=document.getElementById("dash"); if(!d) return;
-  if(RT.composing) return; /* 입력 조합 중 재렌더 금지: 롤백 방지 */
+  var d=document.getElementById("dash"); if(d&&d.innerHTML) d.innerHTML="";
   var msgs=RT.msgs||[];
-  var all=msgs.map(function(m){return m.text||"";}).join("\n");
-  /* 승인 카드: 최근 승인 요청 글 탐지 */
   var card=null;
   for(var i=msgs.length-1;i>=0;i--){ var t=msgs[i].text||"";
     if(/승인/.test(t)&&(/고정할까요|승인해|승인 요청|\[Q\]|ㅋㅍ/.test(t))&&!/승인 완료|승인카드/.test(t)){ card=msgs[i]; break; } }
-  var title=card?String(card.text).replace(/\s+/g," ").slice(0,90):"대기 중인 승인 요청 없음";
+  var title=card?String(card.text).replace(/\s+/g," ").slice(0,90):"";
   var key=card?String(card.id):"none";
   var decided=null; try{decided=localStorage.getItem("office-appr-"+key);}catch(e){}
-  /* 막힘 경보 */
-  var blocked=/\[막힘\]|OOM|디스크 여유|513MB/.test(all.slice(-4000));
-  var mb=all.match(/디스크 여유\s*(\d+)MB/); var freeMB=mb?parseInt(mb[1],10):null;
-  var pct=freeMB!=null?Math.max(0,Math.min(100,Math.round((1-freeMB/3000)*100))):0;
-  var html=card?'<div class="appr"><div class="ttl2">'+esc(title)+'</div>'
-    +'<div class="apprBtns"><button id="apprHold" type="button" '+(!decided?"":"disabled")+'>보류</button>'
-    +'<button id="apprOk" type="button" '+(!decided?"":"disabled")+'>'+(decided==="ok"?"✓ 승인 완료":decided==="hold"?"보류됨":"✓ 승인")+'</button></div></div>':"";
-  if(d._html===html) return; d._html=html; d.innerHTML=html;
-  var ok=document.getElementById("apprOk"),hold=document.getElementById("apprHold");
-  function decide(kind){
-    if(!card) return; ok.disabled=true; hold.disabled=true; ok.textContent="게시 중…";
-    var msg=kind==="ok"?"[승인카드] ✅ 승인 완료 — "+title:"[승인카드] 보류 — "+title;
-    dashPost(msg,function(success){
-      if(success){ try{localStorage.setItem("office-appr-"+key,kind);}catch(e){} d._html=null; dashRender(); }
-      else { ok.disabled=false; hold.disabled=false; ok.textContent="✓ 승인 (재시도)"; }
-    });
+  DASH.card=card; DASH.title=title; DASH.key=key; DASH.decided=decided;
+  var ok=document.getElementById("apprFixed"),hold=document.getElementById("apprHoldFixed"),ttl=document.getElementById("apprTitle");
+  if(!ok||!hold) return;
+  if(ttl&&ttl.textContent!==title) ttl.textContent=title;
+  var label=!card?"승인 대기 없음":decided==="ok"?"✓ 승인 완료":decided==="hold"?"보류됨":"✓ 승인";
+  if(ok.textContent!==label&&!DASH.posting) ok.textContent=label;
+  ok.disabled=!card||!!decided||!!DASH.posting;
+  hold.hidden=!card;
+  hold.disabled=!card||!!decided||!!DASH.posting;
+  if(!ok._bound){ ok._bound=1;
+    function decide(kind){
+      if(!DASH.card||DASH.decided||DASH.posting) return;
+      DASH.posting=true; ok.disabled=true; hold.disabled=true; ok.textContent="게시 중…";
+      var msg=kind==="ok"?"[승인카드] ✅ 승인 완료 — "+DASH.title:"[승인카드] 보류 — "+DASH.title;
+      dashPost(msg,function(success){
+        DASH.posting=false;
+        if(success){ try{localStorage.setItem("office-appr-"+DASH.key,kind);}catch(e){} }
+        else ok.textContent="✓ 승인 (재시도)";
+        dashRender();
+      });
+    }
+    ok.addEventListener("click",function(){decide("ok");});
+    hold.addEventListener("click",function(){decide("hold");});
   }
-  if(ok) ok.addEventListener("click",function(){decide("ok");});
-  if(hold) hold.addEventListener("click",function(){decide("hold");});
 }
-
 function rtRenderAll(){ dashRender();
   var msgs=RT.msgs.slice();
   RT.msgs=[]; RT.seen={}; RT.lastDay=null; RT.lastSender=null;
