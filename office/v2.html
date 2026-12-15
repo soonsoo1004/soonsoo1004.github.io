@@ -378,6 +378,16 @@ body[data-tab="chat"] #rtList .msg.me .bubble .t{color:#E8D9AE}
 .moreBtn{display:block;margin-top:7px;background:rgba(255,255,255,.14);color:inherit;border:0;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}
 #rtList .msg .av{overflow:hidden;border-radius:50%}
 #rtList .msg .av img{width:100%!important;height:100%!important;object-fit:cover!important;padding:0!important}
+
+#apprCard{position:sticky;bottom:8px;z-index:5;background:#1C2942;border:1px solid #2E4A7A;border-radius:18px;padding:13px 15px;margin:10px 0 4px;color:#EDF2FA;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#apprCard[hidden]{display:none}
+#apprCard .acHead{font-size:13px;font-weight:800;color:#7FB8FF;margin-bottom:5px}
+#apprCard .acTitle{font-size:16px;line-height:1.45;word-break:keep-all}
+#apprCard .acBtns{display:flex;gap:8px;margin-top:11px}
+#apprCard button{height:50px;border:0;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer}
+#acHold{flex:0 0 84px;background:#232830;color:#C9D1DB}
+#acOk{flex:1;background:#1E9BFF;color:#fff}
+#apprCard button:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -410,6 +420,7 @@ body[data-tab="chat"] #rtList .msg.me .bubble .t{color:#E8D9AE}
       <div id="rtList" aria-live="polite"></div>
       <p class="rt-note" id="rtNote"></p>
       <button id="rtJump" type="button">새 글 ↓</button>
+      <div id="apprCard" hidden><div class="acHead">🛡 승인 요청</div><div class="acTitle" id="acTitle"></div><div class="acBtns"><button id="acHold" type="button">보류</button><button id="acOk" type="button">✓ 승인</button></div></div>
       <form id="rtComposer">
         <div id="rtTools" aria-label="빠른 호출">
           <button class="rt-chip" type="button" data-mention="뮤즈 ">뮤즈</button>
@@ -1209,12 +1220,20 @@ function dashPost(text,done){
     else done(false);
   });
 }
+function apprDetect(msgs){
+  for(var i=msgs.length-1;i>=0;i--){ var t=String(msgs[i].text||"");
+    if(/^\[승인카드\]/.test(t)) return null; /* 최신 결정이 있으면 대기 없음 */
+    if(/승인 완료|승인카드|승인 대기 없음|승인 전 금지|승인 없이|승인선|ㅋㅍ 전|ㅋㅍ없이/.test(t)) continue;
+    if(/승인\s*요청|승인해\s*주세요|승인해줘|승인할까요|승인 부탁|승인보고|승인 카드|컨펌|ㅋㅍ|\[Q\]|올릴까요|업로드할까요|게시할까요|진행할까요|해도 될까요|결정해\s*주세요|선택해\s*주세요|보류\s*\/\s*승인|승인\s*\/\s*보류|고정할까요|실행할까요|제출할까요|응모할까요/.test(t)) return msgs[i];
+    if(/승인/.test(t)&&/\?|요청|부탁|대기|필요/.test(t)) return msgs[i];
+  }
+  return null;
+}
+window.__apprDetect=apprDetect;
 function dashRender(){
   var d=document.getElementById("dash"); if(d&&d.innerHTML) d.innerHTML="";
   var msgs=RT.msgs||[];
-  var card=null;
-  for(var i=msgs.length-1;i>=0;i--){ var t=msgs[i].text||"";
-    if(/승인/.test(t)&&(/고정할까요|승인해|승인 요청|\[Q\]|ㅋㅍ/.test(t))&&!/승인 완료|승인카드/.test(t)){ card=msgs[i]; break; } }
+  var card=apprDetect(msgs);
   var title=card?String(card.text).replace(/\s+/g," ").slice(0,90):"";
   var key=card?String(card.id):"none";
   var decided=null; try{decided=localStorage.getItem("office-appr-"+key);}catch(e){}
@@ -1227,6 +1246,10 @@ function dashRender(){
   ok.disabled=!card||!!decided||!!DASH.posting;
   hold.hidden=!card;
   hold.disabled=!card||!!decided||!!DASH.posting;
+  var ac=document.getElementById("apprCard"),acT=document.getElementById("acTitle"),acOk=document.getElementById("acOk"),acHold=document.getElementById("acHold");
+  if(ac){ ac.hidden=!card; if(card&&acT) acT.textContent=(card.name?card.name+": ":"")+title;
+    if(acOk){ acOk.disabled=ok.disabled; acOk.textContent=label; if(!acOk._b){acOk._b=1; acOk.addEventListener("click",function(){ok.click();});} }
+    if(acHold){ acHold.disabled=hold.disabled; if(!acHold._b){acHold._b=1; acHold.addEventListener("click",function(){hold.click();});} } }
   if(!ok._bound){ ok._bound=1;
     function decide(kind){
       if(!DASH.card||DASH.decided||DASH.posting) return;
