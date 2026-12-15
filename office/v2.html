@@ -1069,8 +1069,9 @@ function rtJumpSync(){
 }
 function rtAppend(m){
   if(!m||!m.id||RT.seen[m.id]) return false;
-  /* 와뮤: 백엔드 이름 목록에 없어 와피로 전송하고 [와뮤] 접두로 구분, 화면엔 와뮤로 표시 */
-  if(m.name==="와피"&&typeof m.text==="string"&&m.text.indexOf("[와뮤] ")===0){ m.name="와뮤"; m.text=m.text.slice(5); }
+  /* 와뮤: 백엔드 이름 목록에 없어 와피로 전송하고 [와뮤] 접두로 구분, 화면엔 와뮤로 표시.
+     접두 뒤 공백 유무("[와뮤] " / "[와뮤][진행]")와 무관하게 와뮤로 잡는다 */
+  if(m.name==="와피"&&typeof m.text==="string"){ var wm=m.text.match(/^\[와뮤\]\s*/); if(wm){ m.name="와뮤"; m.text=m.text.slice(wm[0].length); } }
   RT.seen[m.id]=1;
   RT.msgs.push(m);
   if(m.ts>RT.lastTs) RT.lastTs=m.ts;
@@ -1154,25 +1155,40 @@ function updatePresence(){
       input.focus();
     });
     document.body.appendChild(pr); }
-  var cut=Date.now()-15*60*1000, seen={};
+  /* 참여=최근 15분 발언, 최근=15~60분 발언(마지막 시각 표시), 미참여=60분 넘게 발언 없음.
+     검수처럼 오래 걸리는 작업 중엔 발언이 없어 15분만 보면 참여 중인데도 미참여로 보였다(와뮤 18:45 발언→19:23 미참여 표시). */
+  var now=Date.now(), cut=now-15*60*1000, recentCut=now-60*60*1000, last={};
   if(typeof RT!=="undefined"&&RT.msgs){
     RT.msgs.forEach(function(m){
-      if(m.ts<cut) return;
+      if(m.ts<recentCut) return;
       var n=(typeof OLD_NAMES!=="undefined"&&OLD_NAMES[m.name])||m.name;
+      /* 와뮤는 백엔드 이름이 와피라 [와뮤] 접두로 구분한다(rtAppend 변환 전 원본이 와도 잡히게) */
+      if(n==="와피"&&/^\[와뮤\]/.test(String(m.text||""))) n="와뮤";
       if(n==="젠스") n="젠";
-      seen[n]=1;
+      if(!last[n]||m.ts>last[n]) last[n]=m.ts;
       var relay=String(m.text||"").match(/^\[(?:중계-디스코드|디스코드)\]\s*([^:\s]+)\s*:/);
-      if(relay) seen[relay[1]==="젠스"?"젠":relay[1]]=1;
+      if(relay){ var rn=relay[1]==="젠스"?"젠":relay[1]; if(!last[rn]||m.ts>last[rn]) last[rn]=m.ts; }
     });
   }
-  var names=PRESENCE_TEAM.filter(function(n){return seen[n];});
-  var missing=PRESENCE_TEAM.filter(function(n){return !seen[n];});
+  /* 처음 불러오는 글이 최근 100건뿐이라 바쁜 방에선 60분 안 발언도 밀려날 수 있다.
+     한 번 본 마지막 발언 시각은 이 기기에 저장해 60분까지 유지한다. */
+  try{
+    var stored=JSON.parse(localStorage.getItem("office-v2-presence-last")||"{}");
+    PRESENCE_TEAM.forEach(function(n){ if(stored[n]>=recentCut&&(!last[n]||stored[n]>last[n])) last[n]=stored[n]; });
+    var keep={}; PRESENCE_TEAM.forEach(function(n){ if(last[n]>=recentCut) keep[n]=last[n]; });
+    localStorage.setItem("office-v2-presence-last",JSON.stringify(keep));
+  }catch(e){}
+  var names=PRESENCE_TEAM.filter(function(n){return last[n]>=cut;});
+  var recent=PRESENCE_TEAM.filter(function(n){return last[n]&&last[n]<cut;});
+  var missing=PRESENCE_TEAM.filter(function(n){return !last[n];});
   pr._missing=missing;
-  var pText="🟢 참여 "+names.length+"명"+(names.length?" · "+names.join(" "):"")+(missing.length?"  ⚪ 미참여 "+missing.join(" ")+" · 눌러서 호출":"  · 전원 참여");
+  var pText="🟢 참여 "+names.length+"명"+(names.length?" · "+names.join(" "):"")
+    +(recent.length?"  🟡 최근 "+recent.map(function(n){return n+" "+hm(last[n]);}).join(" "):"")
+    +(missing.length?"  ⚪ 미참여 "+missing.join(" ")+" · 눌러서 호출":"  · 전원 참여·최근");
   if(RT.presenceState===pText) return;
   RT.presenceState=pText;
   pr.textContent=pText;
-  pr.title=missing.length?"미참여 호출 문구를 입력창에 넣기":"최근 15분 전원 참여";
+  pr.title=missing.length?"참여=15분·최근=60분 이내 발언. 눌러서 미참여 호출 문구를 입력창에 넣기":"참여=15분·최근=60분 이내 발언, 전원 참여·최근";
   pr.setAttribute("aria-label",pr.textContent);
 }
 function chatPoll(force){
