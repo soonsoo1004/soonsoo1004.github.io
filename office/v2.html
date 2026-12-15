@@ -432,6 +432,15 @@ body[data-tab="chat"] #rtJump{background:#2C3038;color:#C9C4B8;border:0;box-shad
 #rtTools{display:none!important}
 body[data-tab="chat"] #rtComposer{flex-wrap:wrap;row-gap:6px}
 #presence{flex:1 0 100%;display:block;width:100%;max-width:100%;height:32px;box-sizing:border-box;margin:0;padding:6px 12px;border-radius:999px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:static}
+/* 스크롤 내리면 생기는 하얀 막대 버그 수정 (2026-12-15 오빠): 스크롤바 숨김+가로 넘침 제거+흰 배경 노출 차단 */
+html{background:#16181D;color-scheme:dark}
+html,body{overscroll-behavior:none}
+body{overflow:hidden}
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+main{overflow-x:hidden;overscroll-behavior:contain}
+body[data-tab="chat"] #panel-chat{min-height:0}
+body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:calc(100% + 12px)}
 </style>
 </head>
 <body>
