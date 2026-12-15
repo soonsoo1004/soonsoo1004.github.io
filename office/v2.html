@@ -1245,12 +1245,11 @@ function rtAppend(m){
     var p=el("p");
     var full=String(m.text);
     var lines=full.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
-    /* 핵심만 짧게: 첫 줄(짧으면 둘째 줄 앞부분까지), 최대 50자, 링크는 접은 미리보기에서 생략 */
-    var core=(lines[0]||"").replace(/https?:\/\/[^\s]+/g,"[링크]");
-    if(core.length<25&&lines[1]) core+=" "+lines[1].replace(/https?:\/\/[^\s]+/g,"[링크]");
-    if(core.length>50){ var cut=core.slice(0,50), sp=Math.max(cut.lastIndexOf("다. "),cut.lastIndexOf("요. "),cut.lastIndexOf(". "));
-      core=(sp>28?cut.slice(0,sp+2):cut.replace(/\s+\S*$/,""))+"…"; }
-    var long=(full.replace(/\s+/g," ").length>58||lines.length>2);
+    /* 최소 3줄 이상 표시(2026-12-16 오빠): 첫 3줄까지 접지 않고, 그 이상만 펼치기 */
+    var core=lines.slice(0,3).join("\n").replace(/https?:\/\/[^\s]+/g,"[링크]");
+    if(core.length>220){ var cut=core.slice(0,220), sp=Math.max(cut.lastIndexOf("다. "),cut.lastIndexOf("요. "),cut.lastIndexOf(". "));
+      core=(sp>120?cut.slice(0,sp+2):cut.replace(/\s+\S*$/,""))+"…"; }
+    var long=(lines.length>3||full.replace(/\s+/g," ").length>228);
     function fill(txt){ p.innerHTML=""; String(txt).split(/(https?:\/\/[^\s]+)/g).forEach(function(part){
       if(/^https?:\/\//.test(part)){ var a=el("a",null,part); a.href=part; a.target="_blank"; a.rel="noopener"; p.appendChild(a); }
       else if(part) p.appendChild(document.createTextNode(part)); }); }
