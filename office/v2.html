@@ -352,7 +352,7 @@ body[data-tab="chat"] #rtRefresh{background:transparent!important;color:#A8A49B!
           <button class="rt-chip" type="button" data-mention="전원 ">전원</button>
           <span id="rtCount"></span>
         </div>
-        <input id="rtInput" type="text" maxlength="500" placeholder="메시지 입력" autocomplete="on" autocorrect="on" autocapitalize="sentences" spellcheck="true" aria-label="메시지 입력">
+        <input id="rtInput" type="text" maxlength="500" placeholder="메시지 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="메시지 입력">
         <button id="rtImgBtn" type="button" aria-label="사진 보내기">＋</button>
         <input id="rtFile" type="file" accept="image/*" hidden>
         <button id="rtSend" type="submit">전송</button>
@@ -959,7 +959,8 @@ function closeSheet(){ S.openId=null; $("#sheetwrap").classList.remove("on"); }
 /* ── 실시간 챗 ── */
 var RT = {
   msgs:[], seen:{}, lastTs:0, lastDay:null, lastSender:null, unread:0,
-  polling:false, sending:false, loaded:false, err:"", name:"오빠", pendingNew:0, failStreak:0, nextPollAt:0
+  polling:false, sending:false, loaded:false, err:"", name:"오빠", pendingNew:0, failStreak:0, nextPollAt:0,
+  composing:false, draftValue:"", justSent:false, enabledState:null, noteState:null, presenceState:null, renderDeferred:false
 };
 /* ── 새 글 알림 ── */
 var NOTIFY={seen:{},primed:false};
@@ -1027,8 +1028,15 @@ function nearBottom(){
 function scrollBottom(){
   var m=$("#main"); m.scrollTop=m.scrollHeight;
 }
+function rtTyping(){
+  var input=$("#rtInput");
+  return !!(input&&document.activeElement===input&&(RT.composing||input.value));
+}
 function rtNote(text,isErr){
   var n=$("#rtNote"); if(!n) return;
+  var key=(text||"")+"|"+(isErr?"1":"0");
+  if(RT.noteState===key) return;
+  RT.noteState=key;
   n.textContent=text||"";
   n.className="rt-note"+(isErr?" err":"");
 }
@@ -1042,6 +1050,8 @@ function rtRefreshNote(){
 }
 function rtSetEnabled(){
   var on=!!CHAT_API&&gateOpen();
+  if(RT.enabledState===on) return; /* 매 폴링 disabled 재설정 금지: 입력 조합 롤백 방지 */
+  RT.enabledState=on;
   var form=$("#rtComposer"); if(!form) return;
   form.classList.toggle("off",!on);
   $("#rtInput").disabled=!on;
@@ -1140,7 +1150,7 @@ function updatePresence(){
       var missing=pr._missing||[]; if(!missing.length) return;
       var input=$("#rtInput"); if(!input) return;
       var call=missing.map(function(n){return "@"+n;}).join(" ")+" 출석 1줄 올려주세요. ";
-      if(input.value.indexOf(call)<0) input.value=call+input.value;
+      if(input.value.indexOf(call)<0){ input.value=call+input.value; RT.draftValue=input.value; RT.justSent=false; }
       input.focus();
     });
     document.body.appendChild(pr); }
@@ -1158,7 +1168,10 @@ function updatePresence(){
   var names=PRESENCE_TEAM.filter(function(n){return seen[n];});
   var missing=PRESENCE_TEAM.filter(function(n){return !seen[n];});
   pr._missing=missing;
-  pr.textContent="🟢 참여 "+names.length+"명"+(names.length?" · "+names.join(" "):"")+(missing.length?"  ⚪ 미참여 "+missing.join(" ")+" · 눌러서 호출":"  · 전원 참여");
+  var pText="🟢 참여 "+names.length+"명"+(names.length?" · "+names.join(" "):"")+(missing.length?"  ⚪ 미참여 "+missing.join(" ")+" · 눌러서 호출":"  · 전원 참여");
+  if(RT.presenceState===pText) return;
+  RT.presenceState=pText;
+  pr.textContent=pText;
   pr.title=missing.length?"미참여 호출 문구를 입력창에 넣기":"최근 15분 전원 참여";
   pr.setAttribute("aria-label",pr.textContent);
 }
@@ -1190,7 +1203,8 @@ function chatPoll(force){
     RT.loaded=true;
     if(added){
       if(S.tab==="chat"){
-        if(first||wasBottom){ RT.pendingNew=0; rtJumpSync(); scrollBottom(); }
+        if(rtTyping()){ if(fresh>0){ RT.pendingNew+=fresh; rtJumpSync(); } } /* 입력 중 스크롤 금지 */
+        else if(first||wasBottom){ RT.pendingNew=0; rtJumpSync(); scrollBottom(); }
         else if(fresh>0){ RT.pendingNew+=fresh; rtJumpSync(); }
       }
       else if(!first){ RT.unread+=fresh; rtBadge(); }
@@ -1204,6 +1218,7 @@ function chatSend(dismissKeyboard){
   if(!text||!CHAT_API||!gateOpen()) return;
   if(text.length>(RT.name==="와뮤"?495:500)){ RT.err="500자까지 보낼 수 있어요"; rtRefreshNote(); return; }
   RT.err=""; rtRefreshNote();
+  RT.justSent=true; RT.draftValue="";
   input.value="";
   try{ localStorage.removeItem("office-chat-draft"); }catch(e){}
   var rc=$("#rtCount"); if(rc) rc.textContent="";
@@ -1234,20 +1249,22 @@ function chatSend(dismissKeyboard){
       RT.msgs=RT.msgs.filter(function(m){return m.id!==temp.id;});
       delete RT.seen[temp.id];
       rtRenderAll();
-      if(!input.value) input.value=text;
+      if(!input.value){ input.value=text; RT.draftValue=text; RT.justSent=false; }
     }
     rtRefreshNote();
   });
   }
   sendOnce(false);
 }
+var _fitH=null,_fitKb=null;
 function fitViewport(){
   var vv=window.visualViewport;
   var h=vv?vv.height:window.innerHeight;
-  document.documentElement.style.setProperty("--vvh",h+"px");
+  if(_fitH===null||Math.abs(h-_fitH)>1){ _fitH=h; document.documentElement.style.setProperty("--vvh",h+"px"); }
   var kb=Math.max(0,window.innerHeight-h-(vv?vv.offsetTop:0));
-  document.documentElement.classList.toggle("kb-open",kb>80);
-  if(S.tab==="chat"&&kb>80) requestAnimationFrame(scrollBottom);
+  var kbOn=kb>80;
+  if(_fitKb!==kbOn){ _fitKb=kbOn; document.documentElement.classList.toggle("kb-open",kbOn); }
+  if(S.tab==="chat"&&kbOn&&!rtTyping()) requestAnimationFrame(scrollBottom);
 }
 function initChat(){
   var rb=document.createElement("button");
@@ -1279,12 +1296,33 @@ function initChat(){
          else localStorage.removeItem("office-chat-draft"); }catch(e){}
   }
   try{ var draft=localStorage.getItem("office-chat-draft"); if(draft) rtInput.value=draft; }catch(e){}
+  RT.draftValue=rtInput.value;
   rtCountSync();
-  rtInput.addEventListener("input",rtCountSync);
+  rtInput.addEventListener("compositionstart",function(){ RT.composing=true; });
+  rtInput.addEventListener("compositionend",function(){
+    RT.composing=false; RT.draftValue=rtInput.value; rtCountSync();
+    if(RT.renderDeferred){ RT.renderDeferred=false; renderAll(); }
+  });
+  rtInput.addEventListener("input",function(){
+    RT.justSent=false;
+    if(!RT.composing) RT.draftValue=rtInput.value;
+    rtCountSync();
+  });
+  /* 롤백 감시: 입력 이벤트 없이 값이 사라지면 직전 입력값 복원 */
+  setInterval(function(){
+    if(RT.justSent||RT.composing) return;
+    if(document.activeElement!==rtInput) return;
+    if(!rtInput.value&&RT.draftValue){
+      rtInput.value=RT.draftValue;
+      try{ rtInput.setSelectionRange(rtInput.value.length,rtInput.value.length); }catch(e){}
+      rtCountSync();
+    }
+  },400);
   document.querySelectorAll(".rt-chip").forEach(function(ch){
     ch.addEventListener("click",function(){
       var v=rtInput.value;
       rtInput.value=ch.dataset.mention+(v&&v.indexOf(ch.dataset.mention.trim())!==0?v:"");
+      RT.draftValue=rtInput.value; RT.justSent=false;
       rtCountSync(); rtInput.focus();
     });
   });
@@ -1303,7 +1341,7 @@ function initChat(){
     chatSend(true);
   });
   $("#rtInput").addEventListener("keydown",function(e){
-    if(e.key==="Enter"){ e.preventDefault(); chatSend(true); }
+    if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); chatSend(true); }
   });
   $("#rtInput").addEventListener("focus",function(){
     fitViewport();
@@ -1340,6 +1378,7 @@ function switchTab(tab){
   try{ history.replaceState(null,"",location.search+"#"+tab); }catch(e){}
 }
 function renderAll(){
+  if(RT.composing){ RT.renderDeferred=true; return; } /* 조합 중 전체 렌더가 입력 롤백 유발 */
   normalize(S.status||{agents:[]});
   renderHead(); renderBoard(); renderChat(); renderOut();
   if(S.openId) openSheet(S.openId);
