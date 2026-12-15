@@ -443,6 +443,11 @@ body[data-tab="chat"] #panel-chat{min-height:0}
 body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:calc(100% + 12px)}
 /* 접속자 이름표시 줄 제거 (2026-12-15 오빠 지시) */
 #presence{display:none!important}
+/* 뮤즈 승인 카드 알림 (2026-12-15 오빠 지시): 뮤즈 승인만, 입력창 위 고정 카드로 항상 보이게 */
+#apprCard{position:static;flex:1 0 100%;width:100%;box-sizing:border-box;margin:0 0 2px;border:1px solid #4A5A6E;background:#242A33}
+#apprCard .acHead{color:#B9C9DA}
+#apprCard .acTitle{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#apprBar{display:none!important}
 </style>
 </head>
 <body>
@@ -475,7 +480,7 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
       <div id="rtList" aria-live="polite"></div>
       <p class="rt-note" id="rtNote"></p>
       <button id="rtJump" type="button">새 글 ↓</button>
-      <div id="apprCard" hidden><div class="acHead">🛡 승인 요청</div><div class="acTitle" id="acTitle"></div><div class="acBtns"><button id="acHold" type="button">보류</button><button id="acOk" type="button">✓ 승인</button></div></div>
+      <div id="apprCard" hidden role="alert" aria-live="assertive"><div class="acHead">🛡 뮤즈 승인 요청</div><div class="acTitle" id="acTitle"></div><div class="acBtns"><button id="acHold" type="button">보류</button><button id="acOk" type="button">✓ 승인</button></div></div>
       <form id="rtComposer">
         <div id="rtTools" aria-label="빠른 호출">
           <button class="rt-chip" type="button" data-mention="뮤즈 ">뮤즈</button>
@@ -1277,10 +1282,14 @@ function dashPost(text,done){
 }
 function apprDetect(msgs){
   for(var i=msgs.length-1;i>=0;i--){ var t=String(msgs[i].text||"");
-    if(/^\[승인카드\]/.test(t)) return null; /* 최신 결정이 있으면 대기 없음 */
-    if(String(msgs[i].name||"").trim()!=="뮤즈") continue; /* 승인카드는 뮤즈가 올린 요청만 */
+    var nm=String(msgs[i].name||"").trim();
+    /* 결정 글은 오빠(와피·와뮤 진입 포함)·뮤즈 것만 인정, 다른 팀원 [승인카드]는 무시 */
+    if(/^\[승인카드\]/.test(t)){ if(nm==="오빠"||nm==="와피"||nm==="와뮤"||nm==="뮤즈") return null; continue; }
+    if(nm!=="뮤즈") continue; /* 승인카드는 뮤즈가 올린 요청만, 다른 팀원 카드 금지 */
+    /* 명시 요청 표지가 있으면 'ㅋㅍ 전 금지' 같은 안내 문구가 섞여도 카드로 띄운다 */
+    if(/\[승인요청\]|\[승인보고\]|승인\s*요청|승인해\s*주세요|승인해줘|승인 부탁|컨펌\s*(요청|부탁|해)|ㅋㅍ\s*(요청|부탁|해|눌러)|보류\s*\/\s*승인|승인\s*\/\s*보류/.test(t)) return msgs[i];
     if(/승인 완료|승인카드|승인 대기 없음|승인 전 금지|승인 없이|승인선|ㅋㅍ 전|ㅋㅍ없이/.test(t)) continue;
-    if(/승인\s*요청|승인해\s*주세요|승인해줘|승인할까요|승인 부탁|승인보고|승인 카드|컨펌|ㅋㅍ|\[Q\]|올릴까요|업로드할까요|게시할까요|진행할까요|해도 될까요|결정해\s*주세요|선택해\s*주세요|보류\s*\/\s*승인|승인\s*\/\s*보류|고정할까요|실행할까요|제출할까요|응모할까요/.test(t)) return msgs[i];
+    if(/승인보고|승인 카드|컨펌|ㅋㅍ|\[Q\]|승인할까요|올릴까요|업로드할까요|게시할까요|진행할까요|해도 될까요|결정해\s*주세요|선택해\s*주세요|고정할까요|실행할까요|제출할까요|응모할까요/.test(t)) return msgs[i];
     if(/승인/.test(t)&&/\?|요청|부탁|대기|필요/.test(t)) return msgs[i];
   }
   return null;
@@ -1294,17 +1303,22 @@ function dashRender(){
   var key=card?String(card.id):"none";
   var decided=null; try{decided=localStorage.getItem("office-appr-"+key);}catch(e){}
   DASH.card=card; DASH.title=title; DASH.key=key; DASH.decided=decided;
+  if(DASH.alertedKey===undefined) DASH.alertedKey=key; /* 첫 로드의 기존 카드는 진동 없이 표시만 */
+  else if(card&&DASH.alertedKey!==key){ DASH.alertedKey=key; try{ if(navigator.vibrate) navigator.vibrate(200); }catch(e){} }
   var ok=document.getElementById("apprFixed"),hold=document.getElementById("apprHoldFixed"),ttl=document.getElementById("apprTitle");
   if(!ok||!hold) return;
   if(ttl&&ttl.textContent!==title) ttl.textContent=title;
-  var bar=document.getElementById("apprBar"); if(bar) bar.hidden=!card;
+  var bar=document.getElementById("apprBar"); if(bar) bar.hidden=true; /* 카드가 알림 역할, 하단 바 중복 표시 금지 */
   var label=decided==="ok"?"✓ 승인 완료":decided==="hold"?"보류됨":"✓ 승인";
   if(ok.textContent!==label&&!DASH.posting) ok.textContent=label;
   ok.disabled=!card||!!decided||!!DASH.posting;
   hold.hidden=!card;
   hold.disabled=!card||!!decided||!!DASH.posting;
   var ac=document.getElementById("apprCard"),acT=document.getElementById("acTitle"),acOk=document.getElementById("acOk"),acHold=document.getElementById("acHold");
-  if(ac){ ac.hidden=!card; if(card&&acT) acT.textContent=(card.name?card.name+": ":"")+title;
+  if(ac){ /* 스크롤 위치와 무관하게 보이도록 sticky 입력창 맨 위로 이동 */
+    var composer=document.getElementById("rtComposer");
+    if(composer&&ac.parentNode!==composer) composer.insertBefore(ac,composer.firstChild);
+    ac.hidden=!card; if(card&&acT) acT.textContent=title;
     if(acOk){ acOk.disabled=ok.disabled; acOk.textContent=label; if(!acOk._b){acOk._b=1; acOk.addEventListener("click",function(){ok.click();});} }
     if(acHold){ acHold.disabled=hold.disabled; if(!acHold._b){acHold._b=1; acHold.addEventListener("click",function(){hold.click();});} } }
   if(!ok._bound){ ok._bound=1;
@@ -1432,7 +1446,7 @@ function chatPoll(force){
       }
       else if(!first){ RT.unread+=fresh; rtBadge(); }
     }
-    rtRefreshNote(); updatePresence();
+    rtRefreshNote(); updatePresence(); dashRender(); /* 새 글 폴링 때도 뮤즈 승인 카드 즉시 갱신 */
   });
 }
 function chatSend(dismissKeyboard){
