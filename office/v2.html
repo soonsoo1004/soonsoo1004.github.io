@@ -448,6 +448,7 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
 #apprCard .acHead{color:#B9C9DA}
 #apprCard .acTitle{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #apprBar{display:none!important}
+#apprCard,#apprBar{display:none!important} /* 승인창 제거 2026-12-15 */
 </style>
 </head>
 <body>
@@ -1283,7 +1284,7 @@ function dashPost(text,done){
     else done(false);
   });
 }
-function apprDetect(msgs){
+function apprDetect(msgs){ return null; /* 승인창 제거 */
   for(var i=msgs.length-1;i>=0;i--){ var t=String(msgs[i].text||"");
     var nm=String(msgs[i].name||"").trim();
     /* 결정 글은 오빠(와피·와뮤 진입 포함)·뮤즈 것만 인정, 다른 팀원 [승인카드]는 무시 */
