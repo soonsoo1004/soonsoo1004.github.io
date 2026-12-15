@@ -329,6 +329,20 @@ body[data-tab="chat"] #rtRefresh{background:transparent!important;color:#A8A49B!
 .apprBtns button:disabled{opacity:.45}
 .gauge{height:12px;background:#2A3444;border-radius:99px;overflow:hidden}
 .gauge i{display:block;height:100%;background:linear-gradient(90deg,#F5A623,#E74C3C)}
+
+/* 심플·넓게 (2026-12-15 오빠) */
+body[data-tab="chat"]{background:#0B0D10}
+body[data-tab="chat"] #panel-chat{background:#0B0D10;padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
+body[data-tab="chat"] #rtList .msg .body{max-width:min(94%,calc(100% - 48px))}
+body[data-tab="chat"] #rtList .bubble{padding:11px 14px;font-size:16px;line-height:1.45;background:#1C1F24;border-radius:16px}
+body[data-tab="chat"] #rtList .msg.me .bubble{background:#D8B45A;color:#1A1608}
+body[data-tab="chat"] #rtList .msg.me .bubble p{color:#1A1608}
+#dash{margin:0 0 8px;gap:8px}
+#dash:empty{display:none}
+.appr{background:#14181F;border:0;border-radius:16px;padding:12px}
+.apprBtns{align-items:stretch}
+#apprHold{flex:0 0 84px;background:#232830;color:#C9D1DB}
+#apprOk{flex:1;height:58px;background:#1E9BFF;color:#fff;border-radius:999px;font-size:19px}
 </style>
 </head>
 <body>
@@ -1168,23 +1182,9 @@ function dashRender(){
   var blocked=/\[막힘\]|OOM|디스크 여유|513MB/.test(all.slice(-4000));
   var mb=all.match(/디스크 여유\s*(\d+)MB/); var freeMB=mb?parseInt(mb[1],10):null;
   var pct=freeMB!=null?Math.max(0,Math.min(100,Math.round((1-freeMB/3000)*100))):0;
-  /* 팀원 상태: 최근 발언 */
-  var now=Date.now(),last={};
-  msgs.forEach(function(m){ var n=String(m.text||"").indexOf("[와뮤]")===0?"와뮤":m.name; if(m.ts)last[n]=Math.max(last[n]||0,m.ts); });
-  var team=["뮤즈","키링","린다","브이","제미나이","와피","와뮤"].map(function(n){
-    var ago=last[n]?Math.round((now-last[n])/60000):null;
-    var st=ago==null?"기록 없음":ago<=15?"🟢 참여":ago<=60?"🟡 최근 "+ago+"분":"⚪ 미참여";
-    return '<div class="tm">'+n+'<small>'+st+'</small></div>'; }).join("");
-  var stages=[["발굴","ok"],["대본","ok"],["클립","warn"],["조립","warn"],["검수","bad"],["승인","warn"]]
-    .map(function(x){return '<div class="stage '+x[1]+'">'+x[0]+'<small>'+(x[1]==="ok"?"완료":x[1]==="bad"?"막힘":"진행")+'</small></div>';}).join("");
-  var html='<div class="dcard"><h3>⚡ 파이프라인 보드</h3><div class="stages">'+stages+'</div></div>'
-    +'<div class="dcard"><h3>팀원 상태</h3><div class="team">'+team+'</div></div>'
-    +(blocked?'<div class="alert">⚠ 막힘 경보 감지 — 최근 글에 [막힘]/디스크 경고가 있어요. 대체 투입 확인 필요.</div>':"")
-    +'<div class="appr"><div>🛡 승인 카드 · '+(card?"요청 대기":"대기 없음")+'</div><div class="ttl2">'+esc(title)+'</div>'
-    +(card?'<div>요청자: '+esc(card.name||"")+'</div>':"")
-    +'<div class="apprBtns"><button id="apprHold" type="button" '+(card&&!decided?"":"disabled")+'>보류</button>'
-    +'<button id="apprOk" type="button" '+(card&&!decided?"":"disabled")+'>'+(decided==="ok"?"✓ 승인 완료":decided==="hold"?"보류됨":"✓ 승인")+'</button></div></div>'
-    +'<div class="dcard"><h3>버퍼 게이지 · 디스크</h3><div class="gauge"><i style="width:'+pct+'%"></i></div><div style="margin-top:8px">'+(freeMB!=null?"디스크 여유 "+freeMB+"MB (최근 보고)":"실측 대기 — 소재5·대본3·클립2세트 목표")+'</div></div>';
+  var html=card?'<div class="appr"><div class="ttl2">'+esc(title)+'</div>'
+    +'<div class="apprBtns"><button id="apprHold" type="button" '+(!decided?"":"disabled")+'>보류</button>'
+    +'<button id="apprOk" type="button" '+(!decided?"":"disabled")+'>'+(decided==="ok"?"✓ 승인 완료":decided==="hold"?"보류됨":"✓ 승인")+'</button></div></div>':"";
   if(d._html===html) return; d._html=html; d.innerHTML=html;
   var ok=document.getElementById("apprOk"),hold=document.getElementById("apprHold");
   function decide(kind){
@@ -1264,9 +1264,7 @@ function updatePresence(){
   var recent=PRESENCE_TEAM.filter(function(n){return last[n]&&last[n]<cut;});
   var missing=PRESENCE_TEAM.filter(function(n){return !last[n];});
   pr._missing=missing;
-  var pText="🟢 참여 "+names.length+"명"+(names.length?" · "+names.join(" "):"")
-    +(recent.length?"  🟡 최근 "+recent.map(function(n){return n+" "+hm(last[n]);}).join(" "):"")
-    +(missing.length?"  ⚪ 미참여 "+missing.join(" ")+" · 눌러서 호출":"  · 전원 참여·최근");
+  var pText=names.length?"🟢 "+names.join(" · "):"🟢 접속한 봇 없음";
   if(RT.presenceState===pText) return;
   RT.presenceState=pText;
   pr.textContent=pText;
