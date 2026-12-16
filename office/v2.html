@@ -491,6 +491,7 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
           <button class="rt-chip" type="button" data-mention="제미나이 ">제미나이</button>
           <button class="rt-chip" type="button" data-mention="와피 ">와피</button>
           <button class="rt-chip" type="button" data-mention="와뮤 ">와뮤</button>
+          <button class="rt-chip" type="button" data-mention="버드 ">버드</button>
           <button class="rt-chip" type="button" data-mention="전원 ">전원</button>
           <span id="rtCount"></span>
         </div>
@@ -540,6 +541,7 @@ var ROSTER = [
   {id:"muse",    name:"뮤즈",   mascot:"새싹이", img:"https://cdn.simpleicons.org/meta/white", glyph:"뮤", color:"#D946A6", role:"비주얼·문서", line:"컷 이미지와 문서 시안을 맡습니다."},
   {id:"gemini",  name:"제미나이", mascot:"뭉게이", img:"https://cdn.simpleicons.org/googlegemini/white", glyph:"제", color:"#0EA5E9", role:"팩트체크",    line:"1차 원문 리서치와 팩트체크를 맡습니다."},
   {id:"grok",    name:"그록",   mascot:"방울이", img:"https://cdn.simpleicons.org/x/white", glyph:"그", color:"#64748B", role:"실시간",      line:"실시간 이슈 리서치를 맡습니다."},
+  {id:"bird",    name:"버드",   glyph:"버", color:"#0F766E", role:"팀원",      line:"새 팀원 버드입니다."},
   {id:"gpt",     name:"GPT",    mascot:"달님이", img:"https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg", glyph:"G", color:"#10B981", role:"카피",        line:"초안과 카피 비교를 맡습니다."}
 ];
 var BY = {}; ROSTER.forEach(function(m,i){ m.rank=i; BY[m.id]=m; });
@@ -1215,7 +1217,7 @@ function rtAppend(m){
   if(!m||!m.id||RT.seen[m.id]) return false;
   /* 와뮤: 백엔드 이름 목록에 없어 와피로 전송하고 [와뮤] 접두로 구분, 화면엔 와뮤로 표시.
      접두 뒤 공백 유무("[와뮤] " / "[와뮤][진행]")와 무관하게 와뮤로 잡는다 */
-  if(m.name==="와피"&&typeof m.text==="string"){ var wm=m.text.match(/^\[와뮤\]\s*/); if(wm){ m.name="와뮤"; m.text=m.text.slice(wm[0].length); } }
+  if(m.name==="와피"&&typeof m.text==="string"){ var wm=m.text.match(/^\[(와뮤|버드)\]\s*/); if(wm){ m.name=wm[1]; m.text=m.text.slice(wm[0].length); } }
   RT.seen[m.id]=1;
   RT.msgs.push(m);
   if(m.ts>RT.lastTs) RT.lastTs=m.ts;
@@ -1275,8 +1277,9 @@ var DASH={cardKey:null,decided:null};
 function dashPost(text,done){
   if(!CHAT_API||!gateOpen()){done(false);return;}
   var cid="appr-"+Date.now()+"-"+Math.random().toString(36).slice(2);
-  var postName=(RT.name==="와뮤")?"와피":RT.name;
-  var postText=(RT.name==="와뮤"&&text.indexOf("[와뮤] ")!==0)?"[와뮤] "+text:text;
+  var alias=(RT.name==="와뮤"||RT.name==="버드");
+  var postName=alias?"와피":RT.name;
+  var postText=(alias&&text.indexOf("["+RT.name+"] ")!==0)?"["+RT.name+"] "+text:text;
   var url=CHAT_API+"?action=post&name="+encodeURIComponent(postName)+"&text="+encodeURIComponent(postText)+"&cid="+encodeURIComponent(cid)+"&code="+CHAT_CODE_HASH;
   jsonp(url,15000).then(function(res){
     if(res&&res.ok&&res.message){ if(!RT.seen[res.message.id]){RT.seen[res.message.id]=1;RT.msgs.push(res.message);} if(res.message.ts>RT.lastTs)RT.lastTs=res.message.ts; rtRenderAll(); done(true); }
@@ -1358,14 +1361,14 @@ function rtUploadImage(file){
     c.getContext("2d").drawImage(img,0,0,w,h);
     var data=c.toDataURL("image/jpeg",0.82).split(",")[1];
     rtNote("사진 보내는 중…");
-    fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"upload",name:(RT.name==="와뮤"?"와피":RT.name),code:CHAT_CODE_HASH,data:data})})
+    fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"upload",name:((RT.name==="와뮤"||RT.name==="버드")?"와피":RT.name),code:CHAT_CODE_HASH,data:data})})
       .then(function(r){ return r.json(); })
       .then(function(res){ rtNote(res&&res.ok?"사진 보냈어요":"사진 전송 실패"); chatPoll(); })
       .catch(function(){ rtNote("사진 전송 실패"); });
   };
   img.src=objUrl;
 }
-var PRESENCE_TEAM=["린다","와피","와뮤","키링","브이","큐","뮤즈","제미나이","퀵봇","젠","인스"];
+var PRESENCE_TEAM=["린다","와피","와뮤","버드","키링","브이","큐","뮤즈","제미나이","퀵봇","젠","인스"];
 function updatePresence(){
   var oldPr=document.getElementById("presence"); if(oldPr) oldPr.remove(); return;
   var pr=document.getElementById("presence");
@@ -1389,7 +1392,7 @@ function updatePresence(){
       if(m.ts<recentCut) return;
       var n=(typeof OLD_NAMES!=="undefined"&&OLD_NAMES[m.name])||m.name;
       /* 와뮤는 백엔드 이름이 와피라 [와뮤] 접두로 구분한다(rtAppend 변환 전 원본이 와도 잡히게) */
-      if(n==="와피"&&/^\[와뮤\]/.test(String(m.text||""))) n="와뮤";
+      var pm=String(m.text||"").match(/^\[(와뮤|버드)\]/); if(n==="와피"&&pm) n=pm[1];
       if(n==="젠스") n="젠";
       if(!last[n]||m.ts>last[n]) last[n]=m.ts;
       var relay=String(m.text||"").match(/^\[(?:중계-디스코드|디스코드)\]\s*([^:\s]+)\s*:/);
@@ -1456,7 +1459,7 @@ function chatSend(dismissKeyboard){
   var input=$("#rtInput");
   var text=input.value.trim();
   if(!text||!CHAT_API||!gateOpen()) return;
-  if(text.length>(RT.name==="와뮤"?495:500)){ RT.err="500자까지 보낼 수 있어요"; rtRefreshNote(); return; }
+  if(text.length>((RT.name==="와뮤"||RT.name==="버드")?495:500)){ RT.err="500자까지 보낼 수 있어요"; rtRefreshNote(); return; }
   RT.err=""; rtRefreshNote();
   RT.justSent=true; RT.draftValue="";
   input.value="";
@@ -1467,8 +1470,9 @@ function chatSend(dismissKeyboard){
   rtAppend(temp);
   scrollBottom();
   var cid=temp.id; /* 멱등 키: 재시도해도 같은 키라 중복 게시 방지 */
-  var postName=(RT.name==="와뮤")?"와피":RT.name; /* 와뮤는 백엔드 미등록이라 와피로 전송+접두 구분 */
-  var postText=(RT.name==="와뮤"&&text.indexOf("[와뮤] ")!==0)?"[와뮤] "+text:text;
+  var alias=(RT.name==="와뮤"||RT.name==="버드");
+  var postName=alias?"와피":RT.name; /* 와뮤·버드는 백엔드 미등록이라 와피로 전송+접두 구분 */
+  var postText=(alias&&text.indexOf("["+RT.name+"] ")!==0)?"["+RT.name+"] "+text:text;
   var url=CHAT_API+"?action=post&name="+encodeURIComponent(postName)
         +"&text="+encodeURIComponent(postText)+"&cid="+encodeURIComponent(cid)+"&code="+CHAT_CODE_HASH;
   function sendOnce(retried){
@@ -1519,12 +1523,12 @@ function initChat(){
   document.body.appendChild(rb);
   $("#rtImgBtn").addEventListener("click",function(){ $("#rtFile").click(); });
   $("#rtFile").addEventListener("change",function(){ if(this.files&&this.files[0]) rtUploadImage(this.files[0]); this.value=""; });
-  /* 이름 설정: ?name=와피/와뮤 진입 링크로 설정·저장, ?name=오빠로 초기화. 그 외 이름은 오빠 고정(사칭 방지) */
+  /* 이름 설정: ?name=와피/와뮤/버드 진입 링크로 설정·저장, ?name=오빠로 초기화. 그 외 이름은 오빠 고정(사칭 방지) */
   RT.name="오빠";
   try{
     var qName=new URLSearchParams(location.search).get("name");
-    if(qName==="와피"||qName==="와뮤"||qName==="오빠"){ RT.name=qName; localStorage.setItem(CHAT_NAME_KEY,qName); }
-    else if(localStorage.getItem(CHAT_NAME_KEY)==="와피"||localStorage.getItem(CHAT_NAME_KEY)==="와뮤") RT.name=localStorage.getItem(CHAT_NAME_KEY);
+    if(qName==="와피"||qName==="와뮤"||qName==="버드"||qName==="오빠"){ RT.name=qName; localStorage.setItem(CHAT_NAME_KEY,qName); }
+    else if(["와피","와뮤","버드"].indexOf(localStorage.getItem(CHAT_NAME_KEY))>=0) RT.name=localStorage.getItem(CHAT_NAME_KEY);
   }catch(e){}
   var rtInput=$("#rtInput");
   rtInput.placeholder=RT.name+"로 메시지 입력";
