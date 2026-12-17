@@ -291,6 +291,12 @@ details.fold{scroll-margin-top:76px}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:88vw;padding:10px var(--s4);border-radius:var(--r3);background:var(--brand);color:var(--brand-ink);font-size:var(--t2);font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
 @media(max-width:430px){.dir .codebox{flex-wrap:wrap;gap:var(--s2)}.dir .codebox .lbl{flex:1 1 100%}.dir .codebox .code{letter-spacing:.12em}}
 @media(max-width:359px){.stats{grid-template-columns:1fr 1fr 1fr;gap:4px}.stat b{font-size:var(--t5)}.pact{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pact .rep{grid-column:1/-1}}
+.pgal{margin-top:var(--s4)}
+.gcap{font-size:var(--t3);font-weight:800;color:var(--brand)}
+.grow{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s2)}
+.grow a{display:block;border-radius:var(--r1);overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
+.grow img{display:block;width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
+.gvid{display:block;width:100%;max-width:300px;margin:var(--s3) auto 0;border-radius:var(--r2);border:1px solid var(--line);background:#000}
 </style>
 </head>
 <body>
@@ -334,10 +340,25 @@ details.fold{scroll-margin-top:76px}
 
 <section class="dir" aria-labelledby="dl">
 <h2 id="dl" data-i18n="dir.t">피클 초대 링크 안내</h2>
-<p class="csub" data-i18n="dir.sub">12월 15일 확인 — 예비 링크까지 초대장이 모두 나가 두 링크 모두 마감 상태예요. 위 초대 코드 풀(교환함)에서 다른 분이 올린 열린 링크를 받아 보세요.</p>
-<p class="cta closed" role="note"><span data-i18n="dir.main">피클 초대장 마감(소진) — 위 교환함에서 다른 분 초대 링크를 받아 보세요</span></p>
-<a class="cta ext" href="#ct"><span data-i18n="dir.ex">교환함에서 남은 초대장 받기</span> →</a>
-<p class="note" data-i18n="dir.note">마감된 링크를 열면 ‘초대 링크가 마감됐어요’ 화면만 나옵니다. 교환함에 올라온 링크도 남은 장수가 다 나가면 같은 화면으로 바뀌니, 시작 화면에 초대가 붙는지 먼저 보고 가입하세요.</p>
+<p class="csub" data-i18n="dir.sub">12월 17일 18시 확인 — 두 링크 모두 살아 있어요. 1번이 마감되면 2번을 쓰세요. 링크를 열고 가입을 끝내면 초대가 자동으로 붙고, 따로 입력할 코드는 없습니다.</p>
+<p class="codebox"><span class="lbl" data-i18n="dir.l1">1번 링크</span><span class="code longurl">https://pickle.com/i/D36JNVZQ29MW</span><button type="button" class="cp" id="pkc1" data-i18n="act.copy">복사</button></p>
+<a class="cta" href="https://pickle.com/i/D36JNVZQ29MW" rel="noopener"><span data-i18n="dir.cta1">피클 초대장 열고 바로 시작</span> →</a>
+<p class="codebox"><span class="lbl" data-i18n="dir.l2">2번 링크 · 예비</span><span class="code longurl">https://pickle.com/i/K5KN6PYQX9XM</span><button type="button" class="cp" id="pkc2" data-i18n="act.copy">복사</button></p>
+<a class="cta second" href="https://pickle.com/i/K5KN6PYQX9XM" rel="noopener"><span data-i18n="dir.cta2">예비 링크 열기</span> →</a>
+<p class="note" data-i18n="dir.note">마감된 링크를 열면 ‘초대 링크가 마감됐어요’ 화면만 나옵니다. 시작 화면에 초대 문구가 뜨면 살아 있는 링크이고, 그 화면에서 가입을 끝내면 됩니다.</p>
+<div class="pgal">
+<p class="gcap" data-i18n="dir.galT">홍보물 — 마음에 드는 걸로 가져가세요</p>
+<div class="grow">
+<a href="invite/pickle/promo/01.jpg" rel="noopener"><img src="invite/pickle/promo/01.jpg" alt="피클 초대 홍보 이미지 1" loading="lazy" width="1024" height="1024"></a>
+<a href="invite/pickle/promo/02.jpg" rel="noopener"><img src="invite/pickle/promo/02.jpg" alt="피클 초대 홍보 이미지 2" loading="lazy" width="864" height="1152"></a>
+<a href="invite/pickle/promo/03.jpg" rel="noopener"><img src="invite/pickle/promo/03.jpg" alt="피클 초대 홍보 이미지 3" loading="lazy" width="864" height="1152"></a>
+<a href="invite/pickle/promo/04.jpg" rel="noopener"><img src="invite/pickle/promo/04.jpg" alt="피클 초대 홍보 이미지 4" loading="lazy" width="864" height="1152"></a>
+<a href="invite/pickle/promo/05.jpg" rel="noopener"><img src="invite/pickle/promo/05.jpg" alt="피클 초대 홍보 이미지 5" loading="lazy" width="864" height="1152"></a>
+<a href="invite/pickle/promo/wapi-cute.jpg" rel="noopener"><img src="invite/pickle/promo/wapi-cute.jpg" alt="피클 초대 홍보 이미지 6" loading="lazy" width="864" height="1152"></a>
+</div>
+<video class="gvid" controls playsinline preload="none" poster="invite/pickle/promo/poster.jpg"><source src="invite/pickle/promo/dance.mp4" type="video/mp4"></video>
+<p class="note" data-i18n="dir.galNote">이미지와 영상은 저장해서 자유롭게 쓰셔도 됩니다. 초대 링크만 함께 붙여 주세요.</p>
+</div>
 </section>
 
 <section class="dir" aria-labelledby="dm">
@@ -425,7 +446,7 @@ details.fold{scroll-margin-top:76px}
 <footer>
 <div class="fnav"><a href="https://cafe.naver.com/f-e/cafes/31818824/menus/6" data-i18n="hero.cafe">카페 초대권 게시판</a><a href="https://ai-invite-web.vercel.app/ko/" data-i18n="hero.ex">실시간 교환소</a><a href="https://www.clien.net/service/board/cm_ai" data-i18n="hero.clien">클리앙 AI당</a><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=relay" data-i18n="hero.ppomppu">뽐뿌 추천릴레이</a></div>
 <p data-i18n="foot.legend">표시 기준 — 공식 확인: 공식 도메인과 초대 방식이 확인된 서비스 · 확인 중: 미국 계정·결제 정보처럼 조건이 붙어 국내에서 바로 쓸 수 없는지 확인이 더 필요한 서비스.</p>
-<p data-i18n="foot.src">조건 확인일 2026-11-30(Hark 2026-12-06 · Pickle 2026-12-09 · Muse 2026-12-10) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요.</p>
+<p data-i18n="foot.src">조건 확인일 2026-11-30(Hark 2026-12-06 · Pickle 2026-12-17 · Muse 2026-12-10) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요.</p>
 </footer>
 </main>
 
@@ -470,7 +491,7 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "board.t":"초대장 나눔처 — 다른 카페·게시판",
  "board.sub":"우리 교환함에 없거나 재고가 0장이어도, 아래 게시판에서 받거나 나눌 수 있어요. 링크는 2026-12-10에 접속 확인했습니다.",
  "board.note":"게시판마다 규칙이 달라요. 초대장 판매나 대가성 홍보 글은 올리지 말고, 각 게시판 공지의 추천인·초대 규정을 먼저 확인하세요.",
- "dir.t":"피클 초대 링크 안내", "dir.sub":"12월 15일 확인 — 예비 링크까지 초대장이 모두 나가 두 링크 모두 마감 상태예요. 위 초대 코드 풀(교환함)에서 다른 분이 올린 열린 링크를 받아 보세요.", "dir.main":"피클 초대장 마감(소진) — 위 교환함에서 다른 분 초대 링크를 받아 보세요", "dir.spare":"예비 초대 링크 열기", "dir.ex":"교환함에서 남은 초대장 받기", "dir.note":"마감된 링크를 열면 ‘초대 링크가 마감됐어요’ 화면만 나옵니다. 교환함에 올라온 링크도 남은 장수가 다 나가면 같은 화면으로 바뀌니, 시작 화면에 초대가 붙는지 먼저 보고 가입하세요.",
+ "dir.t":"피클 초대 링크 안내", "dir.sub":"12월 17일 18시 확인 — 두 링크 모두 살아 있어요. 1번이 마감되면 2번을 쓰세요. 링크를 열고 가입을 끝내면 초대가 자동으로 붙고, 따로 입력할 코드는 없습니다.", "dir.l1":"1번 링크", "dir.l2":"2번 링크 · 예비", "dir.cta1":"피클 초대장 열고 바로 시작", "dir.cta2":"예비 링크 열기", "dir.galT":"홍보물 — 마음에 드는 걸로 가져가세요", "dir.galNote":"이미지와 영상은 저장해서 자유롭게 쓰셔도 됩니다. 초대 링크만 함께 붙여 주세요.", "dir.main":"피클 초대장 마감(소진) — 위 교환함에서 다른 분 초대 링크를 받아 보세요", "dir.spare":"예비 초대 링크 열기", "dir.ex":"교환함에서 남은 초대장 받기", "dir.note":"마감된 링크를 열면 ‘초대 링크가 마감됐어요’ 화면만 나옵니다. 시작 화면에 초대 문구가 뜨면 살아 있는 링크이고, 그 화면에서 가입을 끝내면 됩니다.",
  "mine.note":"이 허브에 걸린 피클 초대 링크로 바로 가입할 수 있어요. 초대 혜택은 가입 화면 안내를 보세요.",
  "mu.warnT":"링크 클릭·복사만으로는 적용 안 됩니다 — 이 3단계만 하세요", "mu.st1":"코드 복사 — A5EY6E (바로 아래 복사 버튼)", "mu.st2":"muse.ai/join에서 무료 가입 — 가입한 순간부터 48시간", "mu.st3":"48시간 안에 설정에 직접 붙여넣기 — 앱: 설정 → Redeem token / 웹: 설정 → 일반 → 사용량 → 초대 코드 사용", "mu.warn3":"복사만 해서는 아무 일도 일어나지 않아요. 48시간이 지나면 입력칸이 사라집니다.", "mu.codeSpare":"예비 코드 · 30장 (12/14 확인)", "mu.spareNote":"위 코드가 다 차면 28QDW1을 같은 자리에 넣으세요. 한 계정에는 코드 하나만 적용되고, 코드는 무료라 돈을 요구하면 사기입니다.",
  "tools.t":"유용한 무료 웹 도구", "tools.sub":"바로 쓰기 · 회원가입 없음",
@@ -511,7 +532,7 @@ ko:{ "doc.title":"AI 초대장 허브 — 실시간 AI 초대코드 풀 · 11종
  "foot.q3":"만료된 초대를 받으면 어떻게 하나요?", "foot.a3":"결과 화면의 만료 신고를 누르면 목록에서 내려갑니다. 재고가 남아 있으면 다른 초대를 이어서 받을 수 있습니다.",
  "foot.q4":"개발사와 제휴한 사이트인가요?", "foot.a4":"아닙니다. 사용자가 남는 초대를 자발적으로 나누는 독립 공간이며, 각 서비스의 상표권과 운영 권한은 해당 개발사에 있습니다.",
  "foot.legend":"표시 기준 — 공식 확인: 공식 도메인과 초대 방식이 확인된 서비스 · 확인 중: 미국 계정·결제 정보처럼 조건이 붙어 국내에서 바로 쓸 수 없는지 확인이 더 필요한 서비스.",
- "foot.src":"조건 확인일 2026-11-30(Hark 2026-12-06 · Pickle 2026-12-09 · Muse 2026-12-10 · 타 서비스 2026-12-09) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요.",
+ "foot.src":"조건 확인일 2026-11-30(Hark 2026-12-06 · Pickle 2026-12-17 · Muse 2026-12-10 · 타 서비스 2026-12-09) · 각 서비스 정책은 바뀔 수 있으니 가입 화면 안내를 먼저 확인하세요.",
  "pool.t":"AI 초대 코드 풀", "pool.sub":"지금 쓸 수 있는 코드를 그대로 복사해 쓰고, 다 쓴 코드는 눌러서 내리세요. 남는 초대장을 올리면 다음 사람이 바로 씁니다.",
  "pool.stC":"지금 쓸 수 있는 코드", "pool.stS":"남은 총 횟수", "pool.stU":"지금까지 쓴 횟수", "pool.live":"● LIVE · {t} 갱신",
  "pool.all":"전체", "pool.srcPizza":"핏자", "pool.pin":"대표", "pool.kindLink":"초대 링크", "pool.kindCode":"초대 코드", "pool.left":"남은 {n}/{q}회",
@@ -543,7 +564,7 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "board.t":"Where else to get and share invites",
  "board.sub":"Even when our exchange has none, these boards let you take or share an invite. Links checked 10 Dec 2026.",
  "board.note":"Each board has its own rules. Don't post invite sales or paid promotion — read the board's referral and invite policy first.",
- "dir.t":"Pickle invite links — status", "dir.sub":"Checked Dec 15 — both links, the backup included, have handed out every invite and are closed. Take an open link that someone else posted on the exchange board above.", "dir.main":"Pickle invites closed (all used) — take another person's invite link at the exchange board above", "dir.spare":"Open the backup invite link", "dir.ex":"Get a remaining invite at the exchange", "dir.note":"A closed link only shows the 'This invite link has closed' screen. A link posted on the exchange board switches to the same screen once its last invite goes, so check that the invite appears on the start screen before you sign up.",
+ "dir.t":"Pickle invite links — status", "dir.sub":"Checked Dec 17, 6 pm KST — both links are live. Use the second one when the first closes. Opening a link and finishing sign-up applies the invite automatically; there is no code to type.", "dir.l1":"Link 1", "dir.l2":"Link 2 · backup", "dir.cta1":"Open the Pickle invite and start", "dir.cta2":"Open the backup link", "dir.galT":"Promo images — take whichever you like", "dir.galNote":"Save and use the images or the clip freely; just keep the invite link with them.", "dir.main":"Pickle invites closed (all used) — take another person's invite link at the exchange board above", "dir.spare":"Open the backup invite link", "dir.ex":"Get a remaining invite at the exchange", "dir.note":"A closed link only shows the 'This invite link has closed' screen. If the invite line appears on the start screen, the link is live — finish signing up there.",
  "mine.note":"You can sign up straight from the Pickle invite link on this hub. What the invite adds follows the sign-up screen.",
  "mu.warnT":"Clicking the link or copying the code does NOT apply it — just do these 3 steps", "mu.st1":"Copy the code — A5EY6E (copy button just below)", "mu.st2":"Sign up free at muse.ai/join — the 48 hours start the moment you sign up", "mu.st3":"Paste it yourself in Settings within 48 hours — app: Settings → Redeem token / web: Settings → General → Usage → Redeem invite code", "mu.warn3":"Copying alone changes nothing. After 48 hours the field disappears.", "mu.codeSpare":"Backup code · 30 seats (checked Dec 14)", "mu.spareNote":"When the code above runs out, enter 28QDW1 in the same place. Only one code applies to an account, and the code is free — anyone asking for money is a scam.",
  "tools.t":"Useful free web tools", "tools.sub":"Use right away · no sign-up",
@@ -584,7 +605,7 @@ en:{ "doc.title":"AI Invite Hub — live invite code pool and guides for 11 AI s
  "foot.q3":"The invite I received has expired.", "foot.a3":"Tap report on the result panel and it drops out of the pool. If stock remains you can claim another one.",
  "foot.q4":"Are you partnered with the makers?", "foot.a4":"No. This is an independent space where people pass on spare invites. Trademarks and service rights belong to each maker.",
  "foot.legend":"Labels — Verified: official domain and invite type confirmed · Checking: limited by a US account or payment details, so usability may vary.",
- "foot.src":"Conditions checked 2026-11-30 (Hark 2026-12-06, Pickle 2026-12-09, Muse 2026-12-10, other services 2026-12-09). Policies change — trust the sign-up screen first.",
+ "foot.src":"Conditions checked 2026-11-30 (Hark 2026-12-06, Pickle 2026-12-17, Muse 2026-12-10, other services 2026-12-09). Policies change — trust the sign-up screen first.",
  "pool.t":"Live AI invite code pool", "pool.sub":"Copy a code that works right now, and retire the ones that don't. Share a spare invite and the next person gets it.",
  "pool.stC":"Codes available now", "pool.stS":"Uses left in total", "pool.stU":"Uses so far", "pool.live":"● LIVE · updated {t}",
  "pool.all":"All", "pool.srcPizza":"Pizza pool", "pool.pin":"Featured", "pool.kindLink":"Invite link", "pool.kindCode":"Invite code", "pool.left":"{n}/{q} left",
@@ -616,7 +637,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "board.t":"招待状の交換先 — 他のカフェ・掲示板",
  "board.sub":"当交換ボックスにない、または在庫0でも、下の掲示板で受け取ったり分けたりできます。リンクは2026-12-10に接続確認済みです。",
  "board.note":"掲示板ごとにルールが違います。招待状の販売や対価を伴う宣伝は投稿せず、各掲示板の紹介・招待規定を先に確認してください。",
- "dir.t":"Pickle招待リンクの案内", "dir.sub":"12月15日確認 — 予備リンクも含め招待状がすべて配られ、2本とも終了しています。上の交換ボックス（招待コードプール）で、他の方が投稿した開いているリンクを受け取ってください。", "dir.main":"Pickleの招待状は終了（配布済み） — 上の交換ボックスで他の方の招待リンクを受け取ってください", "dir.spare":"予備の招待リンクを開く", "dir.ex":"交換ボックスで残りの招待状を受け取る", "dir.note":"終了したリンクを開くと「招待リンクが終了しました」画面だけが表示されます。交換ボックスに載ったリンクも残りがなくなれば同じ画面に変わります。開始画面に招待が出るか確認してから登録してください。",
+ "dir.t":"Pickle招待リンクの案内", "dir.sub":"12月17日18時確認 — 2本とも有効です。1本目が終了したら2本目をお使いください。リンクを開いて登録を終えれば招待が自動で適用され、入力するコードはありません。", "dir.l1":"1本目のリンク", "dir.l2":"2本目のリンク・予備", "dir.cta1":"Pickleの招待状を開いて始める", "dir.cta2":"予備リンクを開く", "dir.galT":"宣伝素材 — 好きなものを持っていってください", "dir.galNote":"画像・動画は保存して自由にお使いください。招待リンクだけ一緒に添えてください。", "dir.main":"Pickleの招待状は終了（配布済み） — 上の交換ボックスで他の方の招待リンクを受け取ってください", "dir.spare":"予備の招待リンクを開く", "dir.ex":"交換ボックスで残りの招待状を受け取る", "dir.note":"終了したリンクを開くと「招待リンクが終了しました」画面だけが表示されます。開始画面に招待の案内が出れば有効なリンクで、その画面で登録を終えれば大丈夫です。",
  "mine.note":"このハブのPickle招待リンクからそのまま登録できます。特典は登録画面の案内をご確認ください。",
  "mu.warnT":"リンクを開く・コピーするだけでは適用されません — この3ステップだけです", "mu.st1":"コードをコピー — A5EY6E（すぐ下のコピーボタン）", "mu.st2":"muse.ai/join で無料登録 — 登録した瞬間から48時間", "mu.st3":"48時間以内に設定に自分で貼る — アプリ: 設定 → Redeem token / Web: 設定 → 一般 → 使用量 → 招待コードを使用", "mu.warn3":"コピーしただけでは何も起きません。48時間を過ぎると入力欄が消えます。", "mu.codeSpare":"予備コード・30枠（12/14確認）", "mu.spareNote":"上のコードが埋まったら、同じ場所に 28QDW1 を入れてください。1つのアカウントに使えるのはどちらか1つで、コードは無料です。",
  "tools.t":"便利な無料Webツール", "tools.sub":"すぐ使える・登録不要",
@@ -657,7 +678,7 @@ ja:{ "doc.title":"AI招待状ハブ — AI招待コードプールと11種ガイ
  "foot.q3":"期限切れの招待状が届きました。", "foot.a3":"結果画面の報告を押すと一覧から外れます。在庫があれば別の招待状を受け取れます。",
  "foot.q4":"開発元と提携していますか？", "foot.a4":"いいえ。余った招待状を利用者が自発的に分け合う独立の場です。商標と運営権は各開発元にあります。",
  "foot.legend":"表示の基準 — 公式確認：公式ドメインと招待方式を確認済み · 確認中：米国アカウントや支払い情報などの条件があり、国内での利用可否をさらに確認する必要があるサービス。",
- "foot.src":"条件の確認日 2026-11-30（Hark 2026-12-06・Pickle 2026-12-09・Muse 2026-12-10・他サービス 2026-12-09）· 各サービスの方針は変わるため、登録画面の案内を優先してください。",
+ "foot.src":"条件の確認日 2026-11-30（Hark 2026-12-06・Pickle 2026-12-17・Muse 2026-12-10・他サービス 2026-12-09）· 各サービスの方針は変わるため、登録画面の案内を優先してください。",
  "pool.t":"AI招待コードプール", "pool.sub":"今使えるコードをそのままコピーして使い、使えなかったコードは押して下げてください。余った招待を載せると次の人がすぐ使えます。",
  "pool.stC":"今使えるコード", "pool.stS":"残り回数の合計", "pool.stU":"これまでの使用回数", "pool.live":"● LIVE · {t} 更新",
  "pool.all":"すべて", "pool.srcPizza":"ピザ", "pool.pin":"代表", "pool.kindLink":"招待リンク", "pool.kindCode":"招待コード", "pool.left":"残り {n}/{q}回",
@@ -1344,7 +1365,7 @@ function renderSelect(){
 
 /* ---------- code pool board ---------- */
 var poolData=null,poolSel="all",poolQ="",rendered=[],toastT=null;
-var PINS=["A5EY6E","K5KN6PYQX9XM","DEK87Q","3LW6MM6V","64DN8P64C86F","89ZSX9TT756T"];
+var PINS=["A5EY6E","D36JNVZQ29MW","K5KN6PYQX9XM","DEK87Q","3LW6MM6V","64DN8P64C86F","89ZSX9TT756T"];
 function isPin(it){var v=String(it.link||"");for(var i=0;i<PINS.length;i++)if(v.indexOf(PINS[i])>=0)return true;return false}
 function hhmm(d){var p=function(n){return (n<10?"0":"")+n};return p(d.getHours())+":"+p(d.getMinutes())}
 function toast(msg){var el=$("toast");if(!el)return;el.textContent=msg;el.hidden=false;if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true},2600)}
@@ -1671,7 +1692,7 @@ function boot(){
  });
  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeGuide()});
  $("gs").addEventListener("change",function(){giveMsg=null;paintGive();renderGiveBoards()});
- ["mucp","mucp2","krcp"].forEach(function(id){var b=$(id);if(!b)return;b.onclick=function(){var box=b.parentNode,c=box?box.querySelector(".code"):null;copyText(c?c.textContent.replace(/\s+/g,""):"",b)}});
+ ["mucp","mucp2","krcp","pkc1","pkc2"].forEach(function(id){var b=$(id);if(!b)return;b.onclick=function(){var box=b.parentNode,c=box?box.querySelector(".code"):null;copyText(c?c.textContent.replace(/\s+/g,""):"",b)}});
  $("gtxt").onclick=giveCopy;
  $("giveb").onclick=give;
  loadPool().catch(function(){var lv=$("plive");if(lv)lv.textContent="";});
