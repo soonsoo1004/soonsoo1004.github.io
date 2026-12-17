@@ -1,0 +1,45 @@
+{
+ "updated": "2026-12-17T02:12:51.031976+00:00",
+ "mirror_latest_mtime": "2026-12-17T02:12:50.892101+00:00",
+ "pipeline_updated": "2026-12-17T10:48:00+09:00",
+ "pass_box": [
+  {
+   "file": "10v3.mp4",
+   "md5": "a975b1cb",
+   "match": true
+  },
+  {
+   "file": "01-electric-pad.mp4",
+   "md5": "1851c7f7",
+   "match": true
+  },
+  {
+   "file": "minwage-v2.mp4",
+   "md5": "cdf19238",
+   "match": true
+  },
+  {
+   "file": "06v5.mp4",
+   "md5": "a702c47c",
+   "match": true
+  },
+  {
+   "file": "17v2.mp4",
+   "md5": "84342964",
+   "match": true
+  }
+ ],
+ "failover": {
+  "rule": "뮤즈 무응답 5분 재호출, 다음 5분 막힘+린다(복귀 시)/키링 대타, 최종 뮤즈 직접",
+  "primary": "뮤즈",
+  "backup": [
+   "린다",
+   "키링"
+  ]
+ },
+ "channels": {
+  "tiktok": "옛 아이디 @31511980545 만료·확정 철회, @soonsoo_1004 (2026-12-16 생성)·로그인 막힘",
+  "youtube_studio": "세션 확인 필요",
+  "tistory": "카카오 세션 필요"
+ }
+}
