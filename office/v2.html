@@ -1239,6 +1239,7 @@ function rtAppend(m){
   meta.appendChild(el("span","who",m.name));
   body.appendChild(meta);
   var bub=el("div","bubble");
+  bub.dataset.full=String(m.text);
   if(m.text.indexOf("[img]")===0){
     var im=document.createElement("img"); im.className="chatimg"; im.src=m.text.slice(5); im.alt="사진"; im.loading="lazy";
     im.addEventListener("click",function(ev){ ev.stopPropagation(); window.open(im.src,"_blank"); });
@@ -1668,6 +1669,50 @@ renderAll();
 initChat();
 switchTab(S.tab);
 refresh();                   /* 최신 값으로 갱신 */
+})();
+/* 화면 전체 두 번 클릭·두 번 탭 → 글씨 복사 (2026-12-17 오빠 지시) */
+(function(){
+  try{ document.documentElement.style.touchAction="manipulation"; }catch(e){}
+  function done(){ try{ rtNote("복사했어요"); setTimeout(rtRefreshNote,1500); }catch(e){} }
+  function legacy(txt){
+    try{ var ta=document.createElement("textarea"); ta.value=txt; ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.top="-1000px"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,txt.length);
+      var ok=document.execCommand("copy"); ta.remove(); if(ok) done();
+    }catch(e){}
+  }
+  function writeClip(txt){
+    if(!txt) return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(function(){ legacy(txt); });
+    } else legacy(txt);
+  }
+  function textOf(node){
+    if(!node) return "";
+    if(node.nodeType===3) node=node.parentElement;
+    if(!node||!node.closest) return "";
+    if(node.closest("input,textarea,select,#rtComposer,#rtInput,#rtSend,#rtImgBtn")) return "";
+    var bub=node.closest(".bubble");
+    if(bub&&bub.dataset&&bub.dataset.full) return bub.dataset.full;
+    if(node.closest("button,a")) return "";
+    var el=node.closest(".card,.item,li,p,td,th,h1,h2,h3,h4,dd,dt,blockquote,pre,code,.stat,.who,.meta,.rt-note")||node;
+    var t=(el.innerText||el.textContent||"").trim();
+    if(!t) t=(node.innerText||node.textContent||"").trim();
+    if(!t||t.length>4000) return "";
+    return t;
+  }
+  document.addEventListener("dblclick",function(ev){
+    if(ev.target&&ev.target.closest&&ev.target.closest(".bubble")) return; /* 말풍선은 기존 처리 */
+    var txt=textOf(ev.target); if(txt) writeClip(txt);
+  });
+  var lt=0,le=null;
+  document.addEventListener("touchend",function(ev){
+    if(ev.touches&&ev.touches.length) return;
+    var now=Date.now(), t=ev.target;
+    if(now-lt<420 && (t===le || (t&&t.contains&&le&&t.contains(le)) || (le&&le.contains&&t&&le.contains(t)))){
+      lt=0; le=null; var txt=textOf(t); if(txt) writeClip(txt);
+    } else { lt=now; le=t; }
+  },{passive:true});
 })();
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=2").catch(function(){});}</script>
