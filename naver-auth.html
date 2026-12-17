@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네이버 카페 연동 도우미</title>
+<style>
+  body { font-family: -apple-system, sans-serif; max-width: 440px; margin: 40px auto; padding: 0 20px; background: #111; color: #f5f5f5; }
+  h1 { font-size: 20px; margin-bottom: 8px; }
+  p { font-size: 14px; color: #bbb; line-height: 1.5; }
+  input { width: 100%; box-sizing: border-box; padding: 14px; font-size: 16px; border-radius: 10px; border: 1px solid #333; background: #1d1d1d; color: #fff; margin: 16px 0; }
+  button { width: 100%; padding: 15px; font-size: 16px; font-weight: 700; border: 0; border-radius: 10px; background: #03c75a; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>네이버 카페 API 1회 동의</h1>
+  <p>방금 저장한 <b>Client ID</b>를 아래에 붙여넣고 버튼을 누르세요.</p>
+  <input id="cid" type="text" placeholder="Client ID 붙여넣기" autocomplete="off">
+  <button onclick="go()">네이버 로그인 · 동의하러 가기</button>
+  <script>
+    function go() {
+      var id = document.getElementById('cid').value.trim();
+      if (!id) { alert('Client ID를 먼저 붙여넣어 주세요.'); return; }
+      var url = 'https://nid.naver.com/oauth2.0/authorize?response_type=code'
+        + '&client_id=' + encodeURIComponent(id)
+        + '&redirect_uri=' + encodeURIComponent('https://soonsoo1004.github.io')
+        + '&state=naver_cafe';
+      location.href = url;
+    }
+  </script>
+</body>
+</html>
