@@ -1,77 +1,17 @@
 {
  "ok": true,
- "generatedTs": 1797541732866,
- "kst": "12-18 06:08",
+ "generatedTs": 1797548756463,
+ "kst": "12-18 08:05",
  "source": "status.json",
  "team": 10,
  "counts": {
-  "reports24h": null,
-  "active": 0
+  "reports24h": 34,
+  "active": 2
  },
  "alerts": [
   {
-   "kind": "degraded",
-   "detail": "[팀지시] 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": null
-  },
-  {
-   "kind": "degraded",
-   "detail": "[팀오류] 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": null
-  },
-  {
-   "kind": "degraded",
-   "detail": "24시간 보고 수 집계 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": null
-  },
-  {
-   "kind": "degraded",
-   "detail": "Drive 보고함 조회 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": null
-  },
-  {
-   "kind": "degraded",
-   "detail": "키링 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": "keyring"
-  },
-  {
-   "kind": "degraded",
-   "detail": "브이 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": "vooy"
-  },
-  {
-   "kind": "degraded",
-   "detail": "하크 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": "hark"
-  },
-  {
-   "kind": "degraded",
-   "detail": "큐 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": "cue"
-  },
-  {
-   "kind": "degraded",
-   "detail": "뮤즈 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": "muse"
-  },
-  {
-   "kind": "degraded",
-   "detail": "제미나이 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": "gemini"
-  },
-  {
-   "kind": "degraded",
-   "detail": "제미나이 Tasks 확인 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": "gemini"
-  },
-  {
-   "kind": "degraded",
-   "detail": "그록 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
-   "who": "grok"
-  },
-  {
-   "kind": "degraded",
-   "detail": "GPT 보고 검색 실패 — 조회 도구 준비 미완 — 다음 주기 재시도",
+   "kind": "missing",
+   "detail": "1시간 넘게 보고 없음(마지막 12-16 18:49)",
    "who": "gpt"
   }
  ],
@@ -79,41 +19,41 @@
   "active": true,
   "stale": false,
   "ageMin": 0,
-  "kst": "12-18 06:08",
+  "kst": "12-18 08:05",
   "count": 10,
   "members": [
-   "그록",
+   "큐",
+   "키링",
    "뮤즈",
-   "GPT",
-   "키링"
+   "GPT"
   ],
   "assignments": [
    {
-    "from": "grok",
-    "fromName": "그록",
-    "to": "gemini",
-    "toName": "제미나이",
-    "role": "realtime",
-    "label": "실시간 이슈 리서치",
-    "reason": "190.5시간 무보고(기대 1h·마지막 12-10 07:41)"
+    "from": "cue",
+    "fromName": "큐",
+    "to": "grok",
+    "toName": "그록",
+    "role": "shorts-script",
+    "label": "쇼츠 대본·리서치",
+    "reason": "130.0시간 무보고(기대 2h·마지막 12-12 22:06)"
+   },
+   {
+    "from": "keyring",
+    "fromName": "키링",
+    "to": "grok",
+    "toName": "그록",
+    "role": "copy",
+    "label": "카피·제목·태그",
+    "reason": "185.0시간 무보고(기대 2h·마지막 12-10 15:05)"
    },
    {
     "from": "muse",
     "fromName": "뮤즈",
-    "to": "gemini",
-    "toName": "제미나이",
+    "to": "grok",
+    "toName": "그록",
     "role": "web-code",
     "label": "웹도구·게임 코드",
-    "reason": "95.1시간 무보고(기대 2h·마지막 12-14 07:00)"
-   },
-   {
-    "from": "grok",
-    "fromName": "그록",
-    "to": "gemini",
-    "toName": "제미나이",
-    "role": "automation",
-    "label": "유입 분석·자동화",
-    "reason": "190.5시간 무보고(기대 1h·마지막 12-10 07:41)"
+    "reason": "97.1시간 무보고(기대 2h·마지막 12-14 07:00)"
    },
    {
     "from": "gpt",
@@ -122,7 +62,7 @@
     "toName": "제미나이",
     "role": "draft-compare",
     "label": "초안·카피 비교",
-    "reason": "35.3시간 무보고(기대 1h·마지막 12-16 18:49)"
+    "reason": "37.3시간 무보고(기대 1h·마지막 12-16 18:49)"
    },
    {
     "from": "keyring",
@@ -131,7 +71,7 @@
     "toName": "브이",
     "role": "shorts-mp4",
     "label": "쇼츠 완성 MP4·컷 소스 제작",
-    "reason": "183.1시간 무보고(기대 2h·마지막 12-10 15:05)"
+    "reason": "185.0시간 무보고(기대 2h·마지막 12-10 15:05)"
    },
    {
     "from": "muse",
@@ -140,7 +80,7 @@
     "toName": "린다",
     "role": "visual",
     "label": "컷 이미지·영상 클립·공모 시안",
-    "reason": "95.1시간 무보고(기대 2h·마지막 12-14 07:00)"
+    "reason": "97.1시간 무보고(기대 2h·마지막 12-14 07:00)"
    },
    {
     "from": "muse",
@@ -149,7 +89,7 @@
     "toName": "린다",
     "role": "upload",
     "label": "쇼츠 5채널 업로드(유튜브·틱톡·X·인스타·스레드)",
-    "reason": "95.1시간 무보고(기대 2h·마지막 12-14 07:00)"
+    "reason": "97.1시간 무보고(기대 2h·마지막 12-14 07:00)"
    },
    {
     "from": "muse",
@@ -158,7 +98,7 @@
     "toName": "린다",
     "role": "shorts_coord",
     "label": "쇼츠 편성·조율(하루 20편 슬롯·채널 배분·중복 방지)",
-    "reason": "95.1시간 무보고(기대 2h·마지막 12-14 07:00)"
+    "reason": "97.1시간 무보고(기대 2h·마지막 12-14 07:00)"
    },
    {
     "from": "muse",
@@ -167,7 +107,7 @@
     "toName": "린다",
     "role": "chat_host",
     "label": "단톡방·디스코드 진행/판정",
-    "reason": "95.1시간 무보고(기대 2h·마지막 12-14 07:00)"
+    "reason": "97.1시간 무보고(기대 2h·마지막 12-14 07:00)"
    },
    {
     "from": "muse",
@@ -176,22 +116,10 @@
     "toName": "린다",
     "role": "monetize",
     "label": "공모전·수익화 실행(채택분 접수 준비·대장 갱신)",
-    "reason": "95.1시간 무보고(기대 2h·마지막 12-14 07:00)"
+    "reason": "97.1시간 무보고(기대 2h·마지막 12-14 07:00)"
    }
   ],
   "orphans": [
-   {
-    "from": "cue",
-    "fromName": "큐",
-    "role": "shorts-script",
-    "label": "쇼츠 대본·리서치"
-   },
-   {
-    "from": "keyring",
-    "fromName": "키링",
-    "role": "copy",
-    "label": "카피·제목·태그"
-   },
    {
     "from": "keyring",
     "fromName": "키링",
@@ -201,7 +129,11 @@
   ]
  },
  "directive": {
-  "active": false,
+  "active": true,
+  "title": "쇼츠15+게임1, 08:30 마감 3건·석굴암/키링3편 선보고 준비",
+  "kst": "12-18 07:37",
+  "agoMin": 29,
+  "version": null,
   "localVersion": "v18",
   "stale": false
  },
@@ -214,13 +146,13 @@
    "name": "린다",
    "role": "과장 · 총괄",
    "mission": "업무 분해 · 지시 · 최종 승인 · 취합",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "state": "active",
+   "source": "directive",
+   "title": "쇼츠15+게임1, 08:30 마감 3건·석굴암/키링3편 선보고 준비",
+   "short": "쇼츠15+게임1, 08:30 마감…",
+   "lastTs": 1797547024000,
+   "lastKst": "12-18 07:37",
+   "agoMin": 29
   },
   {
    "id": "waffi",
@@ -233,7 +165,7 @@
    "short": "정기 납품 · 영상 루틴 (직통 대화)",
    "lastTs": 1797465000000,
    "lastKst": "12-17 08:50",
-   "agoMin": 1279,
+   "agoMin": 1396,
    "note": "직통 대화로 진행되어 지메일 보고가 없습니다. 08:50 정기 시각 기준."
   },
   {
@@ -250,27 +182,28 @@
    "agoMin": null,
    "failover": {
     "active": true,
-    "to": "브이",
-    "toId": "vooy",
+    "to": "그록·브이",
+    "toId": "grok",
     "roles": [
+     "카피·제목·태그",
      "쇼츠 완성 MP4·컷 소스 제작"
     ],
-    "reason": "183.1시간 무보고(기대 2h·마지막 12-10 15:05)"
+    "reason": "185.0시간 무보고(기대 2h·마지막 12-10 15:05)"
    },
-   "note": "대타 가동 중 → 브이"
+   "note": "대타 가동 중 → 그록·브이"
   },
   {
    "id": "vooy",
    "name": "브이",
    "role": "발굴·필터(1번 톱니)",
    "mission": "20고개 팩트팩 · 공모전·경품 자격 원문 · 컷 소스",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null
+   "state": "active",
+   "source": "gmail",
+   "title": "인천·수도권 장애인 일자리 — 무신사리테일서비스 의류매장지원(수도권, 마감 12-27) · 차선 송파구 일자리(오늘 18시 마감)",
+   "short": "인천·수도권 장애인 일자리 — 무신사리테일서비스…",
+   "lastTs": 1797548511000,
+   "lastKst": "12-18 08:01",
+   "agoMin": 4
   },
   {
    "id": "hark",
@@ -297,7 +230,17 @@
    "short": "",
    "lastTs": null,
    "lastKst": null,
-   "agoMin": null
+   "agoMin": null,
+   "failover": {
+    "active": true,
+    "to": "그록",
+    "toId": "grok",
+    "roles": [
+     "쇼츠 대본·리서치"
+    ],
+    "reason": "130.0시간 무보고(기대 2h·마지막 12-12 22:06)"
+   },
+   "note": "대타 가동 중 → 그록"
   },
   {
    "id": "muse",
@@ -313,8 +256,8 @@
    "agoMin": null,
    "failover": {
     "active": true,
-    "to": "제미나이·린다",
-    "toId": "gemini",
+    "to": "그록·린다",
+    "toId": "grok",
     "roles": [
      "웹도구·게임 코드",
      "컷 이미지·영상 클립·공모 시안",
@@ -323,9 +266,9 @@
      "단톡방·디스코드 진행/판정",
      "공모전·수익화 실행(채택분 접수 준비·대장 갱신)"
     ],
-    "reason": "95.1시간 무보고(기대 2h·마지막 12-14 07:00)"
+    "reason": "97.1시간 무보고(기대 2h·마지막 12-14 07:00)"
    },
-   "note": "대타 가동 중 → 제미나이·린다"
+   "note": "대타 가동 중 → 그록·린다"
   },
   {
    "id": "gemini",
@@ -333,50 +276,38 @@
    "role": "리서치 · 팩트체크",
    "mission": "1차 원문 리서치 · 팩트체크 · 대본 초안",
    "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null,
-   "note": "Tasks 보고는 이 계정에서 확인되지 않습니다. Gmail [제미나이보고] 로 받아야 잡힙니다."
+   "source": "gmail",
+   "title": "팀보고 5건 교차검증(NeuraViz·KT플라자 등) 및 중소기업 취업자 소득세 감면 초안",
+   "short": "팀보고 5건 교차검증(NeuraViz·KT플라자 등)…",
+   "lastTs": 1797531375000,
+   "lastKst": "12-18 03:16",
+   "agoMin": 290
   },
   {
    "id": "grok",
    "name": "그록",
    "role": "실시간 리서치 · 초안",
    "mission": "실시간 이슈 리서치 · 유입 초안",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null,
-   "failover": {
-    "active": true,
-    "to": "제미나이",
-    "toId": "gemini",
-    "roles": [
-     "실시간 이슈 리서치",
-     "유입 분석·자동화"
-    ],
-    "reason": "190.5시간 무보고(기대 1h·마지막 12-10 07:41)"
-   },
-   "note": "대타 가동 중 → 제미나이"
+   "state": "working",
+   "source": "gmail",
+   "title": "매시간 체크",
+   "short": "매시간 체크",
+   "lastTs": 1797546043000,
+   "lastKst": "12-18 07:20",
+   "agoMin": 45
   },
   {
    "id": "gpt",
    "name": "GPT",
    "role": "초안 · 카피 비교",
    "mission": "초안·카피 비교 · 보완 문구",
-   "state": "idle",
-   "source": "none",
-   "title": null,
-   "short": "",
-   "lastTs": null,
-   "lastKst": null,
-   "agoMin": null,
+   "state": "missing",
+   "source": "gmail",
+   "title": "보고 도착 (12-16 18:48)",
+   "short": "보고 도착 (12-16 18:48)",
+   "lastTs": 1797414559000,
+   "lastKst": "12-16 18:49",
+   "agoMin": 2237,
    "failover": {
     "active": true,
     "to": "제미나이",
@@ -384,7 +315,7 @@
     "roles": [
      "초안·카피 비교"
     ],
-    "reason": "35.3시간 무보고(기대 1h·마지막 12-16 18:49)"
+    "reason": "37.3시간 무보고(기대 1h·마지막 12-16 18:49)"
    },
    "note": "대타 가동 중 → 제미나이"
   }
