@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 오피스 · 봇 상태</title>
+<meta name="description" content="AI 오피스 팀 봇 상태판 — 팀원별 상태·마지막 활동·마지막 글/보고·보낸 글 수를 실측 시각 기준으로 보여 줍니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AI 오피스 · 봇 상태">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --bg:#f4f5f7; --card:#ffffff; --ink:#14181f; --ink2:#5b6470; --ink3:#8b93a1;
+  --line:#e7e9ee; --line2:#eef0f4;
+  --green-bg:#e6f7ee; --green-fg:#0f7a52; --green-dot:#18b46b;
+  --lime-bg:#eef7df; --lime-fg:#5a8417; --lime-dot:#8bc34a;
+  --amber-bg:#fff2e2; --amber-fg:#b4610b; --amber-dot:#f59e0b;
+  --gray-bg:#eef0f3; --gray-fg:#5b6470; --gray-dot:#98a2b3;
+  --shadow:0 1px 2px rgba(16,24,40,.05), 0 4px 14px rgba(16,24,40,.04);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); min-height:100vh;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button{font:inherit}
+.wrap{max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 30px}
+
+/* ── 상단 ── */
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 2px 10px}
+h1{margin:0;font-size:20px;line-height:1.3;letter-spacing:-.3px;font-weight:800}
+.sub{margin:3px 0 0;font-size:12.5px;color:var(--ink3)}
+.refresh{
+  appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  width:38px;height:38px;border-radius:12px;font-size:18px;line-height:1;
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  cursor:pointer;flex:0 0 auto;margin-top:2px;
+}
+.refresh:active{transform:scale(.96)}
+.refresh.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.summarybar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:8px 14px;font-size:13.5px;color:var(--ink2);
+  box-shadow:var(--shadow);margin-bottom:12px;
+}
+.summarybar b{color:var(--ink);font-weight:800}
+.summarybar .sep{color:#c3c8d1}
+
+.notice{
+  margin:0 0 10px;padding:10px 12px;border-radius:12px;
+  background:#fff7e8;border:1px solid #f2dfb8;color:#8a5a0a;font-size:12.5px;
+  display:none;
+}
+.notice.show{display:block}
+
+.sec-title{display:flex;align-items:baseline;gap:6px;margin:2px 4px 8px;font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.2px}
+.sec-title span{font-weight:500}
+
+/* ── 카드 ── */
+.list{display:flex;flex-direction:column;gap:10px}
+.card{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:13px 14px;box-shadow:var(--shadow);
+}
+.avatar{
+  width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:23px;line-height:1;flex:0 0 auto;user-select:none;
+}
+.card .body{flex:1;min-width:0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.who{min-width:0;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grade{color:var(--ink3);font-weight:600;font-size:14px;letter-spacing:-.2px}
+.name{font-weight:800}
+.chip.state{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  border-radius:999px;padding:3px 8px;white-space:nowrap;flex:0 0 auto;line-height:1.35;
+}
+.chip.state .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.chip.state.active{background:var(--green-bg);color:var(--green-fg)}
+.chip.state.active .dot{background:var(--green-dot)}
+.chip.state.checking{background:var(--lime-bg);color:var(--lime-fg)}
+.chip.state.checking .dot{background:var(--lime-dot)}
+.chip.state.quiet{background:var(--amber-bg);color:var(--amber-fg)}
+.chip.state.quiet .dot{background:var(--amber-dot)}
+.chip.state.advisory{background:var(--gray-bg);color:var(--gray-fg)}
+.chip.state.advisory .dot{background:var(--gray-dot)}
+
+.role{margin:3px 0 0;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{margin:4px 0 0;font-size:12px;color:var(--ink3);line-height:1.45}
+.meta .k{color:#98a1ae;margin-right:3px}
+.meta .v{color:var(--ink2);font-weight:600}
+.meta b{color:var(--ink);font-weight:800}
+.meta .sep{color:#c3c8d1;margin:0 1px}
+
+/* ── 외부 자문·중지 접기 ── */
+details.ext{
+  margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+details.ext > summary{
+  list-style:none;cursor:pointer;padding:13px 16px;font-size:13.5px;font-weight:700;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+details.ext > summary::-webkit-details-marker{display:none}
+details.ext > summary .chev{transition:transform .2s;color:var(--ink3);font-size:12px}
+details.ext[open] > summary .chev{transform:rotate(180deg)}
+details.ext .inner{padding:0 12px 12px}
+.ext .list{gap:8px}
+.ext .card{padding:11px 12px;background:#fbfcfd;box-shadow:none;border-color:var(--line2);border-radius:13px}
+.ext .avatar{width:38px;height:38px;border-radius:11px;font-size:19px;filter:grayscale(.15)}
+.ext .who{font-size:14.5px}
+.ext .role{margin-top:2px}
+
+footer{
+  margin-top:16px;padding:0 4px;font-size:11.5px;color:var(--ink3);
+  display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;line-height:1.5;
+}
+footer a{color:var(--ink2);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1>🤖 AI 오피스 봇 상태판</h1>
+      <p class="sub" id="subline">불러오는 중…</p>
+    </div>
+    <button class="refresh" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">↻</button>
+  </header>
+
+  <div class="summarybar" id="summary" aria-live="polite">불러오는 중…</div>
+  <div class="notice" id="notice" role="status">상태를 불러오지 못했어요. 잠시 후 자동으로 다시 시도합니다.</div>
+
+  <div class="sec-title">팀원 <span id="teamCount"></span></div>
+  <section class="list" id="teamList" aria-label="팀원 상태"></section>
+
+  <details class="ext" id="extWrap">
+    <summary>
+      <span id="extSummary">외부 자문 · 중지 멤버</span>
+      <span class="chev" aria-hidden="true">▼</span>
+    </summary>
+    <div class="inner">
+      <section class="list" id="extList" aria-label="외부 자문·중지 멤버 상태"></section>
+    </div>
+  </details>
+
+  <footer>
+    <span id="footNote">실측 기준 · 1분마다 자동 갱신</span>
+    <a href="chat.html">💬 단톡방 열기</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var ACTIVE_MAX = 30, CHECK_MAX = 180;
+  var DATA = null;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function agoMin(ts){ return ts ? Math.max(0, Math.round((Date.now() - ts) / 60000)) : null; }
+  function fmtAgo(ts){
+    var m = agoMin(ts);
+    if (m == null) return '기록 없음';
+    if (m < 1) return '방금 전';
+    if (m < 60) return m + '분 전';
+    if (m < 1440) return Math.floor(m / 60) + '시간 전';
+    return Math.floor(m / 1440) + '일 전';
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function kstParts(ts){
+    var k = new Date(ts + 9 * 3600 * 1000);
+    return {y:k.getUTCFullYear(), mo:k.getUTCMonth()+1, d:k.getUTCDate(), h:k.getUTCHours(), mi:k.getUTCMinutes()};
+  }
+  function fmtAbs(ts){
+    if (!ts) return '';
+    var p = kstParts(ts), now = kstParts(Date.now());
+    var hm = pad(p.h) + ':' + pad(p.mi);
+    var sameDay = p.y === now.y && p.mo === now.mo && p.d === now.d;
+    return sameDay ? hm : pad(p.mo) + '-' + pad(p.d) + ' ' + hm;
+  }
+  function fmtUpdated(ts){
+    if (!ts) return '–';
+    var p = kstParts(ts);
+    return pad(p.h) + ':' + pad(p.mi);
+  }
+  function stateFor(m){
+    if (m.advisory || m.state === 'advisory') return {cls:'advisory', label:'자문'};
+    var a = agoMin(m.lastTs);
+    if (a == null) return {cls:'quiet', label:'뜸함'};
+    if (a <= ACTIVE_MAX) return {cls:'active', label:'활동 중'};
+    if (a <= CHECK_MAX) return {cls:'checking', label:'확인 중'};
+    return {cls:'quiet', label:'뜸함'};
+  }
+  function cardHtml(m){
+    var st = stateFor(m);
+    var lastAct = m.lastTs ? (fmtAgo(m.lastTs) + ' · ' + fmtAbs(m.lastTs)) : '기록 없음';
+    var lastPost = m.postTs ? fmtAbs(m.postTs) : '기록 없음';
+    var sent = (m.sentTotal != null && m.sentTotal > 0)
+      ? ('보낸 글 <b>' + esc(m.sentTotal) + '</b>개')
+      : '보낸 글 집계 중';
+    return '<article class="card" data-id="' + esc(m.id) + '">'
+      + '<div class="avatar" style="background:' + esc(m.bg) + ';color:' + esc(m.fg) + '" aria-hidden="true">' + esc(m.emoji) + '</div>'
+      + '<div class="body">'
+      +   '<div class="head">'
+      +     '<span class="who"><span class="grade">[' + esc(m.grade) + ']</span> <span class="name">' + esc(m.name) + '</span></span>'
+      +     '<span class="chip state ' + st.cls + '"><span class="dot"></span>' + st.label + '</span>'
+      +   '</div>'
+      +   '<p class="role">' + esc(m.role) + '</p>'
+      +   '<p class="meta"><span class="k">마지막 활동</span> <span class="v">' + esc(lastAct) + '</span></p>'
+      +   '<p class="meta"><span class="k">마지막 글/보고</span> <span class="v">' + esc(lastPost) + '</span> <span class="sep">·</span> <span class="v">' + sent + '</span></p>'
+      + '</div>'
+      + '</article>';
+  }
+
+  function render(d){
+    var members = d.members || [];
+    var ext = d.external || [];
+    var active = 0;
+    members.forEach(function(m){ if (stateFor(m).cls === 'active') active++; });
+
+    var updatedTs = d.updatedTs || d.generatedTs;
+    document.getElementById('summary').innerHTML =
+      '전체 <b>' + members.length + '</b>명 <span class="sep">·</span> 활동 중 <b>' + active + '</b>명 <span class="sep">·</span> ' + esc(fmtUpdated(updatedTs)) + ' 갱신';
+    document.getElementById('subline').textContent = '지메일 · 단톡방 실측 기준 · 1분마다 자동 갱신';
+    document.getElementById('teamCount').textContent = members.length + '명';
+    document.getElementById('teamList').innerHTML = members.map(cardHtml).join('');
+    document.getElementById('extList').innerHTML = ext.map(cardHtml).join('');
+    document.getElementById('extSummary').textContent = '외부 자문 · 중지 멤버 ' + ext.length + '명';
+    document.getElementById('footNote').textContent = '기준 ' + (d.kst || fmtAbs(updatedTs)) + ' · 1분마다 자동 갱신';
+  }
+
+  function overlayStatus(data, st){
+    if (!st || !Array.isArray(st.agents)) return data;
+    var stGen = Number(st.generatedTs) || 0, ownGen = Number(data.generatedTs) || 0;
+    if (stGen <= ownGen) { data.updatedTs = ownGen; return data; }
+    var byId = {};
+    st.agents.forEach(function(a){ if (a && a.id) byId[a.id] = a; });
+    function apply(list){
+      (list || []).forEach(function(m){
+        var a = byId[m.id];
+        if (!a || !a.lastTs) return;
+        if (!m.lastTs || a.lastTs > m.lastTs){
+          m.lastTs = a.lastTs;
+          m.lastSource = 'status';
+          m.lastKst = a.lastKst || m.lastKst;
+          m.lastAgoMin = agoMin(a.lastTs);
+        }
+      });
+    }
+    apply(data.members); apply(data.external);
+    data.updatedTs = Math.max(ownGen, stGen);
+    return data;
+  }
+
+  function fetchJson(url){
+    return fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
+  }
+
+  var busy = false;
+  function load(){
+    if (busy) return; busy = true;
+    var btn = document.getElementById('refreshBtn');
+    btn.classList.add('spin');
+    Promise.all([
+      fetchJson('./team_status.json').catch(function(){ return null; }),
+      fetchJson('./status.json').catch(function(){ return null; })
+    ]).then(function(res){
+      var ts = res[0], st = res[1];
+      if (ts && ts.ok){
+        DATA = overlayStatus(ts, st);
+        render(DATA);
+        document.getElementById('notice').classList.remove('show');
+      } else if (!DATA){
+        document.getElementById('notice').classList.add('show');
+        document.getElementById('subline').textContent = '연결 실패 — 자동 재시도 중';
+      }
+    }).catch(function(){
+      if (!DATA) document.getElementById('notice').classList.add('show');
+    }).then(function(){
+      busy = false; btn.classList.remove('spin');
+    });
+  }
+
+  document.getElementById('refreshBtn').addEventListener('click', load);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
+  document.getElementById('extWrap').addEventListener('toggle', function(){ if (DATA) render(DATA); });
+
+  load();
+  setInterval(load, 60000);
+  setInterval(function(){ if (DATA) render(DATA); }, 30000);
+})();
+</script>
+</body>
+</html>
