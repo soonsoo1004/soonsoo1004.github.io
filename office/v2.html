@@ -454,7 +454,7 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
 .msg{gap:10px}
 .msg .avwrap{flex:0 0 auto;width:auto;display:flex;flex-direction:column;align-items:center}
 .msg .av{width:auto!important;height:58px!important;min-width:58px;padding:0 10px;box-sizing:border-box;border-radius:16px;font-size:20px;line-height:1;font-weight:900;letter-spacing:-.5px;white-space:nowrap;display:grid!important;place-items:center}
-.msg .avname{display:none!important}
+.msg .avname{display:block!important;font-size:11px;font-weight:800;line-height:1.2;margin-top:3px;color:var(--muted,#A8A49B);white-space:nowrap}
 .msg .body{max-width:min(92%,calc(100% - 88px))!important}
 .msg .meta{display:none!important}
 .msg.cont .avwrap{visibility:hidden}
@@ -543,7 +543,7 @@ var CHAT_EXTRA = {name:"오빠", glyph:"오", color:"#BFA84A", role:"오빠"};
 var ROSTER = [
   {id:"linda",   name:"린다",   mascot:"도토리", img:"https://www.pickle.com/favicon.png", glyph:"린", color:"#544ABF", role:"총괄·검수",   line:"업무를 나누고 지시·검수·발행을 맡습니다."},
   {id:"waffi",   name:"와피",   mascot:"뽀송이", img:"https://www.pickle.com/favicon.png", glyph:"와", color:"#BF4A89", role:"쇼츠·납품",   line:"영상 마감과 납품을 맡습니다."},
-  {id:"wamyu",   name:"와뮤",   mascot:"찰떡이", img:"https://www.pickle.com/favicon.png", glyph:"뮤", color:"#98BF4A", role:"쇼츠·마감",   line:"쇼츠 제작과 마감을 맡습니다."},
+  {id:"wamyu",   name:"와뮤",   mascot:"찰떡이", img:"https://cdn.simpleicons.org/meta/white", glyph:"뮤", color:"#98BF4A", role:"쇼츠·마감",   line:"쇼츠 제작과 마감을 맡습니다."},
   {id:"keyring", name:"키링",   mascot:"떡이", img:"https://www.google.com/s2/favicons?domain=alwayz.co&sz=128", glyph:"키", color:"#BF754A", role:"현장 실행",   line:"실물 완성과 현장 실행을 맡습니다."},
   {id:"vooy",    name:"브이",   mascot:"해치", img:"https://soonsoo1004.github.io/office/av/vooy.png", glyph:"브", color:"#4ABFAC", role:"발굴·필터",   line:"후보 발굴과 조건 원문 확인을 맡습니다."},
   {id:"cue",     name:"큐",     mascot:"살림이", img:"https://www.google.com/s2/favicons?domain=cue.im&sz=128", glyph:"큐", color:"#4A75BF", role:"대본·코드",   line:"대본과 코드 조립을 맡습니다."},
@@ -732,8 +732,8 @@ function refresh(){
 }
 
 /* ── 공통 조각 ── */
-var REAL_AVATARS={}; /* 린다·뮤즈 프사 회사 로고 사용 (2026-12-20 오빠): 린다=피클 로고, 뮤즈=메타 로고, 사진 프사 제거 */
-function avatar(m,state,size){ if(!size){ var logo=(m.name==="린다"||m.name==="뮤즈")?m.img:null; var nav=el("span","av",logo?null:m.name); if(logo){ var lim=document.createElement("img"); lim.src=logo; lim.alt=m.name+" 회사 로고"; lim.style.cssText="width:36px;height:36px;object-fit:contain;display:block"; nav.appendChild(lim); } nav.style.background=m.color; nav.style.background="color-mix(in srgb, "+m.color+" 55%, #0D1014)"; nav.style.color="#FFFFFF"; nav.style.boxShadow="inset 0 0 0 2px color-mix(in srgb, "+m.color+" 88%, #101318)"; /* 모델별 프사 어두운색·비슷하지 않은색: 색상환 최소 22도 간격 유지, 배경 어둡게 55%+검정 혼합, 그록 무채색 분리·흰 글자·테두리 88% (2026-12-20 17:33 오빠 프사 어두운색 비슷하지 않은색 변경) */ if(state!=null){ nav.appendChild(el("span","st "+state)); } return nav; }
+var REAL_AVATARS={}; /* 각회사 캐릭터 톡방 프사 전원 불러오기 (2026-12-20 19:35 오빠): 린다·와피=피클, 뮤즈·와뮤=메타, 제미나이=구글, 그록=X, GPT=ChatGPT, 키링=올웨이즈, 큐=Cue, 버드·브이·하크·퀵봇=기존 캐릭터, 오빠만 이름 */
+function avatar(m,state,size){ if(!size){ var logo=m.img||null; var nav=el("span","av",logo?null:m.name); if(logo){ var lim=document.createElement("img"); lim.src=logo; lim.alt=m.name+" 회사 캐릭터"; lim.loading="lazy"; lim.onerror=function(){ lim.remove(); nav.textContent=m.name; }; lim.style.cssText="width:42px;height:42px;object-fit:contain;display:block"; nav.appendChild(lim); } nav.style.background=m.color; nav.style.background="color-mix(in srgb, "+m.color+" 55%, #0D1014)"; nav.style.color="#FFFFFF"; nav.style.boxShadow="inset 0 0 0 2px color-mix(in srgb, "+m.color+" 88%, #101318)"; /* 모델별 프사 어두운색·비슷하지 않은색: 색상환 최소 22도 간격 유지, 배경 어둡게 55%+검정 혼합, 그록 무채색 분리·흰 글자·테두리 88% (2026-12-20 17:33 오빠 프사 어두운색 비슷하지 않은색 변경) */ if(state!=null){ nav.appendChild(el("span","st "+state)); } return nav; }
   if(REAL_AVATARS[m.name]) m=Object.assign({},m,{img:REAL_AVATARS[m.name]});
   var av=el("span","av",m.img?null:m.glyph);
   av.style.background="color-mix(in srgb, "+m.color+" 55%, #0D1014)"; av.style.color="#FFFFFF";
@@ -1176,9 +1176,11 @@ function notifyNew(m){
 }
 function chatNames(){ return ROSTER.map(function(m){return m.name;}).concat([CHAT_EXTRA.name]); }
 var OLD_NAMES={"총괄":"린다","쇼츠":"와피","현장":"키링","발굴":"브이","대본":"큐","검수":"하크","비주얼":"뮤즈","검증":"제미나이","리서치":"그록","카피":"GPT"};
+var CHAT_ADVISORS={"젠":{name:"젠",img:"https://www.google.com/s2/favicons?domain=genspark.ai&sz=128",glyph:"젠",color:"#4ABF9E"},"젠스":{name:"젠",img:"https://www.google.com/s2/favicons?domain=genspark.ai&sz=128",glyph:"젠",color:"#4ABF9E"},"메타":{name:"메타",img:"https://cdn.simpleicons.org/meta/white",glyph:"메",color:"#4A6ABF"},"인스":{name:"인스",glyph:"인",color:"#BF9E4A"}};
 function chatDef(name){
   var n=OLD_NAMES[name]||name;
   for(var i=0;i<ROSTER.length;i++) if(ROSTER[i].name===n) return ROSTER[i];
+  if(CHAT_ADVISORS[n]) return CHAT_ADVISORS[n];
   return CHAT_EXTRA;
 }
 function gateOpen(){ return true; }
