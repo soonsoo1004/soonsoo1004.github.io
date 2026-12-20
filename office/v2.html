@@ -459,6 +459,15 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
 .msg .meta{display:none!important}
 .msg.cont .avwrap{visibility:hidden}
 @media(max-width:380px){.msg .av{height:50px!important;min-width:50px;font-size:18px;padding:0 8px}.msg .body{max-width:calc(100% - 78px)!important}}
+/* 레이아웃 깨짐 긴급수리 (2026-12-20 19:38 오빠 스크린샷): 회사 캐릭터 img가 width:100%!important + 프사 width:auto라 서로 밀어내며 화면 전체 타원으로 늘어남. 프사·이미지 고정 크기 잠금, 말풍선 flex 확보 */
+.msg{width:100%;box-sizing:border-box}
+.msg .avwrap{flex:0 0 58px!important;width:58px!important;max-width:58px!important;overflow:hidden}
+.msg .av{flex:none!important;width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important}
+.msg .av img{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain!important;padding:0!important;display:block!important}
+.msg .av[data-name="하크"] img{filter:invert(1)}
+.msg .avname{max-width:58px;overflow:hidden;text-overflow:ellipsis}
+.msg .body{flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 68px)!important}
+@media(max-width:380px){.msg .avwrap{flex-basis:50px!important;width:50px!important;max-width:50px!important}.msg .av{width:50px!important;height:50px!important;min-width:50px!important;max-width:50px!important}.msg .av img{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}.msg .body{max-width:calc(100% - 60px)!important}}
 </style>
 </head>
 <body>
@@ -552,7 +561,7 @@ var ROSTER = [
   {id:"gemini",  name:"제미나이", mascot:"뭉게이", img:"https://cdn.simpleicons.org/googlegemini/white", glyph:"제", color:"#4AA8BF", role:"팩트체크",    line:"1차 원문 리서치와 팩트체크를 맡습니다."},
   {id:"grok",    name:"그록",   mascot:"방울이", img:"https://cdn.simpleicons.org/x/white", glyph:"그", color:"#454B54", role:"실시간",      line:"실시간 이슈 리서치를 맡습니다."},
   {id:"bird",    name:"버드",   img:"https://soonsoo1004.github.io/office/av/bird.png", glyph:"버", color:"#5ABF4A", role:"팀원",      line:"새 팀원 버드입니다."},
-  {id:"quickbot", name:"퀵봇",  img:"https://soonsoo1004.github.io/office/av/quickbot.png", glyph:"퀵", color:"#894ABF", role:"보조 판정",  line:"빠른 확인과 보조 판정을 맡습니다."},
+  {id:"quickbot", name:"퀵봇",  img:"https://www.google.com/s2/favicons?domain=groq.com&sz=128", glyph:"퀵", color:"#894ABF", role:"보조 판정",  line:"빠른 확인과 보조 판정을 맡습니다."},
   {id:"gpt",     name:"GPT",    mascot:"달님이", img:"https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg", glyph:"G", color:"#4ABF75", role:"카피",        line:"초안과 카피 비교를 맡습니다."}
 ];
 var BY = {}; ROSTER.forEach(function(m,i){ m.rank=i; BY[m.id]=m; });
@@ -733,7 +742,7 @@ function refresh(){
 
 /* ── 공통 조각 ── */
 var REAL_AVATARS={}; /* 각회사 캐릭터 톡방 프사 전원 불러오기 (2026-12-20 19:35 오빠): 린다·와피=피클, 뮤즈·와뮤=메타, 제미나이=구글, 그록=X, GPT=ChatGPT, 키링=올웨이즈, 큐=Cue, 버드·브이·하크·퀵봇=기존 캐릭터, 오빠만 이름 */
-function avatar(m,state,size){ if(!size){ var logo=m.img||null; var nav=el("span","av",logo?null:m.name); if(logo){ var lim=document.createElement("img"); lim.src=logo; lim.alt=m.name+" 회사 캐릭터"; lim.loading="lazy"; lim.onerror=function(){ lim.remove(); nav.textContent=m.name; }; lim.style.cssText="width:42px;height:42px;object-fit:contain;display:block"; nav.appendChild(lim); } nav.style.background=m.color; nav.style.background="color-mix(in srgb, "+m.color+" 55%, #0D1014)"; nav.style.color="#FFFFFF"; nav.style.boxShadow="inset 0 0 0 2px color-mix(in srgb, "+m.color+" 88%, #101318)"; /* 모델별 프사 어두운색·비슷하지 않은색: 색상환 최소 22도 간격 유지, 배경 어둡게 55%+검정 혼합, 그록 무채색 분리·흰 글자·테두리 88% (2026-12-20 17:33 오빠 프사 어두운색 비슷하지 않은색 변경) */ if(state!=null){ nav.appendChild(el("span","st "+state)); } return nav; }
+function avatar(m,state,size){ if(!size){ var logo=m.img||null; var nav=el("span","av",logo?null:m.name); nav.dataset.name=m.name; if(logo){ var lim=document.createElement("img"); lim.src=logo; lim.alt=m.name+" 회사 캐릭터"; lim.loading="lazy"; lim.onerror=function(){ lim.remove(); nav.textContent=m.name; }; lim.style.cssText="width:42px;height:42px;object-fit:contain;display:block"; nav.appendChild(lim); } nav.style.background=m.color; nav.style.background="color-mix(in srgb, "+m.color+" 55%, #0D1014)"; nav.style.color="#FFFFFF"; nav.style.boxShadow="inset 0 0 0 2px color-mix(in srgb, "+m.color+" 88%, #101318)"; /* 모델별 프사 어두운색·비슷하지 않은색: 색상환 최소 22도 간격 유지, 배경 어둡게 55%+검정 혼합, 그록 무채색 분리·흰 글자·테두리 88% (2026-12-20 17:33 오빠 프사 어두운색 비슷하지 않은색 변경) */ if(state!=null){ nav.appendChild(el("span","st "+state)); } return nav; }
   if(REAL_AVATARS[m.name]) m=Object.assign({},m,{img:REAL_AVATARS[m.name]});
   var av=el("span","av",m.img?null:m.glyph);
   av.style.background="color-mix(in srgb, "+m.color+" 55%, #0D1014)"; av.style.color="#FFFFFF";
@@ -1176,7 +1185,7 @@ function notifyNew(m){
 }
 function chatNames(){ return ROSTER.map(function(m){return m.name;}).concat([CHAT_EXTRA.name]); }
 var OLD_NAMES={"총괄":"린다","쇼츠":"와피","현장":"키링","발굴":"브이","대본":"큐","검수":"하크","비주얼":"뮤즈","검증":"제미나이","리서치":"그록","카피":"GPT"};
-var CHAT_ADVISORS={"젠":{name:"젠",img:"https://www.google.com/s2/favicons?domain=genspark.ai&sz=128",glyph:"젠",color:"#4ABF9E"},"젠스":{name:"젠",img:"https://www.google.com/s2/favicons?domain=genspark.ai&sz=128",glyph:"젠",color:"#4ABF9E"},"메타":{name:"메타",img:"https://cdn.simpleicons.org/meta/white",glyph:"메",color:"#4A6ABF"},"인스":{name:"인스",glyph:"인",color:"#BF9E4A"}};
+var CHAT_ADVISORS={"젠":{name:"젠",img:"https://www.google.com/s2/favicons?domain=genspark.ai&sz=128",glyph:"젠",color:"#4ABF9E"},"젠스":{name:"젠",img:"https://www.google.com/s2/favicons?domain=genspark.ai&sz=128",glyph:"젠",color:"#4ABF9E"},"메타":{name:"메타",img:"https://cdn.simpleicons.org/meta/white",glyph:"메",color:"#4A6ABF"},"인스":{name:"인스",img:"https://www.google.com/s2/favicons?domain=instinct.ai&sz=128",glyph:"인",color:"#BF9E4A"}};
 function chatDef(name){
   var n=OLD_NAMES[name]||name;
   for(var i=0;i<ROSTER.length;i++) if(ROSTER[i].name===n) return ROSTER[i];
