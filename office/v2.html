@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="office-build" content="20261220-1948">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4C7A63">
 <meta name="color-scheme" content="light dark">
@@ -470,6 +472,16 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
 .msg .avname{max-width:58px;overflow:hidden;text-overflow:ellipsis}
 .msg .body{flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 68px)!important}
 @media(max-width:380px){.msg .avwrap{flex-basis:50px!important;width:50px!important;max-width:50px!important}.msg .av{width:50px!important;height:50px!important;min-width:50px!important;max-width:50px!important}.msg .av img{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}.msg .body{max-width:calc(100% - 60px)!important}}
+
+/* 톡방 깨짐 재발방지 잠금 (2026-12-20 19:45 오빠 스크린샷 재발): 프사 칸·이미지·말풍선 폭 전수 고정, 어떤 규칙도 못 늘림 */
+#rtList .msg{display:flex!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+#rtList .msg .avwrap{flex:0 0 58px!important;width:58px!important;min-width:58px!important;max-width:58px!important;overflow:hidden!important}
+#rtList .msg .av{flex:none!important;width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;min-height:58px!important;max-height:58px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important}
+#rtList .msg .av img{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;max-height:42px!important;object-fit:contain!important}
+#rtList .msg .av[data-name="린다"] img,#rtList .msg .av[data-name="와피"] img,#rtList .msg .av[data-name="뮤즈"] img,#rtList .msg .av[data-name="와뮤"] img,#rtList .msg .av[data-name="키링"] img{width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;min-height:58px!important;max-height:58px!important;object-fit:cover!important}
+#rtList .msg .body{flex:1 1 0!important;min-width:0!important;max-width:calc(100% - 68px)!important}
+#rtList .msg .bubble{max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
+@media(max-width:380px){#rtList .msg .avwrap{flex-basis:50px!important;width:50px!important;min-width:50px!important;max-width:50px!important}#rtList .msg .av{width:50px!important;height:50px!important;min-width:50px!important;max-width:50px!important;min-height:50px!important;max-height:50px!important}#rtList .msg .body{max-width:calc(100% - 60px)!important}}
 </style>
 </head>
 <body>
@@ -1744,6 +1756,12 @@ refresh();                   /* 최신 값으로 갱신 */
   },{passive:true});
 })();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=2").catch(function(){});}</script>
+<script>
+/* 캐시 자동 갱신 (2026-12-20 오빠: 톡방 아직 깨짐, 캐시 포함 완벽수리): 옛 화면이 열려 있어도 새 빌드 감지 시 1회 자동 새로고침 */
+(function(){var BUILD="20261220-1948";window.__OFFICE_BUILD=BUILD;
+function chk(){try{fetch(location.pathname+"?_chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="office-build" content="([^"]+)"/);if(m&&m[1]!==BUILD&&sessionStorage.getItem("office-reloaded")!==m[1]){sessionStorage.setItem("office-reloaded",m[1]);location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}}
+chk();setInterval(chk,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=3").catch(function(){});}
+</script>
 </body>
 </html>
