@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="office-build" content="20261220-1958">
+<meta name="office-build" content="20261220-2003">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4C7A63">
 <meta name="color-scheme" content="light dark">
@@ -195,7 +195,8 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body[data-tab="chat"] .app{max-width:none}body[data-tab="chat"] header,body[data-tab="chat"] .strip{display:none}
 body[data-tab="chat"] #strip,body[data-tab="chat"] #chatFeed,body[data-tab="chat"] .divider{display:none}
 #rtList .bubble p{white-space:pre-wrap;line-height:1.5}
-#rtList .bubble p.core3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 3줄 요약 복구 잠금 (2026-12-20 20:00 오빠: 잘되던 3줄 요약 사라짐): 접힌 글은 화면 줄수 기준 정확히 3줄까지만 */
+#rtList .bubble p.core3{display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;line-height:1.45!important;max-height:4.35em!important}
 .msg.me{flex-direction:row-reverse}.msg.me .av,.msg.me .who{display:none}
 .msg.me .body{display:flex;flex-direction:column;align-items:flex-end}
 .msg.me .meta{flex-direction:row-reverse}
@@ -1295,7 +1296,13 @@ function rtAppend(m){
     var core=lines.slice(0,3).join("\n").replace(/https?:\/\/[^\s]+/g,"[링크]");
     if(core.length>220){ var cut=core.slice(0,220), sp=Math.max(cut.lastIndexOf("다. "),cut.lastIndexOf("요. "),cut.lastIndexOf(". "));
       core=(sp>120?cut.slice(0,sp+2):cut.replace(/\s+\S*$/,""))+"…"; }
-    var long=(lines.length>3||full.replace(/\s+/g," ").length>228);
+    /* 3줄 요약 복구 (2026-12-20 오빠): 한 줄짜리 긴 글도 폰에서 감기면 4줄 이상이라 접어야 한다.
+       명시 줄수·228자 기준만으로는 100~228자 글이 안 접혀 3줄 요약이 사라진 것처럼 보였다.
+       글자 폭 가중(한글 1·영숫자 0.55)으로 화면 줄수를 추정해 3줄 초과면 무조건 접기+펼치기 */
+    var cpl=Math.max(16,Math.floor((Math.min(window.innerWidth||412,720)-100)/15.5));
+    function wlen(t){ var w=0; for(var i=0;i<t.length;i++){ var c=t.charCodeAt(i); w+=(c>127?1:(c===32?0.5:0.55)); } return w; }
+    var estLines=lines.reduce(function(a,l){ return a+Math.max(1,Math.ceil(wlen(l)/cpl)); },0);
+    var long=(lines.length>3||estLines>3||full.replace(/\s+/g," ").length>220);
     function fill(txt){ p.innerHTML=""; String(txt).split(/(https?:\/\/[^\s]+)/g).forEach(function(part){
       if(/^https?:\/\//.test(part)){ var a=el("a",null,part); a.href=part; a.target="_blank"; a.rel="noopener"; p.appendChild(a); }
       else if(part) p.appendChild(document.createTextNode(part)); }); }
@@ -1758,7 +1765,7 @@ refresh();                   /* 최신 값으로 갱신 */
 </script>
 <script>
 /* 캐시 자동 갱신 (2026-12-20 오빠: 톡방 아직 깨짐, 캐시 포함 완벽수리): 옛 화면이 열려 있어도 새 빌드 감지 시 1회 자동 새로고침 */
-(function(){var BUILD="20261220-1958";window.__OFFICE_BUILD=BUILD;
+(function(){var BUILD="20261220-2003";window.__OFFICE_BUILD=BUILD;
 function chk(){try{fetch(location.pathname+"?_chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="office-build" content="([^"]+)"/);if(m&&m[1]!==BUILD&&sessionStorage.getItem("office-reloaded")!==m[1]){sessionStorage.setItem("office-reloaded",m[1]);location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}}
 chk();setInterval(chk,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=3").catch(function(){});}
