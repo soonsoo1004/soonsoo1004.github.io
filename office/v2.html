@@ -450,6 +450,16 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
 #apprCard .acTitle{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #apprBar{display:none!important}
 #apprCard,#apprBar{display:none!important} /* 승인창 제거 2026-12-15 */
+/* 프사 이름 크게 표시 (2026-12-20 오빠 톡방 지시): 프사 58px + 이름 18px 배지 */
+.msg{gap:10px}
+.msg .avwrap{flex:0 0 66px;width:66px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.msg .av{width:58px!important;height:58px!important;font-size:22px}
+.msg .avname{display:block;max-width:66px;padding:2px 7px;border-radius:999px;background:#2C3038;color:#F0EAD8;font-size:18px;line-height:1.15;font-weight:900;letter-spacing:-.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg .body{max-width:min(92%,calc(100% - 76px))!important}
+.msg .meta{display:none!important}
+.msg.me .av{display:grid!important}
+.msg.cont .avwrap{visibility:hidden}
+@media(max-width:380px){.msg .avwrap{flex-basis:58px;width:58px}.msg .av{width:50px!important;height:50px!important}.msg .avname{max-width:58px;font-size:16px}.msg .body{max-width:calc(100% - 68px)!important}}
 </style>
 </head>
 <body>
@@ -924,7 +934,10 @@ function footNote(){
 /* ── 단톡방 ── */
 function msgRow(m,state){
   var row=el("div","msg");
-  row.appendChild(avatar(m,state));
+  var avwrap=el("div","avwrap");
+  avwrap.appendChild(avatar(m,state));
+  avwrap.appendChild(el("span","avname",m.name));
+  row.appendChild(avwrap);
   var body=el("div","body");
   var meta=el("div","meta");
   meta.appendChild(el("span","who",m.name));
@@ -1235,7 +1248,10 @@ function rtAppend(m){
   var cont=(RT.lastSender===m.name&&k===RT.lastDay);
   RT.lastSender=m.name;
   var row=el("div","msg"+(mine?" me":"")+(cont?" cont":""));
-  row.appendChild(avatar(chatDef(m.name),null));
+  var avwrap=el("div","avwrap");
+  avwrap.appendChild(avatar(chatDef(m.name),null));
+  avwrap.appendChild(el("span","avname",m.name));
+  row.appendChild(avwrap);
   var body=el("div","body");
   var meta=el("div","meta");
   meta.appendChild(el("span","who",m.name));
