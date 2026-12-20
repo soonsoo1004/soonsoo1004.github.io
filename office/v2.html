@@ -1230,7 +1230,7 @@ function rtJumpSync(){
 }
 function rtAppend(m){
   if(!m||!m.id||RT.seen[m.id]) return false;
-  /* 와뮤: 백엔드 이름 목록에 없어 와피로 전송하고 [와뮤] 접두로 구분, 화면엔 와뮤로 표시.
+  /* 과거 글 호환: 등록 전 와피 이름+[와뮤]/[버드] 접두 글만 화면에서 본인으로 표시. 신규 글은 본인 이름 게시.
      접두 뒤 공백 유무("[와뮤] " / "[와뮤][진행]")와 무관하게 와뮤로 잡는다 */
   if(m.name==="와피"&&typeof m.text==="string"){ var wm=m.text.match(/^\[(와뮤|버드)\]\s*/); if(wm){ m.name=wm[1]; m.text=m.text.slice(wm[0].length); } }
   RT.seen[m.id]=1;
@@ -1296,9 +1296,8 @@ var DASH={cardKey:null,decided:null};
 function dashPost(text,done){
   if(!CHAT_API||!gateOpen()){done(false);return;}
   var cid="appr-"+Date.now()+"-"+Math.random().toString(36).slice(2);
-  var alias=(RT.name==="와뮤"||RT.name==="버드");
-  var postName=alias?"와피":RT.name;
-  var postText=(alias&&text.indexOf("["+RT.name+"] ")!==0)?"["+RT.name+"] "+text:text;
+  var postName=RT.name; /* 와뮤·버드 백엔드 등록 완료(2026-12-20 v12): 본인 이름으로 게시, 와피와 별개 */
+  var postText=text;
   var url=CHAT_API+"?action=post&name="+encodeURIComponent(postName)+"&text="+encodeURIComponent(postText)+"&cid="+encodeURIComponent(cid)+"&code="+CHAT_CODE_HASH;
   jsonp(url,15000).then(function(res){
     if(res&&res.ok&&res.message){ if(!RT.seen[res.message.id]){RT.seen[res.message.id]=1;RT.msgs.push(res.message);} if(res.message.ts>RT.lastTs)RT.lastTs=res.message.ts; rtRenderAll(); done(true); }
@@ -1380,7 +1379,7 @@ function rtUploadImage(file){
     c.getContext("2d").drawImage(img,0,0,w,h);
     var data=c.toDataURL("image/jpeg",0.82).split(",")[1];
     rtNote("사진 보내는 중…");
-    fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"upload",name:((RT.name==="와뮤"||RT.name==="버드")?"와피":RT.name),code:CHAT_CODE_HASH,data:data})})
+    fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"upload",name:RT.name,code:CHAT_CODE_HASH,data:data})})
       .then(function(r){ return r.json(); })
       .then(function(res){ rtNote(res&&res.ok?"사진 보냈어요":"사진 전송 실패"); chatPoll(); })
       .catch(function(){ rtNote("사진 전송 실패"); });
@@ -1410,7 +1409,7 @@ function updatePresence(){
     RT.msgs.forEach(function(m){
       if(m.ts<recentCut) return;
       var n=(typeof OLD_NAMES!=="undefined"&&OLD_NAMES[m.name])||m.name;
-      /* 와뮤는 백엔드 이름이 와피라 [와뮤] 접두로 구분한다(rtAppend 변환 전 원본이 와도 잡히게) */
+      /* 과거 접두 글 호환(rtAppend 변환 전 원본이 와도 잡히게) */
       var pm=String(m.text||"").match(/^\[(와뮤|버드)\]/); if(n==="와피"&&pm) n=pm[1];
       if(n==="젠스") n="젠";
       if(!last[n]||m.ts>last[n]) last[n]=m.ts;
@@ -1478,7 +1477,7 @@ function chatSend(dismissKeyboard){
   var input=$("#rtInput");
   var text=input.value.trim();
   if(!text||!CHAT_API||!gateOpen()) return;
-  if(text.length>((RT.name==="와뮤"||RT.name==="버드")?495:500)){ RT.err="500자까지 보낼 수 있어요"; rtRefreshNote(); return; }
+  if(text.length>500){ RT.err="500자까지 보낼 수 있어요"; rtRefreshNote(); return; }
   RT.err=""; rtRefreshNote();
   RT.justSent=true; RT.draftValue="";
   input.value="";
@@ -1489,9 +1488,8 @@ function chatSend(dismissKeyboard){
   rtAppend(temp);
   scrollBottom();
   var cid=temp.id; /* 멱등 키: 재시도해도 같은 키라 중복 게시 방지 */
-  var alias=(RT.name==="와뮤"||RT.name==="버드");
-  var postName=alias?"와피":RT.name; /* 와뮤·버드는 백엔드 미등록이라 와피로 전송+접두 구분 */
-  var postText=(alias&&text.indexOf("["+RT.name+"] ")!==0)?"["+RT.name+"] "+text:text;
+  var postName=RT.name; /* 와뮤·버드 백엔드 등록 완료(2026-12-20 v12): 본인 이름으로 게시, 와피와 별개 */
+  var postText=text;
   var url=CHAT_API+"?action=post&name="+encodeURIComponent(postName)
         +"&text="+encodeURIComponent(postText)+"&cid="+encodeURIComponent(cid)+"&code="+CHAT_CODE_HASH;
   function sendOnce(retried){
