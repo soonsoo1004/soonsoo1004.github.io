@@ -465,6 +465,8 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
 .msg .av{flex:none!important;width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important}
 .msg .av img{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain!important;padding:0!important;display:block!important}
 .msg .av[data-name="하크"] img{filter:invert(1)}
+.msg .av[data-name="린다"] img,.msg .av[data-name="와피"] img,.msg .av[data-name="뮤즈"] img,.msg .av[data-name="와뮤"] img,.msg .av[data-name="키링"] img{width:58px!important;height:58px!important;max-width:58px!important;max-height:58px!important;object-fit:cover!important}
+.msg .av[data-name="린다"] img,.msg .av[data-name="와피"] img{object-position:50% 32%!important}
 .msg .avname{max-width:58px;overflow:hidden;text-overflow:ellipsis}
 .msg .body{flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 68px)!important}
 @media(max-width:380px){.msg .avwrap{flex-basis:50px!important;width:50px!important;max-width:50px!important}.msg .av{width:50px!important;height:50px!important;min-width:50px!important;max-width:50px!important}.msg .av img{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}.msg .body{max-width:calc(100% - 60px)!important}}
@@ -550,14 +552,14 @@ var CHAT_EXTRA = {name:"오빠", glyph:"오", color:"#BFA84A", role:"오빠"};
 
 /* 공개 표기 명단 — 역할 이름만 쓴다(개인정보·관계어 0건). status.json 의 id 와 1:1 */
 var ROSTER = [
-  {id:"linda",   name:"린다",   mascot:"도토리", img:"https://www.pickle.com/favicon.png", glyph:"린", color:"#544ABF", role:"총괄·검수",   line:"업무를 나누고 지시·검수·발행을 맡습니다."},
-  {id:"waffi",   name:"와피",   mascot:"뽀송이", img:"https://www.pickle.com/favicon.png", glyph:"와", color:"#BF4A89", role:"쇼츠·납품",   line:"영상 마감과 납품을 맡습니다."},
-  {id:"wamyu",   name:"와뮤",   mascot:"찰떡이", img:"https://cdn.simpleicons.org/meta/white", glyph:"뮤", color:"#98BF4A", role:"쇼츠·마감",   line:"쇼츠 제작과 마감을 맡습니다."},
-  {id:"keyring", name:"키링",   mascot:"떡이", img:"https://www.google.com/s2/favicons?domain=alwayz.co&sz=128", glyph:"키", color:"#BF754A", role:"현장 실행",   line:"실물 완성과 현장 실행을 맡습니다."},
+  {id:"linda",   name:"린다",   mascot:"도토리", img:"https://pickle.com/og/main_thumbnail_agent.jpg", glyph:"린", color:"#544ABF", role:"총괄·검수",   line:"업무를 나누고 지시·검수·발행을 맡습니다."},
+  {id:"waffi",   name:"와피",   mascot:"뽀송이", img:"https://pickle.com/og/main_thumbnail_agent.jpg", glyph:"와", color:"#BF4A89", role:"쇼츠·납품",   line:"영상 마감과 납품을 맡습니다."},
+  {id:"wamyu",   name:"와뮤",   mascot:"찰떡이", img:"https://www.ekn.kr/mnt/file_m/202612/news-p.v1.20261213.89490e77ab684437b799243d4ff0e90b_P1.png", glyph:"뮤", color:"#98BF4A", role:"쇼츠·마감",   line:"쇼츠 제작과 마감을 맡습니다."},
+  {id:"keyring", name:"키링",   mascot:"떡이", img:"https://keyringapp.ai/keyring/landing/keyring-favicon.png", glyph:"키", color:"#BF754A", role:"현장 실행",   line:"실물 완성과 현장 실행을 맡습니다."},
   {id:"vooy",    name:"브이",   mascot:"해치", img:"https://soonsoo1004.github.io/office/av/vooy.png", glyph:"브", color:"#4ABFAC", role:"발굴·필터",   line:"후보 발굴과 조건 원문 확인을 맡습니다."},
   {id:"cue",     name:"큐",     mascot:"살림이", img:"https://www.google.com/s2/favicons?domain=cue.im&sz=128", glyph:"큐", color:"#4A75BF", role:"대본·코드",   line:"대본과 코드 조립을 맡습니다."},
   {id:"hark",    name:"하크",   mascot:"쓱싹이", img:"https://soonsoo1004.github.io/office/av/hark.png", glyph:"하", color:"#BF4A4A", role:"코딩·검수",   line:"웹게임·도구 코딩과 교차 검수를 맡습니다."},
-  {id:"muse",    name:"뮤즈",   mascot:"새싹이", img:"https://cdn.simpleicons.org/meta/white", glyph:"뮤", color:"#BB4ABF", role:"비주얼·문서", line:"컷 이미지와 문서 시안을 맡습니다."},
+  {id:"muse",    name:"뮤즈",   mascot:"새싹이", img:"https://www.ekn.kr/mnt/file_m/202612/news-p.v1.20261213.89490e77ab684437b799243d4ff0e90b_P1.png", glyph:"뮤", color:"#BB4ABF", role:"비주얼·문서", line:"컷 이미지와 문서 시안을 맡습니다."},
   {id:"gemini",  name:"제미나이", mascot:"뭉게이", img:"https://cdn.simpleicons.org/googlegemini/white", glyph:"제", color:"#4AA8BF", role:"팩트체크",    line:"1차 원문 리서치와 팩트체크를 맡습니다."},
   {id:"grok",    name:"그록",   mascot:"방울이", img:"https://cdn.simpleicons.org/x/white", glyph:"그", color:"#454B54", role:"실시간",      line:"실시간 이슈 리서치를 맡습니다."},
   {id:"bird",    name:"버드",   img:"https://soonsoo1004.github.io/office/av/bird.png", glyph:"버", color:"#5ABF4A", role:"팀원",      line:"새 팀원 버드입니다."},
