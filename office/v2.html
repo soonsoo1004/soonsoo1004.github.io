@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="office-build" content="20261221-2151">
+<meta name="office-build" content="20261222-2055">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4C7A63">
 <meta name="color-scheme" content="light dark">
@@ -204,6 +204,30 @@ body[data-tab="chat"] #strip,body[data-tab="chat"] #chatFeed,body[data-tab="chat
 .msg.me .bubble .t{color:var(--ink-3)}
 .rt-note{font-size:13px;color:var(--ink-3);text-align:center;margin:6px 0 2px;min-height:18px}
 .rt-note.err{color:var(--bad);font-weight:700}
+.rt-links{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:2px 0 4px}
+.rt-link{font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:700}
+.rt-link:active{opacity:.7}
+#rtCfgBtn{appearance:none;font:inherit;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+#rtCfgBtn:active{background:var(--accent-soft)}
+#rtCfgForm{margin:4px auto 6px;max-width:420px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+#rtCfgForm[hidden]{display:none}
+.rt-cf-fld{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--ink-3)}
+.rt-cf-fld input{font:inherit;font-size:15px;font-weight:500;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 11px;outline:none;min-width:0}
+.rt-cf-fld input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.rt-cf-acts{display:flex;gap:6px;flex-wrap:wrap}
+.rt-cf-acts button{appearance:none;font:inherit;font-size:13px;font-weight:800;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rt-cf-acts #rtCfgSave{background:var(--accent);border-color:transparent;color:#fff}
+.rt-cf-fine{font-size:11.5px;line-height:1.45;color:var(--ink-3);margin:0}
+/* 단톡방(웜 다크) 테마에 맞춘 연결 설정 색 */
+body[data-tab="chat"] .rt-link{color:#A9B8C7}
+body[data-tab="chat"] #rtCfgBtn{background:#22252B;border-color:transparent;color:#C9C4B8}
+body[data-tab="chat"] #rtCfgForm{background:#1C1F25;border-color:#26292F}
+body[data-tab="chat"] .rt-cf-fld input{background:#22252B;border-color:transparent;color:#D5D0C4}
+body[data-tab="chat"] .rt-cf-fld input:focus{border-color:transparent;box-shadow:0 0 0 2px #3A352A}
+body[data-tab="chat"] .rt-cf-acts button{background:#26292F;border-color:transparent;color:#C9C4B8}
+body[data-tab="chat"] #rtCfgSave{background:#33526E;color:#DCE6EF}
+body[data-tab="chat"] .rt-cf-fine{color:#7C786C}
+body[data-tab="chat"] #rtNote{padding:0 36px}
 #rtComposer{position:sticky;bottom:0;z-index:4;display:flex;gap:7px;align-items:center;margin:8px -12px 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 html.kb-open #rtComposer{padding-bottom:8px}
 #rtComposer.off{opacity:.55}
@@ -514,7 +538,25 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
       <div class="divider"><span>실시간 챗</span></div>
       <div id="rtList" aria-live="polite"></div>
       <p class="rt-note" id="rtNote"></p>
-      <p class="rt-note"><a href="chat.html">→ 실시간 단톡방(chat.html) 열기</a></p>
+      <div class="rt-links">
+        <a class="rt-link" href="chat.html">실시간 단톡방(chat.html) 열기 →</a>
+        <button id="rtCfgBtn" type="button" aria-expanded="false" aria-controls="rtCfgForm">⚙ 연결 설정</button>
+      </div>
+      <form id="rtCfgForm" hidden autocomplete="off">
+        <label class="rt-cf-fld"><span>GAS 웹앱 URL</span>
+          <input id="rtCfgUrl" type="url" inputmode="url" placeholder="…/exec 로 끝나는 주소" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <label class="rt-cf-fld"><span>입장 코드</span>
+          <input id="rtCfgCode" type="password" placeholder="비공개 입장 코드" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <p class="rt-note err" id="rtCfgErr" hidden></p>
+        <div class="rt-cf-acts">
+          <button id="rtCfgSave" type="submit">저장하고 연결</button>
+          <button id="rtCfgClear" type="button" hidden>연결 해제</button>
+          <button id="rtCfgClose" type="button">닫기</button>
+        </div>
+        <p class="rt-cf-fine">입력값은 이 브라우저(localStorage)에만 저장되고 공개 페이지 소스에는 아무 값도 들어 있지 않아요. chat.html 설정과 공유됩니다.</p>
+      </form>
       <button id="rtJump" type="button">새 글 ↓</button>
       <div id="apprCard" hidden role="alert" aria-live="assertive"><div class="acHead">🛡 뮤즈 승인 요청</div><div class="acTitle" id="acTitle"></div><div class="acBtns"><button id="acHold" type="button">보류</button><button id="acOk" type="button">✓ 승인</button></div></div>
       <form id="rtComposer">
@@ -550,17 +592,36 @@ body[data-tab="chat"] #rtComposer{margin-left:-6px;margin-right:-6px;max-width:c
 <script>
 (function(){
 "use strict";
-/* ── 설정: 기존 데이터 소스 그대로 재사용 ── */
-var ENDPOINT = "GAS_ENDPOINT_REMOVED";
+/* ── 설정: 기존 데이터 소스 그대로 재사용 ──
+   공개 페이지 소스에는 GAS 주소·입장 코드를 하드코딩하지 않는다.
+   주소·코드는 브라우저(localStorage)에만 저장하고, 같은 출처의 chat.html 설정과 공유한다. */
+var ENDPOINT = ""; /* 선택: 상태 연동용 GAS 주소. 비어 있으면 status.json·feed.json 정적 데이터만 사용 */
 var BASES = ["", "https://soonsoo1004.github.io/office/"]; /* 상대경로 우선, 실패 시 절대경로 */
 var AUTO_MS = 60000, FRESH_MIN = 45;
 var CACHE_KEY = "office-v2-cache";
 
-/* ── 실시간 챗 설정 ──
-   2026-12-21: 공개 페이지 소스에 인증 코드를 싣지 않도록 이 구버전(v2)의 실시간 챗을 닫았다.
-   실시간 단톡방은 chat.html에서 열고, GAS 주소·입장 코드는 브라우저(localStorage)에 직접 입력해 사용한다. */
+/* ── 실시간 챗 설정 (브라우저에 입력한 로컬 값만 사용) ──
+   chat.html 과 같은 localStorage 키(aioffice_chat_cfg_v1)를 공유한다.
+   입력은 이 페이지의 "⚙ 연결 설정" 폼 또는 chat.html 설정에서 한다. 공개 소스에는 아무 값도 없다. */
+var CHAT_CFG_KEY = "aioffice_chat_cfg_v1";
 var CHAT_API = "";
-var CHAT_CODE_HASH = "";
+var CHAT_CODE = "";
+function loadChatCfg(){
+  try{
+    var c=JSON.parse(localStorage.getItem(CHAT_CFG_KEY)||"null");
+    if(c&&typeof c.url==="string"&&typeof c.code==="string"&&c.url&&c.code){ CHAT_API=c.url; CHAT_CODE=c.code; return true; }
+  }catch(e){}
+  CHAT_API=""; CHAT_CODE=""; return false;
+}
+function saveChatCfg(url,code){
+  try{ localStorage.setItem(CHAT_CFG_KEY,JSON.stringify({url:url,code:code})); }catch(e){ return false; }
+  CHAT_API=url; CHAT_CODE=code; return true;
+}
+function clearChatCfg(){
+  try{ localStorage.removeItem(CHAT_CFG_KEY); }catch(e){}
+  CHAT_API=""; CHAT_CODE="";
+}
+loadChatCfg();
 var CHAT_POLL_MS = 800;
 var CHAT_NAME_KEY = "office-v2-chat-name";
 var CHAT_EXTRA = {name:"오빠", glyph:"오", color:"#BFA84A", role:"오빠"};
@@ -750,6 +811,7 @@ function refresh(){
   .then(function(res){
     statusJson=res[0]; feedJson=res[1];
     apply(null);
+    if(!ENDPOINT) return null;
     return jsonp(ENDPOINT,20000).then(function(live){
       if(live) apply(live);
     });
@@ -1232,7 +1294,7 @@ function rtNote(text,isErr){
 }
 function rtRefreshNote(){
   if(RT.err){ rtNote(RT.err,true); return; }
-  if(!CHAT_API) rtNote("이 구버전 페이지에서는 실시간 챗을 닫았어요. chat.html에서 입장 코드를 입력해 이용하세요.");
+  if(!CHAT_API) rtNote("실시간 챗이 아직 연결되지 않았어요 · ⚙ 연결 설정 또는 chat.html에서 연결");
   else if(!gateOpen()) rtNote("코드를 입력하면 챗을 쓸 수 있어요");
   else if(!RT.loaded) rtNote("불러오는 중…");
   else if(!RT.msgs.length) rtNote("아직 메시지가 없어요. 첫 메시지를 보내 보세요");
@@ -1333,7 +1395,7 @@ function dashPost(text,done){
   var cid="appr-"+Date.now()+"-"+Math.random().toString(36).slice(2);
   var alias=(RT.name==="모모"); var postName=alias?"와피":RT.name; /* 모모: 백엔드 NAMES 등록 전 와피 전송+[모모] 접두, 화면엔 모모 표시 */
   var postText=(alias&&text.indexOf("[모모] ")!==0)?"[모모] "+text:text;
-  var url=CHAT_API+"?action=post&name="+encodeURIComponent(postName)+"&text="+encodeURIComponent(postText)+"&cid="+encodeURIComponent(cid)+"&code="+CHAT_CODE_HASH;
+  var url=CHAT_API+"?action=post&name="+encodeURIComponent(postName)+"&text="+encodeURIComponent(postText)+"&cid="+encodeURIComponent(cid)+"&code="+CHAT_CODE;
   jsonp(url,15000).then(function(res){
     if(res&&res.ok&&res.message){ if(!RT.seen[res.message.id]){RT.seen[res.message.id]=1;RT.msgs.push(res.message);} if(res.message.ts>RT.lastTs)RT.lastTs=res.message.ts; rtRenderAll(); done(true); }
     else done(false);
@@ -1414,7 +1476,7 @@ function rtUploadImage(file){
     c.getContext("2d").drawImage(img,0,0,w,h);
     var data=c.toDataURL("image/jpeg",0.82).split(",")[1];
     rtNote("사진 보내는 중…");
-    fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"upload",name:(RT.name==="모모"?"와피":RT.name),code:CHAT_CODE_HASH,data:data})})
+    fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"upload",name:(RT.name==="모모"?"와피":RT.name),code:CHAT_CODE,data:data})})
       .then(function(r){ return r.json(); })
       .then(function(res){ rtNote(res&&res.ok?"사진 보냈어요":"사진 전송 실패"); chatPoll(); })
       .catch(function(){ rtNote("사진 전송 실패"); });
@@ -1477,13 +1539,13 @@ function chatPoll(force){
   if(document.hidden&&!force&&RT.lastPollAt&&Date.now()-RT.lastPollAt<5000) return; /* 숨김 상태에선 5초 간격으로만 확인(알림용) */
   if(!force&&RT.nextPollAt&&Date.now()<RT.nextPollAt) return; /* 오류 백오프 중 */
   RT.polling=true; RT.lastPollAt=Date.now();
-  var url=CHAT_API+"?action=list&since="+RT.lastTs+"&code="+CHAT_CODE_HASH;
+  var url=CHAT_API+"?action=list&since="+RT.lastTs+"&code="+CHAT_CODE;
   jsonp(url,15000).then(function(res){
     RT.polling=false;
     if(!res||!res.ok){
       RT.failStreak=(RT.failStreak||0)+1;
       RT.nextPollAt=Date.now()+Math.min(30000,2000*Math.pow(2,RT.failStreak-1)); /* 2초→최대 30초 */
-      if(RT.loaded) RT.err="연결이 불안정해요. 다시 시도 중…";
+      RT.err=(res&&res.error)?("연결 실패 — "+res.error):((!RT.loaded)?"연결에 실패했어요. ⚙ 연결 설정에서 주소·입장 코드를 확인해 주세요.":"연결이 불안정해요. 다시 시도 중…");
       rtRefreshNote();
       return;
     }
@@ -1526,7 +1588,7 @@ function chatSend(dismissKeyboard){
   var alias=(RT.name==="모모"); var postName=alias?"와피":RT.name; /* 모모: 백엔드 NAMES 등록 전 와피 전송+[모모] 접두, 화면엔 모모 표시 */
   var postText=(alias&&text.indexOf("[모모] ")!==0)?"[모모] "+text:text;
   var url=CHAT_API+"?action=post&name="+encodeURIComponent(postName)
-        +"&text="+encodeURIComponent(postText)+"&cid="+encodeURIComponent(cid)+"&code="+CHAT_CODE_HASH;
+        +"&text="+encodeURIComponent(postText)+"&cid="+encodeURIComponent(cid)+"&code="+CHAT_CODE;
   function sendOnce(retried){
   jsonp(url,15000).then(function(res){
     if(!res&&!retried){ sendOnce(true); return; } /* 통신 실패 시 같은 cid로 1회 재시도 */
@@ -1562,6 +1624,49 @@ function fitViewport(){
   if(_fitKb!==kbOn){ _fitKb=kbOn; document.documentElement.classList.toggle("kb-open",kbOn); }
   if(S.tab==="chat"&&kbOn&&!rtTyping()) requestAnimationFrame(scrollBottom);
 }
+/* ── 연결 설정 폼 (브라우저 로컬 저장) ── */
+function rtCfgShowErr(msg){
+  var e=$("#rtCfgErr"); if(!e) return;
+  e.textContent=msg||""; e.hidden=!msg;
+}
+function rtCfgToggle(open){
+  var f=$("#rtCfgForm"), b=$("#rtCfgBtn"); if(!f||!b) return;
+  var show=(open==null)?f.hidden:!!open;
+  if(show){
+    $("#rtCfgUrl").value=CHAT_API||"";
+    $("#rtCfgCode").value=CHAT_CODE||"";
+    rtCfgShowErr("");
+    $("#rtCfgClear").hidden=!CHAT_API;
+  }
+  f.hidden=!show; b.setAttribute("aria-expanded",show?"true":"false");
+  if(show&&window.matchMedia&&window.matchMedia("(pointer:fine)").matches){
+    setTimeout(function(){ try{ $("#rtCfgUrl").focus(); }catch(e){} },60);
+  }
+}
+function rtCfgReset(){
+  RT.msgs=[]; RT.seen={}; RT.lastTs=0; RT.lastDay=null; RT.lastSender=null;
+  RT.loaded=false; RT.nextPollAt=0; RT.failStreak=0; RT.err="";
+  RT.noteState=null; RT.enabledState=null; RT.pendingNew=0;
+  var list=$("#rtList"); if(list) list.textContent="";
+  rtSetEnabled(); rtRefreshNote();
+}
+function rtCfgSave(){
+  var u=($("#rtCfgUrl").value||"").trim().replace(/\s+/g,"");
+  var c=($("#rtCfgCode").value||"").trim().replace(/\s+/g,"");
+  var okUrl=false;
+  try{ var x=new URL(u); okUrl=(x.protocol==="https:"||x.protocol==="http:"); }catch(e){ okUrl=false; }
+  if(!okUrl){ rtCfgShowErr("주소가 올바르지 않아요. https:// 로 시작하는 …/exec 주소를 넣어 주세요."); return; }
+  if(!c){ rtCfgShowErr("입장 코드를 넣어 주세요."); return; }
+  if(!saveChatCfg(u,c)){ rtCfgShowErr("이 브라우저에 저장하지 못했어요(저장 공간 차단)."); return; }
+  rtCfgToggle(false);
+  rtCfgReset();
+  chatPoll(true);
+}
+function rtCfgClear(){
+  clearChatCfg();
+  rtCfgToggle(false);
+  rtCfgReset();
+}
 function initChat(){
   var rb=document.createElement("button");
   rb.id="rtRefresh"; rb.type="button"; rb.textContent="↻"; rb.title="새로고침"; rb.setAttribute("aria-label","채팅 새로고침");
@@ -1573,6 +1678,10 @@ function initChat(){
     chatPoll(true); /* 목록 강제 재불러오기+재렌더 */
   });
   document.body.appendChild(rb);
+  $("#rtCfgBtn").addEventListener("click",function(){ rtCfgToggle(); });
+  $("#rtCfgForm").addEventListener("submit",function(e){ e.preventDefault(); rtCfgSave(); });
+  $("#rtCfgClear").addEventListener("click",rtCfgClear);
+  $("#rtCfgClose").addEventListener("click",function(){ rtCfgToggle(false); });
   $("#rtImgBtn").addEventListener("click",function(){ $("#rtFile").click(); });
   $("#rtFile").addEventListener("change",function(){ if(this.files&&this.files[0]) rtUploadImage(this.files[0]); this.value=""; });
   /* 이름 설정: ?name=와피/와뮤/버드/모모 진입 링크로 설정·저장, ?name=오빠로 초기화. 그 외 이름은 오빠 고정(사칭 방지) */
@@ -1703,7 +1812,7 @@ $("#refresh").addEventListener("click",refresh);
 $("#backdrop").addEventListener("click",closeSheet);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
 document.addEventListener("visibilitychange",function(){
-  if(document.visibilityState==="visible"){ refresh(); chatPoll(true); }
+  if(document.visibilityState==="visible"){ loadChatCfg(); refresh(); chatPoll(true); }
 });
 /* 화면 꺼짐 방지 */
 var wakeLock=null;
@@ -1768,7 +1877,7 @@ refresh();                   /* 최신 값으로 갱신 */
 </script>
 <script>
 /* 캐시 자동 갱신 (2026-12-20 오빠: 톡방 아직 깨짐, 캐시 포함 완벽수리): 옛 화면이 열려 있어도 새 빌드 감지 시 1회 자동 새로고침 */
-(function(){var BUILD="20261221-2151";window.__OFFICE_BUILD=BUILD;
+(function(){var BUILD="20261222-2055";window.__OFFICE_BUILD=BUILD;
 function chk(){try{fetch(location.pathname+"?_chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="office-build" content="([^"]+)"/);if(m&&m[1]!==BUILD&&sessionStorage.getItem("office-reloaded")!==m[1]){sessionStorage.setItem("office-reloaded",m[1]);location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}}
 chk();setInterval(chk,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=3").catch(function(){});}
