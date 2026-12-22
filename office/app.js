@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const ENDPOINT = 'GAS_ENDPOINT_REMOVED';
+  const ENDPOINT = '';   // 구 GAS 웹앱 주소 제거 — 비어 있으면 status.json만 사용(2순위 fetch 분기 스킵)
   const STATUS_JSON = 'status.json';
   const AUTO_MS = 60000;
   const FRESH_MIN = 45;   // status.json 이 이보다 오래되면 '지연' 표시
