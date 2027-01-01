@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>천장지구 업로더 — 개인 제작 영상 업로드 도구</title>
+<style>
+  :root { --fg:#1c1c1e; --muted:#5f6368; --line:#e0e3e7; --accent:#0f4c81; --bg:#ffffff; --soft:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); line-height:1.65; }
+  header.site { border-bottom:1px solid var(--line); background:#fff; }
+  .wrap { max-width: 980px; margin:0 auto; padding:0 24px; }
+  header.site .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+  .brand { font-weight:700; font-size:19px; letter-spacing:-0.01em; color:var(--fg); text-decoration:none; }
+  nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:18px; }
+  nav a:hover { color:var(--accent); text-decoration:underline; }
+  main { padding: 44px 0 24px; }
+  h1 { font-size:30px; line-height:1.3; margin:0 0 10px; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); font-size:16px; margin:0 0 28px; }
+  h2 { font-size:19px; margin:34px 0 10px; }
+  p, li { font-size:15.5px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:20px 22px; background:var(--soft); margin:22px 0; }
+  .channels { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:10px; }
+  .channels li { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; }
+  .channels .name { font-weight:600; }
+  .channels .desc { color:var(--muted); font-size:14px; }
+  a { color:var(--accent); }
+  .yt-badge { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#b3261e; background:#fdecea; border:1px solid #f7c9c4; border-radius:999px; padding:4px 12px; margin-bottom:14px; }
+  .foot { border-top:1px solid var(--line); margin-top:44px; padding:24px 0 40px; color:var(--muted); font-size:13.5px; }
+  .foot a { color:var(--muted); }
+  .links { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:8px; }
+  code { background:#eef1f4; border-radius:4px; padding:1px 5px; font-size:13.5px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">천장지구 업로더</a>
+    <nav aria-label="사이트 메뉴">
+      <a href="./">홈</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="./terms.html">서비스 약관</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="yt-badge">YouTube API Services 사용</span>
+  <h1>천장지구 업로더</h1>
+  <p class="sub">본인이 직접 제작한 역사 극장형 영상을 본인 소유의 YouTube 채널 3곳에 자동으로 업로드하는 개인용 도구입니다.</p>
+
+  <section aria-labelledby="about">
+    <h2 id="about">무엇을 하는 도구인가요</h2>
+    <p>천장지구 업로더는 개인 크리에이터 <strong>권문수</strong>가 직접 운영하는 명령줄(CLI) 프로그램입니다. 직접 제작한 역사 극장형 영상(한국어·영어·살림 콘텐츠)을 본인 명의의 채널에 영상과 썸네일을 업로드하고, 업로드 결과를 확인합니다.</p>
+    <ul>
+      <li>본인 소유 채널 3곳에만 업로드합니다. 다른 사람의 채널이나 계정에는 접근하지 않습니다.</li>
+      <li>Google OAuth 2.0으로 본인이 직접 권한을 부여하며, 부여한 권한은 언제든지 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google 계정 권한 페이지</a>에서 취소할 수 있습니다.</li>
+      <li>제3자에게 배포·판매하지 않으며, 다른 사람의 데이터를 수집하지 않습니다. 광고를 게재하지 않습니다.</li>
+      <li>운영자는 이 도구로 업로드하는 모든 영상을 직접 제작합니다.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="channels">
+    <h2 id="channels">업로드 대상 채널</h2>
+    <ul class="channels">
+      <li><div class="name"><a href="https://www.youtube.com/@%EC%B2%9C%EC%9E%A5%EC%A7%80%EA%B5%AC2" target="_blank" rel="noopener">천장지구2</a></div><div class="desc">한국어 — 한국 역사 위인 극장형 영상</div></li>
+      <li><div class="name"><a href="https://www.youtube.com/@GlobalWonderLab" target="_blank" rel="noopener">Global Wonder Lab</a></div><div class="desc">영어 — 한국 역사 위인 극장형 영상 (English narration)</div></li>
+      <li><div class="name"><a href="https://www.youtube.com/@%ED%99%8D%EC%9D%B5%EC%82%B4%EB%A6%BC" target="_blank" rel="noopener">홍익살림</a></div><div class="desc">살림·생활 정보 영상</div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="data">
+    <h2 id="data">YouTube API Services 사용 안내</h2>
+    <div class="card">
+      <p>이 도구는 <strong>YouTube API Services</strong>를 사용합니다. YouTube API Services를 사용함으로써 귀하는 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>에 동의하게 됩니다. Google의 개인정보처리방침은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+      <p>도구가 접근하는 데이터의 항목, 사용 목적, 보관 및 삭제 방법은 <a href="./privacy.html">개인정보처리방침</a>에 정리되어 있습니다. 서비스 이용 조건은 <a href="./terms.html">서비스 약관</a>을 참고하세요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">문의</h2>
+    <p>이 도구와 관련된 문의, 데이터 삭제 요청은 <a href="mailto:kwonmoonsoo@gmail.com">kwonmoonsoo@gmail.com</a>으로 연락해 주세요.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>천장지구 업로더 — 개인 운영 · 권문수 · <a href="mailto:kwonmoonsoo@gmail.com">kwonmoonsoo@gmail.com</a></div>
+    <div class="links">
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="./terms.html">서비스 약관</a>
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>
+      <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>
+    </div>
+    <div style="margin-top:8px">최종 수정일: 2027년 1월 1일</div>
+  </div>
+</footer>
+</body>
+</html>
