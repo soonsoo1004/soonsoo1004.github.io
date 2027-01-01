@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — 천장지구 업로더</title>
+<style>
+  :root { --fg:#1c1c1e; --muted:#5f6368; --line:#e0e3e7; --accent:#0f4c81; --soft:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif; color:var(--fg); background:#fff; line-height:1.7; }
+  header.site { border-bottom:1px solid var(--line); }
+  .wrap { max-width: 900px; margin:0 auto; padding:0 24px; }
+  header.site .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+  .brand { font-weight:700; font-size:19px; color:var(--fg); text-decoration:none; }
+  nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:18px; }
+  nav a:hover { color:var(--accent); text-decoration:underline; }
+  main { padding:36px 0 20px; }
+  h1 { font-size:28px; margin:0 0 6px; letter-spacing:-0.02em; }
+  .meta { color:var(--muted); font-size:14px; margin:0 0 26px; }
+  h2 { font-size:18px; margin:30px 0 8px; }
+  p, li { font-size:15.5px; }
+  ul { padding-left:22px; }
+  .box { border:1px solid var(--line); background:var(--soft); border-radius:10px; padding:14px 18px; margin:16px 0; font-size:14.5px; }
+  a { color:var(--accent); }
+  .foot { border-top:1px solid var(--line); margin-top:40px; padding:20px 0 36px; color:var(--muted); font-size:13.5px; }
+  .foot a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">천장지구 업로더</a>
+    <nav aria-label="사이트 메뉴">
+      <a href="./">홈</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="./terms.html">서비스 약관</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>개인정보처리방침</h1>
+  <p class="meta">천장지구 업로더 (개인 운영: 권문수) · 시행일 및 최종 수정일: 2027년 1월 1일</p>
+
+  <h2>1. 개요</h2>
+  <p>천장지구 업로더(이하 "도구")는 개인 크리에이터 권문수(이하 "운영자")가 <strong>본인이 직접 제작한 영상</strong>을 <strong>본인 소유의 YouTube 채널 3곳</strong>에 업로드하기 위해 본인만 사용하는 개인용 명령줄 프로그램입니다. 도구는 불특정 다수를 위한 웹사이트나 앱이 아니며, 제3자의 개인정보를 수집하지 않습니다.</p>
+  <p>도구는 <strong>YouTube API Services</strong>를 사용합니다. 도구의 YouTube API Services 사용에는 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>이 적용됩니다.</p>
+
+  <h2>2. 도구가 액세스하는 정보</h2>
+  <p>운영자가 Google 계정으로 OAuth 2.0 권한을 부여하면, 도구는 YouTube Data API를 통해 다음 정보에만 접근합니다.</p>
+  <ul>
+    <li><strong>Google 계정 OAuth 토큰</strong> — 권한 부여 시 발급되는 액세스 토큰과 리프레시 토큰. 운영자 본인 계정에 한정됩니다.</li>
+    <li><strong>YouTube 채널 기본 정보</strong> — 채널 ID, 채널 이름, 채널 통계(구독자·영상 수) 등 <code>channels.list</code>가 반환하는 본인 채널 정보.</li>
+    <li><strong>업로드하는 콘텐츠와 메타데이터</strong> — 운영자가 직접 제작한 영상 파일, 제목, 설명, 태그, 카테고리, 공개 상태 설정, 썸네일 이미지.</li>
+    <li><strong>업로드 결과 확인 정보</strong> — 업로드된 영상의 ID, 공개 상태, 재생목록 항목 등 도구가 올린 영상의 처리 결과(<code>videos.list</code>, <code>playlistItems.list</code>).</li>
+  </ul>
+  <p>도구는 위 목적 외의 YouTube 데이터(다른 사용자의 채널·댓글·검색 결과·시청 기록 등)를 수집하거나 저장하지 않습니다.</p>
+
+  <h2>3. 정보의 이용 목적</h2>
+  <ul>
+    <li>운영자 본인 소유 채널 3곳(천장지구2, Global Wonder Lab, 홍익살림)에 본인 제작 영상과 썸네일 업로드</li>
+    <li>업로드 성공 여부·영상 ID·공개 상태 확인</li>
+  </ul>
+  <p>위 목적 외의 이용, 제3자에 대한 제공·판매·공유, 광고·마케팅 활용, 프로파일링은 하지 않습니다.</p>
+
+  <h2>4. 정보의 저장 및 보안</h2>
+  <ul>
+    <li>OAuth 토큰은 운영자의 로컬 작업 환경의 비밀 금고(암호화 저장소)에만 보관하며, 외부 서버에 전송하거나 저장하지 않습니다.</li>
+    <li>영상 파일과 작업 기록은 운영자의 로컬 저장소에만 있습니다.</li>
+    <li>도구는 운영자의 개인 기기에서만 실행되며, 다른 사람에게 배포·판매하지 않습니다.</li>
+  </ul>
+
+  <h2>5. 제3자 제공 및 국외 이전</h2>
+  <p>도구는 수집·접근한 정보를 제3자에게 제공하거나 판매하지 않습니다. 별도의 외부 서버를 운영하지 않으므로 정보의 국외 이전이 없습니다. YouTube API Services 자체의 데이터 처리는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 따릅니다.</p>
+
+  <h2>6. 보관 기간 및 삭제 방법</h2>
+  <ul>
+    <li><strong>Google 계정 액세스 권한 취소</strong>: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google 계정 → 데이터 및 개인정보 보호 → 서드파티 앱 및 서비스</a>에서 천장지구 업로더의 액세스를 언제든지 취소할 수 있습니다. 취소하면 도구는 더 이상 계정에 접근할 수 없습니다.</li>
+    <li><strong>로컬 토큰 삭제</strong>: 운영자는 비밀 금고에서 OAuth 리프레시 토큰을 즉시 삭제할 수 있습니다.</li>
+    <li><strong>삭제 요청</strong>: <a href="mailto:kwonmoonsoo@gmail.com">kwonmoonsoo@gmail.com</a>으로 요청하면 보관 중인 토큰과 도구가 저장한 YouTube 관련 기록을 지체 없이 삭제합니다.</li>
+    <li>YouTube에 이미 업로드된 영상은 YouTube 스튜디오에서 운영자가 직접 삭제하거나 공개 상태를 변경할 수 있습니다.</li>
+  </ul>
+
+  <h2>7. Google API Services 사용자 데이터 정책 준수</h2>
+  <div class="box">
+    천장지구 업로더의 YouTube API Services 사용은 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a> 및 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>에 따릅니다. 도구는 Google API Services 사용자 데이터 정책(제한적 사용 요구사항 포함)을 준수합니다. Google 사용자 데이터는 승인된 업로드 목적에만 사용하며, 제3자에게 양도·판매하지 않고, 광고나 신용평가 목적으로 사용하지 않습니다.
+  </div>
+
+  <h2>8. 아동의 개인정보</h2>
+  <p>도구는 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다.</p>
+
+  <h2>9. 방침 변경</h2>
+  <p>이 방침이 변경되면 이 페이지에 변경 내용과 시행일을 게시합니다.</p>
+
+  <h2>10. 문의처</h2>
+  <p>개인정보 처리, 액세스 권한, 데이터 삭제에 관한 문의: <a href="mailto:kwonmoonsoo@gmail.com">kwonmoonsoo@gmail.com</a> (운영자: 권문수)</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>천장지구 업로더 — 개인 운영 · 권문수 · <a href="mailto:kwonmoonsoo@gmail.com">kwonmoonsoo@gmail.com</a></div>
+    <div style="margin-top:6px"><a href="./">홈</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./terms.html">서비스 약관</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a></div>
+  </div>
+</footer>
+</body>
+</html>
